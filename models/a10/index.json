@@ -2,6 +2,7 @@
   "schema": "duo-a10-bundle/1",
   "identity": "9389a398155369daab883a8d710ea7426fad2fabc95c6f1009b4dd6476ad145c",
   "sha256": {
-    "act1-9101": "c86b1bf84f3dca75ef0086dceb7b35f7f13899dbb455ed5f54311de874f57edd"
+    "act1-9101": "c86b1bf84f3dca75ef0086dceb7b35f7f13899dbb455ed5f54311de874f57edd",
+    "full-9101": "c9e1d021f48cc1722cd370820c755282867239860eaf0daae896c53720e3d5b1"
   }
 }

@@ -57,13 +57,15 @@ QA 检查两种模式下的分席隔离、原生计数、回放、梯度与断�
 
 ```powershell
 .\tools\duo.ps1 Published -Models act1-9101 -Out .local\released
-.\tools\duo.ps1 Dev -Models prior,act1-9101 -Out .local\released -Workers 1
+.\tools\duo.ps1 Published -Models full-9101 -Out .local\released
+.\tools\duo.ps1 Dev -Models prior,act1-9101,full-9101 -Out .local\released -Workers 1
 ```
 
 | 名称 | 内容 | 训练核验 |
 | --- | --- | --- |
 | `prior` | 已包含的首战和两战 A10 历史策略 | 由 `tools\check.ps1` 校验依赖 |
 | `act1-9101` | 标准 A10 第一幕课程的第 32 批 EMA | [384 局训练摘要](docs/evidence/act1-9101-training.json) |
+| `full-9101` | 从 `act1-9101` 继续标准 A10 整局 PPO 的第 40 批 EMA | [480 局训练摘要](docs/evidence/full-9101-training.json) |
 
 `act1` 表示训练目标。是否已经通过第一幕或整局，需看评测中的到达次数和通关次数。模型目录仅含推理权重和必要元数据，依赖仓库中固定的历史模型与词表，不能单独丢进游戏目录运行。
 
