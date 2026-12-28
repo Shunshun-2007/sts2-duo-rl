@@ -2,6 +2,7 @@
 import copy,unittest
 from merge_duo import signature,aggregate,panel,slice_ids,validate,digest
 from campaign import config,assignment,REPS,PLAN
+from compare_scores import confirmed,compare
 
 
 def fixture(p):
@@ -25,6 +26,11 @@ class Contracts(unittest.TestCase):
         self.assertEqual(r["report"]["events"],1280)
         self.assertEqual(r["report"]["successful_seeds"],0)
         self.assertNotEqual(*r["builds"])
+        self.assertEqual(confirmed(r),r)
+        self.assertEqual(compare([r],[r])["metrics"]["floor"]["change"],0)
+        r["rows"][0]["highest_floor"]+=1
+        with self.assertRaises(RuntimeError):
+            confirmed(r)
 
     def test_reject(self):
         a,b=fixture(0),fixture(1)

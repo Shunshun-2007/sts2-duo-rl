@@ -1,13 +1,13 @@
 [CmdletBinding()]
 param(
   [Parameter(Position=0,Mandatory=$true)]
-  [ValidateSet('QA','Smoke','Native','Train','Dev','Lock','Test','Merge','Export','Accept','Published')]
+  [ValidateSet('QA','Smoke','Native','Train','Dev','Lock','Test','Merge','Compare','Audit','Export','Accept','Published','Twin')]
   [string]$Action,
   [string[]]$Arms=@('act1','full'), [int[]]$Reps=@(9101),
   [string[]]$Models=@('prior'), [ValidateSet('Standard','Dread')][string]$Mode='Standard',
   [ValidateRange(1,12)][int]$Workers=2, [int]$Until=0, [int]$Part=0, [int]$Parts=1,
   [string]$Out, [string]$Folder, [string[]]$Inputs, [string]$Result, [string]$Sha256,
-  [string]$Compiler, [switch]$Fast
+  [string]$Compiler, [switch]$Fast, [ValidateRange(1,80)][int]$Runs=4
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -32,7 +32,7 @@ if (Test-Path -LiteralPath $Config) {
   $Python=$Machine.python
   $env:DUO_DIST=$Machine.dist
   $env:DUO_CHECKOUT=$Machine.checkout
-} elseif ($Action -eq 'Merge') {
+} elseif ($Action -in @('Merge','Compare','Audit')) {
   $Python='python'
 } else { throw 'Run tools\setup.ps1 on this machine first.' }
 $Extras=@()
@@ -41,6 +41,15 @@ if ($Fast) {
   $Extras=@('--native',$Native)
 }
 switch ($Action) {
+ 'Audit' {
+   $AuditArgs=@()
+   if ($Result) {$AuditArgs=@('--result',$Result)}
+   & $Python -B -S "$Code\audit_training.py" --out $Out --models @Models @AuditArgs
+ }
+ 'Twin' {
+   if ($Models.Count -ne 1) {throw 'Select one model.'}
+   & $Python -B -u "$Code\twin_probe.py" --out $Out --model $Models[0] --runs $Runs @Extras
+ }
  'QA' {
    $Dest=Join-Path $Out ('qa-'+[guid]::NewGuid().ToString('N'))
    & $Python -B -u "$Code\verify_duo.py" --out $Dest --workers $Workers @Extras
@@ -55,6 +64,10 @@ switch ($Action) {
  'Merge' {
    if (!$Inputs -or !$Result) {throw 'Specify -Inputs fileA,fileB and a new -Result file.'}
    & $Python -B -S "$Code\merge_duo.py" --inputs @Inputs --out $Result
+ }
+ 'Compare' {
+   if ($Inputs.Count -ne 2 -or !$Result) {throw 'Specify -Inputs scoreA,scoreB and a new -Result file.'}
+   & $Python -B -S "$Code\compare_scores.py" --inputs @Inputs --out $Result
  }
  {$_ -in @('Export','Accept','Published')} {
    if ($Models.Count -ne 1) {throw 'Select one -Models entry at a time.'}

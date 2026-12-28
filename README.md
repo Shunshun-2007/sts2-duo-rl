@@ -58,7 +58,7 @@ QA 检查两种模式下的分席隔离、原生计数、回放、梯度与断�
 | 标准 A10 首战与连续两胜 | [共享策略](training/sts2-duo/model.py) · [两战采样器](training/sts2-duo/two/rollout.py) · [选牌与路线](training/sts2-duo/credit/residual.py) |
 | 标准 A0 整局迁移 | [可见输入](training/sts2-duo/a0/visible.py) · [团队回报](training/sts2-duo/a0/objectives.py) · [PPO](training/sts2-duo/a0/learner0.py) · [配方](training/sts2-duo/a0/schedule.json) |
 | 标准 A10 第一幕、整局和增强实验 | [研究路线](skills/sts2-duo-rl/references/training.md) · [分机入口](training/sts2-duo/route/) |
-| 恐惧与真双客户端 | [环境协议与限制](skills/sts2-duo-rl/references/environment.md) · [验收规则](skills/sts2-duo-rl/references/evaluation.md) |
+| 恐惧与真双客户端 | [只读观察与分进程验证](docs/OBSERVER.md) · [环境协议](skills/sts2-duo-rl/references/environment.md) · [验收规则](skills/sts2-duo-rl/references/evaluation.md) |
 
 `training/sts2-duo` 下的历史实验使用当时的精确构建签名。可迁移的入口放在 `tools` 和 `training/sts2-duo/route`。仓库保留训练源码、必要的父模型、配方、短程 QA 和研究记录，省略大批原始日志、进程状态和中间优化器文件。公开原始种子只适合复现，评价后续新方法请另留独立样本。
 

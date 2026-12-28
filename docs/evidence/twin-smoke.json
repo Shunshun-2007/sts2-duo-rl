@@ -1,0 +1,332 @@
+{
+  "schema": "local-seat-v1",
+  "utc": "2026-12-28T12:36:54.768491+00:00",
+  "key": "smoke-9101",
+  "policy": "1257a3e0f7b53c47ab097304e654de5af2ee36de3052d55fb30be441168ad61c",
+  "campaign": "9389a398155369daab883a8d710ea7426fad2fabc95c6f1009b4dd6476ad145c",
+  "clients": [
+    {
+      "seat": 0,
+      "calls": 193,
+      "projection_bytes": 1297751,
+      "latency_ms_p50_p95_p99": [
+        3.9218,
+        5.285999999999998,
+        7.928971999999972
+      ]
+    },
+    {
+      "seat": 1,
+      "calls": 165,
+      "projection_bytes": 1087486,
+      "latency_ms_p50_p95_p99": [
+        3.9829,
+        5.538019999999999,
+        8.509287999999957
+      ]
+    }
+  ],
+  "results": {
+    "Standard": [
+      {
+        "label": "reference",
+        "rows": [
+          {
+            "index": 0,
+            "seed": "0000005J17JF",
+            "mode": "Standard",
+            "trace": "bae3cdcaaf52a61c731a3a03663da6e1448314355d099f4fe9fad1c3d077e299",
+            "steps": 201,
+            "actions": [
+              [
+                74,
+                66
+              ],
+              [
+                31,
+                30
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "CARD_SELECT": 6,
+              "MAP": 14,
+              "COMBAT": 139,
+              "REWARD": 16,
+              "CARD_REWARD": 7,
+              "SHOP": 6
+            }
+          }
+        ],
+        "native": [
+          {
+            "mode": "Standard",
+            "teams": 1,
+            "wins": 0,
+            "deaths": 1,
+            "caps": 0,
+            "aborts": 0,
+            "abandoned": 0,
+            "decisions": 201,
+            "errors": 0,
+            "debug": 0,
+            "refused": 0,
+            "order": 0,
+            "choice_order": 0,
+            "unmapped": 0,
+            "overflows": 0,
+            "unknown": 0
+          }
+        ],
+        "timing": {
+          "episodes": 1,
+          "events": 201,
+          "eligible": 157,
+          "with_prefix": 201,
+          "wall_s": 4.652256699977443,
+          "events_s": 43.20483863260911,
+          "eligible_s": 33.747063011540455,
+          "host_read_and_verify_s": 3.603618599823676,
+          "host_send_s": 0.0077370001818053424,
+          "infer_s": 0.7650215000612661,
+          "batches": {
+            "1": 201
+          }
+        }
+      },
+      {
+        "label": "two_process",
+        "rows": [
+          {
+            "index": 0,
+            "seed": "0000005J17JF",
+            "mode": "Standard",
+            "trace": "bae3cdcaaf52a61c731a3a03663da6e1448314355d099f4fe9fad1c3d077e299",
+            "steps": 201,
+            "actions": [
+              [
+                74,
+                66
+              ],
+              [
+                31,
+                30
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "CARD_SELECT": 6,
+              "MAP": 14,
+              "COMBAT": 139,
+              "REWARD": 16,
+              "CARD_REWARD": 7,
+              "SHOP": 6
+            }
+          }
+        ],
+        "native": [
+          {
+            "mode": "Standard",
+            "teams": 1,
+            "wins": 0,
+            "deaths": 1,
+            "caps": 0,
+            "aborts": 0,
+            "abandoned": 0,
+            "decisions": 201,
+            "errors": 0,
+            "debug": 0,
+            "refused": 0,
+            "order": 0,
+            "choice_order": 0,
+            "unmapped": 0,
+            "overflows": 0,
+            "unknown": 0
+          }
+        ],
+        "timing": {
+          "episodes": 1,
+          "events": 201,
+          "eligible": 157,
+          "with_prefix": 201,
+          "wall_s": 4.21206519997213,
+          "events_s": 47.720059034539624,
+          "eligible_s": 37.27387695732697,
+          "host_read_and_verify_s": 3.1838314996566623,
+          "host_send_s": 0.0047285998007282615,
+          "infer_s": 0.8294046001974493,
+          "batches": {
+            "1": 201
+          }
+        }
+      }
+    ],
+    "Dread": [
+      {
+        "label": "reference",
+        "rows": [
+          {
+            "index": 0,
+            "seed": "0000005J17JF",
+            "mode": "Dread",
+            "trace": "63f2ebefa740a226eabb61ec8f096ab4b7acce9073f237960e71023bb2d48a3a",
+            "steps": 157,
+            "actions": [
+              [
+                61,
+                45
+              ],
+              [
+                27,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 2,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "CARD_SELECT": 6,
+              "MAP": 12,
+              "COMBAT": 105,
+              "REWARD": 10,
+              "CARD_REWARD": 5,
+              "SHOP": 6
+            }
+          }
+        ],
+        "native": [
+          {
+            "mode": "Dread",
+            "teams": 1,
+            "wins": 0,
+            "deaths": 1,
+            "caps": 0,
+            "aborts": 0,
+            "abandoned": 0,
+            "decisions": 157,
+            "errors": 0,
+            "debug": 0,
+            "refused": 0,
+            "order": 0,
+            "choice_order": 0,
+            "unmapped": 0,
+            "overflows": 0,
+            "unknown": 0
+          }
+        ],
+        "timing": {
+          "episodes": 1,
+          "events": 157,
+          "eligible": 119,
+          "with_prefix": 157,
+          "wall_s": 4.226928999996744,
+          "events_s": 37.14280509564294,
+          "eligible_s": 28.15282679223892,
+          "host_read_and_verify_s": 3.430194600194227,
+          "host_send_s": 0.0056361001916229725,
+          "infer_s": 0.6174051000270993,
+          "batches": {
+            "1": 157
+          }
+        }
+      },
+      {
+        "label": "two_process",
+        "rows": [
+          {
+            "index": 0,
+            "seed": "0000005J17JF",
+            "mode": "Dread",
+            "trace": "63f2ebefa740a226eabb61ec8f096ab4b7acce9073f237960e71023bb2d48a3a",
+            "steps": 157,
+            "actions": [
+              [
+                61,
+                45
+              ],
+              [
+                27,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 2,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "CARD_SELECT": 6,
+              "MAP": 12,
+              "COMBAT": 105,
+              "REWARD": 10,
+              "CARD_REWARD": 5,
+              "SHOP": 6
+            }
+          }
+        ],
+        "native": [
+          {
+            "mode": "Dread",
+            "teams": 1,
+            "wins": 0,
+            "deaths": 1,
+            "caps": 0,
+            "aborts": 0,
+            "abandoned": 0,
+            "decisions": 157,
+            "errors": 0,
+            "debug": 0,
+            "refused": 0,
+            "order": 0,
+            "choice_order": 0,
+            "unmapped": 0,
+            "overflows": 0,
+            "unknown": 0
+          }
+        ],
+        "timing": {
+          "episodes": 1,
+          "events": 157,
+          "eligible": 119,
+          "with_prefix": 157,
+          "wall_s": 4.207750100002158,
+          "events_s": 37.312101780930256,
+          "eligible_s": 28.281147209749683,
+          "host_read_and_verify_s": 3.395699500106275,
+          "host_send_s": 0.003691300458740443,
+          "infer_s": 0.6528490001801401,
+          "batches": {
+            "1": 157
+          }
+        }
+      }
+    ]
+  },
+  "checks": [
+    "misrouted",
+    "stale",
+    "extra_field"
+  ],
+  "live": false,
+  "steam": false,
+  "transport": "local stdio with a single native host",
+  "games_per_mode": 1
+}

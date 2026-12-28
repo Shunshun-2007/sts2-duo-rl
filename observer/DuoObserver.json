@@ -1,0 +1,12 @@
+{
+  "id": "DuoObserver",
+  "name": "Duo Observer",
+  "author": "Shunshun-2007",
+  "description": "Opt-in, local, read-only public checkpoints for a consenting private two-Silent A10 session. No gameplay controls.",
+  "version": "0.1.0",
+  "min_game_version": "0.115",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false
+}

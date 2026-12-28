@@ -38,9 +38,13 @@ Get-ChildItem .local\qa-*\proof.json | ForEach-Object { Get-Content -Raw $_.Full
 
 ```powershell
 .\tools\duo.ps1 Train -Arms act1 -Reps 9104 -Workers 2 -Until 4
+.\tools\duo.ps1 Audit -Models act1-9104
 .\tools\duo.ps1 Train -Arms act1,full -Reps 9104 -Workers 2
+.\tools\duo.ps1 Audit -Models act1-9104,full-9104 -Result .local\verified-9104.json
 .\tools\duo.ps1 Dev -Models prior,act1-9104,full-9104 -Workers 1
 ```
+
+`Audit` 只读已提交的区块，可以和训练同时进行。它会核对每局的原生成绩、模型版本、初始状态、分组、操作归属、重试前缀和累计有效动作数。`False` 表示训练还没有产生最终权重，`True` 表示该阶段完整。导入的精简权重不带原始轨迹，只能在训练端执行这项核验。
 
 每 4 批提交一次完整进度，Smoke 每 2 批一次。重新运行同一条命令会校验并恢复上个完整进度。若上次意外中断，未提交的区块留作排错，重跑该区块。请不要同时启动两个进程写同一个实验目录和编号。换配置或切换代码版本请用新 `-Out`，例如 `-Out .local\study2`，之后所有命令带相同参数。
 
@@ -75,6 +79,16 @@ $b = ".local\inbox\full-9104-Standard-dev-01-of-02.json"
 ```
 
 汇总只读取 JSON。验证模型和代码指纹、宿主规则、模式、难度、角色、先手、种子分区、独立队局数、原生决策总数、终局状态和异常计数。摘要用于发现差错，不能代替两边保留原始日志。`-Parts 1` 的完整评测自动产生 `scores.json`。两台电脑分别训练的模型可在同一批开发种子上做配对差分，不能合并成同一个模型的成绩。
+
+要比较两个不同模型，给出两份完整 `scores.json` 或分片合并结果，以第二份减第一份。仅在同模式、同版本、同一批种子内比较。脚本会重新核对每个来源分片并按种子配对，给出 5,000 次重采样的差值区间。两个模型均未通关时，差值全为零不能证明两者能力相同。
+
+```powershell
+$a = ".local\runs\eval\dev\Standard\prior\scores.json"
+$b = ".local\runs\eval\dev\Standard\full-9104\scores.json"
+.\tools\duo.ps1 Compare -Inputs $a,$b -Result .local\delta-9104.json
+```
+
+若两台电脑的 `git rev-parse HEAD` 不同，先保存自己的修改，再同步到相同的实验提交。已有可用镜像或代理时可按所在网络配置。只有当前机器的 Git 代理已经失效且允许直连时，才用 `git -c http.proxy= -c http.https://github.com.proxy= pull --ff-only` 对此次命令临时禁用代理。
 
 ## 任务三　逐项比较和迁移
 

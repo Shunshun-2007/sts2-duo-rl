@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>DuoObserver</AssemblyName>
+    <RootNamespace>DuoObserver</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>13</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="sts2" HintPath="$(DuoLib)/sts2.dll" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(DuoLib)/0Harmony.dll" Private="false"/>
+    <Reference Include="GodotSharp" HintPath="$(DuoLib)/GodotSharp.dll" Private="false"/>
+    <None Update="DuoObserver.json" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>
