@@ -1,0 +1,7465 @@
+{
+  "epoch": 6,
+  "session": 0,
+  "device": "cpu",
+  "stage": "train",
+  "actor_before": "898a71b0a7f7af9e085a5ff4d1f3c87859c8d4d48e7e13322bd0b8ba7e6262bf",
+  "actor_after": "330186cddf001f1a28b85ebb4d238bb274b617a216d347f6fa5d053cf7cfff78",
+  "ema": "1217ab3cbaf434e45dd23fd79da235cde5db7df29ec04b04683af0623bd72733",
+  "done": "2026-12-27T20:37:10.154322+00:00",
+  "timing": {
+    "episodes": 23,
+    "events": 2180,
+    "eligible": 1743,
+    "with_prefix": 2350,
+    "wall_s": 16.375157300033607,
+    "events_s": 133.12849214557016,
+    "eligible_s": 106.44172560079303,
+    "host_read_and_verify_s": 6.043196999991778,
+    "host_send_s": 0.11470610136166215,
+    "infer_s": 7.567229299747851,
+    "batches": {
+      "2": 967,
+      "1": 246
+    }
+  },
+  "summary": {
+    "teams": 23,
+    "first_wins": 23,
+    "started_second": 23,
+    "wins": 20,
+    "deaths": 3,
+    "first_losses": 0,
+    "capped": 0,
+    "rate": 0.8695652173913043,
+    "limit_bounds": [
+      0.8695652173913043,
+      0.8695652173913043
+    ],
+    "wilson95": [
+      0.6787251772990404,
+      0.9546234090636876
+    ],
+    "prefix": 170,
+    "accepted": 2180,
+    "eligible": 1743,
+    "events_by_stage": [
+      [
+        475,
+        456
+      ],
+      [
+        169,
+        168
+      ],
+      [
+        465,
+        447
+      ]
+    ],
+    "choices_by_stage": [
+      [
+        385,
+        372
+      ],
+      [
+        116,
+        117
+      ],
+      [
+        381,
+        372
+      ]
+    ],
+    "mean_hp": 45.82608695652174,
+    "intervening_floor": 14,
+    "decisions": {
+      "menu": [
+        169,
+        168
+      ],
+      "menu_free": [
+        116,
+        117
+      ],
+      "open_card": [
+        13,
+        13
+      ],
+      "offers": [
+        13,
+        13
+      ],
+      "picks": [
+        13,
+        10
+      ],
+      "skips": [
+        0,
+        3
+      ],
+      "votes": [
+        43,
+        43
+      ],
+      "forks": [
+        13,
+        13
+      ]
+    },
+    "kinds": {
+      "REWARD": 121,
+      "MAP": 90,
+      "SHOP": 21,
+      "EVENT": 73,
+      "CARD_REWARD": 26,
+      "CARD_SELECT": 6
+    },
+    "fork_types": {
+      "Shop": 2,
+      "Unknown": 13,
+      "Monster": 9,
+      "Elite": 2
+    }
+  },
+  "update": {
+    "surrogate": -0.0011356343534987205,
+    "vf_half_mse": 0.012852353177998864,
+    "entropy": 1.3535244849243864,
+    "approx_kl": 0.002115417140409376,
+    "clipped": 0.020654044750430294,
+    "entropy_relative": 0.8680222371974623,
+    "actor_grad": 0.4120628303951687,
+    "critic_grad": 0.038546878301228084,
+    "grad_clip_fraction": 0.2777777777777778,
+    "macro_head_grad": 0.06491630927970012,
+    "battle_head_grad": 0.36890601697895264,
+    "macro_grad_steps": 18,
+    "behavior_logp_error": 2.384185791015625e-07,
+    "explained_variance": 0.1267491579055786,
+    "gae_pack_s": 0.09337309998227283,
+    "update_s": 12.47924089996377,
+    "optimizer_steps": 18,
+    "max_tokens": 28,
+    "tokens": 23682,
+    "padded_tokens": 53162,
+    "padding_saving": 0.5645314547837483,
+    "normalization": {
+      "combat": {
+        "n": 1510,
+        "mean": 0.041129575908321225,
+        "sd": 0.14125236495477259,
+        "degenerate": false
+      },
+      "macro": {
+        "n": 233,
+        "mean": -0.054409281329484895,
+        "sd": 0.20655868583526169,
+        "degenerate": false
+      }
+    }
+  },
+  "step": {
+    "interface": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+    "config": {
+      "width": 128,
+      "heads": 4,
+      "layers": 3,
+      "lr": 0.0002,
+      "critic_lr": 0.0007,
+      "ppo_epochs": 2,
+      "clip": 0.2,
+      "gae_lambda": 0.97,
+      "macro_lambda": 0.995,
+      "vf_coef": 0.5,
+      "entropy": 0.01,
+      "weight_decay": 0.01,
+      "grad_norm": 0.5,
+      "rollout": 2048,
+      "minibatch": 256,
+      "microbatch": 32,
+      "ema_decay": 0.95,
+      "epochs": 16,
+      "preview_every": 4,
+      "init": 2701,
+      "prior": 1701,
+      "prior_sha": "bad1463e09f110a728e14ba4e7f337d1d2b3c7c5d26df4dfd62237176c61df12",
+      "name": "warm1"
+    },
+    "epoch": 6,
+    "episodes": 133,
+    "eligible": 10565,
+    "accepted": 13118,
+    "updates": 104
+  },
+  "training_s": 28.854398199997377,
+  "train_events_s": 75.55174032360162,
+  "telemetry": {
+    "t": 1798403830.154322,
+    "commit_free": 1223,
+    "ram_free": 861,
+    "vram_used": 4301.78,
+    "vram_free": 1842.22,
+    "gpu_util": 36,
+    "gpu_c": 74
+  },
+  "peaks": null,
+  "rows": [
+    {
+      "seed": "V0NLYSPSY1C0",
+      "index": 110,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "team_death",
+      "wins": 1,
+      "lane": 0,
+      "episode": 90,
+      "prefix_actions": 8,
+      "accepted": 88,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 8,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "TOADPOLE",
+            "TOADPOLE"
+          ]
+        },
+        {
+          "floor": 7,
+          "step": 87,
+          "hp": [
+            3,
+            13
+          ],
+          "enemies": [
+            "SKULKING_COLONY"
+          ]
+        }
+      ],
+      "first_hp": [
+        6,
+        16
+      ],
+      "end_hp": [
+        0,
+        0
+      ],
+      "rounds": [
+        6,
+        1
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          24,
+          18
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "choices": [
+        [
+          20,
+          15
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "ends": [
+        6,
+        6
+      ],
+      "plays": [
+        22,
+        15
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Shop/2,3",
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Shop/2,3",
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/CARD_REMOVAL",
+            "PROCEED"
+          ],
+          "selected": 4
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,3",
+            "TRAVEL/Unknown/3,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,3",
+            "TRAVEL/Unknown/3,4"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 4,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/SUNKEN_STATUE.pages.INITIAL.options.GRAB_SWORD"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 4,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 4,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/SUNKEN_STATUE.pages.INITIAL.options.GRAB_SWORD",
+            "CHOOSE_OPTION/EVENT_OPTION/SUNKEN_STATUE.pages.INITIAL.options.DIVE_INTO_WATER"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 4,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 4,
+          "choices": [
+            "TRAVEL/Monster/4,3",
+            "TRAVEL/Unknown/4,5"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 4,
+          "choices": [
+            "TRAVEL/Monster/4,3",
+            "TRAVEL/Unknown/4,5"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.INITIAL.options.IMMERSE",
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.INITIAL.options.ABSTAIN"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.ALL.options.LINGER",
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.ALL.options.EXIT_BATHS"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.ALL.options.EXIT_BATHS"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.INITIAL.options.IMMERSE",
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.INITIAL.options.ABSTAIN"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.ALL.options.LINGER",
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.ALL.options.EXIT_BATHS"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.ALL.options.LINGER",
+            "CHOOSE_OPTION/EVENT_OPTION/ABYSSAL_BATHS.pages.ALL.options.EXIT_BATHS"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 5,
+          "choices": [
+            "TRAVEL/Unknown/5,6"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 5,
+          "choices": [
+            "TRAVEL/Unknown/5,6"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 6,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.HELP_IMMEDIATELY",
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.BE_CAUTIOUS",
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.IGNORE"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 6,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.HELP_IMMEDIATELY",
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.BE_CAUTIOUS",
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.IGNORE"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 6,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 6,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 6,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 6,
+          "choices": [
+            "DISCARD_POTION/FORTIFIER",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 6,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 6,
+          "choices": [
+            "TRAVEL/Elite/6,5",
+            "TRAVEL/Monster/6,6"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 6,
+          "choices": [
+            "TRAVEL/Elite/6,5",
+            "TRAVEL/Monster/6,6"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "aaae7bfef2cec15ef56092bc6116ed6200c1b3f92a91268e2f4d8356fe98cbf5",
+      "first": "634d63cb6439b451836b3318b42c261eae286dc47f840213d120919f6a622ac1",
+      "trace": "5a0bb525313a4e4acd7956d0fb1d1ea10225bac69596be048f6882f7ebba9dab",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DAGGER_THROW+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "REFLEX+0",
+          "SLICE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DAGGER_THROW+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "PRECISE_CUT+0",
+          "REFLEX+0",
+          "SLICE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "PHANTOM_BLADES+0",
+          "RICOCHET+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.821989800024312,
+      "opening_s": 0.2462272000266239
+    },
+    {
+      "seed": "JG4B38YE6K1Q",
+      "index": 111,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 86,
+      "prefix_actions": 8,
+      "accepted": 85,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 8,
+          "hp": [
+            56,
+            40
+          ],
+          "enemies": [
+            "NIBBIT"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 54,
+          "hp": [
+            45,
+            19
+          ],
+          "enemies": [
+            "FUZZY_WURM_CRAWLER"
+          ]
+        }
+      ],
+      "first_hp": [
+        45,
+        19
+      ],
+      "end_hp": [
+        39,
+        4
+      ],
+      "rounds": [
+        5,
+        4
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          20,
+          17
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          22,
+          17
+        ]
+      ],
+      "choices": [
+        [
+          16,
+          15
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          18,
+          13
+        ]
+      ],
+      "ends": [
+        8,
+        8
+      ],
+      "plays": [
+        32,
+        26
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/CUNNING_POTION",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/DEFLECT+0",
+            "PICK_OFFER_CARD/SNAKEBITE+0",
+            "PICK_OFFER_CARD/FLICK_FLACK+0"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/DEFLECT+0",
+            "PICK_OFFER_CARD/SNAKEBITE+0",
+            "PICK_OFFER_CARD/FLICK_FLACK+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/CUNNING_POTION",
+            "TRAVEL/Monster/2,0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,0"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "c60b56b57a4222905e0eb4345e48d53d6d07f7387f1c39451098866102805970",
+      "first": "fed41bc47b7ea4cfadb20152f8092332c23f1b9510d1680d87df31244d046817",
+      "trace": "53e4e00c62ce9aefcb45e65126aabe868c73d24ca23246fb7566c20bdcebe90a",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "SNAKEBITE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.4731024000211619,
+      "opening_s": 0.24732140003470704
+    },
+    {
+      "seed": "Q8E62B1H4LUE",
+      "index": 112,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 87,
+      "prefix_actions": 7,
+      "accepted": 89,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 7,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SEAPUNK"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 59,
+          "hp": [
+            35,
+            21
+          ],
+          "enemies": [
+            "SLUDGE_SPINNER"
+          ]
+        }
+      ],
+      "first_hp": [
+        35,
+        21
+      ],
+      "end_hp": [
+        27,
+        8
+      ],
+      "rounds": [
+        6,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          23,
+          20
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          18,
+          19
+        ]
+      ],
+      "choices": [
+        [
+          18,
+          16
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "ends": [
+        9,
+        9
+      ],
+      "plays": [
+        31,
+        30
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/FYSH_OIL",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/SUCKER_PUNCH+0",
+            "PICK_OFFER_CARD/DEADLY_POISON+0",
+            "PICK_OFFER_CARD/DODGE_AND_ROLL+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/FYSH_OIL",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,4",
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,4",
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 1
+        }
+      ],
+      "opening": "198b81583ccb98dfd107444a15e3adb3e394e8dfb7c42fbdd6a061d26c4cb19d",
+      "first": "7834695cef7dc73f843f01e116a6c967de494e2334498111c5eb7032a6e09743",
+      "trace": "d39fb40bf8f503daea9b5fde6eb291be0858818d3337b89c2e9e7b26ee5d1ad6",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "CORROSIVE_WAVE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "INJURY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "CORROSIVE_WAVE+0",
+          "DEADLY_POISON+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "INJURY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.3085700000519864,
+      "opening_s": 0.4251664000330493
+    },
+    {
+      "seed": "3LL7L8X031TL",
+      "index": 113,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "team_death",
+      "wins": 1,
+      "lane": 0,
+      "episode": 91,
+      "prefix_actions": 8,
+      "accepted": 91,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 8,
+          "hp": [
+            56,
+            40
+          ],
+          "enemies": [
+            "TWIG_SLIME_S",
+            "TWIG_SLIME_M",
+            "LEAF_SLIME_S"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 62,
+          "hp": [
+            25,
+            14
+          ],
+          "enemies": [
+            "SHRINKER_BEETLE"
+          ]
+        }
+      ],
+      "first_hp": [
+        25,
+        14
+      ],
+      "end_hp": [
+        0,
+        0
+      ],
+      "rounds": [
+        6,
+        5
+      ],
+      "min_alive": 1,
+      "counts": [
+        [
+          25,
+          20
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          21,
+          16
+        ]
+      ],
+      "choices": [
+        [
+          20,
+          16
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          17,
+          12
+        ]
+      ],
+      "ends": [
+        10,
+        9
+      ],
+      "plays": [
+        34,
+        27
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/SNECKO_OIL",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/CALCULATED_GAMBLE+0",
+            "PICK_OFFER_CARD/MIRAGE+0",
+            "PICK_OFFER_CARD/DODGE_AND_ROLL+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/SNECKO_OIL",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/SNECKO_OIL",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/SNECKO_OIL",
+            "TRAVEL/Monster/2,5"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,5"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,5"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "de061ed492f31fb2ca5be76d5e4f60a154114d35d5c93366bb4c47d4080d46b9",
+      "first": "ed21917d544d8b67c306fe1fba24c5dd4006de6dbba68c353bd67ba82eb64f65",
+      "trace": "253051b60f1f64a5bd091e14c6f957b253fb488e6b985d6996cc8bf06f73705d",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "MIRAGE+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0"
+        ]
+      ],
+      "wall_s": 1.2747124999877997,
+      "opening_s": 0.10878680000314489
+    },
+    {
+      "seed": "Z7E3LXQ6LF2W",
+      "index": 114,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 88,
+      "prefix_actions": 6,
+      "accepted": 83,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 6,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "NIBBIT"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 59,
+          "hp": [
+            41,
+            41
+          ],
+          "enemies": [
+            "SHRINKER_BEETLE"
+          ]
+        }
+      ],
+      "first_hp": [
+        41,
+        41
+      ],
+      "end_hp": [
+        30,
+        35
+      ],
+      "rounds": [
+        5,
+        4
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          19,
+          19
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "choices": [
+        [
+          15,
+          15
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "ends": [
+        7,
+        7
+      ],
+      "plays": [
+        25,
+        27
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/UNTOUCHABLE+0",
+            "PICK_OFFER_CARD/SNAKEBITE+0",
+            "PICK_OFFER_CARD/PIERCING_WAIL+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/REFLEX+0",
+            "PICK_OFFER_CARD/SUCKER_PUNCH+0",
+            "PICK_OFFER_CARD/SNAKEBITE+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,4",
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,4",
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/JUNGLE_MAZE_ADVENTURE.pages.INITIAL.options.SOLO_QUEST",
+            "CHOOSE_OPTION/EVENT_OPTION/JUNGLE_MAZE_ADVENTURE.pages.INITIAL.options.JOIN_FORCES"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/JUNGLE_MAZE_ADVENTURE.pages.INITIAL.options.SOLO_QUEST",
+            "CHOOSE_OPTION/EVENT_OPTION/JUNGLE_MAZE_ADVENTURE.pages.INITIAL.options.JOIN_FORCES"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,5",
+            "TRAVEL/Shop/3,6"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,5",
+            "TRAVEL/Shop/3,6"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "6a25dd0e71e3d61e06d319d5f47333555d7b076597f3253672197ba87d1bb508",
+      "first": "9b1ec21aa2f54ceefbef5f6c4afd9f8020769d0a9e432cb594036d65a437f3c5",
+      "trace": "0f6ecb4ea3e1a7b9c4b43656dfbefe7868fdf9c9bebbbd6cf510ac8c948517c7",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEOWS_FURY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GREED+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEOWS_FURY+0",
+          "NEUTRALIZE+0",
+          "SNAKEBITE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GREED+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SUCKER_PUNCH+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.4178284999798052,
+      "opening_s": 0.32155100000090897
+    },
+    {
+      "seed": "8TUMHDMMDHK6",
+      "index": 115,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 0,
+      "episode": 92,
+      "prefix_actions": 6,
+      "accepted": 98,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 6,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SEAPUNK"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 64,
+          "hp": [
+            29,
+            18
+          ],
+          "enemies": [
+            "SLUDGE_SPINNER"
+          ]
+        }
+      ],
+      "first_hp": [
+        29,
+        18
+      ],
+      "end_hp": [
+        23,
+        7
+      ],
+      "rounds": [
+        8,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          29,
+          21
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "choices": [
+        [
+          25,
+          18
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          17,
+          17
+        ]
+      ],
+      "ends": [
+        11,
+        11
+      ],
+      "plays": [
+        34,
+        29
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/PINPOINT+0",
+            "PICK_OFFER_CARD/DASH+0",
+            "PICK_OFFER_CARD/PIERCING_WAIL+0"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,2"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "b1be72de33a0a73100128c749a402a40e3e2ed5cb1b28993e1a17d2df8893948",
+      "first": "26d1f175cfbe2651561e63738da10cd997aad1bfa915b38ecf6780cbcd67efc8",
+      "trace": "b684d0060781fb372f56e3a202f83f349fde627bac8a051b2f1de1ac1dd290a1",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.5352310999878682,
+      "opening_s": 0.22642520000226796
+    },
+    {
+      "seed": "UME7M8K0DUTG",
+      "index": 116,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 89,
+      "prefix_actions": 9,
+      "accepted": 84,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 9,
+          "hp": [
+            56,
+            40
+          ],
+          "enemies": [
+            "NIBBIT"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 52,
+          "hp": [
+            70,
+            31
+          ],
+          "enemies": [
+            "SHRINKER_BEETLE"
+          ]
+        }
+      ],
+      "first_hp": [
+        47,
+        31
+      ],
+      "end_hp": [
+        64,
+        20
+      ],
+      "rounds": [
+        4,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          14,
+          14
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          19,
+          22
+        ]
+      ],
+      "choices": [
+        [
+          11,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          16,
+          18
+        ]
+      ],
+      "ends": [
+        7,
+        7
+      ],
+      "plays": [
+        25,
+        28
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/DAGGER_SPRAY+0",
+            "PICK_OFFER_CARD/FLICK_FLACK+0",
+            "PICK_OFFER_CARD/FOOTWORK+0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/FADE+0",
+            "PICK_OFFER_CARD/PIERCING_WAIL+0",
+            "PICK_OFFER_CARD/EXPOSE+0"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/UNREST_SITE.pages.INITIAL.options.REST",
+            "CHOOSE_OPTION/EVENT_OPTION/UNREST_SITE.pages.INITIAL.options.KILL"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/UNREST_SITE.pages.INITIAL.options.REST",
+            "CHOOSE_OPTION/EVENT_OPTION/UNREST_SITE.pages.INITIAL.options.KILL"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,2",
+            "TRAVEL/Monster/3,3"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,2",
+            "TRAVEL/Monster/3,3"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "763a5969905a965f124c3476b908e303ac5267c94461d307d1c2c3065a9a315a",
+      "first": "1acb3a8ae95d130e457254214c5ddac88bbc00b325921257fb7639fcfd488828",
+      "trace": "3fda448e719a48d86d0a5fac6b50c18a1e6be240f51112d37bf82de8cfe96aab",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0",
+          "THE_BALL+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DAGGER_SPRAY+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "POOR_SLEEP+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0",
+          "THE_BALL+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.2788617999758571,
+      "opening_s": 0.3065578999812715
+    },
+    {
+      "seed": "AHYTHAU2EDXG",
+      "index": 117,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 0,
+      "episode": 93,
+      "prefix_actions": 9,
+      "accepted": 98,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 9,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SEAPUNK"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 65,
+          "hp": [
+            52,
+            47
+          ],
+          "enemies": [
+            "CORPSE_SLUG",
+            "CORPSE_SLUG"
+          ]
+        }
+      ],
+      "first_hp": [
+        52,
+        55
+      ],
+      "end_hp": [
+        40,
+        33
+      ],
+      "rounds": [
+        5,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          20,
+          21
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          22,
+          20
+        ]
+      ],
+      "choices": [
+        [
+          16,
+          17
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          18,
+          16
+        ]
+      ],
+      "ends": [
+        8,
+        8
+      ],
+      "plays": [
+        33,
+        32
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/SWIFT_POTION",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/SWIFT_POTION",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/THE_LEGENDS_WERE_TRUE.pages.INITIAL.options.NAB_THE_MAP",
+            "CHOOSE_OPTION/EVENT_OPTION/THE_LEGENDS_WERE_TRUE.pages.INITIAL.options.SLOWLY_FIND_AN_EXIT"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/THE_LEGENDS_WERE_TRUE.pages.INITIAL.options.NAB_THE_MAP",
+            "CHOOSE_OPTION/EVENT_OPTION/THE_LEGENDS_WERE_TRUE.pages.INITIAL.options.SLOWLY_FIND_AN_EXIT"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/FYSH_OIL",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Unknown/3,3"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/FYSH_OIL",
+            "TRAVEL/Unknown/3,3"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Unknown/3,3"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "c1fdf1357f5ffee1abbaf7087e5c9ad604557ff3b7eb7bbf2c2974e429cd2947",
+      "first": "2b878748de30f3d6077746f417724d2a9aa4e268cb9937ab8cce1928e9135851",
+      "trace": "e6284295cecf6cc86e2b95c5ed352eaab5bd16ad1f4d33c4dfac8bd5d79a3f55",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+1",
+          "NEUTRALIZE+1",
+          "NORMALITY+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+1",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+1",
+          "NEUTRALIZE+1",
+          "NORMALITY+0",
+          "SPOILS_MAP+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+1",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.2187752000172623,
+      "opening_s": 0.16408770001726225
+    },
+    {
+      "seed": "86TKCHQBQ3YE",
+      "index": 118,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 90,
+      "prefix_actions": 11,
+      "accepted": 139,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 11,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SHRINKER_BEETLE"
+          ]
+        },
+        {
+          "floor": 6,
+          "step": 87,
+          "hp": [
+            57,
+            51
+          ],
+          "enemies": [
+            "LEAF_SLIME_S",
+            "LEAF_SLIME_M",
+            "TWIG_SLIME_S"
+          ]
+        }
+      ],
+      "first_hp": [
+        50,
+        44
+      ],
+      "end_hp": [
+        39,
+        26
+      ],
+      "rounds": [
+        5,
+        9
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          22,
+          20
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          30,
+          33
+        ]
+      ],
+      "choices": [
+        [
+          18,
+          16
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          25,
+          27
+        ]
+      ],
+      "ends": [
+        13,
+        12
+      ],
+      "plays": [
+        36,
+        39
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/SIDESTEP+0",
+            "PICK_OFFER_CARD/BACKFLIP+0",
+            "PICK_OFFER_CARD/DASH+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/POISON_POTION",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/SUCKER_PUNCH+0",
+            "PICK_OFFER_CARD/TACTICIAN+0",
+            "PICK_OFFER_CARD/DAGGER_THROW+0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/POISON_POTION",
+            "TRAVEL/Unknown/2,0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,0"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/POISON_POTION",
+            "CHOOSE_OPTION/EVENT_OPTION/BYRDONIS_NEST.pages.INITIAL.options.EAT",
+            "CHOOSE_OPTION/EVENT_OPTION/BYRDONIS_NEST.pages.INITIAL.options.TAKE"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/BYRDONIS_NEST.pages.INITIAL.options.EAT",
+            "CHOOSE_OPTION/EVENT_OPTION/BYRDONIS_NEST.pages.INITIAL.options.TAKE"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/BYRDONIS_NEST.pages.INITIAL.options.EAT",
+            "CHOOSE_OPTION/EVENT_OPTION/BYRDONIS_NEST.pages.INITIAL.options.TAKE"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Shop/3,0"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Shop/3,0"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 4,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/CARD_REMOVAL",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 4,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 4,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 4,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 4,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 4,
+          "choices": [
+            "DISCARD_POTION/WEAK_POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 4,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 4,
+          "choices": [
+            "TRAVEL/Monster/4,0",
+            "TRAVEL/Unknown/4,1"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 4,
+          "choices": [
+            "TRAVEL/Monster/4,0",
+            "TRAVEL/Unknown/4,1"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/SELF_HELP_BOOK.pages.INITIAL.options.READ_THE_BACK",
+            "CHOOSE_OPTION/EVENT_OPTION/SELF_HELP_BOOK.pages.INITIAL.options.READ_PASSAGE"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_SELECT",
+          "floor": 5,
+          "choices": [
+            "SELECT_CARD/CLOAK_OF_STARS+0",
+            "SELECT_CARD/DEFEND_SILENT+0",
+            "SELECT_CARD/SURVIVOR+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/SELF_HELP_BOOK.pages.INITIAL.options.READ_THE_BACK",
+            "CHOOSE_OPTION/EVENT_OPTION/SELF_HELP_BOOK.pages.INITIAL.options.READ_PASSAGE"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_SELECT",
+          "floor": 5,
+          "choices": [
+            "SELECT_CARD/BACKSTAB+0",
+            "SELECT_CARD/NEUTRALIZE+0",
+            "SELECT_CARD/STRIKE_SILENT+0",
+            "SELECT_CARD/STRIKE_SILENT+1",
+            "SELECT_CARD/SUCKER_PUNCH+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 5,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 5,
+          "choices": [
+            "TRAVEL/Unknown/5,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 5,
+          "choices": [
+            "TRAVEL/Unknown/5,2"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "39b4ac352ae2024bd8eead4a44fd96dc412ff438062de95b6cb80f3196842d1b",
+      "first": "d12af94abe9fac36adb0dcdd0a9b8d8b466a3d80a41c08a57742bc1fab5ac6b4",
+      "trace": "4eb1e58df4cc4a0ee496da46de9922b1ef8e7847f5e5ed049804e137fcc0bbdd",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "CLOAK_OF_STARS+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0",
+          "TURBO+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+1",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "CLOAK_OF_STARS+0",
+          "DAGGER_SPRAY+0",
+          "DASH+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "MEMENTO_MORI+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0",
+          "TURBO+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "BACKSTAB+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+1",
+          "SUCKER_PUNCH+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 2.2063743000035174,
+      "opening_s": 0.15108779998263344
+    },
+    {
+      "seed": "8DDHGXDUK714",
+      "index": 119,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 0,
+      "episode": 94,
+      "prefix_actions": 7,
+      "accepted": 109,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 7,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "NIBBIT"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 56,
+          "hp": [
+            48,
+            43
+          ],
+          "enemies": [
+            "LEAF_SLIME_S",
+            "LEAF_SLIME_M",
+            "TWIG_SLIME_S"
+          ]
+        }
+      ],
+      "first_hp": [
+        48,
+        43
+      ],
+      "end_hp": [
+        31,
+        17
+      ],
+      "rounds": [
+        4,
+        7
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          15,
+          22
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          31,
+          29
+        ]
+      ],
+      "choices": [
+        [
+          12,
+          19
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          26,
+          26
+        ]
+      ],
+      "ends": [
+        9,
+        9
+      ],
+      "plays": [
+        33,
+        42
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/FLICK_FLACK+0",
+            "PICK_OFFER_CARD/PRECISE_CUT+0",
+            "PICK_OFFER_CARD/FLECHETTES+0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/ENERGY_POTION",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/ENERGY_POTION",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/LEADING_STRIKE+0",
+            "PICK_OFFER_CARD/ACCURACY+0",
+            "PICK_OFFER_CARD/BOUNCING_FLASK+0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/ENERGY_POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,0",
+            "TRAVEL/Monster/2,1",
+            "TRAVEL/Unknown/2,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,0",
+            "TRAVEL/Monster/2,1",
+            "TRAVEL/Unknown/2,2"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "b174fcfce06a88220b5ba62bed24a69958070d123c5fe8ce0b6eb8ebc66e0c42",
+      "first": "d9dc3549b96d40637aae8819dc1eb6bf940384e2c68f69b8c9de046c4a46cf67",
+      "trace": "652a6832c32259920a48fa27fb5db16265c7c005c7bf7ceffbcc1a29d27f055a",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEOWS_FURY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "BLADE_DANCE+0",
+          "BOUNCING_FLASK+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "LEADING_STRIKE+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "FLICK_FLACK+0",
+          "NEOWS_FURY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "BLADE_DANCE+0",
+          "BOUNCING_FLASK+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "LEADING_STRIKE+0",
+          "LEADING_STRIKE+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.8447771000210196,
+      "opening_s": 0.3784999999916181
+    },
+    {
+      "seed": "0VJN1YX3ZKQA",
+      "index": 120,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 91,
+      "prefix_actions": 8,
+      "accepted": 79,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 8,
+          "hp": [
+            56,
+            40
+          ],
+          "enemies": [
+            "LEAF_SLIME_S",
+            "TWIG_SLIME_M",
+            "TWIG_SLIME_S"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 60,
+          "hp": [
+            43,
+            50
+          ],
+          "enemies": [
+            "NIBBIT"
+          ]
+        }
+      ],
+      "first_hp": [
+        43,
+        50
+      ],
+      "end_hp": [
+        36,
+        39
+      ],
+      "rounds": [
+        5,
+        4
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          18,
+          23
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          15,
+          12
+        ]
+      ],
+      "choices": [
+        [
+          15,
+          18
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          13,
+          10
+        ]
+      ],
+      "ends": [
+        7,
+        8
+      ],
+      "plays": [
+        24,
+        27
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Shop/2,3"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Shop/2,3"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/CARD_REMOVAL",
+            "PROCEED"
+          ],
+          "selected": 7
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/VULNERABLE_POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "PROCEED"
+          ],
+          "selected": 5
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/VULNERABLE_POTION",
+            "TRAVEL/Monster/3,3",
+            "TRAVEL/Unknown/3,4"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,3",
+            "TRAVEL/Unknown/3,4"
+          ],
+          "selected": 1
+        }
+      ],
+      "opening": "cba8cf2bac5fa281da4c9cde3fd809859c80ebec18a4ce5ad8781ca9c3bba2fb",
+      "first": "17dffbce616e1917833ae19940e44530ab5a73cf901a3bf23a7b6b4301ecf7a6",
+      "trace": "f9d91aac04425c42a0bde4b1778f83c726879d51d7545e7326dc2a8c2f0fe502",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GUILTY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GUILTY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "MEMENTO_MORI+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 0.9694576999754645,
+      "opening_s": 0.1879948999849148
+    },
+    {
+      "seed": "JB063FMKG67N",
+      "index": 121,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 0,
+      "episode": 95,
+      "prefix_actions": 6,
+      "accepted": 96,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 6,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "CORPSE_SLUG",
+            "CORPSE_SLUG"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 69,
+          "hp": [
+            31,
+            34
+          ],
+          "enemies": [
+            "SLUDGE_SPINNER"
+          ]
+        }
+      ],
+      "first_hp": [
+        31,
+        34
+      ],
+      "end_hp": [
+        18,
+        28
+      ],
+      "rounds": [
+        5,
+        4
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          24,
+          22
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "choices": [
+        [
+          20,
+          18
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "ends": [
+        7,
+        7
+      ],
+      "plays": [
+        33,
+        29
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/STRENGTH_POTION",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/SUCKER_PUNCH+0",
+            "PICK_OFFER_CARD/DAGGER_SPRAY+0",
+            "PICK_OFFER_CARD/BACKFLIP+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/STRENGTH_POTION",
+            "TRAVEL/Shop/2,4"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Shop/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/STRENGTH_POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/CARD_REMOVAL",
+            "PROCEED"
+          ],
+          "selected": 4
+        },
+        {
+          "seat": 0,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/STRENGTH_POTION",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/COLORLESS_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/RELIC",
+            "CHOOSE_OPTION/SHOP_ENTRY/RELIC",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/CARD_REMOVAL",
+            "PROCEED"
+          ],
+          "selected": 8
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/CHARACTER_CARD",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "CHOOSE_OPTION/SHOP_ENTRY/POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "SHOP",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/STRENGTH_POTION",
+            "TRAVEL/Monster/3,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,4"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "eeda1e542fd64e92cec34820e9f4d93c34acb7274d2de4371b96c9ccef9aa0a4",
+      "first": "c0f5a7c61ffd68b9ea24bc9968d825002ebf45e9a84aa92cbde474b3739ebc60",
+      "trace": "abedca73f7b4293138175b51c35051cd241d9bf4c81387d367f9b416b2ba360e",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "INFINITE_BLADES+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0",
+          "UP_MY_SLEEVE+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "HAZE+0",
+          "INFINITE_BLADES+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0",
+          "UP_MY_SLEEVE+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "BACKFLIP+0",
+          "DAGGER_SPRAY+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.1628679999848828,
+      "opening_s": 0.169897600018885
+    },
+    {
+      "seed": "HDX51Q04ZHFF",
+      "index": 122,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 92,
+      "prefix_actions": 7,
+      "accepted": 90,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 7,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SHRINKER_BEETLE"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 57,
+          "hp": [
+            36,
+            41
+          ],
+          "enemies": [
+            "TWIG_SLIME_S",
+            "LEAF_SLIME_M",
+            "LEAF_SLIME_S"
+          ]
+        }
+      ],
+      "first_hp": [
+        36,
+        41
+      ],
+      "end_hp": [
+        18,
+        25
+      ],
+      "rounds": [
+        6,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          23,
+          23
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "choices": [
+        [
+          18,
+          19
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "ends": [
+        9,
+        9
+      ],
+      "plays": [
+        34,
+        30
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,0"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,0"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "c956ca29218cdb8dec619f28975c5249a6e95a999d30f643066f272ed0e57aa8",
+      "first": "bce5af4bbc0df9285e111db284ce3b670947f6d0041367df039bc45372369874",
+      "trace": "c075ccbba132de9546db0118758b00fddc215337d0e8ca02a3c776509912e597",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DAGGER_THROW+0",
+          "DEADLY_POISON+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "PHANTOM_BLADES+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DAGGER_THROW+0",
+          "DEADLY_POISON+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "PHANTOM_BLADES+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.3186074999975972,
+      "opening_s": 0.11861820000922307
+    },
+    {
+      "seed": "PN9JJZTZKNK3",
+      "index": 123,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 0,
+      "episode": 96,
+      "prefix_actions": 8,
+      "accepted": 89,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 8,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SLUDGE_SPINNER"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 53,
+          "hp": [
+            31,
+            41
+          ],
+          "enemies": [
+            "CORPSE_SLUG",
+            "CORPSE_SLUG"
+          ]
+        }
+      ],
+      "first_hp": [
+        39,
+        49
+      ],
+      "end_hp": [
+        18,
+        25
+      ],
+      "rounds": [
+        4,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          14,
+          15
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          19,
+          25
+        ]
+      ],
+      "choices": [
+        [
+          11,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "ends": [
+        7,
+        7
+      ],
+      "plays": [
+        26,
+        32
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/DEFLECT+0",
+            "PICK_OFFER_CARD/INFINITE_BLADES+0",
+            "PICK_OFFER_CARD/EXPOSE+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,6"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,6"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/THE_LEGENDS_WERE_TRUE.pages.INITIAL.options.NAB_THE_MAP",
+            "CHOOSE_OPTION/EVENT_OPTION/THE_LEGENDS_WERE_TRUE.pages.INITIAL.options.SLOWLY_FIND_AN_EXIT"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/SHACKLING_POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/THE_LEGENDS_WERE_TRUE.pages.INITIAL.options.NAB_THE_MAP",
+            "CHOOSE_OPTION/EVENT_OPTION/THE_LEGENDS_WERE_TRUE.pages.INITIAL.options.SLOWLY_FIND_AN_EXIT"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,6"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,6"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "33044ae74534744c577f0f219a823a1d79b8c190f3d8a9593cca8bd6600530c6",
+      "first": "eba7bbb06e1c8b4872566bf0a40a43d59b9d74d9021907b7a68ead7616c0cd55",
+      "trace": "db24ced0894adac50a7918fd7cbefb272e67413a79d6cfe5062c534e02d55e33",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "INFINITE_BLADES+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.3824885999783874,
+      "opening_s": 0.22527279995847493
+    },
+    {
+      "seed": "41DC2SAQRBK7",
+      "index": 124,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 93,
+      "prefix_actions": 7,
+      "accepted": 78,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 7,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "CORPSE_SLUG",
+            "CORPSE_SLUG"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 54,
+          "hp": [
+            30,
+            38
+          ],
+          "enemies": [
+            "SLUDGE_SPINNER"
+          ]
+        }
+      ],
+      "first_hp": [
+        30,
+        38
+      ],
+      "end_hp": [
+        10,
+        18
+      ],
+      "rounds": [
+        6,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          19,
+          24
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "choices": [
+        [
+          17,
+          19
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          15,
+          11
+        ]
+      ],
+      "ends": [
+        9,
+        9
+      ],
+      "plays": [
+        26,
+        29
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,6"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,6"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "2241c2552a36e67a8d9d2e52520313a130403a5556a0ad81af57c89483d7841c",
+      "first": "92d08f9fdf460552f9a453f919d423a2ed3aa287a0e136a9fe96f49d4fc93034",
+      "trace": "b084a9dfe382e89491bc452df48edc662cad5267a087a230a8247414d27c3aaf",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "INTERCEPT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "INTERCEPT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.201080200029537,
+      "opening_s": 0.1741207000450231
+    },
+    {
+      "seed": "Q3BTAGV8NWZP",
+      "index": 125,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 0,
+      "episode": 97,
+      "prefix_actions": 8,
+      "accepted": 93,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 8,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "TOADPOLE",
+            "TOADPOLE"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 64,
+          "hp": [
+            31,
+            36
+          ],
+          "enemies": [
+            "CORPSE_SLUG",
+            "CORPSE_SLUG"
+          ]
+        }
+      ],
+      "first_hp": [
+        31,
+        36
+      ],
+      "end_hp": [
+        12,
+        11
+      ],
+      "rounds": [
+        4,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          18,
+          15
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          20,
+          17
+        ]
+      ],
+      "choices": [
+        [
+          15,
+          12
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          17,
+          15
+        ]
+      ],
+      "ends": [
+        7,
+        7
+      ],
+      "plays": [
+        29,
+        24
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/SNECKO_OIL",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/DEADLY_POISON+0",
+            "PICK_OFFER_CARD/HAND_TRICK+0",
+            "PICK_OFFER_CARD/RICOCHET+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/SNECKO_OIL",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/NOXIOUS_FUMES+0",
+            "PICK_OFFER_CARD/FLICK_FLACK+0",
+            "PICK_OFFER_CARD/POISONED_STAB+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/ENERGY_POTION",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,3"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,3"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/DROWNING_BEACON.pages.INITIAL.options.BOTTLE",
+            "CHOOSE_OPTION/EVENT_OPTION/DROWNING_BEACON.pages.INITIAL.options.CLIMB"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/GLOWWATER_POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/DROWNING_BEACON.pages.INITIAL.options.BOTTLE",
+            "CHOOSE_OPTION/EVENT_OPTION/DROWNING_BEACON.pages.INITIAL.options.CLIMB"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,2"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "4ac2fc124e8ec328126cc14fe563ca8c36918408bb0f8e5e20d61bf685e044e5",
+      "first": "3e99f3ee18e47f3537b6ad9e9986eea9f03ea048b09cacc8c9d5faf3195aaee4",
+      "trace": "d900853607c023bc6aae04d642cefe90462d06ce41e08a49be0ab4d9c4b4ad44",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "BLADE_DANCE+0",
+          "DEADLY_POISON+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "PRECISE_CUT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0",
+          "THE_HUNT+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "BLADE_DANCE+0",
+          "DEADLY_POISON+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "PRECISE_CUT+0",
+          "RICOCHET+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "POISONED_STAB+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0",
+          "THE_HUNT+0"
+        ]
+      ],
+      "wall_s": 1.4729446999845095,
+      "opening_s": 0.23281359998509288
+    },
+    {
+      "seed": "4WKS4X72FXZZ",
+      "index": 126,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 94,
+      "prefix_actions": 6,
+      "accepted": 98,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 6,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "FUZZY_WURM_CRAWLER"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 59,
+          "hp": [
+            48,
+            40
+          ],
+          "enemies": [
+            "TWIG_SLIME_S",
+            "TWIG_SLIME_M",
+            "LEAF_SLIME_S"
+          ]
+        }
+      ],
+      "first_hp": [
+        48,
+        40
+      ],
+      "end_hp": [
+        15,
+        20
+      ],
+      "rounds": [
+        5,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          23,
+          21
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          23,
+          22
+        ]
+      ],
+      "choices": [
+        [
+          18,
+          17
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          19,
+          18
+        ]
+      ],
+      "ends": [
+        8,
+        8
+      ],
+      "plays": [
+        31,
+        33
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/DAGGER_SPRAY+0",
+            "PICK_OFFER_CARD/ECHOING_SLASH+0",
+            "PICK_OFFER_CARD/CLOAK_AND_DAGGER+0"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/BACKFLIP+0",
+            "PICK_OFFER_CARD/PREDATOR+0",
+            "PICK_OFFER_CARD/PINPOINT+0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,4"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "1e88f5f56d5850af5d062d52aca37c02e3c69ca1de47269259d03d841bad8ed0",
+      "first": "0051ea1a9297b6076888884b1e679574ec258fe32090292f4ce1f4c2eb831910",
+      "trace": "37c05d1737be95ec53dbe0235ec01c1e0815d8db288676d6d8cd047ac7d7c0c7",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEOWS_FURY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "ECHOING_SLASH+0",
+          "NEOWS_FURY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "BACKFLIP+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.4762645000009798,
+      "opening_s": 0.25111790001392365
+    },
+    {
+      "seed": "R09EMKL4BV49",
+      "index": 127,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 0,
+      "episode": 98,
+      "prefix_actions": 6,
+      "accepted": 94,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 6,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SLUDGE_SPINNER"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 60,
+          "hp": [
+            30,
+            43
+          ],
+          "enemies": [
+            "SEAPUNK"
+          ]
+        }
+      ],
+      "first_hp": [
+        31,
+        45
+      ],
+      "end_hp": [
+        30,
+        43
+      ],
+      "rounds": [
+        6,
+        5
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          17,
+          24
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "choices": [
+        [
+          14,
+          19
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "ends": [
+        10,
+        9
+      ],
+      "plays": [
+        27,
+        33
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/FOOTWORK+0",
+            "PICK_OFFER_CARD/SLICE+0",
+            "PICK_OFFER_CARD/FADE+0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.HELP_IMMEDIATELY",
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.BE_CAUTIOUS",
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.IGNORE"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.HELP_IMMEDIATELY",
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.BE_CAUTIOUS",
+            "CHOOSE_OPTION/EVENT_OPTION/WUPPY_IN_TROUBLE.pages.INITIAL.options.IGNORE"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,5"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,5"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "0857076b749eacd55ea1e4fb923ec278b6ea8b0054c0dc69b35dd58fb89cff6b",
+      "first": "cbac7c0b44bf6da36130f2aebe55d46be7ae7ff53f63719a4257b9ed996a9c2e",
+      "trace": "5fb68628351c9efc2e8387afbb6c5b18a366ffae67a772547f288271edbd95f2",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DOWSING+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "FOOTWORK+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DOWSING+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.2810084000229836,
+      "opening_s": 0.11044469999615103
+    },
+    {
+      "seed": "AH63S6F7XAHG",
+      "index": 128,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 95,
+      "prefix_actions": 6,
+      "accepted": 103,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 6,
+          "hp": [
+            56,
+            67
+          ],
+          "enemies": [
+            "TOADPOLE",
+            "TOADPOLE"
+          ]
+        },
+        {
+          "floor": 5,
+          "step": 69,
+          "hp": [
+            9,
+            41
+          ],
+          "enemies": [
+            "SLUDGE_SPINNER"
+          ]
+        }
+      ],
+      "first_hp": [
+        29,
+        47
+      ],
+      "end_hp": [
+        2,
+        31
+      ],
+      "rounds": [
+        5,
+        5
+      ],
+      "min_alive": 1,
+      "counts": [
+        [
+          23,
+          20
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          21,
+          19
+        ]
+      ],
+      "choices": [
+        [
+          18,
+          16
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "ends": [
+        8,
+        8
+      ],
+      "plays": [
+        29,
+        29
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/BLADE_SYMPHONY+0",
+            "PICK_OFFER_CARD/DAGGER_SPRAY+0",
+            "PICK_OFFER_CARD/RICOCHET+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/ROOM_FULL_OF_CHEESE.pages.INITIAL.options.GORGE",
+            "CHOOSE_OPTION/EVENT_OPTION/ROOM_FULL_OF_CHEESE.pages.INITIAL.options.SEARCH"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/ROOM_FULL_OF_CHEESE.pages.INITIAL.options.GORGE",
+            "CHOOSE_OPTION/EVENT_OPTION/ROOM_FULL_OF_CHEESE.pages.INITIAL.options.SEARCH"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_SELECT",
+          "floor": 3,
+          "choices": [
+            "SELECT_CARD/POISONED_STAB+0",
+            "SELECT_CARD/UNTOUCHABLE+0",
+            "SELECT_CARD/DEADLY_POISON+0",
+            "SELECT_CARD/BACKFLIP+0",
+            "SELECT_CARD/SLICE+0",
+            "SELECT_CARD/SUCKER_PUNCH+0",
+            "SELECT_CARD/CLOAK_AND_DAGGER+0",
+            "SELECT_CARD/SNAKEBITE+0"
+          ],
+          "selected": 5
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_SELECT",
+          "floor": 3,
+          "choices": [
+            "SELECT_CARD/POISONED_STAB+0",
+            "SELECT_CARD/UNTOUCHABLE+0",
+            "SELECT_CARD/DEADLY_POISON+0",
+            "SELECT_CARD/BACKFLIP+0",
+            "SELECT_CARD/SLICE+0",
+            "SELECT_CARD/CLOAK_AND_DAGGER+0",
+            "SELECT_CARD/SNAKEBITE+0"
+          ],
+          "selected": 5
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Unknown/3,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Unknown/3,2"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 4,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/THIS_OR_THAT.pages.INITIAL.options.PLAIN",
+            "CHOOSE_OPTION/EVENT_OPTION/THIS_OR_THAT.pages.INITIAL.options.ORNATE"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 4,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 4,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/THIS_OR_THAT.pages.INITIAL.options.PLAIN",
+            "CHOOSE_OPTION/EVENT_OPTION/THIS_OR_THAT.pages.INITIAL.options.ORNATE"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 4,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 4,
+          "choices": [
+            "TRAVEL/Unknown/4,1",
+            "TRAVEL/Monster/4,2"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 4,
+          "choices": [
+            "TRAVEL/Unknown/4,1",
+            "TRAVEL/Monster/4,2"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "7be29461eb2c6199b0a893ca1fcd5d0629257a689e4522c42c614d468c568aec",
+      "first": "718a9523922ca49d5a9065417428459ccc6726cafdc52db21d2d2f6f02ed63a6",
+      "trace": "a5e187c36f94f2380089fbc29b64ddedd291aea68f51c55915037e3ab10a5535",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEOWS_FURY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEOWS_FURY+0",
+          "NEUTRALIZE+0",
+          "RICOCHET+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "CLOAK_AND_DAGGER+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SUCKER_PUNCH+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.4468937999918126,
+      "opening_s": 0.11185280000790954
+    },
+    {
+      "seed": "1PVF8LEG9CKL",
+      "index": 129,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "team_death",
+      "wins": 1,
+      "lane": 0,
+      "episode": 99,
+      "prefix_actions": 8,
+      "accepted": 107,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 8,
+          "hp": [
+            70,
+            56
+          ],
+          "enemies": [
+            "NIBBIT"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 74,
+          "hp": [
+            44,
+            32
+          ],
+          "enemies": [
+            "TWIG_SLIME_S",
+            "LEAF_SLIME_M",
+            "LEAF_SLIME_S"
+          ]
+        }
+      ],
+      "first_hp": [
+        53,
+        32
+      ],
+      "end_hp": [
+        0,
+        0
+      ],
+      "rounds": [
+        6,
+        6
+      ],
+      "min_alive": 1,
+      "counts": [
+        [
+          24,
+          24
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          23,
+          18
+        ]
+      ],
+      "choices": [
+        [
+          19,
+          20
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          18,
+          14
+        ]
+      ],
+      "ends": [
+        12,
+        9
+      ],
+      "plays": [
+        32,
+        31
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/SLICE+0",
+            "PICK_OFFER_CARD/DAGGER_THROW+0",
+            "PICK_OFFER_CARD/FADE+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/WHISPERING_HOLLOW.pages.INITIAL.options.GOLD",
+            "CHOOSE_OPTION/EVENT_OPTION/WHISPERING_HOLLOW.pages.INITIAL.options.HUG"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_SELECT",
+          "floor": 3,
+          "choices": [
+            "SELECT_CARD/DEFEND_SILENT+0",
+            "SELECT_CARD/FADE+0",
+            "SELECT_CARD/GUILTY+0",
+            "SELECT_CARD/NEUTRALIZE+0",
+            "SELECT_CARD/STRIKE_SILENT+0",
+            "SELECT_CARD/SURVIVOR+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/WHISPERING_HOLLOW.pages.INITIAL.options.GOLD",
+            "CHOOSE_OPTION/EVENT_OPTION/WHISPERING_HOLLOW.pages.INITIAL.options.HUG"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/FIRE_POTION",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/FIRE_POTION",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,5"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,5"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "608396cb1638535f7899d3227230d50332c8d3d704099865a0e002ce95972e45",
+      "first": "bfdd9a222b9c8762f300c17facb393ec799c01aca597cd7373cdcba40edce921",
+      "trace": "c31d96afe8db756789ff7f1952ddf9e201f0392004bd8fc5e30be8bdf2f0a0d9",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GUILTY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "FADE+0",
+          "GUILTY+0",
+          "NIGHTMARE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.4864855000050738,
+      "opening_s": 0.4180826000520028
+    },
+    {
+      "seed": "Z5EX8EMBQURU",
+      "index": 130,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 96,
+      "prefix_actions": 7,
+      "accepted": 99,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 7,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SLUDGE_SPINNER"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 61,
+          "hp": [
+            68,
+            62
+          ],
+          "enemies": [
+            "SEAPUNK"
+          ]
+        }
+      ],
+      "first_hp": [
+        45,
+        39
+      ],
+      "end_hp": [
+        32,
+        50
+      ],
+      "rounds": [
+        5,
+        6
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          18,
+          18
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          24,
+          21
+        ]
+      ],
+      "choices": [
+        [
+          15,
+          15
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          21,
+          19
+        ]
+      ],
+      "ends": [
+        9,
+        9
+      ],
+      "plays": [
+        33,
+        30
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/BLADE_DANCE+0",
+            "PICK_OFFER_CARD/HAZE+0",
+            "PICK_OFFER_CARD/SIDESTEP+0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/DEFLECT+0",
+            "PICK_OFFER_CARD/PIERCING_WAIL+0",
+            "PICK_OFFER_CARD/ANTICIPATE+0"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/REGEN_POTION",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/REGEN_POTION",
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/SPIRALING_WHIRLPOOL.pages.INITIAL.options.OBSERVE",
+            "CHOOSE_OPTION/EVENT_OPTION/SPIRALING_WHIRLPOOL.pages.INITIAL.options.DRINK"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/SPIRALING_WHIRLPOOL.pages.INITIAL.options.OBSERVE",
+            "CHOOSE_OPTION/EVENT_OPTION/SPIRALING_WHIRLPOOL.pages.INITIAL.options.DRINK"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,4"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "8e24fe586a76d7aab58441506b5c5d2f9da826a906e5cb2e8e81edfc19527684",
+      "first": "a82a50584de8108ea4c6929bc154de5e20fc0a21814dddfc5619fdeb9016a9ee",
+      "trace": "3819e082e7cc5eb576901751a2b72c96c1384d773d84baf7dcdcf1d67d4b7a6b",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GUILTY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "BLADE_DANCE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GUILTY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFLECT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.3146190000115894,
+      "opening_s": 0.10252620000392199
+    },
+    {
+      "seed": "T4X6S8GHA6SM",
+      "index": 131,
+      "split": "train",
+      "method": "sample",
+      "priority": 1,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 0,
+      "episode": 100,
+      "prefix_actions": 7,
+      "accepted": 83,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 7,
+          "hp": [
+            70,
+            56
+          ],
+          "enemies": [
+            "NIBBIT"
+          ]
+        },
+        {
+          "floor": 3,
+          "step": 45,
+          "hp": [
+            63,
+            44
+          ],
+          "enemies": [
+            "FUZZY_WURM_CRAWLER"
+          ]
+        }
+      ],
+      "first_hp": [
+        63,
+        44
+      ],
+      "end_hp": [
+        50,
+        35
+      ],
+      "rounds": [
+        5,
+        6
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          18,
+          16
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          22,
+          23
+        ]
+      ],
+      "choices": [
+        [
+          14,
+          12
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          17,
+          19
+        ]
+      ],
+      "ends": [
+        9,
+        9
+      ],
+      "plays": [
+        30,
+        29
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,4",
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Monster/2,4",
+            "TRAVEL/Unknown/2,5"
+          ],
+          "selected": 0
+        }
+      ],
+      "opening": "46ada01d9b719cd707e89f4fa5c62178e51eec0b9d4fbd65c4307fd2d2b7d77d",
+      "first": "f96c9328417c8030d2666508c8dd861c91ff3d7dd022e5b3e83ce164d30dd4a4",
+      "trace": "ef6d0902a16ab0d2bc84e905827d5882df88179aeaafe6f2a965cb4fead7a1da",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GUILTY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "CLOAK_AND_DAGGER+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "PINPOINT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GUILTY+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "CLOAK_AND_DAGGER+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "PINPOINT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 1.2404983000014909,
+      "opening_s": 0.16846409998834133
+    },
+    {
+      "seed": "6CX3VQ6W0GD9",
+      "index": 132,
+      "split": "train",
+      "method": "sample",
+      "priority": 0,
+      "result": "two_wins",
+      "wins": 2,
+      "lane": 1,
+      "episode": 97,
+      "prefix_actions": 7,
+      "accepted": 107,
+      "starts": [
+        {
+          "floor": 2,
+          "step": 7,
+          "hp": [
+            56,
+            56
+          ],
+          "enemies": [
+            "SHRINKER_BEETLE"
+          ]
+        },
+        {
+          "floor": 4,
+          "step": 68,
+          "hp": [
+            40,
+            25
+          ],
+          "enemies": [
+            "FUZZY_WURM_CRAWLER"
+          ]
+        }
+      ],
+      "first_hp": [
+        40,
+        30
+      ],
+      "end_hp": [
+        28,
+        17
+      ],
+      "rounds": [
+        6,
+        6
+      ],
+      "min_alive": 2,
+      "counts": [
+        [
+          25,
+          19
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          21,
+          25
+        ]
+      ],
+      "choices": [
+        [
+          20,
+          16
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "ends": [
+        10,
+        10
+      ],
+      "plays": [
+        35,
+        31
+      ],
+      "menu": [
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/DODGE_AND_ROLL+0",
+            "PICK_OFFER_CARD/POISONED_STAB+0",
+            "PICK_OFFER_CARD/RICOCHET+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 0,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "CARD_REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/CARD_REWARD_ALT/SKIP",
+            "PICK_OFFER_CARD/PHANTOM_BLADES+0",
+            "PICK_OFFER_CARD/ANTICIPATE+0",
+            "PICK_OFFER_CARD/BACKFLIP+0"
+          ],
+          "selected": 3
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "CHOOSE_OPTION/REWARD_ITEM/Potion",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/EXPLOSIVE_AMPOULE",
+            "CHOOSE_OPTION/REWARD_ITEM/Gold",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 2,
+          "choices": [
+            "DISCARD_POTION/EXPLOSIVE_AMPOULE",
+            "TRAVEL/Unknown/2,4"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "CHOOSE_OPTION/EVENT_OPTION/BRAIN_LEECH.pages.INITIAL.options.SHARE_KNOWLEDGE",
+            "CHOOSE_OPTION/EVENT_OPTION/BRAIN_LEECH.pages.INITIAL.options.RIP"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 0,
+          "kind": "CARD_SELECT",
+          "floor": 3,
+          "choices": [
+            "SELECT_CARD/DEADLY_POISON+0",
+            "SELECT_CARD/SNAKEBITE+0",
+            "SELECT_CARD/BACKFLIP+0",
+            "SELECT_CARD/DAGGER_SPRAY+0",
+            "SELECT_CARD/RICOCHET+0"
+          ],
+          "selected": 4
+        },
+        {
+          "seat": 0,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "PROCEED"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/EXPLOSIVE_AMPOULE",
+            "CHOOSE_OPTION/EVENT_OPTION/BRAIN_LEECH.pages.INITIAL.options.SHARE_KNOWLEDGE",
+            "CHOOSE_OPTION/EVENT_OPTION/BRAIN_LEECH.pages.INITIAL.options.RIP"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "REWARD",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/EXPLOSIVE_AMPOULE",
+            "CHOOSE_OPTION/REWARD_ITEM/Card",
+            "PROCEED"
+          ],
+          "selected": 2
+        },
+        {
+          "seat": 1,
+          "kind": "EVENT",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/EXPLOSIVE_AMPOULE",
+            "PROCEED"
+          ],
+          "selected": 1
+        },
+        {
+          "seat": 0,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "TRAVEL/Monster/3,4"
+          ],
+          "selected": 0
+        },
+        {
+          "seat": 1,
+          "kind": "MAP",
+          "floor": 3,
+          "choices": [
+            "DISCARD_POTION/EXPLOSIVE_AMPOULE",
+            "TRAVEL/Monster/3,4"
+          ],
+          "selected": 1
+        }
+      ],
+      "opening": "4a828499a7db9fc420f98e792779209f98341fcbdf313d73dd0d199197960c1c",
+      "first": "5d2fd6c9d2c9df5ede4901cf647f5836d41ebac7b84cd43b83fd063dfcdc1410",
+      "trace": "8edae8f00847572da10c792745cabb1bc9efea05ff31c44a0f03f062c98e42c5",
+      "b1_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GREED+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "b2_decks": [
+        [
+          "ASCENDERS_BANE+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "NEUTRALIZE+0",
+          "RICOCHET+0",
+          "RICOCHET+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ],
+        [
+          "ASCENDERS_BANE+0",
+          "BACKFLIP+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "DEFEND_SILENT+0",
+          "GREED+0",
+          "NEUTRALIZE+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "STRIKE_SILENT+0",
+          "SURVIVOR+0"
+        ]
+      ],
+      "wall_s": 0.9518859999952838,
+      "opening_s": 0.20006299996748567
+    }
+  ]
+}

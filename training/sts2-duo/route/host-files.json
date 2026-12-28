@@ -1,0 +1,22 @@
+{
+  "host/FIDELITY.md": "07715a4682733fd54b629ca085afa9b8349b49d5a31088916d8f94dc25f2ecd8",
+  "host/SpireHost.Core/Boot/Bootstraps.cs": "7919b33766b61ea125e4a04edf8e7c94e5927efb8da8e1d25474cc271d48c30c",
+  "host/SpireHost.Core/Boot/GameAssemblies.cs": "27a7342e86cbac144715991f7f03bf345328b00baf2c42d9bfd0d29b9b892692",
+  "host/SpireHost.Core/Boot/VeteranProfile.cs": "3a063adf7d50fd357f7660b4c18b2b0281f377838418ae34598c335dec4dea59",
+  "host/SpireHost.Core/Patches/HeadlessPatches.cs": "9ca8c4cbb773f0cd93beb57ca231efc41aa3e973036957c66a27792302dee38a",
+  "host/SpireHost.Driver/HookCache.Previews.cs": "b2c720dc1fcedd229224c412c1ca618a0809d3f8f3bc7b67b5a47babe57d9569",
+  "host/SpireHost.Obs/Encoding/ObsEncoder.Calc.cs": "85a5f9ec091fe543bb6bec2fabb7d0de5563da2ca20b4ac8b7454a6d44911374",
+  "host/SpireHost.Obs/Encoding/ObsEncoder.Combat.cs": "bd634a60c9b82bc6a32cae610adf14e23a0ec17a0ead0514de38a5319ea507e4",
+  "host/SpireHost.Obs/Encoding/ObsEncoder.PublicV2.cs": "bf92e9acebbfd30718e2e5f2162db8526896da61840b727dbf7760fa5075fe53",
+  "host/SpireHost.Obs/ObsCommands.cs": "3fb7372e637d19072ba34b585613a69383d6cbd12a34b1d5c3c185a44794f538",
+  "host/SpireHost.Obs/Protocol/ProtocolServer.cs": "0f7fcbec72797c248b8ee7a4370d8e4ae1760d571fd4d464b588983bc94a8f8f",
+  "host/SpireHost.Obs/Tests/LeakTests.cs": "3e42c551e68078e7ccb595e2c34e61272e3d14373b9938dec40a76bf40c25255",
+  "host/SpireHost.Obs/Tests/MultiSeatFrames.cs": "782bee00ceb52bbb9038d40d02a4ba850c8eacce4f9060a39276ebd3619a93e6",
+  "host/SpireHost.Obs/Tests/PublicInputsV2Tests.cs": "cd6dfca6a5d91f1f6af4eb20f9eb0d16754b6c2c221d4f2d47032c85b5505852",
+  "host/SpireHost.Obs/Tests/ShivCalcTests.cs": "33a09f1448a736d8040fd71b11c6dcd8e940778c7b011ee21be7f0fa4b8ad0dc",
+  "host/make-publicized.ps1": "9fffc905350eba4b690f676694121aae131ead131b81ea51e48480c63fd1217d",
+  "host/make-publicized.sh": "29aa4fa7c2cbd1fe7287cafdb437da6e40735048f806ca68d4f30d4532e86759",
+  "host/tools/prepare_game_dir.py": "bd09f5beaa3ad2643604ed884c076e4980c80d7a76bc19716c781cb9eae2cd71",
+  "py/spire/proto.py": "30d68ffd8a7cff635757c43ad006d839e29e628a353ae9795e379a51147360ef",
+  "py/spire/schema.py": "dfad975ff2358a0a6acbb4bed57fcf63a657a8dcf00c73d430e2260c94de82f6"
+}

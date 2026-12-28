@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-28T11:11:51.520081+00:00",
+  "spec": {
+    "rules": {
+      "schema": "scope-1",
+      "trigger": "After seeing the first 64 development teams of focus-6201",
+      "goal": "Preserve the existing card and potion decisions when learning to collect gold and relics.",
+      "invariant": "Revert all other reward logits. Center the remaining changes on the mean change of the unaffected legal options. Use no hand-set preference, suppression, forced choice or threshold.",
+      "tests": "On 192 development seeds apply to all three focus replicas. Same EMA, no gradient step. Compare both to unmodified focus and to the old A0 baseline.",
+      "confirmation": "192 additional disjoint seeds, precommitted to baseline, focus-6201 and restricted-6201; no selection. Original test partition is untouched.",
+      "scope": "Post-hoc mechanism check and independent validation. Not a separate training run.",
+      "primary": "native WIN/WIN only; report secondary progress and resource metrics separately."
+    },
+    "sha": "2cb9e67c95accf56d7b5de31d3a18162bdf268da2a2e6bfd947b7ec7dd5257fe",
+    "code": "51ceb6347346e5ecaa3649ff0cafd11fecf2a4f4c55f0f012b5da036130b6bab",
+    "evaluation": "52bc4245561aae8dac8bb4058a6b79eade8e12c79fabdfcff9228ee34f5878db",
+    "panel": "7ace3c5df558671f2ae733e23a803914f1c26d5cbd54497a22a093aed99fd504"
+  },
+  "interface": "5317b46af0351bc66b04916c3d98ebcd5264df9dcfb0c15c0ff7462607036b73"
+}

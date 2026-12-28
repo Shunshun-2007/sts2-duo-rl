@@ -1,0 +1,4 @@
+interface:
+  display_name: "杀戮尖塔 2 双人强化学习"
+  short_description: "双静默猎手共享策略的 A10 与恐惧双人训练、信息审计和分组评测"
+  default_prompt: "使用 $sts2-duo-rl 复核双静默猎手的 A10 和恐惧两种环境，按分席观测与共享策略设计训练和验收。"

@@ -1,0 +1,25 @@
+{
+  "namespace": "sts2-115-duo-a10-two-01",
+  "train": 8192, "dev": 288, "preview": 32, "test": 2000,
+  "experiments": {
+    "warm1": {"init": 2701, "prior": 1701, "prior_sha": "bad1463e09f110a728e14ba4e7f337d1d2b3c7c5d26df4dfd62237176c61df12"},
+    "warm2": {"init": 2702, "prior": 1702, "prior_sha": "39272dd41d0d950afd66176869ddf2ec56d1d97cbf8d9d346c7ec023e83fea9b"},
+    "warm3": {"init": 2703, "prior": 1703, "prior_sha": "5bf5378b8dae695aad32fd6276fdeda4d33ff26043f1fdf14b2b9fe88a4c447f"},
+    "cold": {"init": 3701, "prior": null, "prior_sha": null}
+  },
+  "ppo": {
+    "width": 128, "heads": 4, "layers": 3, "lr": 0.0002, "critic_lr": 0.0007,
+    "ppo_epochs": 2, "clip": 0.2, "gae_lambda": 0.97, "macro_lambda": 0.995, "vf_coef": 0.5,
+    "entropy": 0.01, "weight_decay": 0.01, "grad_norm": 0.5,
+    "rollout": 2048, "minibatch": 256, "microbatch": 32, "ema_decay": 0.95,
+    "epochs": 16, "preview_every": 4
+  },
+  "evaluation": {
+    "method": ["greedy","sample"], "sampler": 186052, "bootstrap": 5000, "bootstrap_seed": 12053,
+    "primary": "warm1: final EMA at epoch 16 vs its initialization, paired greedy from combat 1",
+    "replicas": ["warm2","warm3"],
+    "cold_control": "cold: no transfer, same schedule",
+    "ablation": "combat=final EMA, post-combat macro=initial, same two agents and phase RNG",
+    "limit": "Standard/A10, two native victories in one run, dev indices 32..287. No test use."
+  }
+}

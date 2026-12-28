@@ -1,0 +1,41 @@
+{
+  "model": {
+    "schema": "duo-two-actor/1",
+    "interface": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+    "config": {
+      "width": 128,
+      "heads": 4,
+      "layers": 3,
+      "lr": 0.0002,
+      "critic_lr": 0.0007,
+      "ppo_epochs": 2,
+      "clip": 0.2,
+      "gae_lambda": 0.97,
+      "macro_lambda": 0.995,
+      "vf_coef": 0.5,
+      "entropy": 0.01,
+      "weight_decay": 0.01,
+      "grad_norm": 0.5,
+      "rollout": 2048,
+      "minibatch": 256,
+      "microbatch": 32,
+      "ema_decay": 0.95,
+      "epochs": 16,
+      "preview_every": 4,
+      "init": 2701,
+      "prior": 1701,
+      "prior_sha": "bad1463e09f110a728e14ba4e7f337d1d2b3c7c5d26df4dfd62237176c61df12",
+      "name": "warm1"
+    },
+    "epoch": 16,
+    "episodes": 356,
+    "eligible": 28060,
+    "accepted": 35191,
+    "updates": 280,
+    "ema": true,
+    "actor_sha256": "d4243ab697a17e511fa640f88d4ea9726c64e7916851e91757276ef8e86d06e4"
+  },
+  "model_sha": "f9afe7c8f2c4f13e7571ce50ba17a12254806a861b4bb84cb6407a53e3f8c86e",
+  "resume_sha": "049cdbe91ac0e88a9ebbc5a32270745db92b3c813b0c7b75ce931da8914d777a",
+  "initial_sha": "b2d43e316cfa07095d6d76e4f08579d9b4cf263a0feb802153696cfffa8c19b7"
+}

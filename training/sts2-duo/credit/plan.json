@@ -1,0 +1,36 @@
+{
+  "schema": "silent-duo-credit/1",
+  "namespace": "sts2-115-standard-a10-duo-credit-01",
+  "prior": "warm1",
+  "prior_sha256": "f9afe7c8f2c4f13e7571ce50ba17a12254806a861b4bb84cb6407a53e3f8c86e",
+  "prior_actor": "d4243ab697a17e511fa640f88d4ea9726c64e7916851e91757276ef8e86d06e4",
+  "prior_interface": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+  "history_fit_sha256": "1f2d48325a2ab782933d7fcfcf6323d3b9d2ea5e0785f40697794ec9283ec912",
+  "revisit_weight": -0.420992910861969,
+  "train": 2048, "dev": 288, "test": 2000, "preview": 32,
+  "replicas": [4801,4802,4803],
+  "arms": {
+    "paired_h": {"history": true, "paired": true},
+    "mc_h": {"history": true, "paired": false},
+    "paired_0": {"history": false, "paired": true},
+    "mc_0": {"history": false, "paired": false}
+  },
+  "schedule": {
+    "epochs": 16, "groups": 6, "cells": 8, "sampler": 292281, "preview_every": 8,
+    "reward": "one at the second native victory, zero on native team death, gamma=lambda=1",
+    "streams": "Gumbel-max by seed index, seat, phase and decision family. Independent variants for gate/pick/route. Frozen sampled opening.",
+    "credit": "MC Y-V or 0.2 MC + 0.8 (Y-Y_flip_family). V is the mean of earlier complete training teams with a fixed 32-team prior at 0.9.",
+    "v0": 0.9, "pseudo": 32, "blend": 0.8, "clip": 0.2, "ppo_epochs": 3,
+    "width": 64, "lr": 0.003, "grad_norm": 0.5, "kl_stop": 0.018, "ema": 0.75,
+    "objective": "sum of clipped terms for all trainable accepted choices / complete teams, no auxiliary rewards, entropy or KL bonus"
+  },
+  "evaluation": {
+    "modes": ["greedy","sample"], "sampler": 72982, "cap": 2048, "bootstrap": 5000,
+    "primary": "final EMA paired_h minus mc_h. Paired single greedy, dev[32:288], average within seed over all three replicas. No tuning or test use.",
+    "secondary": "paired_h vs frozen_h, vs paired_0, 2x2 interaction. Sampled single run as mechanism check. Same modes, arms, seeds, positions and frozen prior.",
+    "ablations": ["no_gate","no_pick","no_route","no_history","count_only"],
+    "ablation_scope": "paired_h final EMA on each replica, same modes and full paired panel. Disable one residual or history component without retraining.",
+    "diagnostic": "Within training only, log family-discordant edges, update norms, clipping and total accepted work. No label on capped teams.",
+    "selection": "always epoch 16 EMA. Previews on dev[0:32] at 0,8,16 are monitoring only."
+  }
+}

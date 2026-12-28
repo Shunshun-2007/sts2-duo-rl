@@ -1,0 +1,32 @@
+{
+  "plan": {
+    "schema": "duo-revisit/1",
+    "source": "cold",
+    "prefix": "same as registered",
+    "fit_first": 1024,
+    "fit_n": 256,
+    "selection": "all 256 train attempts, use only successful teams",
+    "fit_root": 197421,
+    "loss": "mean NLL of last choice in repeated local state + 0.001 * w^2 / 2",
+    "base_parameter_updates": 0,
+    "coefficient_initial": 0.0,
+    "regularizer": 0.001,
+    "feature": "count of this local action previously accepted in the identical own menu on this floor",
+    "method": "one additional shared scalar w; add w*count to action scores in the same forward",
+    "fit_splits": [
+      "train"
+    ],
+    "check_primary": "greedy, original development 32..287 vs unmodified cold",
+    "check_extra": "new development namespace, paired greedy at same cap; no tests or tuning",
+    "fresh": "sts2-115-duo-a10-two-revisit-01",
+    "fresh_n": 128,
+    "cap": 2048,
+    "sampler": 186052
+  },
+  "timestamp": "2026-12-27T21:14:44.604646+00:00",
+  "source": "b904708efaf92254c88beab2c6e8b449b773644c64564db203dda43337a8bb25",
+  "interface": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+  "panel": "0e14e09a35224af7cc47811409f4674775fc93b4e6cca1f0625b2989b7674c68",
+  "fresh_panel": "43e199e097bd2ff82202b92ab4f6e1cefdd5fdc60998fba0b028897835710ec8",
+  "new_dev_overlap": 0
+}

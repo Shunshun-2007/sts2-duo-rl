@@ -1,0 +1,126 @@
+{
+  "utc": "2026-12-28T04:28:35.008339+00:00",
+  "plan": {
+    "schema": "silent-duo-credit/1",
+    "namespace": "sts2-115-standard-a10-duo-credit-01",
+    "prior": "warm1",
+    "prior_sha256": "f9afe7c8f2c4f13e7571ce50ba17a12254806a861b4bb84cb6407a53e3f8c86e",
+    "prior_actor": "d4243ab697a17e511fa640f88d4ea9726c64e7916851e91757276ef8e86d06e4",
+    "prior_interface": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+    "history_fit_sha256": "1f2d48325a2ab782933d7fcfcf6323d3b9d2ea5e0785f40697794ec9283ec912",
+    "revisit_weight": -0.420992910861969,
+    "train": 2048,
+    "dev": 288,
+    "test": 2000,
+    "preview": 32,
+    "replicas": [
+      4801,
+      4802,
+      4803
+    ],
+    "arms": {
+      "paired_h": {
+        "history": true,
+        "paired": true
+      },
+      "mc_h": {
+        "history": true,
+        "paired": false
+      },
+      "paired_0": {
+        "history": false,
+        "paired": true
+      },
+      "mc_0": {
+        "history": false,
+        "paired": false
+      }
+    },
+    "schedule": {
+      "epochs": 16,
+      "groups": 6,
+      "cells": 8,
+      "sampler": 292281,
+      "preview_every": 8,
+      "reward": "one at the second native victory, zero on native team death, gamma=lambda=1",
+      "streams": "Gumbel-max by seed index, seat, phase and decision family. Independent variants for gate/pick/route. Frozen sampled opening.",
+      "credit": "MC Y-V or 0.2 MC + 0.8 (Y-Y_flip_family). V is the mean of earlier complete training teams with a fixed 32-team prior at 0.9.",
+      "v0": 0.9,
+      "pseudo": 32,
+      "blend": 0.8,
+      "clip": 0.2,
+      "ppo_epochs": 3,
+      "width": 64,
+      "lr": 0.003,
+      "grad_norm": 0.5,
+      "kl_stop": 0.018,
+      "ema": 0.75,
+      "objective": "sum of clipped terms for all trainable accepted choices / complete teams, no auxiliary rewards, entropy or KL bonus"
+    },
+    "evaluation": {
+      "modes": [
+        "greedy",
+        "sample"
+      ],
+      "sampler": 72982,
+      "cap": 2048,
+      "bootstrap": 5000,
+      "primary": "final EMA paired_h minus mc_h. Paired single greedy, dev[32:288], average within seed over all three replicas. No tuning or test use.",
+      "secondary": "paired_h vs frozen_h, vs paired_0, 2x2 interaction. Sampled single run as mechanism check. Same modes, arms, seeds, positions and frozen prior.",
+      "ablations": [
+        "no_gate",
+        "no_pick",
+        "no_route",
+        "no_history",
+        "count_only"
+      ],
+      "ablation_scope": "paired_h final EMA on each replica, same modes and full paired panel. Disable one residual or history component without retraining.",
+      "diagnostic": "Within training only, log family-discordant edges, update norms, clipping and total accepted work. No label on capped teams.",
+      "selection": "always epoch 16 EMA. Previews on dev[0:32] at 0,8,16 are monitoring only."
+    }
+  },
+  "lock": {
+    "schema": "silent-duo-credit/1",
+    "plan": "205aeae57b960daba7bc56906eb2f99bdd36461416e42fd20abb84d1973377c2",
+    "parent": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+    "prior": "f9afe7c8f2c4f13e7571ce50ba17a12254806a861b4bb84cb6407a53e3f8c86e",
+    "history": "1f2d48325a2ab782933d7fcfcf6323d3b9d2ea5e0785f40697794ec9283ec912",
+    "panel": "d37e43ebdfa2589d8c3518d62705631cebb9247f429a20cb9207832c1682b289",
+    "files": {
+      "base.py": "6be293fc45108c839f1fa9ddab374679bd20c04085d5292e2348ed5b652b7f70",
+      "streams.py": "846b735a90194432790c7bce02c616a5810956b295b27affcbd9cfdcdcee7a67",
+      "residual.py": "f3a11f74c4f7c03997f21b23e3fb47d7129f95b28d75c04bc7f5b2e32478ab54",
+      "assign.py": "4c17d12898a61515f544caee7dd8fa998d9fdcf51475d9232ebd77b2b99840af",
+      "experiment.py": "7c6f5b2070b689f71575b3552228bae2df87c059301e826bf7d3bc883f331bf0",
+      "plan.json": "d613d1d7626351a55768c6e1590405b3a3c8ec6715a0cdb216f27d6991ee958b",
+      "two/design.py": "f6b7e1f17f7eb4b45ea333989c9900a33614263b7e2bf526f94bce4cb6ccb197",
+      "two/design.json": "5483fea57bd3cfc647385a89f87c65fd2f334b16362c11cbe613a0776c3d5d7c",
+      "two/boot.py": "d7974363f6db1c8f88663077b40f5b9f9c462e80544b275df961364de76d3a10",
+      "two/revisit.py": "772cdd6aee91997eea0d9ee1469f460ddefbddd66118527749dcc1a5767175c4",
+      "two/stats_two.py": "9a3a56b7f68bf9998e48465e1cf19e880956b00bd87b63676fc7ab701afb88e9",
+      "two/audit_two.py": "55da79516440955b6bb3db7aa96dc7fd6c44243266895966dc2d76775830d6e6",
+      "../project.py": "8c9a51d715ef8f37af939f1a7015e8e2fc6de4528ba642baad6b46e8e64fbbce",
+      "../resources.py": "24404e46809b866984170bf81aeff2cba579c6c839b83665579ae9b729896da2"
+    }
+  },
+  "interface": "b21f41d203d14bf96f3f55d8a53e50c2a00b50da5c6bf33e0f71f3476cf8c953",
+  "host": {
+    "sts2_sha256": "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0",
+    "label": "silent-duo-r2",
+    "stamp": "20261228-001353",
+    "driver_api_version": "h5-4p",
+    "patch_hash": "86dfbcd76331e985ec747907aa6bfe83c5523e79e153dce2467bbe95f6d25f0a",
+    "vocab_hash_hex": "0xD47C2735",
+    "catalog_hash_hex": "0x19EDFBF9",
+    "files_verified": 28
+  },
+  "previous_panels": [
+    "0e14e09a35224af7cc47811409f4674775fc93b4e6cca1f0625b2989b7674c68",
+    "43e199e097bd2ff82202b92ab4f6e1cefdd5fdc60998fba0b028897835710ec8",
+    "2b0de4917d5746d325e8c60aa0319778e2319fdb18b9be033b5c9c3d76477009",
+    "2b0de4917d5746d325e8c60aa0319778e2319fdb18b9be033b5c9c3d76477009",
+    "2b0de4917d5746d325e8c60aa0319778e2319fdb18b9be033b5c9c3d76477009"
+  ],
+  "test_episodes": 0,
+  "overlap": 0
+}

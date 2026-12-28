@@ -1,0 +1,83 @@
+{
+  "identity": {
+    "parent": "b21f41d203d14bf96f3f55d8a53e50c2a00b50da5c6bf33e0f71f3476cf8c953",
+    "host": {
+      "sts2_sha256": "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0",
+      "label": "silent-duo-r2",
+      "stamp": "20261228-001353",
+      "driver_api_version": "h5-4p",
+      "patch_hash": "86dfbcd76331e985ec747907aa6bfe83c5523e79e153dce2467bbe95f6d25f0a",
+      "vocab_hash_hex": "0xD47C2735",
+      "catalog_hash_hex": "0x19EDFBF9",
+      "files_verified": 28
+    },
+    "host_manifest": "f3d7c259e82f4f86a9f0fff023774d158fa493da246228a5b4fc399a16d0148e",
+    "actor": {
+      "prior": "d4243ab697a17e511fa640f88d4ea9726c64e7916851e91757276ef8e86d06e4",
+      "base_file": "f9afe7c8f2c4f13e7571ce50ba17a12254806a861b4bb84cb6407a53e3f8c86e",
+      "revisit": -0.420992910861969,
+      "history": "1f2d48325a2ab782933d7fcfcf6323d3b9d2ea5e0785f40697794ec9283ec912",
+      "residual": "d37048f2b0a303349e3c26a99b32a41b503dc66c7c1d96bb51d6cb0e6273183c",
+      "residual_file": "938f4c8420731f99a80befe2646c1aa97804eeae606357564dc2ee7530fb56b2"
+    },
+    "plan": {
+      "schema": "silent-full/1",
+      "mode": "Standard",
+      "ascension": 10,
+      "characters": [
+        "SILENT",
+        "SILENT"
+      ],
+      "deployment": "paired_h-4801",
+      "selection": "First pre-designated history + paired-credit replica, epoch 16 EMA. No checkpoint selection from complete games.",
+      "inference": "greedy@1",
+      "actor": "Same fixed encoder and three frozen heads for both seats. One CPU forward per legal request from the first opening decision through the native terminal. No warm-up, rollbacks, branch selection or scripted decisions.",
+      "history": "Previous count coefficient and 15 features, independent per seat. Acknowledge before recording, continuous all run, clear at RESET.",
+      "scheduler": "alternate_on_joint_combat",
+      "initial": "index mod 2",
+      "flags": 2118,
+      "auto_gold": false,
+      "namespace": "sts2-115-full-a10-silent-paired-4801-01",
+      "split": "dev",
+      "n": 2000,
+      "protocol": "h5-4p, manual gold, wire, default native limits (100000 decisions per run, 500 turns in one combat). No battle-count goal or cap.",
+      "outcome": "Only WIN/WIN and LOSS/DEATH are game outcomes. Track all attempts, errors and truncations separately, never change seeds. No blind-test claim.",
+      "pass_rule": "Entering the next act, or native run victory after the last act. Record all boss kills, including double bosses, without treating one final-act kill as victory.",
+      "floors": "Maximum public native TOTAL_FLOOR on acknowledged frames. Act 1 starts at native index 0. ACT_FLOOR and current map coordinate retained separately.",
+      "evidence": "Per-floor and per-combat snapshots, terminal causes, action receipts, native log reconciliation, QA, held-out replays.",
+      "failure_detail": "Classify by last active combat and native room, or by the non-combat action. Track initial encounter lineup and first observed HP at half or less, early single-seat KO, and public pre-terminal state. No inference of specific lethal enemy or card.",
+      "menu_audit": "After three kinds of menu (REWARD, REST, CARD_REWARD), retain the local alternatives. Report explicit proceeds with unclaimed gold only when it was legal. Diagnostic, no behavioral correction.",
+      "group": 50
+    },
+    "files": {
+      "protocol.py": "5928a421a831d90df3c1e3c8bb6213272532d764a06d943337795c1a3ba295c8",
+      "episode.py": "1a3902f1743cc17b955a069079949d9b90d688cbbc6b1315db0008006b0a0817",
+      "runner.py": "439c3f9fd8e76ed8767aa5cd86fd81de812ca242dfb50f50ad5e50c1c6ca01a2",
+      "credit/streams.py": "846b735a90194432790c7bce02c616a5810956b295b27affcbd9cfdcdcee7a67",
+      "credit/residual.py": "f3a11f74c4f7c03997f21b23e3fb47d7129f95b28d75c04bc7f5b2e32478ab54",
+      "credit/base.py": "6be293fc45108c839f1fa9ddab374679bd20c04085d5292e2348ed5b652b7f70",
+      "credit/experiment.py": "7c6f5b2070b689f71575b3552228bae2df87c059301e826bf7d3bc883f331bf0",
+      "credit/plan.json": "d613d1d7626351a55768c6e1590405b3a3c8ec6715a0cdb216f27d6991ee958b",
+      "parent/battle.py": "b814401b6b5b59f6c1fbb8ed5dd318e644e6303b5c5d2e4ac46a76ed4396734d",
+      "parent/tokens.py": "4837e41dd644955d57c27cf94262e96f6cf783004245e008f8077527708a42cf",
+      "parent/model.py": "9c720f6e4666a54aea3981bc408ad82462a8d18f6bc23ebc7607e8746f01ec53",
+      "parent/duo_view.py": "b03baf0a537daf076e8ae2178c78206935d295e83dd69a3fd046973c9aa373df",
+      "parent/proto.py": "e417f81a6ecc64f2e2c77a68dea4e3a62f64d03a657f2683f8eba1c25987335d",
+      "parent/schema.py": "a1f33dc979a80fd624455b7fdd0627dd355cc91a123fdf10e2ce9a681cd3ab3b",
+      "parent/menu.py": "009961758ac8010c39a650a78f39f30e32c5871b83be3f6cc339462699c58bc8",
+      "parent/rollout.py": "31aca95c8f3cc49a464b80d2769ba334821387daa0cd05696b129f04983bec5c",
+      "parent/pool.py": "568b34e951bd7d60d87c01b107f9f832f5defa4b892ec735093dfaa92516c209",
+      "parent/policy.py": "c21988fe626a35261866d6e57df7ff794a956ce07963bcb79fc7fa38e525129e",
+      "parent/checks.py": "4daa1f8aecffd39ab630145ec0422bd5f8fd79172e2115907ec42a6d744c431e",
+      "parent/fnv.c": "b6a6956033401b0146f5dc6d0df2ea2c2d522f7c0358779de426b35499fbc6c9",
+      "parent/duo_probe.py": "b7eb350a37cbd44290a19086f4675a5f789d1d2f27049181f85b29043be3db81",
+      "parent/duo_math.py": "34e47c54fbac8968680e19f91acb2b431f9a010213225ec3decd4b57fb0dd857",
+      "parent/duo_eval.py": "21fe27fd91960cd8fe4b77f7c4910fd51f525fb277506e94da7d7132bfe35bc6",
+      "parent/learner.py": "063ff924ce16cb51d37d5e372dd174f4078740a7f36f1693133c0fca092f39ca"
+    },
+    "panel": "23996a3c965fa3a406b6ee4bb4b0d5a1862220b4a3d2f55ea95a6001c67fbc83"
+  },
+  "interface": "359e0dbcfd084d8eef7dfccbe330365cab0f728297f46864d498113042a42c0b",
+  "utc": "2026-12-28T07:41:26.168647+00:00",
+  "qa": "4a45e5c90c9471e5fc73d797ba9cafa8d533919649333d9e90301860f09f4cc5"
+}

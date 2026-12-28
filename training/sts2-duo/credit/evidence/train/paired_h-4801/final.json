@@ -1,0 +1,28 @@
+{
+  "arm": "paired_h",
+  "rep": 4801,
+  "epoch": 16,
+  "prior": "d4243ab697a17e511fa640f88d4ea9726c64e7916851e91757276ef8e86d06e4",
+  "interface": "b21f41d203d14bf96f3f55d8a53e50c2a00b50da5c6bf33e0f71f3476cf8c953",
+  "ema": {
+    "arm": "paired_h",
+    "rep": 4801,
+    "epoch": 16,
+    "prior": "d4243ab697a17e511fa640f88d4ea9726c64e7916851e91757276ef8e86d06e4",
+    "interface": "b21f41d203d14bf96f3f55d8a53e50c2a00b50da5c6bf33e0f71f3476cf8c953",
+    "fingerprint": "d37048f2b0a303349e3c26a99b32a41b503dc66c7c1d96bb51d6cb0e6273183c",
+    "schema": "credit-ema/1",
+    "sha256": "938f4c8420731f99a80befe2646c1aa97804eeae606357564dc2ee7530fb56b2"
+  },
+  "totals": {
+    "epochs": 16,
+    "teams": 768,
+    "wins": 720,
+    "updates": 48,
+    "events": 76648,
+    "targets": 4277
+  },
+  "resume": "bf4e47960aaab1b0fb45d298934b38e8e6936df4112411b84b484cee1ab1677b",
+  "utc": "2026-12-28T04:34:52.937971+00:00",
+  "actor": "8acfd6490e44293b56a7f3f10cf94c142551e359ab562d1e8080caa9cfe30eec"
+}

@@ -1,0 +1,522 @@
+diff --git a/host/FIDELITY.md b/host/FIDELITY.md
+index 8f75edb..fd2b383 100644
+--- a/host/FIDELITY.md
++++ b/host/FIDELITY.md
+@@ -1,6 +1,6 @@
+ # SpireHost fidelity ledger (h5-4p)
+ 
+-Game: `sts2.dll` v0.114.0 (commit a7b9a9c0), SHA256 `ddceb87905b6096deb7be975922e24a53992453675df26df545b1c46b1826c5d`,
++Game: `sts2.dll` v0.115.0 (commit 5b7e59a8), SHA256 `395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0`,
+ verified at every start (`SpireHost.Core\Boot\GameAssemblies.cs`); the file on disk is never modified and no Cecil / IL
+ rewriting of the game assembly is done. The compile-time reference `host\publicized\sts2.dll` (same assembly with every
+ member's accessibility flag set to public) is never loaded at run time. The third-party assemblies the resolver
+@@ -82,7 +82,7 @@ Installed by `GameBoot` (`HeadlessPatches`, `NetworkGuard`, `Bootstraps`, `Veter
+ |---|---|---|---|---|---|
+ | `log-printer` | Plumbing | prefix | `MegaCrit.Sts2.Core.Logging.ConsoleLogPrinter::Print` | ConsoleLogPrinter.Print writes through GD.Print/GD.PrintErr (engine). Redirected to the host's stderr sink; errors are always kept and counted. | module counter `core.game_errors_logged` (informational); `--boot`: 0 game errors |
+ | `null-platform-ctor` | Plumbing | prefix | `MegaCrit.Sts2.Core.Platform.Null.NullPlatformUtilStrategy::.ctor` | NullPlatformUtilStrategy..ctor probes an optional mp_names.json through GodotFileIo/DirAccess (engine) and a clientId command-line override. The body is skipped and LocalPlayerId is set to its declared default 1 (the same value the original field initializer assigns); no nickname file. | `SpireHost --boot` |
+-| `release-info-file` | Plumbing | prefix | `MegaCrit.Sts2.Core.Debug.ReleaseInfoManager::LoadConfig` | ReleaseInfoManager.LoadConfig locates release_info.json through OS.GetExecutablePath / Godot FileAccess (engine). Returns the game's own release_info.json (v0.114.0, a7b9a9c0) read with System.IO from the game directory. | `SpireHost --boot` (version / commit of the game's own release_info.json are checked at boot) |
++| `release-info-file` | Plumbing | prefix | `MegaCrit.Sts2.Core.Debug.ReleaseInfoManager::LoadConfig` | ReleaseInfoManager.LoadConfig locates release_info.json through OS.GetExecutablePath / Godot FileAccess (engine). Returns the game's own release_info.json (v0.115.0, 5b7e59a8) read with System.IO from the game directory. | `SpireHost --boot` (version / commit of the game's own release_info.json are checked at boot) |
+ | `metrics-upload-disabled` | Plumbing | prefix | `MegaCrit.Sts2.Core.Runs.Metrics.MetricUtilities::ShouldUploadMetrics` | MetricUtilities.ShouldUploadMetrics (Runs.Metrics/MetricUtilities.cs:59-87) returns false: the host never uploads telemetry. Same result as the game's own `!PrefsSave.UploadData` branch (:66-70), so UploadRunMetricsInternal / UploadAchievementMetric / UploadEpochMetric / UploadSettingsMetric return before building anything (no LocManager.StartOverridingLanguageAsEnglish, no HTTP). Without it the host's own release-info-file patch makes the first check (`ReleaseInfo == null`) pass. No game state, no RNG. Calls are counted (informational). | `--selftest-driver` cases `network_guard`, `strict_network_attempt`; module counter `core.metrics_upload_checks`; strict counter `network_attempts` = 0 in every summary |
+ | `metrics-put-request-blocked` | Plumbing | prefix | `MegaCrit.Sts2.Core.Runs.Metrics.MetricUtilities::PutRequest` | MetricUtilities.PutRequest (Runs.Metrics/MetricUtilities.cs:303-326) is the only sender of the four metric endpoints (HttpClient.PutAsync). The body never runs: the prefix returns Task.CompletedTask and counts the call. Backstop of metrics-upload-disabled: the counter is a strict counter (network_attempt aborts the episode; a replay is failed), so it must stay 0. | `--selftest-driver` cases `network_guard`, `strict_network_attempt`; strict counter `network_attempts` = 0 (a non-zero value aborts the episode; `--replay-mcr` reports such a replay as `error`) |
+ | `time-server-request-blocked` | Plumbing | prefix | `MegaCrit.Sts2.Core.Daily.TimeServer::RequestTime` | TimeServer.RequestTime (Daily/TimeServer.cs:21-63) GETs https://time.megacrit.com for daily runs (DailyRunUtility.cs:107-129; never reached: the host starts Standard runs, DailyTime is null). The body never runs: the prefix returns a completed task with a null result (the game's own 'gave up' value) and counts the call (strict counter, must stay 0). | `--selftest-driver` case `network_guard`; strict counter `network_attempts` = 0 |
+@@ -92,7 +92,7 @@ Installed by `GameBoot` (`HeadlessPatches`, `NetworkGuard`, `Bootstraps`, `Veter
+ | `unobserved-fault-hook` | Plumbing | event subscription | `MegaCrit.Sts2.Core.Helpers.TaskHelper::UnobservedFault` | Faults of fire-and-forget game tasks (TaskHelper.RunSafely) are recorded by the host and fail the episode instead of vanishing. | `--selftest-driver` cases `tracked_operation_faults`, `clean_after_aborts`; strict counter `late_unobserved_faults` = 0 |
+ | `net-loading-handle-release` | Plumbing | game API call | `MegaCrit.Sts2.Core.Multiplayer.Game.NetLoadingHandle::Release (public static)` | After RunManager.CleanUp the host calls NetLoadingHandle.Release(netService): the static load-count dictionary otherwise keeps one NetSingleplayerGameService per run alive forever. | `--selftest-driver` case `clean_after_aborts` |
+ | `save-store-in-memory` | Plumbing | game API call | `MegaCrit.Sts2.Core.Saves.SaveManager::MockInstanceForTesting(new SaveManager(HostSaveStore, forceSynchronous: true))` | Saves, settings, prefs and progress live in the host's own in-memory ISaveStore (latest content per path, no call log, no disk). The game's default TestMode store (MockGodotFileIo) is not used because it records every call with its arguments and grows without bound. | `SpireHost --boot` (`save_store`); `--selftest-driver` case `profile_restored_at_reset` |
+-| `localization-managed-tables` | Plumbing | reflection construct | `MegaCrit.Sts2.Core.Localization.LocManager (constructed without its Godot file loader)` | LocManager.Instance is populated from the pinned eng bundle (46 tables, 7768 entries, sha256 930ad636b677...) instead of res:// FileAccess. Formatters are the game's own (LoadLocFormatters). Text never reaches the policy; it exists so that game code that formats strings behaves as in the real game. | `SpireHost --boot` (`loc_tables`, `loc_entries`); `obs --selftest` case `keys` |
++| `localization-managed-tables` | Plumbing | reflection construct | `MegaCrit.Sts2.Core.Localization.LocManager (constructed without its Godot file loader)` | LocManager.Instance is populated from the pinned eng bundle (46 tables, 7770 entries, sha256 8032728c0cbe...) instead of res:// FileAccess. Formatters are the game's own (LoadLocFormatters). Text never reaches the policy; it exists so that game code that formats strings behaves as in the real game. | `SpireHost --boot` (`loc_tables`, `loc_entries`); `obs --selftest` case `keys` |
+ | `progress-save-intercept` | Plumbing | prefix | `MegaCrit.Sts2.Core.Saves.Managers.ProgressSaveManager::SaveProgress` | ProgressSaveManager.SaveProgress serialises the whole ProgressState to JSON and writes progress.save (after every won combat and on every map move, SaveManager.cs:570-581, CombatManager.cs:1061-1063; not gated by ShouldSave). The host never persists progress: the write is skipped and counted. The live in-memory ProgressState is still updated by the game during the run (WelcomeToWongos etc. read it) and is replaced by the pinned veteran snapshot at every reset. | module counter `core.intercepted_progress_writes`; `--selftest-driver` case `profile_restored_at_reset` |
+ | `profile-veteran-recipe` | Plumbing | game API calls | `MegaCrit.Sts2.Core.Saves.SaveManager::Progress (public setter)` | Progress = veteran profile built with ProgressState API (all epochs Revealed, all acts discovered, every encounter / enemy with statistics, every character with wins+losses and MaxAscension 10, FTUE off), serialised once with the game's serializer and restored from that immutable snapshot at every episode reset (ProgressState.FromSerializable). WongoPoints is set per run (DECISIONS-H1 D.3). | boot invariants (`VeteranProfile.AssertInvariants`); `--selftest-driver` case `profile_restored_at_reset`; strict counters `tutorial_room_forced`, `discovery_boss_changed`, `discovery_rooms_changed` = 0 |
+ | `kaiser-crusher-before-death` | Plumbing | prefix | `MegaCrit.Sts2.Core.Models.Monsters.Crusher::BeforeDeath` | Crusher.BeforeDeath is audio/animation/music only (NAudioManager.Instance.PlayOneShot, background arm/body death animation, NRunMusicController parameter) and dereferences NAudioManager.Instance, which is null headlessly. Skipped; returns Task.CompletedTask as the original does. | `combat --selftest --suite sweep` (every encounter x 6 characters, natural and forced HP: 0 aborts) |
+diff --git a/host/SpireHost.Core/Boot/Bootstraps.cs b/host/SpireHost.Core/Boot/Bootstraps.cs
+index bc56b06..66e88a3 100644
+--- a/host/SpireHost.Core/Boot/Bootstraps.cs
++++ b/host/SpireHost.Core/Boot/Bootstraps.cs
+@@ -98,11 +98,11 @@ public static class LocalizationBootstrap
+ {
+     public const string BundleName = "fair-localization-eng.json";
+ 
+-    /// <summary>SHA256 of the v0.114.0 English bundle that host\tools\prepare_game_dir.py builds from SlayTheSpire2.pck.</summary>
+-    public const string ExpectedBundleSha256 = "930ad636b677c4088f68aa3490191884b474cc43877fa27d872951e9524fd6eb";
++    /// <summary>SHA256 of the v0.115.0 English bundle that host\tools\prepare_game_dir.py builds from SlayTheSpire2.pck.</summary>
++    public const string ExpectedBundleSha256 = "8032728c0cbe221caa4208aabb7773d76cced0a9ad1981beb87661beae56cf3f";
+ 
+-    /// <summary>SHA256 of the identical v0.114.0 English bundle without a trailing LF.</summary>
+-    public const string ExpectedBundleSha256NoTrailingLf = "dae3f5c34f045ef580fe2ae7731383d3eae8831fa8363829cca35f47e63373b2";
++    /// <summary>SHA256 of the identical v0.115.0 English bundle without a trailing LF.</summary>
++    public const string ExpectedBundleSha256NoTrailingLf = "4ce873e0237b31ed719c4c24c8eeac08b2a85faac501748b6f11d2566b19a4bb";
+ 
+     public static int Tables;
+     public static int Entries;
+@@ -117,9 +117,9 @@ public static class LocalizationBootstrap
+         }
+         using JsonDocument doc = JsonDocument.Parse(bytes);
+         JsonElement root = doc.RootElement;
+-        if (root.GetProperty("version").GetString() != "v0.114.0" || root.GetProperty("language").GetString() != "eng")
++        if (root.GetProperty("version").GetString() != "v0.115.0" || root.GetProperty("language").GetString() != "eng")
+         {
+-            throw new InvalidOperationException("Localization bundle is not v0.114.0/eng.");
++            throw new InvalidOperationException("Localization bundle is not v0.115.0/eng.");
+         }
+         if (LocManager.Instance != null)
+         {
+diff --git a/host/SpireHost.Core/Boot/GameAssemblies.cs b/host/SpireHost.Core/Boot/GameAssemblies.cs
+index bcb5649..8eba336 100644
+--- a/host/SpireHost.Core/Boot/GameAssemblies.cs
++++ b/host/SpireHost.Core/Boot/GameAssemblies.cs
+@@ -13,13 +13,13 @@ namespace SpireHost.Boot;
+ /// </summary>
+ public static class GameAssemblies
+ {
+-    /// <summary>SHA256 of the unmodified sts2.dll v0.114.0 (commit a7b9a9c0).</summary>
+-    public const string PinnedSts2Sha256 = "ddceb87905b6096deb7be975922e24a53992453675df26df545b1c46b1826c5d";
++    /// <summary>SHA256 of the unmodified sts2.dll v0.115.0 (commit 5b7e59a8).</summary>
++    public const string PinnedSts2Sha256 = "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0";
+ 
+     /// <summary>release_info.json of the pinned build (version and commit).</summary>
+-    public const string PinnedVersion = "v0.114.0";
++    public const string PinnedVersion = "v0.115.0";
+ 
+-    public const string PinnedCommit = "a7b9a9c0";
++    public const string PinnedCommit = "5b7e59a8";
+ 
+     /// <summary>Assemblies that must never be loaded into this process (third-party transport).</summary>
+     private static readonly string[] Forbidden = { "sim", "sts2probe", "sim-ironclad-reference", "FairEngineHost" };
+diff --git a/host/SpireHost.Core/Boot/VeteranProfile.cs b/host/SpireHost.Core/Boot/VeteranProfile.cs
+index 6e2d8da..ec17b63 100644
+--- a/host/SpireHost.Core/Boot/VeteranProfile.cs
++++ b/host/SpireHost.Core/Boot/VeteranProfile.cs
+@@ -112,9 +112,10 @@ public static class VeteranProfile
+         foreach (CharacterModel c in characters)
+         {
+             CharacterStats cs = p.GetOrCreateCharacterStats(c.Id);
+-            cs.TotalWins = 1;
+-            cs.TotalLosses = 1;
++            cs.StandardStats.TotalWins = 1;
++            cs.StandardStats.TotalLosses = 1;
+             cs.MaxAscension = 10;
++            cs.HighestAscensionWon = 10;
+             cs.PreferredAscension = 10;
+         }
+         foreach (CardModel c in ModelDb.AllCards)
+@@ -165,7 +166,7 @@ public static class VeteranProfile
+         SaveManager.Instance.Progress = p;
+         Restores++;
+         // Cheap per-reset subset of the invariants (the full set is asserted at boot on the same snapshot).
+-        if (p.NumberOfRuns <= 0 || p.EnableFtues || p.Epochs.Count < EpochCount)
++        if (p.GetTotalNumberOfRuns() <= 0 || p.EnableFtues || p.Epochs.Count < EpochCount)
+         {
+             throw new InvalidOperationException("Veteran profile invariants broken after restore.");
+         }
+@@ -215,7 +216,7 @@ public static class VeteranProfile
+         UnlockState unlock = new UnlockState(p);
+         Require(unlock.EpochUnlockCount() == epochs.Count, $"UnlockState epochs {unlock.EpochUnlockCount()} != {epochs.Count}");
+         Require(unlock.IsEpochRevealed<NeowEpoch>(), "NeowEpoch not revealed (StartedWithNeow would be false)");
+-        Require(unlock.NumberOfRuns > 0 && p.NumberOfRuns > 0, "NumberOfRuns must be > 0 (tutorial branches)");
++        Require(unlock.NumberOfRuns > 0 && p.GetTotalNumberOfRuns() > 0, "NumberOfRuns must be > 0 (tutorial branches)");
+         Require(!p.EnableFtues, "FTUEs must be off");
+ 
+         int acts = 0;
+@@ -244,7 +245,7 @@ public static class VeteranProfile
+         {
+             characters++;
+             CharacterStats? cs = p.GetStatsForCharacter(c.Id);
+-            Require(cs != null && cs.MaxAscension == 10 && cs.TotalWins + cs.TotalLosses > 0, "character stats incomplete: " + c.Id.Entry);
++            Require(cs != null && cs.MaxAscension == 10 && cs.StandardStats.TotalWins + cs.StandardStats.TotalLosses > 0, "character stats incomplete: " + c.Id.Entry);
+         }
+         Require(unlock.Characters.Count() == characters, "not every character is unlocked");
+         Require(unlock.SharedAncients.Count() == ModelDb.AllSharedAncients.Count(), "not every shared ancient is unlocked");
+diff --git a/host/SpireHost.Core/Patches/HeadlessPatches.cs b/host/SpireHost.Core/Patches/HeadlessPatches.cs
+index cdb1d96..6b0fa23 100644
+--- a/host/SpireHost.Core/Patches/HeadlessPatches.cs
++++ b/host/SpireHost.Core/Patches/HeadlessPatches.cs
+@@ -58,7 +58,7 @@ public static class HeadlessPatches
+             PatchRegistry.M(typeof(HeadlessPatches), nameof(ReleaseInfoPrefix)).MakeGenericMethod(load.ReturnType),
+             PatchCategory.Plumbing,
+             "ReleaseInfoManager.LoadConfig locates release_info.json through OS.GetExecutablePath / Godot FileAccess (engine). " +
+-            "Returns the game's own release_info.json (v0.114.0, a7b9a9c0) read with System.IO from the game directory.");
++            "Returns the game's own release_info.json (v0.115.0, 5b7e59a8) read with System.IO from the game directory.");
+     }
+ 
+     public static bool ReleaseInfoPrefix<T>(ref T __result)
+diff --git a/host/SpireHost.Driver/HookCache.Previews.cs b/host/SpireHost.Driver/HookCache.Previews.cs
+index d786a94..f76205e 100644
+--- a/host/SpireHost.Driver/HookCache.Previews.cs
++++ b/host/SpireHost.Driver/HookCache.Previews.cs
+@@ -663,23 +663,8 @@ internal sealed partial class HookCache
+         return false;
+     }
+ 
+-    /// <summary>= poison.CalculateTotalDamageNextTurn() (Models.Powers/PoisonPower.cs:36-47).</summary>
+-    public int PoisonDamageNextTurn(PoisonPower poison)
+-    {
+-        if (Exact)
+-        {
+-            return poison.CalculateTotalDamageNextTurn();
+-        }
+-        decimal num = default(decimal);
+-        int num2 = Math.Min(poison.Amount, poison.TriggerCount);
+-        for (int i = 0; i < num2; i++)
+-        {
+-            decimal damage = poison.Amount - i;
+-            damage = ModifyDamage(poison.Owner.CombatState.RunState, poison.Owner.CombatState, poison.Owner, null, damage, ValueProp.Unblockable | ValueProp.Unpowered, null, null, ModifyDamageHookType.All, CardPreviewMode.None);
+-            num += damage;
+-        }
+-        return (int)num;
+-    }
++    /// <summary>Use the game's own poison preview. v0.115.0 applies DamagePreviewTiming.Poison after modifiers.</summary>
++    public int PoisonDamageNextTurn(PoisonPower poison) => poison.CalculateTotalDamageNextTurn();
+ 
+     // ---------------------------------------------------------------------------------------------- card previews
+ 
+@@ -807,7 +792,7 @@ internal sealed partial class HookCache
+ 
+     private static decimal PreviewDamageResultSum(IRunState runState, ICombatState? combatState, Creature target, decimal damage, ValueProp props, Creature? dealer, CardModel cardSource)
+     {
+-        List<DamageResult> list = CreatureCmd.GetDamageResultsPreview(runState, combatState, target, damage, props, dealer, cardSource);
++        List<DamageResult> list = CreatureCmd.GetDamageResultsPreview(runState, combatState, target, damage, props, dealer, cardSource, DamagePreviewTiming.Immediate);
+         int sum = 0;
+         for (int i = 0; i < list.Count; i++)
+         {
+diff --git a/host/SpireHost.Obs/Encoding/ObsEncoder.Calc.cs b/host/SpireHost.Obs/Encoding/ObsEncoder.Calc.cs
+index 33c2f7f..8cc1bf9 100644
+--- a/host/SpireHost.Obs/Encoding/ObsEncoder.Calc.cs
++++ b/host/SpireHost.Obs/Encoding/ObsEncoder.Calc.cs
+@@ -2205,11 +2205,11 @@ public sealed partial class ObsEncoder
+             }
+             else if (!c.HasHits && card is WahBlast)
+             {
+-                // WahBlast.cs: hitCount = HitsTwice ? 2 : 1, where HitsTwice = PlayedChoThisTurn || PlayedKiThisTurn.
++                // WahBlast.cs: hitCount = HitsTwice ? 2 : 1, where HitsTwice = HasChoMelody || HasKiMelody.
+                 // SEATS.MELODY_BITS packs Wah=1, Cho=2, Ki=4 for FOOL (ObsEncoder.Combat.cs:32-52).
+                 bool hitsTwice = (melodyBits & 6) != 0
+                     || (melodyBits == 0 && player.Character.Id.Entry != "FOOL"
+-                        && (MelodyCmd.PlayedChoThisTurn(player) || MelodyCmd.PlayedKiThisTurn(player)));
++                        && (MelodyCmd.HasChoMelody(player) || MelodyCmd.HasKiMelody(player)));
+                 h = hitsTwice ? 2 : 1;
+                 if (hitsTwice && card.CombatState != null && card.Owner != null)
+                 {
+@@ -3552,7 +3552,7 @@ public sealed partial class ObsEncoder
+         {
+             num = _hooks.ModifyDamage(_run, _cs, target, player.Creature, baseDmg, ValueProp.Move, shivCard, null, ModifyDamageHookType.All, CardPreviewMode.Normal);
+         }
+-        List<DamageResult> results = CreatureCmd.GetDamageResultsPreview(_run, _cs, target, num, ValueProp.Move, player.Creature, shivCard);
++        List<DamageResult> results = CreatureCmd.GetDamageResultsPreview(_run, _cs, target, num, ValueProp.Move, player.Creature, shivCard, DamagePreviewTiming.Immediate);
+         int sum = 0;
+         for (int i = 0; i < results.Count; i++)
+         {
+@@ -3613,7 +3613,7 @@ public sealed partial class ObsEncoder
+     private int CalcCardDmgWithSkip(Player player, Creature enemy, CardModel card, decimal rawBase, ValueProp props, Creature? dealer, int skipMask)
+     {
+         decimal num = _hooks.ModifyDamageSkipping(_run, _cs, enemy, dealer, rawBase, props, card, skipMask);
+-        List<DamageResult> results = CreatureCmd.GetDamageResultsPreview(_run, _cs, enemy, num, props, player.Creature, card);
++        List<DamageResult> results = CreatureCmd.GetDamageResultsPreview(_run, _cs, enemy, num, props, player.Creature, card, DamagePreviewTiming.Immediate);
+         int sum = 0;
+         for (int i = 0; i < results.Count; i++)
+         {
+diff --git a/host/SpireHost.Obs/Encoding/ObsEncoder.Combat.cs b/host/SpireHost.Obs/Encoding/ObsEncoder.Combat.cs
+index 2d7e476..a301086 100644
+--- a/host/SpireHost.Obs/Encoding/ObsEncoder.Combat.cs
++++ b/host/SpireHost.Obs/Encoding/ObsEncoder.Combat.cs
+@@ -28,7 +28,7 @@ public sealed partial class ObsEncoder
+     //  SEATS 23-31: public combat history of the current turn / combat
+     // =====================================================================================================
+ 
+-    /// <summary>MelodyCmd.PlayedThisTurn(player, Wah/Cho/Ki) (Commands/MelodyCmd.cs:33), shown as symbols by NFoolCombatUi.</summary>
++    /// <summary>MelodyCmd.HasMelody(player, Wah/Cho/Ki) (Commands/MelodyCmd.cs:33), shown as symbols by NFoolCombatUi.</summary>
+     private static int MelodyBits(Player p)
+     {
+         if (p.Character.Id.Entry != "FOOL")
+@@ -36,15 +36,15 @@ public sealed partial class ObsEncoder
+             return 0; // only the Fool's combat UI shows the melody; the history query is pointless for others
+         }
+         int bits = 0;
+-        if (MelodyCmd.PlayedThisTurn(p, CardTag.Wah))
++        if (MelodyCmd.HasMelody(p, CardTag.Wah))
+         {
+             bits |= 1;
+         }
+-        if (MelodyCmd.PlayedThisTurn(p, CardTag.Cho))
++        if (MelodyCmd.HasMelody(p, CardTag.Cho))
+         {
+             bits |= 2;
+         }
+-        if (MelodyCmd.PlayedThisTurn(p, CardTag.Ki))
++        if (MelodyCmd.HasMelody(p, CardTag.Ki))
+         {
+             bits |= 4;
+         }
+diff --git a/host/SpireHost.Obs/Encoding/ObsEncoder.PublicV2.cs b/host/SpireHost.Obs/Encoding/ObsEncoder.PublicV2.cs
+index 5ebf179..4528d88 100644
+--- a/host/SpireHost.Obs/Encoding/ObsEncoder.PublicV2.cs
++++ b/host/SpireHost.Obs/Encoding/ObsEncoder.PublicV2.cs
+@@ -69,7 +69,9 @@ public sealed partial class ObsEncoder
+             Permafrost pf => _inCombat && !pf._activatedThisCombat,
+             VenerableTeaSet vts => vts.GainEnergyInNextCombat,
+             FakeVenerableTeaSet fvts => fvts.GainEnergyInNextCombat,
+-            ConductorsBaton cb => _inCombat && !cb._triggeredThisTurn,
++            ConductorsBaton cb => _inCombat && !cb._triggeredCompletions.Contains(
++                System.Linq.Enumerable.Count(MegaCrit.Sts2.Core.Combat.CombatManager.Instance.History.Entries, e =>
++                    e is MegaCrit.Sts2.Core.Combat.History.Entries.MelodiesLostEntry && e.Actor == cb.Owner.Creature && e.HappenedThisTurn(cb.Owner.Creature.CombatState))),
+             LavaLamp ll => Options.Calc4Truth && _inCombat && !ll.TookDamageThisCombat,
+             MusicBox mb => Options.Calc4Truth && _inCombat && !mb._wasUsedThisTurn,
+             CentennialPuzzle cp => Options.Calc4Truth && _inCombat && !cp.UsedThisCombat,
+diff --git a/host/SpireHost.Obs/ObsCommands.cs b/host/SpireHost.Obs/ObsCommands.cs
+index f308bb5..11491dc 100644
+--- a/host/SpireHost.Obs/ObsCommands.cs
++++ b/host/SpireHost.Obs/ObsCommands.cs
+@@ -22,7 +22,7 @@ namespace SpireHost.Obs;
+ public static class ObsCommands
+ {
+     public const string Usage =
+-        "       --serve [--pipe NAME] [--max-decisions N] [--turn-cap N] [--decision-cap N] [--verbose] [--dread] [--dread-telemetry FILE]\n" +
++        "       --serve [--pipe NAME] [--max-decisions N] [--turn-cap N] [--decision-cap N] [--verbose] [--dread] [--dread-telemetry FILE] [--manual-gold] [--wire]\n" +
+         "               [--allow-debug-options [--hp N]]            (debug options: see host/README.md, test-only switches)\n" +
+         "       --export-vocab DIR --merge OLD_VOCAB_JSON            (append-only; DIR must not be the shipped vocabulary directory)\n" +
+         "obs:   --selftest [--runs N] [--quick] [--cases a,b]\n" +
+@@ -65,7 +65,7 @@ public static class ObsCommands
+     /// </summary>
+     public static readonly string[] ServeOptionNames =
+     {
+-        "serve", "pipe", "max-decisions", "turn-cap", "decision-cap", "verbose", "dread", "dread-telemetry", "allow-debug-options", "hp",
++        "serve", "pipe", "max-decisions", "turn-cap", "decision-cap", "verbose", "dread", "dread-telemetry", "allow-debug-options", "hp", "manual-gold", "wire",
+         // process-level options of the executable
+         "game-dir", "vocab-dir", "game-log", "patch-report",
+     };
+@@ -86,7 +86,8 @@ public static class ObsCommands
+         }
+         // R-3: the switches of a server take no value; a stray token after one is refused, a boolean literal is honoured
+         // ("--allow-debug-options false" = debug options off).
+-        string? stray = a.SwitchValueError("allow-debug-options") ?? a.SwitchValueError("verbose") ?? a.SwitchValueError("dread");
++        string? stray = a.SwitchValueError("allow-debug-options") ?? a.SwitchValueError("verbose") ?? a.SwitchValueError("dread")
++            ?? a.SwitchValueError("manual-gold") ?? a.SwitchValueError("wire");
+         if (stray != null)
+         {
+             return stray;
+@@ -128,6 +129,8 @@ public static class ObsCommands
+             DebugForcedHp = allowDebug ? a.GetInt("hp", 0) : 0,
+             Verbose = a.Has("verbose"),
+             Dread = a.Has("dread"),
++            ManualGold = a.Has("manual-gold"),
++            WireRoundTrip = a.Has("wire"),
+             DreadTelemetryPath = a.Get("dread-telemetry"),
+         };
+         IMessageTransport t;
+@@ -143,6 +146,7 @@ public static class ObsCommands
+         }
+         Console.Error.WriteLine($"[obs] serving on {t.Name}; vocab {l.Source} hash 0x{l.Vocab.Hash:X8}, catalog hash 0x{l.CatalogHash:X8}" +
+                                 (opt.Dread ? "; DREAD MODE (--dread)" : "") +
++                                (opt.ManualGold ? "; manual gold" : "") + (opt.WireRoundTrip ? "; wire round trip" : "") +
+                                 (!string.IsNullOrEmpty(opt.DreadTelemetryPath) ? "; telemetry -> " + opt.DreadTelemetryPath : "") +
+                                 (allowDebug ? "; DEBUG OPTIONS ALLOWED (--allow-debug-options" + (opt.DebugForcedHp != 0 ? ", forced HP " + opt.DebugForcedHp : "") + ")" : ""));
+         ProtocolServer server = new ProtocolServer(session, t, enc, opt);
+diff --git a/host/SpireHost.Obs/Protocol/ProtocolServer.cs b/host/SpireHost.Obs/Protocol/ProtocolServer.cs
+index 4941f68..b9e0c84 100644
+--- a/host/SpireHost.Obs/Protocol/ProtocolServer.cs
++++ b/host/SpireHost.Obs/Protocol/ProtocolServer.cs
+@@ -145,6 +145,9 @@ public sealed class ServeOptions
+ 
+     /// <summary>Start every episode in GameMode.Dread (forces Ascension 10 + DreadRunModel).</summary>
+     public bool Dread;
++    // Local research port. Optional flags preserve ordinary upstream defaults.
++    public bool ManualGold;
++    public bool WireRoundTrip;
+ 
+     /// <summary>Optional JSONL path: append one read-only telemetry row per finished episode (null = disabled).</summary>
+     public string? DreadTelemetryPath;
+@@ -320,7 +323,8 @@ public sealed class ProtocolServer : IPolicy, IEpisodeObserver
+         EpisodeOptions o = new EpisodeOptions
+         {
+             AutoSingle = (reset.Flags & ResetFlag.AutoSingle) != 0,
+-            AutoGold = true,
++            AutoGold = !_opt.ManualGold,
++            WireRoundTrip = _opt.WireRoundTrip,
+             DeferAutoGoldOnGoldRelic = _enc.Options.UseBowlerHatOrderFix,
+             AllowAbandon = false,
+             MaxPolicyDecisions = reset.MaxDecisions > 0 ? reset.MaxDecisions : _opt.MaxPolicyDecisions,
+diff --git a/host/SpireHost.Obs/Tests/LeakTests.cs b/host/SpireHost.Obs/Tests/LeakTests.cs
+index d121675..c8c2b88 100644
+--- a/host/SpireHost.Obs/Tests/LeakTests.cs
++++ b/host/SpireHost.Obs/Tests/LeakTests.cs
+@@ -1401,6 +1401,17 @@ public static class LeakTests
+     {
+         bool ok;
+         bool structuredRefs = a.Has("structured-refs") || (a.GetInt("reset-flags", 0) & ResetFlag.StructuredRefs) != 0;
++        if (a.Has("duo-audit"))
++        {
++            // Strict probe: do not silently accept knobs that change the observation contract.
++            if (a.GetInt("seats", 2) != 2 || a.GetInt("reset-flags", 2118) != 2118 || structuredRefs ||
++                a.GetInt("hp", 0) != 0 || a.GetInt("runs", 12) <= 0 || a.GetInt("every", 3) <= 0)
++                throw new ArgumentException("--duo-audit requires two natural-HP seats, flags 2118 and positive sample sizes.");
++            object duoResult = ExecuteTeam(session, ObsModule.Current, 2, a.GetInt("runs", 12), a.GetInt("every", 3), 0,
++                out ok, a.Get("label", "DUO-AUDIT"), a.GetULong("policy-seed", 7900), duo: true, dread: a.Has("dread"));
++            HostJson.Emit(duoResult, a.Get("out"));
++            return ok ? 0 : 4;
++        }
+         object result = a.GetInt("seats", 1) > 1
+             ? ExecuteTeam(session, ObsModule.Current, a.GetInt("seats", 4), a.GetInt("runs", 6), a.GetInt("every", 5), a.GetInt("hp", 99999), out ok, a.Get("label", "OBS-LEAK-TEAM"), a.GetULong("policy-seed", 7900), structuredRefs)
+             : Execute(session, ObsModule.Current, a.GetInt("runs", 12), a.GetInt("every", 5), a.GetInt("hp", 99999), out ok, a.Get("label", "OBS-LEAK"), a.GetULong("policy-seed", 7700), structuredRefs);
+@@ -1424,15 +1435,19 @@ public static class LeakTests
+     /// --leak-test --seats N (2-4): the leak probe in TEAM view on multi-seat scenario states and whole runs (phase H5).
+     /// Every seat is asked for its own votes (TeamVotes off), so that MAP frames with earlier votes occur.
+     /// </summary>
+-    public static object ExecuteTeam(HostSession session, ObsRuntime.Loaded l, int seats, int runs, int every, int hp, out bool ok, string label = "OBS-LEAK-TEAM", ulong policySeedBase = 7900, bool structuredRefs = false)
++    public static object ExecuteTeam(HostSession session, ObsRuntime.Loaded l, int seats, int runs, int every, int hp, out bool ok, string label = "OBS-LEAK-TEAM", ulong policySeedBase = 7900, bool structuredRefs = false, bool duo = false, bool dread = false)
+     {
+         Stopwatch wall = Stopwatch.StartNew();
+         ObsEncoder enc = ObsRuntime.NewEncoder(l);
+         enc.Options = new EncoderOptions { MapInCombat = true, DeckInCombat = true, UpgradePreviews = true, TargetPreviews = true, StructuredRefs = structuredRefs };
++        // Keep the original coverage scenarios, but label them separately from natural-HP runs.
++        if (duo) enc.Options = EncoderOptions.FromResetFlags(2118, 0, -1);
++        bool clean = true;
+         LeakProbe probe = new LeakProbe(enc, l.Templates, 4343, team: true) { Every = every };
+         List<object> episodes = new List<object>();
+         string[] Lineup(int index)
+         {
++            if (duo) return new[] { "SILENT", "SILENT" };
+             string[] r = new string[seats];
+             for (int k = 0; k < seats; k++)
+             {
+@@ -1496,6 +1511,7 @@ public static class LeakTests
+             {
+                 Seed = HostSession.SeedFromLabel(label + ":scenario:" + s.name),
+                 Characters = Lineup(k2),
++                Ascension = duo ? 10 : 0, Dread = dread,
+                 Scenario = new Scenario
+                 {
+                     Name = "obs-leak-team-" + s.name,
+@@ -1509,23 +1525,29 @@ public static class LeakTests
+                 },
+             };
+             EpisodeResult r = session.RunEpisode(spec, new RandomLegalPolicy((ulong)(3300 + k2++)), new EpisodeOptions { MaxPolicyDecisions = combat ? 500 : 400, MaxCombatTurns = 25 }, probe);
++            clean &= r.Clean;
+             probe.Every = saved;
+             episodes.Add(new { scenario = s.name, outcome = r.Outcome.ToString(), r.TruncatedBy, abort = r.Abort?.Signature });
+         }
+         for (int i = 0; i < runs; i++)
+         {
+-            EpisodeSpec spec = new EpisodeSpec { Seed = HostSession.SeedFromLabel(label + ":" + i), Characters = Lineup(i), Ascension = i % 2 == 0 ? 0 : 10 };
+-            EpisodeResult r = session.RunEpisode(spec, new RandomLegalPolicy(policySeedBase + (ulong)i), new EpisodeOptions { DebugForcedHp = hp, MaxPolicyDecisions = 2500, MaxCombatTurns = 40 }, probe);
++            EpisodeSpec spec = new EpisodeSpec { Seed = HostSession.SeedFromLabel(label + ":" + i), Characters = Lineup(i), Ascension = duo ? 10 : (i % 2 == 0 ? 0 : 10), Dread = dread };
++            EpisodeResult r = session.RunEpisode(spec, new RandomLegalPolicy(policySeedBase + (ulong)i), duo
++                ? new EpisodeOptions { AutoGold = false, AutoSingle = false, TeamVotes = false, OfferUndoEndTurn = false,
++                    WireRoundTrip = true, MaxPolicyDecisions = 100_000, MaxCombatTurns = 500 }
++                : new EpisodeOptions { DebugForcedHp = hp, MaxPolicyDecisions = 2500, MaxCombatTurns = 40 }, probe);
++            clean &= r.Clean && (!duo || r.Outcome == EpisodeOutcome.Win || r.Outcome == EpisodeOutcome.Loss);
+             episodes.Add(new { seed = r.Seed, lineup = string.Join("+", spec.Characters), outcome = r.Outcome.ToString(), r.TruncatedBy, floor = r.TotalFloor, abort = r.Abort?.Signature });
+         }
+         // every perturbation and every control must have been applied at least once: a leak test that never ran proves nothing
+         bool negativesOk = probe.Stats.Values.Where(s => !s.Control).All(s => s.Failed == 0 && s.Applied > 0);
+         bool controlsOk = probe.Stats.Values.Where(s => s.Control).All(s => s.Failed == 0 && s.Applied > 0);
+-        bool episodesOk = true;
++        bool episodesOk = clean;
+         ok = negativesOk && controlsOk && probe.NotRestored == 0 && episodesOk;
+         return new
+         {
+             kind = "obs-leak-test-team",
++            duo, dread, episodesOk, duo_flags = duo ? 2118 : 0,
+             ok,
+             seats,
+             view = "TEAM",
+diff --git a/host/SpireHost.Obs/Tests/MultiSeatFrames.cs b/host/SpireHost.Obs/Tests/MultiSeatFrames.cs
+index 19d9411..db381dd 100644
+--- a/host/SpireHost.Obs/Tests/MultiSeatFrames.cs
++++ b/host/SpireHost.Obs/Tests/MultiSeatFrames.cs
+@@ -389,9 +389,10 @@ public static class MultiSeatFrames
+                         return Reset(two, SeedCodec.Encode("SELFTESTMP01"), ResetFlag.Default, 0, viewMode: 1, viewSeat: 0);
+                     case 1:
+                         Expect(tr.Written.Count == 1 && ScriptTransport.Msg(tr.Last!) == MsgType.Error && ScriptTransport.GlobalOf(tr.Last!, 0) == ErrorCode.BadMessage, "multi-seat RESET in SEAT view -> ERROR(3)");
+-                        return Reset(four, SeedCodec.Encode("SELFTESTMP01"), ResetFlag.Default | 0x100, 0);
++                        // Bit 8 is defined as Forecast. Bit 30 is deliberately outside the current protocol.
++                        return Reset(four, SeedCodec.Encode("SELFTESTMP01"), ResetFlag.Default | 0x40000000, 0);
+                     case 2:
+-                        Expect(tr.Written.Count == 2 && ScriptTransport.Msg(tr.Last!) == MsgType.Error && ScriptTransport.GlobalOf(tr.Last!, 0) == ErrorCode.BadMessage, "multi-seat RESET with an undefined flag bit (0x100) -> ERROR(3)");
++                        Expect(tr.Written.Count == 2 && ScriptTransport.Msg(tr.Last!) == MsgType.Error && ScriptTransport.GlobalOf(tr.Last!, 0) == ErrorCode.BadMessage, "multi-seat RESET with an undefined flag bit (0x40000000) -> ERROR(3)");
+                         return ScriptTransport.Reset(four[0], 0, SeedCodec.Encode("SELFTESTMP01"), flags: ResetFlag.Default | ResetFlag.OfferUndoEndTurn);
+                     case 3:
+                         Expect(tr.Written.Count == 3 && ScriptTransport.Msg(tr.Last!) == MsgType.Error, "single-seat RESET with a multi-seat flag bit (0x80) -> ERROR(3), as before H5");
+diff --git a/host/SpireHost.Obs/Tests/PublicInputsV2Tests.cs b/host/SpireHost.Obs/Tests/PublicInputsV2Tests.cs
+index 10e9ac6..f135ab9 100644
+--- a/host/SpireHost.Obs/Tests/PublicInputsV2Tests.cs
++++ b/host/SpireHost.Obs/Tests/PublicInputsV2Tests.cs
+@@ -577,7 +577,7 @@ public static class PublicInputsV2Tests
+                             ctx.LocalPlayer.Creature, 1m, ctx.LocalPlayer.Creature, null).GetAwaiter().GetResult();
+                         // Permafrost: mark activated (or play a Power) & ConductorsBaton: mark triggered
+                         ctx.LocalPlayer.Relics.OfType<Permafrost>().First()._activatedThisCombat = true;
+-                        ctx.LocalPlayer.Relics.OfType<ConductorsBaton>().First()._triggeredThisTurn = true;
++                        ctx.LocalPlayer.Relics.OfType<ConductorsBaton>().First()._triggeredCompletions.Add(0);
+ 
+                         EncodedPair epAfter = EncodePair(l, ctx, d, Flags6939);
+                         CheckClean(epAfter, "relics-after");
+diff --git a/host/SpireHost.Obs/Tests/ShivCalcTests.cs b/host/SpireHost.Obs/Tests/ShivCalcTests.cs
+index 172b12b..aebd1a9 100644
+--- a/host/SpireHost.Obs/Tests/ShivCalcTests.cs
++++ b/host/SpireHost.Obs/Tests/ShivCalcTests.cs
+@@ -27,8 +27,9 @@ namespace SpireHost.Obs.Tests;
+ /// </summary>
+ public static class ShivCalcTests
+ {
+-    private const int ExpectedVocabHash = -2099757099;   // 0x82D83FD5
+-    private const int ExpectedCatalogHash = -1799481386; // 0x94BE17D6
++    // v0.115.0 local export merged against the pinned v0.114.0 vocabulary.
++    private const int ExpectedVocabHash = -730061003;   // 0xD47C2735
++    private const int ExpectedCatalogHash = 435026937; // 0x19EDFBF9
+ 
+     private sealed class CalcFrame
+     {
+diff --git a/host/make-publicized.ps1 b/host/make-publicized.ps1
+index 528048e..0d865b6 100644
+--- a/host/make-publicized.ps1
++++ b/host/make-publicized.ps1
+@@ -3,5 +3,5 @@ $ErrorActionPreference = 'Stop'
+ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
+ dotnet run --project "$here\tools\Publicizer\Publicizer.csproj" -c Release -- `
+   "$here\game\sts2.dll" "$here\publicized\sts2.dll" `
+-  --expect-sha256 ddceb87905b6096deb7be975922e24a53992453675df26df545b1c46b1826c5d
++  --expect-sha256 395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0
+ if ($LASTEXITCODE -ne 0) { throw "Publicizer failed with exit code $LASTEXITCODE" }
+diff --git a/host/make-publicized.sh b/host/make-publicized.sh
+index 445c64a..656e764 100644
+--- a/host/make-publicized.sh
++++ b/host/make-publicized.sh
+@@ -4,4 +4,4 @@ set -euo pipefail
+ here="$(cd "$(dirname "$0")" && pwd)"
+ dotnet run --project "$here/tools/Publicizer/Publicizer.csproj" -c Release -- \
+   "$here/game/sts2.dll" "$here/publicized/sts2.dll" \
+-  --expect-sha256 ddceb87905b6096deb7be975922e24a53992453675df26df545b1c46b1826c5d
++  --expect-sha256 395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0
+diff --git a/host/tools/prepare_game_dir.py b/host/tools/prepare_game_dir.py
+index e5be205..6602838 100644
+--- a/host/tools/prepare_game_dir.py
++++ b/host/tools/prepare_game_dir.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Builds host/game/ from your own Slay the Spire 2 v0.114.0 install.
++"""Builds host/game/ from your own Slay the Spire 2 v0.115.0 install.
+ 
+     python host/tools/prepare_game_dir.py <STS2 install directory> [--out DIR]
+ 
+@@ -26,10 +26,10 @@ import sys
+ from collections import Counter
+ from pathlib import Path
+ 
+-PINNED_VERSION = "v0.114.0"
+-PINNED_STS2_SHA256 = "ddceb87905b6096deb7be975922e24a53992453675df26df545b1c46b1826c5d"
+-# LocalizationBootstrap accepts this bundle (the one this script builds from the v0.114.0 SlayTheSpire2.pck).
+-PINNED_BUNDLE_SHA256 = "930ad636b677c4088f68aa3490191884b474cc43877fa27d872951e9524fd6eb"
++PINNED_VERSION = "v0.115.0"
++PINNED_STS2_SHA256 = "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0"
++# LocalizationBootstrap accepts this bundle (the one this script builds from the v0.115.0 SlayTheSpire2.pck).
++PINNED_BUNDLE_SHA256 = "8032728c0cbe221caa4208aabb7773d76cced0a9ad1981beb87661beae56cf3f"
+ BUNDLE_NAME = "fair-localization-eng.json"
+ 
+ # The game's own managed assemblies the host needs (the .NET runtime assemblies of the data directory are not copied:
+@@ -133,7 +133,7 @@ def build_bundle(entries: dict[str, bytes], release_info: dict) -> bytes:
+ 
+ def main() -> int:
+     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+-    ap.add_argument("install", type=Path, help="Slay the Spire 2 v0.114.0 install directory (contains SlayTheSpire2.pck)")
++    ap.add_argument("install", type=Path, help="Slay the Spire 2 v0.115.0 install directory (contains SlayTheSpire2.pck)")
+     ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parent.parent / "game",
+                     help="output directory, must not exist or be empty (default: host/game)")
+     args = ap.parse_args()

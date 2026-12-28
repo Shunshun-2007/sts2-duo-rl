@@ -1,0 +1,142 @@
+{
+  "timestamp_utc": "2026-12-27T20:31:49.633341+00:00",
+  "experiment": {
+    "namespace": "sts2-115-duo-a10-two-01",
+    "train": 8192,
+    "dev": 288,
+    "preview": 32,
+    "test": 2000,
+    "experiments": {
+      "warm1": {
+        "init": 2701,
+        "prior": 1701,
+        "prior_sha": "bad1463e09f110a728e14ba4e7f337d1d2b3c7c5d26df4dfd62237176c61df12"
+      },
+      "warm2": {
+        "init": 2702,
+        "prior": 1702,
+        "prior_sha": "39272dd41d0d950afd66176869ddf2ec56d1d97cbf8d9d346c7ec023e83fea9b"
+      },
+      "warm3": {
+        "init": 2703,
+        "prior": 1703,
+        "prior_sha": "5bf5378b8dae695aad32fd6276fdeda4d33ff26043f1fdf14b2b9fe88a4c447f"
+      },
+      "cold": {
+        "init": 3701,
+        "prior": null,
+        "prior_sha": null
+      }
+    },
+    "ppo": {
+      "width": 128,
+      "heads": 4,
+      "layers": 3,
+      "lr": 0.0002,
+      "critic_lr": 0.0007,
+      "ppo_epochs": 2,
+      "clip": 0.2,
+      "gae_lambda": 0.97,
+      "macro_lambda": 0.995,
+      "vf_coef": 0.5,
+      "entropy": 0.01,
+      "weight_decay": 0.01,
+      "grad_norm": 0.5,
+      "rollout": 2048,
+      "minibatch": 256,
+      "microbatch": 32,
+      "ema_decay": 0.95,
+      "epochs": 16,
+      "preview_every": 4
+    },
+    "evaluation": {
+      "method": [
+        "greedy",
+        "sample"
+      ],
+      "sampler": 186052,
+      "bootstrap": 5000,
+      "bootstrap_seed": 12053,
+      "primary": "warm1: final EMA at epoch 16 vs its initialization, paired greedy from combat 1",
+      "replicas": [
+        "warm2",
+        "warm3"
+      ],
+      "cold_control": "cold: no transfer, same schedule",
+      "ablation": "combat=final EMA, post-combat macro=initial, same two agents and phase RNG",
+      "limit": "Standard/A10, two native victories in one run, dev indices 32..287. No test use."
+    }
+  },
+  "registration": "69a816156e6bab5a2cf2f273a44e833fd9f946a50a4b9ae1e19d8ca9c98282a6",
+  "interface": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+  "contract": {
+    "schema": "duo-two-fights/1",
+    "game": "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0",
+    "host": "f3d7c259e82f4f86a9f0fff023774d158fa493da246228a5b4fc399a16d0148e",
+    "vocab": "0xd47c2735",
+    "catalog": "0x19edfbf9",
+    "flags": 2118,
+    "ascension": 10,
+    "mode": "Standard",
+    "party": [
+      "SILENT",
+      "SILENT"
+    ],
+    "seats": 2,
+    "weights_shared": true,
+    "scope": "seat_local",
+    "auto_single": false,
+    "auto_gold": false,
+    "undo": false,
+    "search": false,
+    "fallback": false,
+    "votes": "per seat",
+    "hidden": false,
+    "forced_hp": false,
+    "prefix": "frozen_probe_20261227_per_seat_sampled_by_panel_index_v1",
+    "scheduler": "prompt_owner_else_public_alternating_index_mod2",
+    "reward": "1 at second endogenous COMBATS_WON in one team episode, 0 on team death",
+    "files": {
+      "battle.py": "b814401b6b5b59f6c1fbb8ed5dd318e644e6303b5c5d2e4ac46a76ed4396734d",
+      "tokens.py": "4837e41dd644955d57c27cf94262e96f6cf783004245e008f8077527708a42cf",
+      "model.py": "9c720f6e4666a54aea3981bc408ad82462a8d18f6bc23ebc7607e8746f01ec53",
+      "duo_view.py": "b03baf0a537daf076e8ae2178c78206935d295e83dd69a3fd046973c9aa373df",
+      "proto.py": "e417f81a6ecc64f2e2c77a68dea4e3a62f64d03a657f2683f8eba1c25987335d",
+      "schema.py": "a1f33dc979a80fd624455b7fdd0627dd355cc91a123fdf10e2ce9a681cd3ab3b",
+      "menu.py": "009961758ac8010c39a650a78f39f30e32c5871b83be3f6cc339462699c58bc8",
+      "rollout.py": "31aca95c8f3cc49a464b80d2769ba334821387daa0cd05696b129f04983bec5c",
+      "pool.py": "568b34e951bd7d60d87c01b107f9f832f5defa4b892ec735093dfaa92516c209",
+      "policy.py": "c21988fe626a35261866d6e57df7ff794a956ce07963bcb79fc7fa38e525129e",
+      "checks.py": "4daa1f8aecffd39ab630145ec0422bd5f8fd79172e2115907ec42a6d744c431e",
+      "fnv.c": "b6a6956033401b0146f5dc6d0df2ea2c2d522f7c0358779de426b35499fbc6c9",
+      "duo_probe.py": "b7eb350a37cbd44290a19086f4675a5f789d1d2f27049181f85b29043be3db81",
+      "duo_math.py": "34e47c54fbac8968680e19f91acb2b431f9a010213225ec3decd4b57fb0dd857",
+      "duo_eval.py": "21fe27fd91960cd8fe4b77f7c4910fd51f525fb277506e94da7d7132bfe35bc6",
+      "learner.py": "063ff924ce16cb51d37d5e372dd174f4078740a7f36f1693133c0fca092f39ca"
+    },
+    "stage": "battle1 then every interim prompt then battle2; no resets",
+    "menu": "own deck, printed visible card metadata, local options, public map+2 hops",
+    "rng": "split-by-panel/seat/stage",
+    "actor": "shared v1 transformer + separate macro readout",
+    "decision": "first maximum of canonical local action order or categorical draw"
+  },
+  "host": {
+    "sts2_sha256": "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0",
+    "label": "silent-duo-r2",
+    "stamp": "20261228-001353",
+    "driver_api_version": "h5-4p",
+    "patch_hash": "86dfbcd76331e985ec747907aa6bfe83c5523e79e153dce2467bbe95f6d25f0a",
+    "vocab_hash_hex": "0xD47C2735",
+    "catalog_hash_hex": "0x19EDFBF9",
+    "files_verified": 28
+  },
+  "panel": "0e14e09a35224af7cc47811409f4674775fc93b4e6cca1f0625b2989b7674c68",
+  "v1_panels": [
+    "2b0de4917d5746d325e8c60aa0319778e2319fdb18b9be033b5c9c3d76477009",
+    "2b0de4917d5746d325e8c60aa0319778e2319fdb18b9be033b5c9c3d76477009",
+    "2b0de4917d5746d325e8c60aa0319778e2319fdb18b9be033b5c9c3d76477009"
+  ],
+  "previous_overlap": 0,
+  "qa_overlap": 0,
+  "test_episodes": 0
+}

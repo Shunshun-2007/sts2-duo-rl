@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "schema": "duo-revisit/1",
+    "source": {
+      "schema": "duo-two-actor/1",
+      "interface": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+      "config": {
+        "width": 128,
+        "heads": 4,
+        "layers": 3,
+        "lr": 0.0002,
+        "critic_lr": 0.0007,
+        "ppo_epochs": 2,
+        "clip": 0.2,
+        "gae_lambda": 0.97,
+        "macro_lambda": 0.995,
+        "vf_coef": 0.5,
+        "entropy": 0.01,
+        "weight_decay": 0.01,
+        "grad_norm": 0.5,
+        "rollout": 2048,
+        "minibatch": 256,
+        "microbatch": 32,
+        "ema_decay": 0.95,
+        "epochs": 16,
+        "preview_every": 4,
+        "init": 3701,
+        "prior": null,
+        "prior_sha": null,
+        "name": "cold"
+      },
+      "epoch": 16,
+      "episodes": 358,
+      "eligible": 32338,
+      "accepted": 39574,
+      "updates": 314,
+      "ema": true,
+      "actor_sha256": "ea502a345b8f7a86c124ab6f754522296b89b73d09e971ffb8e2f18ade3bf272"
+    },
+    "weight": -0.420992910861969,
+    "plan": "7bf23e935c3593f48882a8e68003a82c66f09a5203608a7e1ac51dfa2003eea8",
+    "source_code": "772cdd6aee91997eea0d9ee1469f460ddefbddd66118527749dcc1a5767175c4",
+    "training_examples": 278
+  },
+  "checksum": {
+    "backend": "fnv.c",
+    "sha256": "050eb4ce4cb9d97046bd2d81a8f507fc1d0bba6f9f9735a0a79d0da4c2a9e814",
+    "checks": 128
+  },
+  "curve": [
+    {
+      "nll": 1.1131355017863622,
+      "weight": 0.0,
+      "loss": 1.1131355017863622,
+      "gradient": 0.15484023066197403,
+      "hessian": 0.38990470324683085
+    },
+    {
+      "nll": 1.0813716482623166,
+      "weight": -0.3971232697953678,
+      "loss": 1.0814505017080231,
+      "gradient": 0.008064685233379791,
+      "hessian": 0.3401345787962088
+    },
+    {
+      "nll": 1.0812659216623062,
+      "weight": -0.4208335472447292,
+      "loss": 1.0813544720995494,
+      "gradient": 5.348141260343864e-05,
+      "hessian": 0.33560138393507205
+    },
+    {
+      "nll": 1.0812658503240764,
+      "weight": -0.4209929071733932,
+      "loss": 1.0813544678380216,
+      "gradient": 2.4624421854878287e-09,
+      "hessian": 0.33557047884422786
+    },
+    {
+      "nll": 1.081265850320987,
+      "weight": -0.42099291451147075,
+      "loss": 1.0813544678380216,
+      "gradient": -5.692061405548898e-18,
+      "hessian": 0.3355704774210062
+    }
+  ],
+  "examples": 278,
+  "eligible": 343,
+  "file_sha256": "0a2501058f01a67b6a31eff318580fa868e951cdad3c4307a960e1de91cfb5e1",
+  "by_kind": {
+    "4": 165,
+    "5": 105,
+    "8": 2,
+    "7": 6
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "utc": "2026-12-28T10:57:06.448503+00:00",
+  "config": {
+    "combat": true,
+    "powers": true,
+    "resources": true,
+    "focus": true,
+    "aux": true,
+    "lr_encoder": 2.5e-05,
+    "lr_state": 0.0009,
+    "lr_readout": 0.002,
+    "lr_resources": 0.004,
+    "kl": 0.025,
+    "grad_clip": 0.5,
+    "clip": 0.2,
+    "entropy": 0.001,
+    "ema": 0.7,
+    "batch": 384,
+    "micro": 64,
+    "menu_batch": 128,
+    "passes": 2,
+    "menu_passes": 3
+  },
+  "speed": {
+    "episodes": 16,
+    "events": 3831,
+    "eligible": 2995,
+    "with_prefix": 3831,
+    "wall_s": 12.192576800007373,
+    "events_s": 314.2075758749933,
+    "eligible_s": 245.64126592158837,
+    "host_read_and_verify_s": 5.246708000428043,
+    "host_send_s": 0.06097390048671514,
+    "infer_s": 4.61099469801411,
+    "batches": {
+      "2": 1884,
+      "1": 63
+    }
+  },
+  "checksum": {
+    "backend": "fnv.c",
+    "sha256": "050eb4ce4cb9d97046bd2d81a8f507fc1d0bba6f9f9735a0a79d0da4c2a9e814",
+    "checks": 128
+  },
+  "actors": {
+    "combat_base": 995968,
+    "state": 18048,
+    "resources": 72840,
+    "total": 1086856
+  },
+  "resume": true,
+  "gradient": [
+    {
+      "combat": true,
+      "seat": 0,
+      "n": 24,
+      "max_logp_error": 2.384185791015625e-07,
+      "analytic": -0.43836402893066406,
+      "central": -0.43833255767822266,
+      "gradient_max_delta": 5.960464477539063e-08
+    },
+    {
+      "combat": true,
+      "seat": 1,
+      "n": 24,
+      "max_logp_error": 2.384185791015625e-07,
+      "analytic": -0.5631093978881836,
+      "central": -0.5631446838378906,
+      "gradient_max_delta": 3.2782554626464844e-07
+    },
+    {
+      "combat": false,
+      "seat": 0,
+      "n": 24,
+      "max_logp_error": 1.1920928955078125e-07,
+      "analytic": -0.06078764796257019,
+      "central": -0.06079673767089844,
+      "gradient_max_delta": 3.725290298461914e-09
+    },
+    {
+      "combat": false,
+      "seat": 1,
+      "n": 24,
+      "max_logp_error": 1.1920928955078125e-07,
+      "analytic": 0.13625504076480865,
+      "central": 0.13625621795654297,
+      "gradient_max_delta": 2.2351741790771484e-08
+    }
+  ],
+  "before": {
+    "tags": {
+      "EVENT-0": 6,
+      "CARD_SELECT-0": 6,
+      "EVENT-1": 6,
+      "REWARD-1": 6,
+      "CARD_REWARD-1": 6,
+      "MAP-0": 6,
+      "MAP-1": 6,
+      "COMBAT-0": 6,
+      "COMBAT-1": 6,
+      "CARD_SELECT-1": 6,
+      "REWARD-0": 6,
+      "SHOP-0": 6,
+      "CARD_REWARD-0": 6,
+      "SHOP-1": 6,
+      "BUNDLE-1": 1,
+      "REST-0": 6,
+      "REST-1": 6,
+      "TREASURE-0": 6,
+      "TREASURE-1": 6
+    },
+    "privacy": 218,
+    "power_controls": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual": {
+      "visible_thorns_at_choice": 50,
+      "power_at_choice": 2443
+    },
+    "max_padding_error": 4.470348358154297e-07
+  },
+  "after": {
+    "tags": {
+      "EVENT-0": 6,
+      "CARD_SELECT-0": 6,
+      "EVENT-1": 6,
+      "REWARD-1": 6,
+      "CARD_REWARD-1": 6,
+      "MAP-0": 6,
+      "MAP-1": 6,
+      "COMBAT-0": 6,
+      "COMBAT-1": 6,
+      "CARD_SELECT-1": 6,
+      "REWARD-0": 6,
+      "SHOP-0": 6,
+      "CARD_REWARD-0": 6,
+      "SHOP-1": 6,
+      "BUNDLE-1": 1,
+      "REST-0": 6,
+      "REST-1": 6,
+      "TREASURE-0": 6,
+      "TREASURE-1": 6
+    },
+    "privacy": 218,
+    "power_controls": [
+      0.04040372371673584,
+      0.04269123077392578,
+      0.04192614555358887,
+      0.040679752826690674,
+      0.02626049518585205,
+      0.04167962074279785,
+      0.03457152843475342,
+      0.038436055183410645,
+      0.010119900107383728,
+      0.025020599365234375,
+      0.03911566734313965,
+      0.03979301452636719
+    ],
+    "actual": {
+      "visible_thorns_at_choice": 50,
+      "power_at_choice": 2443
+    },
+    "max_padding_error": 4.470348358154297e-07
+  },
+  "masked": {
+    "tags": {
+      "EVENT-0": 6,
+      "CARD_SELECT-0": 6,
+      "EVENT-1": 6,
+      "REWARD-1": 6,
+      "CARD_REWARD-1": 6,
+      "MAP-0": 6,
+      "MAP-1": 6,
+      "COMBAT-0": 6,
+      "COMBAT-1": 6,
+      "CARD_SELECT-1": 6,
+      "REWARD-0": 6,
+      "SHOP-0": 6,
+      "CARD_REWARD-0": 6,
+      "SHOP-1": 6,
+      "BUNDLE-1": 1,
+      "REST-0": 6,
+      "REST-1": 6,
+      "TREASURE-0": 6,
+      "TREASURE-1": 6
+    },
+    "privacy": 218,
+    "power_controls": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual": {
+      "visible_thorns_at_choice": 50,
+      "power_at_choice": 2443
+    },
+    "max_padding_error": 4.470348358154297e-07
+  },
+  "updated_layers": {
+    "emb": true,
+    "numeric": true,
+    "blocks": true,
+    "norm": true,
+    "score": true
+  },
+  "train": {
+    "epoch": 1,
+    "steps": 3831,
+    "teams": 16,
+    "actor_updates": 23,
+    "critic_mse": 0.048847964574628824,
+    "coverage": {
+      "seat0": 1505,
+      "seat1": 1490,
+      "combat": 2364,
+      "four": 606,
+      "elite": 281,
+      "both": 93,
+      "menu0": 255,
+      "menu3": 36,
+      "menu2": 15,
+      "menu1": 12
+    },
+    "groups": [
+      {
+        "group": -1,
+        "n": 2364,
+        "std": 0.38155901432037354,
+        "abs": 0.3041743040084839,
+        "weight": 1.0
+      },
+      {
+        "group": 0,
+        "n": 255,
+        "std": 0.5366587042808533,
+        "abs": 0.3661217987537384,
+        "weight": 1.0
+      },
+      {
+        "group": 1,
+        "n": 12,
+        "std": 0.33831289410591125,
+        "abs": 0.3350437879562378,
+        "weight": 1.0
+      },
+      {
+        "group": 2,
+        "n": 15,
+        "std": 0.3644205629825592,
+        "abs": 0.32154884934425354,
+        "weight": 1.0
+      },
+      {
+        "group": 3,
+        "n": 36,
+        "std": 0.31586915254592896,
+        "abs": 0.3078450858592987,
+        "weight": 1.0
+      }
+    ],
+    "combat": {
+      "n": 4728,
+      "steps": 14,
+      "epochs": 2,
+      "kl": 0.0031183445069768705,
+      "clip": 0.03193739424703892,
+      "entropy": 1.3021077827350338,
+      "loss": 0.02187577860080046,
+      "max_grad": 0.34553465247154236,
+      "frozen_error": 4.76837158203125e-07,
+      "stop": false,
+      "eligible": 2364
+    },
+    "menu": {
+      "n": 954,
+      "steps": 9,
+      "epochs": 3,
+      "kl": 0.004182804961624385,
+      "clip": 0.057651991614255764,
+      "entropy": 1.0998346900540077,
+      "loss": -0.018838672642937745,
+      "max_grad": 0.21474140882492065,
+      "frozen_error": 2.384185791015625e-07,
+      "stop": false,
+      "eligible": 318
+    },
+    "local_mean": 0.32755082845687866,
+    "aux_scale": 1.0,
+    "seconds": 4.2866967000300065
+  },
+  "zero_reward": {
+    "epoch": 1,
+    "steps": 3831,
+    "teams": 16,
+    "actor_updates": 0,
+    "critic_mse": 0.048847964574628824,
+    "coverage": {
+      "seat0": 1505,
+      "seat1": 1490,
+      "combat": 2364,
+      "four": 606,
+      "elite": 281,
+      "both": 93,
+      "menu0": 255,
+      "menu3": 36,
+      "menu2": 15,
+      "menu1": 12
+    },
+    "groups": [
+      {
+        "group": -1,
+        "n": 2364,
+        "std": 0.0,
+        "abs": 0.0,
+        "weight": 1.0
+      },
+      {
+        "group": 0,
+        "n": 255,
+        "std": 0.0,
+        "abs": 0.0,
+        "weight": 1.0
+      },
+      {
+        "group": 1,
+        "n": 12,
+        "std": 0.0,
+        "abs": 0.0,
+        "weight": 1.0
+      },
+      {
+        "group": 2,
+        "n": 15,
+        "std": 0.0,
+        "abs": 0.0,
+        "weight": 1.0
+      },
+      {
+        "group": 3,
+        "n": 36,
+        "std": 0.0,
+        "abs": 0.0,
+        "weight": 1.0
+      }
+    ],
+    "combat": {
+      "n": 0,
+      "steps": 0,
+      "epochs": 0,
+      "kl": 0.0,
+      "clip": 0.0,
+      "entropy": 0.0,
+      "loss": 0.0,
+      "max_grad": 0.0,
+      "frozen_error": 0.0,
+      "stop": false
+    },
+    "menu": {
+      "n": 0,
+      "steps": 0,
+      "epochs": 0,
+      "kl": 0.0,
+      "clip": 0.0,
+      "entropy": 0.0,
+      "loss": 0.0,
+      "max_grad": 0.0,
+      "frozen_error": 0.0,
+      "stop": false
+    },
+    "local_mean": 0.32755082845687866,
+    "aux_scale": 0.0,
+    "seconds": 0.02356800000416115
+  },
+  "transfer_exact": 4,
+  "native": [
+    {
+      "teams": 10,
+      "wins": 0,
+      "deaths": 10,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 2442,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    },
+    {
+      "teams": 10,
+      "wins": 0,
+      "deaths": 10,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 2566,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    }
+  ]
+}

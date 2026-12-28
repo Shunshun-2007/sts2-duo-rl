@@ -1,0 +1,55 @@
+{
+  "utc": "2026-12-28T11:35:07.667464+00:00",
+  "design": {
+    "contract": {
+      "schema": "a0-further-study/1",
+      "build": "0.115.0",
+      "formation": "2 SILENT, Standard A0",
+      "motivation": "Observed a reward choice collapse and longer fourth and elite fights on 6201 development. No primary or confirmation panel outcomes used.",
+      "scope": "Small post-hoc paired experiment, one training stream. Do not use as evidence across training runs.",
+      "training": "Start independently at exactly the same transferred prior. Use identical seeds, actor, stream, PPO design and steps as focus-6201. The REWARD restriction applies at every training, monitoring and inference call in both variants. Train the resource branch with this differentiable projection.",
+      "battle": "Only the weight of actual reduction in the incoming damage gap differs between variants. Preserve counts and all raw receipts. No simulated action advances.",
+      "changes": {
+        "scoped_fit": 1.6,
+        "guard_equal": 1.0
+      },
+      "rep": 6201,
+      "episodes": 288,
+      "selection": "24th epoch EMA before touching the separate evaluation panel, no selection",
+      "primary": "Native WIN over 192 paired new seeds, greedy one action per observation. All other metrics exploratory.",
+      "controls": [
+        "baseline",
+        "restricted-6201",
+        "scoped_fit",
+        "guard_equal"
+      ],
+      "contrasts": [
+        [
+          "baseline",
+          "guard_equal"
+        ],
+        [
+          "restricted-6201",
+          "scoped_fit"
+        ],
+        [
+          "scoped_fit",
+          "guard_equal"
+        ],
+        [
+          "baseline",
+          "scoped_fit"
+        ]
+      ],
+      "data": "Additional test cohort disjoint from main, supplemental and past experiments. No use of test outcomes to tune the policy."
+    },
+    "base": "52bc4245561aae8dac8bb4058a6b79eade8e12c79fabdfcff9228ee34f5878db",
+    "scope": "5317b46af0351bc66b04916c3d98ebcd5264df9dcfb0c15c0ff7462607036b73",
+    "panel": "63880ebbbd6a163091d9915ce6176b5e5596b6a1570c25557950dd3154bbdad6",
+    "sources": {
+      "refine0.py": "a7b7ee58c6be82b5ce1e8e27b63020f52f65a7cda611e0824ddd4dc72f0c0878",
+      "refine_train.py": "9d4f2542c1adcff5275dc2f86f05eb4bbd5115e773f41e65427c0d47c49284ec"
+    }
+  },
+  "token": "cae4e810730468e1efa72411343e12ce52a8d552c8476f9c36b79f0519351475"
+}

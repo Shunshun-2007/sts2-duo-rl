@@ -1,0 +1,41 @@
+{
+  "name": "warm1",
+  "config": {
+    "width": 128,
+    "heads": 4,
+    "layers": 3,
+    "lr": 0.0002,
+    "critic_lr": 0.0007,
+    "ppo_epochs": 2,
+    "clip": 0.2,
+    "gae_lambda": 0.97,
+    "macro_lambda": 0.995,
+    "vf_coef": 0.5,
+    "entropy": 0.01,
+    "weight_decay": 0.01,
+    "grad_norm": 0.5,
+    "rollout": 2048,
+    "minibatch": 256,
+    "microbatch": 32,
+    "ema_decay": 0.95,
+    "epochs": 16,
+    "preview_every": 4,
+    "init": 2701,
+    "prior": 1701,
+    "prior_sha": "bad1463e09f110a728e14ba4e7f337d1d2b3c7c5d26df4dfd62237176c61df12",
+    "name": "warm1"
+  },
+  "contract": "104424a885594dca1c7193b95bd7924c40f807daafa8ff52521425fdc7789134",
+  "panel": "0e14e09a35224af7cc47811409f4674775fc93b4e6cca1f0625b2989b7674c68",
+  "design": "69a816156e6bab5a2cf2f273a44e833fd9f946a50a4b9ae1e19d8ca9c98282a6",
+  "counts": {
+    "actor": 996096,
+    "critic": 19841
+  },
+  "source": {
+    "fit.py": "1ba361a772141af46fe6c41f2fd2059e82a39ab92f955833d2215688e662e990",
+    "ppo.py": "24b8355a0341905fd4ba41debd44aeb035dc1dbe5da16e6af3f24f9d60fc0a43",
+    "stats_two.py": "9a3a56b7f68bf9998e48465e1cf19e880956b00bd87b63676fc7ab701afb88e9",
+    "design.py": "f6b7e1f17f7eb4b45ea333989c9900a33614263b7e2bf526f94bce4cb6ccb197"
+  }
+}

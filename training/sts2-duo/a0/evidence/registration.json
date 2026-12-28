@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-28T10:48:31.574261+00:00",
+  "interface": "581ffbc6460575b90ca8691280adf38a99cc4b5ca2b0b91d322ea23125e9bf29",
+  "identity": {
+    "parameters": {
+      "name": "duo-standard-zero-01",
+      "ascension": 0,
+      "mode": "Standard",
+      "characters": [
+        "SILENT",
+        "SILENT"
+      ],
+      "flags": 2118,
+      "manual_gold": true,
+      "actors": 2,
+      "shared": true,
+      "arbitration": "alternate_on_joint_combat",
+      "priority": "index mod 2",
+      "hidden": false,
+      "auto_single": false,
+      "team_votes": false,
+      "search": false,
+      "start": "first original prompt",
+      "stop": "native WIN/WIN or LOSS/DEATH only; log all exceptions",
+      "method": "greedy@1",
+      "train": 8192,
+      "dev": 192,
+      "test": 256,
+      "baseline": "A10 warm1 + paired_h-4801 EMA + previous per-seat history, unchanged",
+      "previous": "359e0dbcfd084d8eef7dfccbe330365cab0f728297f46864d498113042a42c0b"
+    },
+    "host": {
+      "sts2_sha256": "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0",
+      "label": "silent-duo-r2",
+      "stamp": "20261228-001353",
+      "driver_api_version": "h5-4p",
+      "patch_hash": "86dfbcd76331e985ec747907aa6bfe83c5523e79e153dce2467bbe95f6d25f0a",
+      "vocab_hash_hex": "0xD47C2735",
+      "catalog_hash_hex": "0x19EDFBF9",
+      "files_verified": 28
+    },
+    "host_manifest": "f3d7c259e82f4f86a9f0fff023774d158fa493da246228a5b4fc399a16d0148e",
+    "init": {
+      "prior": "d4243ab697a17e511fa640f88d4ea9726c64e7916851e91757276ef8e86d06e4",
+      "base_file": "f9afe7c8f2c4f13e7571ce50ba17a12254806a861b4bb84cb6407a53e3f8c86e",
+      "revisit": -0.420992910861969,
+      "history": "1f2d48325a2ab782933d7fcfcf6323d3b9d2ea5e0785f40697794ec9283ec912",
+      "residual": "d37048f2b0a303349e3c26a99b32a41b503dc66c7c1d96bb51d6cb0e6273183c",
+      "residual_file": "938f4c8420731f99a80befe2646c1aa97804eeae606357564dc2ee7530fb56b2"
+    },
+    "files": {
+      "common0.py": "71deeef2a5741a4a3f68bbe18bb156d8b243837ad18d02a23d950aff10155626",
+      "arena.py": "fa210ff4114d4aec4a4ac4a0517e4500f4572f9c42be8510ddef78fce8b84755",
+      "baseline.py": "c52db8360f95a42aee2cbd94f37a910f833eb6176119350945169ea038f8ada4"
+    },
+    "panel": "3eaf7034f0744a3bf50472169b1fbdcd2ea1645e64d6832d53c1dd32ee2e9499"
+  }
+}

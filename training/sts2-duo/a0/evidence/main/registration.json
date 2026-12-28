@@ -1,0 +1,107 @@
+{
+  "utc": "2026-12-28T10:58:36.669388+00:00",
+  "interface": "875849f7af728bcf3830ab5eb1f21053a526487475eb6eed0353f7c80d0fc2b8",
+  "identity": {
+    "base": "581ffbc6460575b90ca8691280adf38a99cc4b5ca2b0b91d322ea23125e9bf29",
+    "design": {
+      "schema": "sts2-standard-duo-a0-ppo/1",
+      "build": "0.115.0",
+      "arms": {
+        "focus": {},
+        "uniform": {
+          "focus": false
+        },
+        "no_status": {
+          "powers": false
+        },
+        "old_economy": {
+          "resources": false
+        },
+        "old_combat": {
+          "combat": false
+        },
+        "win_only": {
+          "aux": false,
+          "focus": false,
+          "entropy": 0.0
+        }
+      },
+      "replicas": [
+        6201,
+        6202,
+        6203
+      ],
+      "epochs": 24,
+      "teams": 12,
+      "sample_stream": 441720,
+      "chunk": 8,
+      "monitor": 12,
+      "params": {
+        "combat": true,
+        "powers": true,
+        "resources": true,
+        "focus": true,
+        "aux": true,
+        "lr_encoder": 2.5e-05,
+        "lr_state": 0.0009,
+        "lr_readout": 0.002,
+        "lr_resources": 0.004,
+        "kl": 0.025,
+        "grad_clip": 0.5,
+        "clip": 0.2,
+        "entropy": 0.001,
+        "ema": 0.7,
+        "batch": 384,
+        "micro": 64,
+        "menu_batch": 128,
+        "passes": 2,
+        "menu_passes": 3
+      },
+      "primary": "Native full-run WIN/WIN. All training and evaluation games start at RESET and end at the native terminal.",
+      "selection": "No selection by development score. Epoch 24 EMA for all arms. Designated focus-6201 and old A10 baseline on fresh 256 seeds. No adaptive extension on these seeds.",
+      "dev": "All trained arms on the same 192 new development seeds, first priority index mod 2. Three independent training streams, paired by seed. Treat no-signal actor unchanged as verified only if trajectories match.",
+      "test": "No test data before declaring the final policy hash and inference rules. Fixed held-out evaluation, not an externally blinded challenge.",
+      "followup": "One-at-a-time inference withdrawal of reward, treasure, rest and shop adjustments on focus-6201, same 192 dev seeds. Additional status mask, all economy off and old combat for that checkpoint.",
+      "comparison": "Shared seed indices across arms within replica. Replicas use different nonoverlapping contiguous training slices. Compare equal numbers of complete team games, report actual accepted decisions separately.",
+      "metrics": [
+        "clear",
+        "through_act_1",
+        "through_act_2",
+        "max_floor",
+        "fights_won",
+        "at_least_four",
+        "first_elite_win",
+        "any_elite_win",
+        "gold",
+        "relic",
+        "rest",
+        "shop",
+        "deaths",
+        "exceptions"
+      ],
+      "interval": "Within each seed take mean across replicas first, then paired resampling of seeds 5000 times. Single-model win rate also Wilson 95 percent. No reclassification of caps.",
+      "credit": "Whole-team terminal outcome with a public pre-action value baseline, discounted by neither decisions nor seats. Auxiliary progress, battle return and realized effects anneal from 1 to 0.65. Only battle credit weights differ between focus and uniform.",
+      "weights": "Weight 1 + 1 if fourth fight + 1.5 if Elite, normalized once over active combat choices. No duplication. Other coefficients in objectives.py.",
+      "prompt_rules": "The original A10 menu trunk and card and route residuals are frozen. The separate combat copy has no menu head. New inventory and action scorer updates only REWARD, TREASURE, REST, SHOP. All other prompts still use the prior.",
+      "runtime": "CPU only, 1 thread per inference/optimization call. No search, reward substitution, scripted action overrides, retries for wins, hidden draw positions or transfer from A0 evaluations."
+    },
+    "proof": "6d27f087f1899a1e6a64bf937b966adc52eead1ff89f35bea07e0c2cee7fd5e7",
+    "locked": {
+      "schedule.json": "51f09c326f3f4c365996e231adf799bc4b97e72085e2a98157b7bb864bcf889c",
+      "registry.py": "e5d720ae3b4cb53821b464232b74add9ed0fd9b1304705bef4b75d99dd99198e",
+      "visible.py": "8bdad1c190c7faee0bf566d530bc76e37af8e7ab9ff071bfc585d7f181df429a",
+      "agent0.py": "bbabc757076270c6f26c2c5486f049a6061860803758e7c05b99cf00af0e1a51",
+      "objectives.py": "3be46a00eca84817d133ee2a219c6b0bf32d65d7626f0d93e3023b3f6f18d1b2",
+      "learner0.py": "9766eee47c3b085942d39ca8abae9432f102f46aee85cc2103e914ba23b182ba",
+      "pilot.py": "900c939daaf76bb8b04ea1d045b9b049f8432e0c8f54b7bb273415711010871c",
+      "fit0.py": "cf36e7c52ba08f355d999c96aa668300485416f1b56392673cb02210079b004f",
+      "qa0.py": "d03ac2ef93f60af0ba90b36861d88ea290d75eb4a0f7370da1ad166497e9112f"
+    },
+    "inherited": {
+      "resources.py": "24404e46809b866984170bf81aeff2cba579c6c839b83665579ae9b729896da2",
+      "qa_two.py": "d9e12bf5fbd50eda413247036d969bac428d448b87e8a9b629b25cbc5c73eb90",
+      "experiment.py": "7c6f5b2070b689f71575b3552228bae2df87c059301e826bf7d3bc883f331bf0",
+      "runner.py": "439c3f9fd8e76ed8767aa5cd86fd81de812ca242dfb50f50ad5e50c1c6ca01a2"
+    }
+  }
+}

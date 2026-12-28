@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>双静默猎手 · 逐步复盘</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#152f31;--paper:#f4f4ef;--dim:#526b6b;--line:#d6dfda;--g:#086f5f;--sel:#d4f2e6;--rust:#a54b28}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1230px;margin:auto;padding:22px 32px}header{background:#133937;color:white}header>div,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header>div{justify-content:space-between}h1{margin:3px 0 1px;font-size:26px;letter-spacing:.04em}header p{margin:0;color:#a7dbcb;font:600 12px/1.6 Consolas,monospace;letter-spacing:.12em}header a{color:#cef3e4}
+a{text-decoration-thickness:1px;text-underline-offset:4px;color:var(--g)}
+h2{margin:0;font-size:17px;font-weight:650}h3{margin:14px 0 5px;font-size:13px;color:var(--dim);font-weight:600}
+button,select,input{font:inherit;color:var(--ink);max-width:100%;accent-color:var(--g)}
+button,select,input[type=number]{padding:7px 11px;border:1px solid #bccdc5;cursor:pointer;border-radius:7px;background:#fff}button:hover:not(:disabled),button.on{background:#e0f2e9;border-color:var(--g)}button:disabled{opacity:.38;cursor:default}
+select{max-width:100%;min-width:0}#case{flex:auto;max-width:min(770px,100%)}.small,small,.hint{font-size:13px;color:var(--dim)}.hint{margin:10px 0 0;overflow-wrap:anywhere}
+.box{border:1px solid var(--line);border-radius:13px;background:white;padding:18px 20px;margin-top:14px;min-width:0}
+.bar{background:#edf4ef}#step{flex:1;min-width:90px}.nav{margin:18px 0 12px}.nav button{background:var(--g);color:white}.nav button:hover:not(:disabled){background:#075042}
+#point{width:83px;padding-inline:6px}#jump{gap:7px}#jump button{padding:5px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1.22fr;gap:15px}.grid>.box{height:fit-content}
+#spot{font-size:18px}.pill{border:1px solid var(--line);border-radius:5px;padding:4px 8px;display:inline-block;margin:2px 5px 2px 0;font-size:13px;background:#f7f9f6}
+.hot{color:var(--rust);background:#fbebe4;border-color:#f2dcd0}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}tr:last-child td{border-bottom:0}
+th{color:var(--dim);font-weight:500;font-size:12px}td:first-child,th:first-child{text-align:left}td small{display:block;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}#opts td:first-child{width:55%;overflow-wrap:anywhere}.primary{background:var(--sel);font-weight:650;color:#135345}
+.mono{font-family:Consolas,monospace}.right{margin-left:auto}.enemy{padding:10px 0;border-top:1px solid var(--line)}.enemy b{margin-right:8px}.muted{color:var(--dim)}.tag{color:var(--g);font-weight:650}.tail{font-size:13px;border-top:1px solid var(--line);padding:14px 0;color:var(--dim);margin-top:24px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}main,header>div{padding:16px}.box{padding:14px}.grid{gap:0}h1{font-size:23px}}
+@media(max-width:510px){main,header>div{padding:12px}.box{padding:13px 10px}button,select{font-size:13px}.row{gap:7px}#step{order:-1;flex-basis:100%}#point{width:70px}td,th{font-size:12px;padding:8px 4px}#spot{font-size:16px}#opts td:first-child{width:45%}}
+</style></head>
+<body><header><div><div><p>STANDARD A0 &nbsp; / &nbsp; SILENT × 2</p><h1>逐步复盘</h1></div><a id="home" href="index.html">返回实验看板 ↗</a></div></header>
+<main>
+<div class="row"><select aria-label="对局" id="case"></select><button id="switch">切换同种子模型</button><button id="diff">首个分歧</button></div>
+<p id="meta" class="hint"></p>
+<section class="box bar">
+<div class="row"><h2 id="spot"></h2><span class="right tag" id="kind"></span></div>
+<div class="row nav"><button id="prev">上一步</button><input aria-label="动作进度" type="range" min="0" id="step"><button id="next">下一步</button><input type="number" aria-label="动作编号" id="point" min="1"><span class="mono" id="len"></span></div>
+<div class="row" id="jump"></div><p id="how" class="hint"></p></section>
+<div class="grid">
+<section class="box"><h2>行动席可见状态</h2><div id="state"></div></section>
+<section class="box"><div class="row"><h2 id="head">合法候选</h2><label class="small right"><input type="checkbox" id="raw"> 显示原始标识</label></div>
+<div id="opts"></div><div class="hint" id="caption"></div></section></div>
+<div class="tail">每步只展示行动席的手牌和可见状态。生命与金币变化来自一次原生动作的回执，可能包含自动结算、敌方行动或进入下一个房间。不同轨迹分歧后，同一步号不再对应相同状态。仅供离线核查。</div>
+</main><script type="application/json" id="data"><!--DATA--></script>
+<script>
+"use strict";
+const {runs,names,single,splits}=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id);
+const txt=(id,s)=>$(id).textContent=s,esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const name=(k,id)=>names[k]?.[id]||id||'—', map={COMBAT:'战斗',REWARD:'战后奖励',EVENT:'事件',TREASURE:'宝箱',REST:'休息处',SHOP:'商店',CARD_REWARD:'选牌',CARD_SELECT:'选择卡牌',MAP:'地图',BUNDLE:'卡包',Monster:'普通战',Elite:'精英战',Boss:'首领战',RestSite:'休息处',Event:'事件',Treasure:'宝箱',Shop:'商店',Unknown:'未知',PLAY_CARD:'打出',PICK_OFFER_CARD:'选取',SELECT_CARD:'选择',USE_POTION:'使用',DISCARD_POTION:'丢弃',END_TURN:'结束回合',PROCEED:'继续',SKIP:'跳过',OPEN_CHEST:'开宝箱',CHARACTER_CARD:'角色牌',COLORLESS_CARD:'无色牌',RELIC:'遗物',POTION:'药水',CARD_REMOVAL:'移除卡牌',HEAL:'休息',SMITH:'锻造',MEND:'帮助队友',DIG:'挖掘',Card:'卡牌',Potion:'药水',Gold:'金币',Relic:'遗物',TREASURE_RELIC:'遗物投票',RELIC_OPTION:'遗物选项',TRAVEL:'前往',CONFIRM:'确认'};
+const pretty=k=>map[k]||k;
+function label(o){
+ const [a,b,c]=o.label.split('/');let s=pretty(a);
+ if(a==='TRAVEL')s+=' '+pretty(b)+' · '+c;
+ else if(a==='CHOOSE_OPTION')s=b==='TREASURE_RELIC'?'遗物投票 #'+(1+Number(c)):(pretty(c||b));
+ else if(o.card)s+=' '+name("cards",o.card)+(o.upgrade?'+'+o.upgrade:'');
+ else if(o.potion)s+=' '+name('potions',o.potion);
+ else if(b)s+=' '+name('cards',b.split('+')[0])+(b.endsWith('+0')?'':b.includes('+')?'+'+b.split('+')[1]:'');
+ if(o.item)s+=' · '+name(o.item[0]+'s',o.item[1]);
+ if(c==='Gold'&&o.amount>0)s+=' ×'+o.amount;
+ if(o.price>0)s+=' · '+o.price+' 金';
+ const t=o.target;
+ if(t)s+=' → '+(t.foe?name("monsters",t.id)+' #'+(1+t.pos):'席 '+(1+t.seat));
+ return esc(s)+($('raw').checked?'<small class="mono">'+esc(o.label)+' · '+o.native+'</small>':'');
+}
+const pill=(txt,hot=false)=>'<span class="pill'+(hot?' hot':'')+'">'+esc(txt)+'</span>';
+const power=ps=>ps.map(([id,n])=>pill(name('powers',id)+' '+n,id==='THORNS_POWER')).join('');
+const sign=(n,m)=>n===m?String(n):n+' → '+m;
+const seat=i=>'席 '+(1+i),fig=v=>(v>=0?'':'−')+Math.abs(v).toFixed(3);
+let index=0,j=0,twin=-1,fork=-1;
+function draw(){
+ const r=runs[index],s=r.steps[j],end=r.steps.length-1;
+ $('step').value=j;$('point').value=j+1;$('prev').disabled=!j;$('next').disabled=j===end;
+ txt('spot','第 '+s.act+' 幕 · 全局 '+s.floor+' 层'+(s.combat?' · 第 '+s.fight+' 战 · 回合 '+s.round:''));
+ txt('kind',seat(s.seat)+'　'+(s.combat&&s.kind==='COMBAT'?pretty(s.room):pretty(s.kind)));
+ let st='<table><thead><tr><th>队伍</th><th>生命</th><th>格挡</th><th>金币</th></tr></thead><tbody>';
+ for (let i=0;i<2;i++)st+='<tr class="'+(s.seat===i?'primary':'')+'"><td>'+seat(i)+(s.seat===i?' ◂':'')+'</td><td>'+sign(s.hp[i],s.hp_after[i])+'</td><td>'+s.block[i]+'</td><td>'+sign(s.gold[i],s.gold_after[i])+'</td></tr>';
+ st+='</tbody></table>';
+ if(s.combat){
+  st+='<h3>行动席手牌 · 剩余能量 '+s.energy+'</h3>'+(s.own_hand.map(([id,n])=>pill(name('cards',id)+(n?'+'+n:''))).join('')||'—');
+  if(s.own_powers.length)st+='<h3>行动席状态</h3>'+power(s.own_powers);
+  st+='<h3>敌方 · 对行动席显示的攻击意图</h3>';
+  for(const m of s.enemies)st+='<div class="enemy"><b>'+esc(name('monsters',m.id))+' #'+(1+m.pos)+'</b>'+m.hp+' 生命 · '+m.block+' 格挡<div class="hint">'+(m.attacks.map(a=>a.per_hit+' × '+a.hits).join('、')||'未显示攻击数值')+'</div>'+power(m.powers)+'</div>';
+ }else st+='<p class="hint">当前为'+esc(pretty(s.kind))+'决策。图中仅显示这次提示提供给行动席的候选。</p>';
+ $('state').innerHTML=st;
+ const has=s.options.some(o=>o.before_resources!=null);
+ txt('head',s.options.length+' 个合法候选');
+ let out='<table><thead><tr><th>动作</th>'+(has?'<th>修正前</th>':'')+'<th>得分</th><th>距最高</th></tr></thead><tbody>';
+ const sorted=s.options.map((o,k)=>[o,k]).sort((a,b)=>b[0].score-a[0].score),top=sorted[0][0].score;
+ for (const [o,k] of sorted) out+='<tr class="'+(k===s.selected?'primary':'')+'"><td>'+(k===s.selected?'✓ ':'')+label(o)+'</td>'+(has?'<td class="mono">'+fig(o.before_resources)+'</td>':'')+'<td class="mono">'+fig(o.score)+'</td><td class="mono">'+fig(top-o.score)+'</td></tr>';
+ $('opts').innerHTML=out+'</tbody></table>';
+ txt('caption',(s.options.length===1?'唯一合法候选仍经过模型。':'✓ 为实际提交的动作。')+' 分数是同一帧内的原始策略输出，不能解读为胜率。'+(has?'修正前一列来自同一状态的冻结菜单分支。':'')+(j===end?' 本局至此结束。':''));
+}
+function move(n){j=Math.max(0,Math.min(runs[index].steps.length-1,Math.round(Number(n)||0)));draw()}
+const hot=s=>s.combat&&s.enemies.some(m=>m.powers.some(([p,v])=>p==='THORNS_POWER'&&v>0));
+function fill(n,spot=0){
+ index=n;$('case').value=n;
+ const r=runs[n],g=r.game;
+ twin=runs.findIndex(t=>t.model!==r.model&&t.split===r.split&&t.game.seed===g.seed);
+ fork=-1;
+ if(twin>=0){
+   const group=runs[twin].steps;
+   fork=r.steps.findIndex((s,i)=>i>=group.length||s.seat!==group[i].seat||s.options[s.selected].native!==group[i].options[group[i].selected].native);
+ }
+ $('switch').disabled=twin<0;$('diff').disabled=fork<0;
+ txt('meta',r.tags.join(' / ')+'　·　'+(g.clear?'通关':'战败')+'　·　最远 '+g.floor+' 层　·　胜 '+g.wins+' 战　·　精英胜 '+g.elite_wins+'　·　首个分歧 '+(fork<0?'—':'第 '+(fork+1)+' 步'));
+ const b=r.steps.length;$('step').max=b-1;$('point').max=b;txt('len','/ '+b);
+ const list=[['开局',()=>true],['第四战',s=>s.combat&&s.fight===4],['精英战',s=>s.combat&&s.room==='Elite'],['可见荆棘',hot],['战后奖励',s=>s.kind==='REWARD'],['宝箱',s=>s.kind==='TREASURE'],['休息处',s=>s.kind==='REST'],['商店',s=>s.kind==='SHOP'],['首领',s=>s.combat&&s.room==='Boss'],['末步',(_,i)=>i===b-1]];
+ $('jump').replaceChildren();
+ for(const [name,test] of list){
+  const ids=r.steps.map((s,i)=>test(s,i)&&(!i||!test(r.steps[i-1],i-1))?i:-1).filter(t=>t>=0);
+  const elem=document.createElement('button');elem.textContent=name+(ids.length>1?' · '+ids.length:'');elem.disabled=!ids.length;
+  elem.addEventListener('click',()=>move(ids.find(t=>t>j)??ids[0]));$('jump').append(elem);
+ }
+ txt('how','上方按钮跳到下一段，末段后返回第一段。← → 可逐步查看，右侧步号从 1 开始。');
+ move(spot);
+}
+runs.forEach((r,i)=>$('case').add(new Option(splits[r.split]+' · '+r.game.seed+' · '+r.title+' · '+r.tags.join(' / '),i)));
+$('case').onchange=e=>fill(Number(e.target.value));$('switch').onclick=()=>fill(twin,Math.min(j,fork<0?j:fork));$('diff').onclick=()=>move(fork);
+$('prev').onclick=()=>move(j-1);$('next').onclick=()=>move(j+1);$('step').oninput=e=>move(e.target.value);$('point').onchange=e=>move(e.target.value-1);$('raw').onchange=draw;
+document.addEventListener('keydown',e=>{if(!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(j+(e.key==='ArrowLeft'?-1:1))}});
+if(single){$('home').remove();$('switch').hidden=true;$('diff').hidden=true}
+fill(0);
+</script></body></html>

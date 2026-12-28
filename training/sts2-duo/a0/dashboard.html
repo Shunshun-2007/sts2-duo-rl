@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>双静默猎手 · 标准 A0 实验</title>
+<style>
+:root{color-scheme:light;--ink:#132f31;--mut:#506866;--bg:#f3f4ef;--line:#d2ded7;--light:#e5f3ed;--green:#067462;--blue:#6a7896;--red:#ac4926;--pale:#faf1e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123937;color:#fff;padding:26px 0 31px}header>div,main{max-width:1220px;padding:0 28px;margin:auto}main{padding-bottom:48px}
+.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.between{justify-content:space-between}.sp{margin:14px 0}.top{align-items:flex-start}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:.035em;margin:7px 0}h2{font-size:19px}h3{font-size:16px}header p:last-child{color:#c3e5d8;font-size:14px}header nav a{color:#ecf6ef;margin-left:10px}
+a{color:var(--green);text-underline-offset:4px}.eyebrow{font:600 13px/1.6 Consolas,monospace;letter-spacing:.15em;color:#94dfc9}
+select,input,button{font:inherit;background:white;color:inherit;min-width:0;max-width:100%;padding:7px 11px;border:1px solid #b7cbc1;border-radius:7px}select,button{cursor:pointer}
+button.active,button:hover{background:var(--light);color:var(--green);border-color:var(--green)}
+.filter{margin-top:22px}.filter label{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}label,.sub,small,.hint,caption{color:var(--mut);font-size:13px}.hint{margin-top:10px}
+.card,.kpi{padding:21px;background:#fff;border-radius:13px;border:1px solid var(--line);min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:15px 0}
+.kpi{padding:16px 19px}.kpi strong{display:block;font:600 30px/1.4 "Segoe UI",sans-serif;letter-spacing:-.015em}.kpi em{font-style:normal;font-size:15px;margin-left:4px}.kpi:nth-child(1){background:#ddf1e8;border-color:#c1e3d5}
+.band{margin:13px 0 18px;border-left:4px solid var(--green);padding:11px 17px;background:#e6f1e9;font-size:14px}
+.twin{display:grid;grid-template-columns:1.18fr 1fr;gap:14px;margin-bottom:15px}.section{margin:15px 0}
+.scroller{overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch;margin:9px 0 2px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}th,td{white-space:nowrap;border-bottom:1px solid var(--line);padding:9px 10px;line-height:1.4}
+th{font-weight:500;color:var(--mut);font-size:13px;background:#f6f8f4}th:first-child,td:first-child{text-align:left;padding-left:6px}tr:last-child td{border:0}.current{background:var(--light)}.hint b,.green,.pos{color:var(--green)}.neg{color:var(--red)}.bold{font-weight:650}
+.legend{margin:12px 0 2px;font-size:13px;color:var(--mut)}.dot{display:inline-block;background:var(--green);border-radius:100%;height:9px;width:9px;margin-right:3px}.dot.grey{background:var(--blue)}
+svg{width:100%;display:block;height:auto;overflow:visible;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}.chart{min-height:60px}.chart svg text{font-size:13px;fill:var(--mut)}
+.rail{height:15px;background:#eff2ee;min-width:130px;position:relative;width:100%;border-radius:2px}
+.rail:after{position:absolute;content:"";width:1px;height:100%;left:50%;top:0;background:#81918c}
+.rail i,.rail b{position:absolute;display:block}.rail i{background:#438b7e;height:4px;top:5px;border-radius:2px}.rail i.minus{background:#b97855}.rail b{background:#113f3d;width:9px;height:9px;top:3px;border-radius:100%;margin-left:-4px;z-index:1}
+.interval{width:34%;min-width:150px}details{margin-top:12px}summary{cursor:pointer;color:var(--green);font-weight:600}#tablewrap{max-height:390px}#tablewrap thead{position:sticky;top:0}
+code,.mono{font-family:Consolas,monospace}.foot{border-top:1px solid var(--line);padding:14px 0;font-size:13px;color:var(--mut)}
+#search{width:180px}#hist svg{max-height:305px}.switch{padding:5px 10px;font-size:13px}.eyebrow span{letter-spacing:.06em}.tag{color:var(--green);border-radius:4px;background:var(--light);font-size:12px;font-weight:600;padding:3px 7px}
+@media(max-width:900px){.twin{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.card{padding:16px}header>div,main{padding-inline:16px}header nav a{margin:0 8px 0 0}.kpi strong{font-size:26px}.filter label{flex:1}.filter select{flex:1}}
+@media(max-width:600px){header>div,main{padding-inline:12px}header{padding:18px 0}h1{font-size:23px}h2{font-size:17px}header nav a{font-size:13px}body{font-size:14px}.filter label{flex:1 1 100%}.kpi{padding:12px}.tiles{gap:8px}.kpi strong{font-size:23px}.kpi small{font-size:12px}.card{padding:14px 12px}td,th{font-size:13px;padding:8px}.chart svg text{font-size:16px}.scroller{margin-inline:0}.sub{font-size:12px}}
+</style></head>
+<body><header><div class="row between"><div><div class="eyebrow">SILENT × 2　 /　 STANDARD A0</div>
+<h1>双静默猎手 · 整局实验</h1><p>两席共享策略　·　单步贪心　·　以团队自然通关为准</p></div>
+<nav><a href="#ablate">消融对照</a><a href="#learn">训练曲线</a><a href="replay.html">逐步复盘 ↗</a></nav></div></header>
+<main><section>
+<div class="row filter"><label>样本 <select id="panel" aria-label="样本"></select></label><label>当前模型 <select id="model"></select></label>
+<span class="sub" id="count"></span></div>
+<div id="tiles" class="tiles"></div><div class="band" id="verdict"></div>
+<div class="twin">
+<div class="card"><div class="row between"><h2>还能走到第几层</h2><span class="sub">累计到达比例</span></div><div class="row legend"><span><i class="dot"></i> 当前模型</span><span><i class="dot grey"></i> 原模型</span></div>
+<div id="hist" class="chart"></div><p id="peak" class="hint"></p></div>
+<div class="card"><h2>关卡与结局</h2><div id="fights" class="scroller"></div><p class="hint" id="death"></p></div>
+</div>
+<div class="twin">
+<div class="card"><h2>从战斗到资源</h2><div class="scroller" id="resources"></div><p class="hint">按完整对局累计操作。宝箱按投票计数，未把一次投票当作获得一件遗物。选择次数还受存活长度影响。</p></div>
+<div class="card"><h2>第四战为什么难</h2><div class="scroller" id="tempo"></div><p id="thorn" class="hint"></p>
+<div class="band" id="fixed"></div><p class="hint">荆棘只统计有明确攻击目标的可选出牌帧。多目标攻击、其他反伤与结算链未计入。两种策略走出的状态会有差异。</p></div>
+</div></section>
+<section class="card section"><div class="row between"><h2>只改变荆棘的可见性</h2><a href="thorns-paired.csv" class="sub">导出逐帧对照 ↗</a></div>
+<p class="hint" id="fixedCaption"></p><div class="scroller" id="fixedTable"></div>
+<p class="hint" id="fixedGap"></p></section>
+<section class="card section" id="ablate"><div class="row between"><h2>同种子差值与 95% 区间</h2><select id="metric" aria-label="比较指标"></select></div>
+<p class="hint">此区固定展示全部试验。正数表示增加，圆点为平均差，横线为配对区间。二元指标以百分点计。全零行的重采样区间不能排除罕见通关。</p>
+<div id="pairs"></div>
+<details><summary>展开开发集各模型的原始分母</summary><div class="scroller" id="roster"></div></details>
+<p class="hint">三次训练先按同一评测种子求均值，再对 192 个种子成对重采样 5,000 次。区间不包含重新训练的不确定性，多个次要指标未经多重比较校正。各模型均使用末轮 EMA。</p>
+</section>
+<section id="learn" class="card section"><div class="row between"><h2>训练曲线</h2><div class="row"><select id="curve" aria-label="训练模型"></select><select id="series" aria-label="指标"></select></div></div>
+<div class="row legend"><span><i class="dot"></i> 训练批次</span><span><i class="dot grey"></i> 同一批诊断种子</span></div>
+<div id="trace" class="chart"></div><p class="hint" id="throughput"></p>
+<p class="hint">每轮抽样 12 局，每 8 轮用固定 12 个诊断种子贪心复测。训练种子逐轮变化，曲线仅描述采样过程。</p></section>
+<section class="card section"><div class="row between"><h2 id="matchTitle">逐局种子对照</h2><div class="row">
+<input id="search" maxlength="12" placeholder="搜索种子" aria-label="搜索种子">
+<select id="order" aria-label="表格排序"><option value="peak">最远在前</option><option value="gain">增幅最大</option><option value="loss">降幅最大</option><option value="index">种子编号</option></select></div></div>
+<div class="scroller" id="tablewrap"></div><p class="hint" id="pairHint"></p></section>
+<div class="foot"><nav><a href="实验报告.md">实验报告</a><a href="paired.csv">配对指标 CSV</a><a href="test-teams.csv">主留出逐局 CSV</a><a href="confirm-teams.csv">独立复验 CSV</a><a href="training.csv">训练日志 CSV</a><a href="summary.json">汇总数据</a></nav><p class="hint">本机 SpireHost · 0.115.0 · CPU。仅验证离线双人环境。单局计一个团队结果，同一评测种子在不同模型上复用。</p></div>
+</main><script type="application/json" id="data"><!--DATA--></script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent),$=k=>document.getElementById(k),raw=(id,s)=>$(id).innerHTML=s,txt=(id,s)=>$(id).textContent=s;
+const fmt=(x,n=2)=>x==null?"—":Number(x).toFixed(n),pct=(n,d)=>d?fmt(100*n/d,1)+"%":"—",fraction=(n,d)=>d?n+" / "+d+" · "+pct(n,d):"—";
+const signed=(x,k=2)=>(x>0?"+":"")+fmt(x,k),compact=n=>Number(n).toLocaleString('en-US'),t=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const table=(head,rows)=>'<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const options=(id,seq,k)=>{$(id).replaceChildren(...seq.map(([v,w])=>new Option(w,v)));if(k)$(id).value=k};
+const metric={floor:['平均楼层',1],wins:['每局胜场',1],four:['赢下至少四战',100],any_elite:['至少赢一次精英',100],first_elite_win:['首次精英战胜利',100],a2:['进入第二幕',100],a3:['进入第三幕',100],clear:['整局通关',100],gold:['每局选金币',1],relic:['每局选遗物',1],picks:['每局选牌',1],potions:['每局选药水',1],shop:['每局商店选择',1],damage_early:['前三战合计净掉血',1]};
+const causes={Monster:"普通战",Elite:"精英",Boss:"首领",outside:"战斗外",other_combat:"其他战斗",win:"通关"};
+function plot(id,sets,xlim,ylim,proportion=false,step=false){
+ const W=id==="trace"&&innerWidth>760?970:570,H=id==="trace"?225:264,L=53,A=12,Y=H-32,B=W-18;
+ const x=v=>L+(B-L)*(v-xlim[0])/Math.max(1,xlim[1]-xlim[0]),y=v=>Y-(Y-A)*(v-ylim[0])/(ylim[1]-ylim[0]);
+ let s='<svg role="img" aria-label="'+(step?'各楼层到达率':'分轮学习曲线')+'" viewBox="0 0 '+W+' '+H+'">';
+ for(let i=0;i<=4;i++){
+  const val=ylim[0]+(ylim[1]-ylim[0])*i/4;
+  s+='<path d="M'+L+' '+y(val)+'H'+B+'" stroke="#dce4df"/><text x="'+(L-8)+'" y="'+(y(val)+4)+'" text-anchor="end">'+(proportion?Math.round(val*100)+'%':fmt(val,1))+'</text>';
+ }
+ const tick=xlim[1]>28?5:4;
+ for(let i=tick;i<=xlim[1];i+=tick)s+='<text x="'+x(i)+'" y="'+(H-7)+'" text-anchor="middle">'+i+'</text>';
+ for (const [data,c,baseline] of sets){
+   const points=data.map(([a,b],i)=>(i?(step?'H'+x(a)+'V'+y(b):'L'+x(a)+' '+y(b)):'M'+x(a)+' '+y(b))).join('');
+   s+='<path d="'+points+'" stroke="'+c+'" stroke-width="2.7" fill="none" stroke-linejoin="round"'+(baseline?' stroke-dasharray="6 5"':'')+'/>';
+   for(const [a,b] of data)s+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="'+(step?2.3:3.8)+'" fill="'+c+'"><title>'+a+' · '+(proportion?fmt(b*100,1)+'%':fmt(b))+'</title></circle>';
+ }
+ raw(id,s+'</svg>');
+}
+const get=()=>[D.panels[$("panel").value][$("model").value],D.panels[$("panel").value].baseline];
+function changePanel(){
+ const p=$("panel").value;
+ options("model",Object.keys(D.panels[p]).map(k=>[k,D.names[k]]),p==="refine"?"guard_equal":p==="confirm"?D.fix:D.main);refresh();
+}
+function refresh(){
+ const [a,b]=get(),p=$("panel").value,g=a.totals,o=b.totals,ci=a.clear.ci;
+ const labels={test:"训练前指定完整训练 6201，使用末轮权重，与原模型做一次整局比较。",dev:"所有训练组与推理消融共享开发种子，开发结果用于诊断。",confirm:"发现拿牌和药水骤减后增加的独立复验。只在战后奖励界面保留金币和遗物的学习修正。"};
+ labels.refine="补充训练采用新的独立面板。两份额外模型从训练起就限定奖励修正，只改变防护收益系数，每组训练 288 局。";
+ txt("count",a.n+" 个配对种子 · 对照为原模型");
+ const stats=[["整局通关",g.clear+" / "+a.n,"95% Wilson 区间 "+fmt(100*ci[0],1)+"% 至 "+fmt(100*ci[1],1)+"%"],
+ ["平均到达楼层",fmt(a.mean_floor),"原模型 "+fmt(b.mean_floor)+"　差 "+signed(a.mean_floor-b.mean_floor)],
+ ["至少赢下四战",pct(g.four,a.n),g.four+" / "+a.n+"　原模型 "+pct(o.four,b.n)],
+ ["至少赢一次精英",pct(g.any_elite,a.n),g.any_elite+" / "+a.n+"　原模型 "+pct(o.any_elite,b.n)]];
+ raw("tiles",stats.map(([s,v,h])=>'<div class="kpi"><span class="sub">'+s+'</span><strong>'+v+'</strong><small>'+h+'</small></div>').join(''));
+ txt("verdict",labels[p]+(g.clear===0?" 本组未观察到通关。":" 本组有 "+g.clear+" 局通关。")+" 进入第二幕 "+g.a2+" 局，进入第三幕 "+g.a3+" 局。");
+ const end=Math.max(a.max_floor,b.max_floor)+1;
+ const points=s=>{let total=s.n;return Array.from({length:end},(_,i)=>{total-=s.histogram[i]||0;return[i+1,total/s.n]})};
+ plot("hist",[[points(b),"#7383a0",true],[points(a),"#087765",false]],[1,end],[0,1],true,true);
+ txt("peak","最远 "+a.max_floor+" 层 · "+a.deepest.seed+"　中位数 "+a.median_floor+" 层　90 分位 "+a.p90+" 层。");
+ const trans=k=>a=>fraction(a.totals[k],a.n);
+ const r=[["进入第二幕",trans("a2")],["进入第三幕",trans("a3")],["赢下第四战 / 遭遇",s=>fraction(s.totals.fight4_win,s.totals.fight4_seen)],["首次精英胜 / 遭遇",s=>fraction(s.totals.first_elite_win,s.totals.elite_seen)],["所有精英胜 / 场次",s=>fraction(s.totals.elite_wins,s.totals.elite_n)],["到达第一幕首领",trans("boss_seen")]];
+ raw("fights",table(["指标","原模型","当前"],r.map(([l,f])=>[l,f(b),f(a)])));
+ txt("death","本组败局按最终场景统计。"+Object.entries(a.failures).filter(([k])=>k!=="win").map(([k,n])=>(causes[k]||k)+" "+n+" 局").join("，")+"。");
+ const c=[["金币选择 / 放弃",h=>h.gold+" / "+h.left_gold],["金币即时净增",h=>compact(h.gold_delta)],["战后遗物选择 / 放弃",h=>h.relic+" / "+h.left_relic],
+ ["战后选牌 / 选药水",h=>h.picks+" / "+h.potions],["宝箱遗物投票",h=>h.treasure_votes],["休息 / 锻造 / 帮助队友",h=>[h.heal,h.smith,h.mend].join(" / ")],["商店操作 / 即时支出",h=>h.shop+" / "+compact(h.paid_now)],["商店选遗物 / 删牌",h=>h.buy_relic+" / "+h.buy_card_removal]];
+ raw("resources",table(["两席累计","原模型","当前"],c.map(([n,f])=>[n,f(o),f(g)])));
+ const d=[["前三战每战净掉血",h=>fmt(h.damage_early/h.first_n)],["第四战开场生命",h=>fmt(h.fourth_hp/h.fight4_seen)],["第四战平均回合",h=>fmt(h.fourth_turns/h.fight4_seen)],["第四战遭遇精英",h=>h.fourth_elite],["第四战落败",h=>h.died_fourth],["战斗中使用药水",h=>h.potions_played]];
+ raw("tempo",table(["全队","原模型","当前"],d.map(([n,f])=>[n,f(o),f(g)])));
+ const f=a.audit.counts;
+ txt("thorn","直接攻击可见荆棘目标 "+fraction(f.attack||0,f.offered||0)+"。仅以单次荆棘值 ≥ 生命与格挡之和筛查，命中 "+(f.danger||0)+" 帧，选中 "+(f.risk_taken||0)+" 次。");
+ const qa=D.validation;
+ txt("fixed","独立诊断中，完整训练 6201 在 "+qa.combat.n+" 个固定战斗状态中改变了 "+qa.combat.top_changed+" 次首选。全部模型共通过 "+compact(D.mutations)+" 次私有信息扰动或席位交换检查。");
+ match();
+}
+function match(){
+ const p=$("panel").value,a=D.teams[p],k=$("model").value,rows=a[k],key=$("search").value.trim().toUpperCase(),order=$("order").value;
+ const convert=r=>Object.fromEntries(D.fields.map((v,i)=>[v,r[i]])),ys=rows.map((r,i)=>[convert(r),convert(a.baseline[i])]).filter(([r])=>r.seed.includes(key));
+ const delta=([s,b])=>s.floor-b.floor,sorters={index:(a,b)=>a[0].index-b[0].index,peak:(a,b)=>b[0].floor-a[0].floor,gain:(a,b)=>delta(b)-delta(a),loss:(a,b)=>delta(a)-delta(b)};
+ ys.sort(sorters[order]);txt("matchTitle","逐局对照 · "+ys.length+" 局");
+ raw("tablewrap",table(["种子","原楼层","当前楼层","差值","胜场","精英战","金币选择","选牌","商店","结局","提交步数"],ys.map(([a,b])=>['<code>'+t(a.seed)+'</code>',b.floor,a.floor,signed(a.floor-b.floor,0),a.wins,a.elite_n,a.gold,a.picks,a.shop,t(causes[a.cause]||a.cause),a.steps])));
+ txt("pairHint","楼层差为当前减原模型。胜场、精英遭遇、各项操作与结局均为当前模型。");
+}
+function ablate(){
+ const k=$("metric").value,[title,factor]=metric[k],pairs=D.paired;
+ const groups=[
+ ["主留出与独立复验",["heldout","confirm_focus","confirm_repair","confirm_vs_baseline"]],
+ ["重新训练 · 完整组减去各对照组，三次训练",Object.keys(pairs).filter(id=>id.startsWith("focus_vs_"))],
+ ["同一权重 · 完整模型减去撤回后的模型，6201",Object.keys(pairs).filter(id=>id.startsWith("retain_vs_"))],
+ ["补充方案 · 开发集三次训练",["restricted_vs_focus","restricted_vs_baseline"]],
+ ["探索性对照 · 固定 6201 的战斗与其余菜单",["restricted_vs_off_reward"]],
+ ["训练期限定与防护权重 · 新的 192 个种子",["refine_0","refine_1","refine_2","refine_3"]]];
+ const alias={heldout:"主留出 · 完整 − 原模型",confirm_focus:"复验 · 完整 − 原模型",confirm_repair:"复验 · 限定 − 完整",confirm_vs_baseline:"复验 · 限定 − 原模型",restricted_vs_focus:"限定 − 完整",restricted_vs_baseline:"限定 − 原模型"};
+ alias.restricted_vs_off_reward="限定 − 撤回战后奖励";
+ Object.assign(alias,{refine_0:"防护 1.0 − 原模型",refine_1:"训练期限定 − 推理期限定",refine_2:"防护 1.0 − 防护 1.6",refine_3:"防护 1.6 − 原模型"});
+ const max=Math.max(.0001,...Object.values(pairs).flatMap(p=>p.metrics[k].ci95.map(Math.abs)))*1.06,coord=v=>50+v/max*50;
+ function tr(id){
+  const p=pairs[id],q=p.metrics[k],lo=q.ci95[0],hi=q.ci95[1];
+  const n=v=>signed(v*factor,factor===100?1:2);
+  const bar='<div class="rail"><i class="'+(q.change<0?'minus':'')+'" style="left:'+coord(lo)+'%;width:'+(coord(hi)-coord(lo))+'%"></i><b style="left:'+coord(q.change)+'%"></b></div>';
+  const label=alias[id]||D.names[id.replace(/^focus_vs_|^retain_vs_/,"")];
+  return [label,'<span class="'+(q.change<0?'neg':q.change>0?'pos':'')+' bold">'+n(q.change)+'</span>',bar,n(lo)+' 至 '+n(hi),q.per_replica.map(n).join(" / ")];
+ }
+ raw("pairs",groups.filter(([,a])=>a.every(k=>k in pairs)).map(([l,ids])=>'<h3 class="sp">'+l+'</h3><div class="scroller">'+table(["比较对象","差值"+(factor===100?"（百分点）":""),'<div class="interval">← 减少　0　增加 →</div>',"配对 95% 区间","逐次差值"],ids.map(tr))+'</div>').join(""));
+ raw("roster",table(["模型","通关","平均楼层","平均胜场","赢第四战 / 遭遇","首次精英胜 / 遭遇","金币","遗物","选牌","药水"],Object.entries(D.panels.dev).map(([k,v])=>{const h=v.totals;return [D.names[k],h.clear+" / "+v.n,fmt(v.mean_floor),fmt(v.mean_wins),h.fight4_win+' / '+h.fight4_seen,h.first_elite_win+' / '+h.elite_seen,h.gold,h.relic,h.picks,h.potions]})));
+}
+function train(){
+ const mod=$("curve").value,k=$("series").value,isRate=["four","elite","clears"].includes(k);
+ const points=all=>all.filter(r=>r.name===mod).map(r=>[r.epoch,r[k]/(isRate?r.n:1)]);
+ const a=points(D.training),b=points(D.monitors),r=D.models.find(v=>v.name===mod);
+ const vs=[...a,...b].map(s=>s[1]);const low=isRate?0:Math.max(0,Math.floor(Math.min(...vs))-1),high=isRate?1:Math.ceil(Math.max(...vs))+1;
+ plot("trace",[[a,"#087765",false],[b,"#7383a0",true]],[1,24],[low,high],isRate);
+ txt("throughput",compact(r.episodes)+" 局　"+compact(r.steps)+" 步　采样 "+fmt(r.steps/r.collect,1)+" 步/秒　含更新 "+fmt(r.steps/(r.collect+r.update),1)+" 步/秒　战斗更新 "+r.c_updates+" 次　菜单更新 "+r.m_updates+" 次　训练进程及宿主采样峰值 "+fmt(r.peak_rss,0)+" MiB。");
+}
+options("panel",["test","confirm","refine","dev"].filter(k=>k in D.panels).map(k=>[k,D.splits[k]]),D.panels.test?"test":"dev");
+options("metric",Object.entries(metric).map(([k,v])=>[k,v[0]]),"floor");
+options("curve",D.models.map(r=>[r.name,D.names[r.name]]),D.main);
+options("series",[["mean_floor","平均楼层"],["mean_wins","平均胜场"],["four","至少赢四战"],["elite","至少赢一次精英"],["clears","整局通关"]]);
+$("model").onchange=refresh;$("panel").onchange=changePanel;$("search").oninput=match;$("order").onchange=match;$("metric").onchange=ablate;
+$("curve").onchange=train;$("series").onchange=train;
+function intervention(){
+ const d=D.direct,values=d.readouts,r=values.remove_thorns;
+ txt("fixedCaption","独立于顶部的样本选择。固定完整训练 6201 在开发集 "+d.seeds+" 局中遇到的 "+compact(d.n)+" 次直击机会，保留原手牌、状态与合法候选，仅对指定输入或网络做离线调整。");
+ const keys={visible:"完整模型",remove_thorns:"仅隐藏敌方荆棘",remove_all:"遮蔽新增状态",old_combat:"原战斗网络"};
+ raw("fixedTable",table(["同一批局面","选择直击","直击率","恢复完整模型后停止直击","恢复后改为直击"],Object.entries(keys).map(([k,l])=>{
+  const q=values[k];return [l,q.direct,pct(q.direct,d.n),k==="visible"?"—":q.avoided,k==="visible"?"—":q.induced];
+ })));
+ txt("fixedGap","按种子等权，看到荆棘后直击率变化 "+signed(100*r.per_seed,1)+" 个百分点，95% 配对区间为 "+signed(100*r.ci[0],1)+" 到 "+signed(100*r.ci[1],1)+"。只重新打分，未尝试其他游戏动作，因此不能推算胜率变化。");
+}
+changePanel();ablate();train();intervention();
+function exercise(){
+ const errs=[];let runs=0;
+ const chk=id=>{if(/NaN|undefined|Infinity/.test($(id).innerHTML))errs.push(id);};
+ for(const [p,ms] of Object.entries(D.panels)){
+  $("panel").value=p;changePanel();
+  for(const [m,r] of Object.entries(ms)){
+    $("model").value=m;refresh();runs+=r.n;
+    for(const id of ["tiles","hist","tempo","resources","fights","tablewrap"])chk(id);
+    if($("tablewrap").querySelectorAll("tbody tr").length!==r.n)errs.push(p+"/"+m);
+  }
+  if(document.documentElement.scrollWidth>innerWidth+1)errs.push("width/"+p);
+ }
+ for(const m of Object.keys(metric)){$("metric").value=m;ablate();chk("pairs")}
+ for(const a of D.models){$("curve").value=a.name;train();chk("trace");chk("throughput")}
+ for(const a of $("series").options){$("series").value=a.value;train();chk("trace")}
+ $("panel").value=D.panels.test?"test":"dev";changePanel();$("metric").value="floor";ablate();$("curve").value=D.main;$("series").value="mean_floor";train();
+ return {errors:errs,runs,models:D.models.length};
+}
+</script></body></html>

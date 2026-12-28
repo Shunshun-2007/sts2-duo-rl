@@ -1,0 +1,42 @@
+# sts2-duo-rl
+
+《杀戮尖塔 2》双静默猎手的共享策略训练与评测。两名 AI 各操作一席，使用同一份策略参数和分开的局部观察。训练时团队价值网络只接收公开输入。正式推理不搜索、不回滚、不自动拿钱或代投票。一次完整队局只计一次结果。
+
+本仓库用于两台电脑独立分工。先让每台电脑在自己的环境中跑通同一份校验，再并行训练不同种子或评测不同分片。各自保留游戏、宿主和运行目录，不共享登录信息。
+
+## 第一步　两台电脑分别准备
+
+Windows x64，PowerShell 7，Git，Python 3.12。先做无需游戏和第三方 Python 依赖的检查。
+
+```powershell
+git clone https://github.com/Shunshun-2007/sts2-duo-rl.git
+Set-Location sts2-duo-rl
+.\tools\check.ps1
+```
+
+正式运行还需 .NET 9 SDK 及本机合法安装的 0.115.0 游戏。把下面的路径改为各自的游戏安装根目录。
+
+```powershell
+.\tools\setup.ps1 -Game "D:\SteamLibrary\steamapps\common\Slay the Spire 2"
+```
+
+脚本在 `.local` 下创建 Python 环境，获取固定版本的 [SpireNet](https://github.com/YuuLuo/spirenet/tree/192d5c650e8156481db515c67fc5fa182e6c7a13)，应用仓库内的补丁，并在本机独立生成宿主。无需启动 Steam 或操作游戏存档。已有相同构建的电脑可用 `-Dist` 直接指向包含 `dist.json` 的构建目录，已有 Python 环境可传 `-Python <可执行文件> -UseCurrentPython`。
+
+默认安装检查会在标准 A0 用两个 QA 种子分别运行原模型和第一份新模型，并逐动作核对原模型轨迹。两台电脑各自保存 `.local/qa-*/proof.json`，先对照规则标识、种子、步数与轨迹摘要。构建时间和绝对路径不要求相同。游戏版本或词表不一致时分开研究，不混合成绩。
+
+## 训练路线与材料
+
+| 阶段 | 代码和依据 |
+| --- | --- |
+| 标准 A10 首战与连续两胜 | [共享策略](training/sts2-duo/model.py) · [两战采样器](training/sts2-duo/two/rollout.py) · [选牌与路线](training/sts2-duo/credit/residual.py) |
+| 标准 A0 整局迁移 | [可见输入](training/sts2-duo/a0/visible.py) · [团队回报](training/sts2-duo/a0/objectives.py) · [PPO](training/sts2-duo/a0/learner0.py) · [配方](training/sts2-duo/a0/schedule.json) |
+| 标准 A10 第一幕、整局和增强实验 | [研究路线](skills/sts2-duo-rl/references/training.md) · [分机入口](training/sts2-duo/route/) |
+| 恐惧与真双客户端 | [环境协议与限制](skills/sts2-duo-rl/references/environment.md) · [验收规则](skills/sts2-duo-rl/references/evaluation.md) |
+
+`training/sts2-duo` 下的历史实验使用当时的精确构建签名。可迁移的入口放在 `tools` 和 `training/sts2-duo/route`。仓库保留训练源码、必要的父模型、配方、短程 QA 和研究记录，省略大批原始日志、进程状态和中间优化器文件。公开原始种子只适合复现，评价后续新方法请另留独立样本。
+
+## 协作边界
+
+同伴可直接克隆。无写入权限时可先 Fork，在自己分支上提交更改并发起拉取请求。不要把游戏程序集、宿主、游戏资源、个人存档、系统账户、访问令牌、机器配置或原始诊断日志提交到公开仓库。两台电脑的本地训练可以完全独立，真实客户端联机测试另需双方同意并明确约定私有测试房。
+
+补丁遵循上游 [MIT 许可证及版权声明](skills/sts2-duo-rl/assets/spirehost-v01150/SpireNet-LICENSE.txt)。本仓库不分发游戏、游戏程序集、图像、音效或音乐。相关名称归各自权利人所有。
