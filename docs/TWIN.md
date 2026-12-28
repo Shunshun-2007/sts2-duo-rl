@@ -65,6 +65,25 @@ $proof = Join-Path $dir.FullName 'proof.json'
 
 `-CompareRuns` 要求相同模型、训练方案、QA 种子和逐局结果，允许延迟随机器变化。用仓库里的同模型记录替代同伴文件时，比较的是本机和发布记录。
 
+## 独立重跑药水和选牌
+
+先按前面的步骤导入 `full-9101`。控制进程读取公开的开发集编号和轨迹摘要。两个子进程分别载入相同的父模型和增量，只收到自己的候选与局部输入。药水组额外接收两个可见整数，表示本席已有药水数和容量。请求中不含种子、参考动作、其他席位的候选、奖励或未来牌序。控制进程只在对局结束后比对轨迹。每个决定都由当前席的模型独立前向一次。
+
+下面三条命令逐条运行。前两条可先把 `Runs` 改为 4，只复现开发集开头四局。最后一条只开放已发布的第 21 层历史案例，编号 27，种子 `T0WQ2N6HDQNP`。它使用锁定的 `within-9803` 重新推理，限定 `Runs=1`，不把重跑加进评测分母。
+
+```powershell
+.\tools\quiet.ps1 adjusted Run -Options @{Model='convert-9701';Runs=96}
+.\tools\quiet.ps1 adjusted Run -Options @{Model='within-9801';Runs=96}
+.\tools\quiet.ps1 adjusted Run -Options @{Model='within-9803';Runs=1}
+```
+
+生成的每次运行都在 `.local\adjusted\seats-模型名-随机编号` 下。若已构建本机加速件，可在 `-Options` 中加入 `Fast=$true`。两个策略进程使用独立内存，内存紧张时先结束其他训练。以下命令从仓库根目录检查刚生成的回执。要对照同伴的机器，只交换相应的 `proof.json`，双方各自在本地执行同一项检查。
+
+```powershell
+$dir = Get-ChildItem .local\adjusted -Directory -Filter 'seats-within-9803-*' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+python -B -S tools\twin_extras.py check (Join-Path $dir.FullName 'proof.json')
+```
+
 ## 边界
 
 - 传给子进程的内容由 [seat_worker.py](../training/sts2-duo/route/seat_worker.py) 明确列举。本席合法候选、可见特征、模式和本席菜单历史均先投影。原始游戏帧、种子、未来随机数、对面候选和奖励信号不进请求。两个推理进程不互发策略分数。

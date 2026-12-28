@@ -1,4 +1,4 @@
-"""Small negative tests. No model, game or local report is opened."""
+"""Check protocol failures and the one public case. No game or optimizer is loaded."""
 from copy import deepcopy
 from unittest import TestCase, main
 from unittest.mock import patch
@@ -8,6 +8,16 @@ import twin_extras as ex
 
 
 class Limits(TestCase):
+    def test_one_historical_case(self):
+        binding, packet, rows = ex.published(ex.EXAMPLE)
+        self.assertEqual(len(rows),1)
+        self.assertEqual((rows[0]["index"],rows[0]["trace"]),(27,ex.CASE_TRACE))
+        self.assertEqual(set(packet),{"kind","campaign","parent","actor"})
+        self.assertNotIn("seed",packet)
+        self.assertNotIn("trace",packet)
+        self.assertEqual(binding["key"],ex.EXAMPLE)
+        self.assertNotEqual(ex.scope(ex.EXAMPLE),ex.scope("within-9801"))
+
     def test_envelopes(self):
         msg = dict(wire=ex.WIRE,seat=0,seq=3,local={},potions=[1,2])
         ex.header(msg,"stock",0,3)

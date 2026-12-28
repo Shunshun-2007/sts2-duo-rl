@@ -1,0 +1,217 @@
+{
+  "schema": "paired-crn/1",
+  "contract": "9389a398155369daab883a8d710ea7426fad2fabc95c6f1009b4dd6476ad145c",
+  "control": {
+    "key": "crn0-9101",
+    "init": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+    "model": "0d2c49881adb3f91d274b48f623c5701052fbcc1b4d5ddf5287e4fe8cdc44a86",
+    "evidence": "94316b5da5fe285ccf2276408dee61eb0493973686880586224efcc050cc1c1e",
+    "parent": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+    "events": 56694,
+    "alpha": 0.0,
+    "blocks": [
+      {
+        "workers": 2,
+        "ema": "2053fc3307a6cf5c739994ec8a11d766aaf5ebb6f25d30c136acf9da17f076f6",
+        "actor": "1ced1f8979856baac111d18570f92825e52b7f225f814c63951ef15628f98f60"
+      },
+      {
+        "workers": 1,
+        "ema": "78c7d69c6af8ce9d1c4e43ea2c3f873e16782cfa26cb4b833421ed1126db8641",
+        "actor": "61bfb8e8765a42b15b4263caa90f6e7bf885a0ce3cd383846894e47d6f4a8c91"
+      },
+      {
+        "workers": 1,
+        "ema": "44ecefe796254339a8b8acd1f477af4346fb989b0128fe79127d5917529e75ce",
+        "actor": "13f69a6a805b0346315a10d79b352b5dc72df1b247e50d566a2d635571e497b8"
+      },
+      {
+        "workers": 1,
+        "ema": "0d2c49881adb3f91d274b48f623c5701052fbcc1b4d5ddf5287e4fe8cdc44a86",
+        "actor": "9a754f3f1e3056a068885c7cb05d3cf6d046aa5e5ed34bf72fe5742801fdffdc"
+      }
+    ],
+    "groups": {
+      "all_loss": 48,
+      "all_win": 0,
+      "mixed": 0
+    }
+  },
+  "treatment": {
+    "key": "rloo-9101",
+    "init": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+    "model": "0d2c49881adb3f91d274b48f623c5701052fbcc1b4d5ddf5287e4fe8cdc44a86",
+    "evidence": "2f3cf139d7e6b11ba072505bf749b79a85f3be71a0a5ff6033a5e6dce5e1ff99",
+    "parent": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+    "events": 56694,
+    "alpha": 0.25,
+    "blocks": [
+      {
+        "workers": 2,
+        "ema": "2053fc3307a6cf5c739994ec8a11d766aaf5ebb6f25d30c136acf9da17f076f6",
+        "actor": "1ced1f8979856baac111d18570f92825e52b7f225f814c63951ef15628f98f60"
+      },
+      {
+        "workers": 1,
+        "ema": "78c7d69c6af8ce9d1c4e43ea2c3f873e16782cfa26cb4b833421ed1126db8641",
+        "actor": "61bfb8e8765a42b15b4263caa90f6e7bf885a0ce3cd383846894e47d6f4a8c91"
+      },
+      {
+        "workers": 1,
+        "ema": "44ecefe796254339a8b8acd1f477af4346fb989b0128fe79127d5917529e75ce",
+        "actor": "13f69a6a805b0346315a10d79b352b5dc72df1b247e50d566a2d635571e497b8"
+      },
+      {
+        "workers": 1,
+        "ema": "0d2c49881adb3f91d274b48f623c5701052fbcc1b4d5ddf5287e4fe8cdc44a86",
+        "actor": "9a754f3f1e3056a068885c7cb05d3cf6d046aa5e5ed34bf72fe5742801fdffdc"
+      }
+    ],
+    "groups": {
+      "all_loss": 48,
+      "all_win": 0,
+      "mixed": 0
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3609,
+      "control_steps": 3609,
+      "treatment_steps": 3609
+    },
+    {
+      "epoch": 2,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3613,
+      "control_steps": 3613,
+      "treatment_steps": 3613
+    },
+    {
+      "epoch": 3,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3480,
+      "control_steps": 3480,
+      "treatment_steps": 3480
+    },
+    {
+      "epoch": 4,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3144,
+      "control_steps": 3144,
+      "treatment_steps": 3144
+    },
+    {
+      "epoch": 5,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3392,
+      "control_steps": 3392,
+      "treatment_steps": 3392
+    },
+    {
+      "epoch": 6,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3787,
+      "control_steps": 3787,
+      "treatment_steps": 3787
+    },
+    {
+      "epoch": 7,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3623,
+      "control_steps": 3623,
+      "treatment_steps": 3623
+    },
+    {
+      "epoch": 8,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 4217,
+      "control_steps": 4217,
+      "treatment_steps": 4217
+    },
+    {
+      "epoch": 9,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3780,
+      "control_steps": 3780,
+      "treatment_steps": 3780
+    },
+    {
+      "epoch": 10,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3037,
+      "control_steps": 3037,
+      "treatment_steps": 3037
+    },
+    {
+      "epoch": 11,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3819,
+      "control_steps": 3819,
+      "treatment_steps": 3819
+    },
+    {
+      "epoch": 12,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3285,
+      "control_steps": 3285,
+      "treatment_steps": 3285
+    },
+    {
+      "epoch": 13,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 4137,
+      "control_steps": 4137,
+      "treatment_steps": 4137
+    },
+    {
+      "epoch": 14,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3294,
+      "control_steps": 3294,
+      "treatment_steps": 3294
+    },
+    {
+      "epoch": 15,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3107,
+      "control_steps": 3107,
+      "treatment_steps": 3107
+    },
+    {
+      "epoch": 16,
+      "teams": 12,
+      "identical": 12,
+      "identical_steps": 3370,
+      "control_steps": 3370,
+      "treatment_steps": 3370
+    }
+  ],
+  "totals": {
+    "teams": 192,
+    "identical": 192,
+    "identical_steps": 56694,
+    "control_steps": 56694,
+    "treatment_steps": 56694
+  },
+  "same_workers": true,
+  "same_ema": true,
+  "all_corrections_zero": true,
+  "sha256": "0bed4adeda565bfd07060eb5e45ac2a2ae8c863e98f73ed9054c3ac51fd6a493"
+}

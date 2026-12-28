@@ -1,0 +1,177 @@
+{
+  "schema": "duo-continue/1",
+  "model": "across-9801",
+  "original": {
+    "identity": "f59f42eaad5739eef10fd6c14d16529d7e5661ade7ebfd9c91183e5dce10b0cc",
+    "blocks": [
+      {
+        "start": 0,
+        "stamp": "510ac591ef39e827c7d692b63f9b9730fcad1f72c44b5fe3c8a77eabe41a3f90",
+        "ema": "2888ea6ebc411cf9831f952b098668f33a53ebbfe7f4d48192be4dbbb006c88f",
+        "workers": 2
+      },
+      {
+        "start": 4,
+        "stamp": "f4c54bd754c0ea242d9ca6cfcb18226425bdee0f020fd140724748c45ca34ae3",
+        "ema": "14c35cdb1aef9886a669f14b54e2ed96c8fc6b36749790deeff3ca646a5cfec9",
+        "workers": 2
+      },
+      {
+        "start": 8,
+        "stamp": "4dc642f966d810f9c9ca98ffce6bb19710f21755654c0e7d9c550f69e49a34c6",
+        "ema": "a183328f6cfcf83d5184e605646e907f375264ed2994eda7189f53b714b94c0b",
+        "workers": 2
+      },
+      {
+        "start": 12,
+        "stamp": "5adbc20bd33839f02bb72406e49eaf1e5bb39e36ae51da573467b1348a16de7b",
+        "ema": "af2e223e51b5ccb25862aefec685061ed532f4046755ecd77cb9940349e14b2c",
+        "workers": 2
+      }
+    ],
+    "model": "af2e223e51b5ccb25862aefec685061ed532f4046755ecd77cb9940349e14b2c"
+  },
+  "resumed": {
+    "identity": "f59f42eaad5739eef10fd6c14d16529d7e5661ade7ebfd9c91183e5dce10b0cc",
+    "blocks": [
+      {
+        "start": 0,
+        "stamp": "510ac591ef39e827c7d692b63f9b9730fcad1f72c44b5fe3c8a77eabe41a3f90",
+        "ema": "2888ea6ebc411cf9831f952b098668f33a53ebbfe7f4d48192be4dbbb006c88f",
+        "workers": 2
+      },
+      {
+        "start": 4,
+        "stamp": "0ba646e7e7b7b96147d1fd72e1a02bd1e210fd395fadb722b83c6b68c0a0ae2b",
+        "ema": "14c35cdb1aef9886a669f14b54e2ed96c8fc6b36749790deeff3ca646a5cfec9",
+        "workers": 1
+      },
+      {
+        "start": 8,
+        "stamp": "39565264ff94021ec3e99d874fbc5082a25a6586a166ae970cae6fd3a7be943c",
+        "ema": "a183328f6cfcf83d5184e605646e907f375264ed2994eda7189f53b714b94c0b",
+        "workers": 1
+      },
+      {
+        "start": 12,
+        "stamp": "fad85525162fb785864dff92aa7a8c8a6cd1eb23189863d2dfe6a5cdd555b6e5",
+        "ema": "af2e223e51b5ccb25862aefec685061ed532f4046755ecd77cb9940349e14b2c",
+        "workers": 1
+      }
+    ],
+    "model": "af2e223e51b5ccb25862aefec685061ed532f4046755ecd77cb9940349e14b2c"
+  },
+  "shared_epochs": 4,
+  "drift": {
+    "parameters": 1049,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  "same_ema": true,
+  "totals": {
+    "teams": 384,
+    "identical": 384,
+    "matching_steps": 125200,
+    "original_steps": 125200,
+    "resumed_steps": 125200
+  },
+  "epochs": [
+    {
+      "epoch": 5,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 11021,
+      "original_steps": 11021,
+      "resumed_steps": 11021
+    },
+    {
+      "epoch": 6,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 11086,
+      "original_steps": 11086,
+      "resumed_steps": 11086
+    },
+    {
+      "epoch": 7,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 12746,
+      "original_steps": 12746,
+      "resumed_steps": 12746
+    },
+    {
+      "epoch": 8,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 9302,
+      "original_steps": 9302,
+      "resumed_steps": 9302
+    },
+    {
+      "epoch": 9,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 10005,
+      "original_steps": 10005,
+      "resumed_steps": 10005
+    },
+    {
+      "epoch": 10,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 11840,
+      "original_steps": 11840,
+      "resumed_steps": 11840
+    },
+    {
+      "epoch": 11,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 9763,
+      "original_steps": 9763,
+      "resumed_steps": 9763
+    },
+    {
+      "epoch": 12,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 9354,
+      "original_steps": 9354,
+      "resumed_steps": 9354
+    },
+    {
+      "epoch": 13,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 10810,
+      "original_steps": 10810,
+      "resumed_steps": 10810
+    },
+    {
+      "epoch": 14,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 10270,
+      "original_steps": 10270,
+      "resumed_steps": 10270
+    },
+    {
+      "epoch": 15,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 9577,
+      "original_steps": 9577,
+      "resumed_steps": 9577
+    },
+    {
+      "epoch": 16,
+      "teams": 32,
+      "identical": 32,
+      "matching_steps": 9426,
+      "original_steps": 9426,
+      "resumed_steps": 9426
+    }
+  ],
+  "sha256": "2fd21470b8c736bbaacc2745747401ac85666b693430ef637dabb7954900e738"
+}

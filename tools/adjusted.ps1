@@ -2,12 +2,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [ValidateSet('team-9701','convert-9701','across-9801','within-9801')][string]$Model='convert-9701',
+    [ValidateSet('team-9701','convert-9701','across-9801','within-9801','within-9803')][string]$Model='convert-9701',
     [ValidateRange(1,96)][int]$Runs=4,
     [ValidateRange(1,1)][int]$Workers=1,
     [string]$Parent, [string]$Out, [switch]$Fast
 )
 $ErrorActionPreference='Stop'
+if ($Model -eq 'within-9803' -and $Runs -ne 1) {throw 'The one historical case requires -Runs 1.'}
 $Root=Split-Path -Parent $PSScriptRoot
 $Local=Join-Path $Root '.local'
 $Config=Join-Path $Local 'machine.json'

@@ -1,4 +1,4 @@
-"""Replay published development seeds with two independent local inference workers and one host."""
+"""Replay published dev records or the one specified historical case with independent policy workers."""
 import argparse
 from contextlib import ExitStack
 import json
@@ -14,7 +14,11 @@ from campaign import digest, load, dump, normalized, sha, require, verify_ema, S
 
 WIRE = "local-seat-delta/1"
 PARENT = "full-9101"
-GROUP = {"team-9701":"stock", "convert-9701":"stock", "across-9801":"pick", "within-9801":"pick"}
+EXAMPLE = "within-9803"
+CASE_LOCK = "16d9d4333a7063c34d30bf58cd1640649e08eae9d4fea3e73b1b05f6b5049e9a"
+CASE_TRACE = "882413c08332b4cb4e10ed103bf73b1b4a5856722dfc82244d040b3e5b38bafd"
+GROUP = {"team-9701":"stock", "convert-9701":"stock", "across-9801":"pick", "within-9801":"pick",
+         EXAMPLE:"pick"}
 ZERO = ("caps","aborts","abandoned","errors","debug","refused","order","choice_order",
         "unmapped","overflows","unknown")
 
@@ -26,13 +30,19 @@ def code_id(kind):
     return digest([normalized(Path(__file__)),{k:normalized(BASE/k) for k in mods}])
 
 
+def scope(key):
+    return "Standard A10 test case 27, historical replay" if key==EXAMPLE else "Standard A10 dev"
+
+
 def published(key):
     """Only the coordinator accesses the score panel. Receipts must identify a released model."""
     kind = GROUP[key]
-    folder = ROOT/"docs"/("results-"+kind+"-dev")
+    split = "test" if key==EXAMPLE else "dev"
+    folder = ROOT/"docs"/("results-"+kind+"-"+split)
     require(load(folder/"files.json")["evidence.json"] == sha(folder/"evidence.json"), "score file changed")
     doc = load(folder/"evidence.json")
-    require(doc["split"] == "dev" and doc["lock"] is None, "use the published development panel only")
+    require(doc["split"] == split and doc["lock"]==(CASE_LOCK if key==EXAMPLE else None),
+            "unrecognized published panel")
     campaign = load(ROOT/"models/a10/index.json")["identity"]
     basis = verify_ema(ROOT/"models/a10"/PARENT, PARENT, campaign)["model"]
     study = doc["identity"]
@@ -52,8 +62,13 @@ def published(key):
         model = digest([study,key,delta])
         rows, panel = doc["scores"][key], partition()
     require(model == doc["models"][key] and doc["panel"] == panel["sha256"]
-            and [r["seed"] for r in rows] == panel["partitions"]["dev"]
-            and len(rows) == 96, "unexpected model or dev seeds")
+            and [r["seed"] for r in rows] == panel["partitions"][split]
+            and len(rows) == (192 if key==EXAMPLE else 96), "unexpected model or seeds")
+    if key == EXAMPLE:
+        record = rows[27]
+        require(record["seed"]=="T0WQ2N6HDQNP" and record["index"]==27 and record["trace"]==CASE_TRACE
+                and record["floor"]==21 and record["steps"]==890, "historical case mismatch")
+        rows = [record]
     message = dict(kind=kind, parent=basis, campaign=campaign, actor=delta)
     binding = dict(key=key, campaign=campaign, parent=basis, study=study, model=model,
                    panel=doc["panel"], weights=digest(message), code=code_id(kind))
@@ -125,7 +140,7 @@ def check_proof(receipt):
     key = receipt["key"]
     binding, _, rows = published(key)
     require(receipt["binding"]==binding and receipt["schema"]==WIRE and
-            receipt["scope"]=="Standard A10 dev" and receipt["live"] is False and
+            receipt["scope"]==scope(key) and receipt["live"] is False and
             receipt["hosts"]==1 and receipt["checks"]==["seat","seq","extra","potions","local"],
             "wrong reference, scope or protocol")
     count = len(receipt["games"])
@@ -154,7 +169,7 @@ def check_proof(receipt):
     if count==len(rows) and GROUP[key]=="stock":
         ref = load(ROOT/"docs/results-stock-dev/evidence.json")["scores"][key]["teams"]
         require(total == ref["steps"], "different total step count")
-    print("PASS",key,count,"complete development trajectories,",by_seat,"by seat,",total,"decisions.",flush=True)
+    print("PASS",key,scope(key),count,"complete trajectories,",by_seat,"by seat,",total,"decisions.",flush=True)
 
 
 def run(a):
@@ -169,6 +184,7 @@ def run(a):
     from checks import checksum
     runtime()
     binding, packet, rows = published(a.model)
+    require(1<=a.runs<=len(rows),"use --runs 1 for the single historical example")
     kind = packet["kind"]
     if kind=="stock":
         from stock_spec import design
@@ -234,7 +250,8 @@ def run(a):
             indicator[res["index"]] = 1.
             return indicator
 
-    jobs = [RunJob(r["seed"],r["index"],"dev","greedy",0) for r in rows[:a.runs]]
+    split = "test" if a.model==EXAMPLE else "dev"
+    jobs = [RunJob(r["seed"],r["index"],split,"greedy",0) for r in rows[:a.runs]]
     print("Offline only",dest,flush=True)
     with checksum(a.native), ExitStack() as stack:
         channels = [stack.enter_context(Channel(s)) for s in range(2)]
@@ -246,12 +263,12 @@ def run(a):
         r = g.row
         check(r)
         require(r["mode"]=="Standard" and r["ascension"]==10 and r["characters"]==["SILENT","SILENT"]
-                and not r["retry"] and r["method"]=="greedy" and r["split"]=="dev" and
+                and not r["retry"] and r["method"]=="greedy" and r["split"]==split and
                 r["steps"]==len(r["moves"])==r["accepted"] and r["reason"] in ("WIN","DEATH"),"bad run")
         received.append(dict(index=r["index"],seed=r["seed"],priority=r["priority"],trace=r["trace"],
                              steps=r["steps"],actions=r["actions"],floor=r["highest_floor"],
                              four=int(r["fights_won"]>=4),elite=int(r["elites_won"]>=1),win=int(r["result"]=="win")))
-    record = dict(schema=WIRE,key=a.model,binding=binding,scope="Standard A10 dev",live=False,
+    record = dict(schema=WIRE,key=a.model,binding=binding,scope=scope(a.model),live=False,
                   checks=["seat","seq","extra","potions","local"],games=received,hosts=1,
                   clients=[dict(**c.summary(),applicable=c.applicable) for c in channels],
                   decisions=speed["events"],native=env.summaries)
