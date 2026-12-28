@@ -1,0 +1,1951 @@
+{
+  "key": "mixed-9101",
+  "complete": true,
+  "identity": "9389a398155369daab883a8d710ea7426fad2fabc95c6f1009b4dd6476ad145c",
+  "model": "286455a1c6f0353ef9d961f5ebcb79d5252101928cd7f088a31addb26ccd9653",
+  "init": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+  "params": 1100776,
+  "team_value": 6019,
+  "epochs": 24,
+  "workers": {
+    "Dread": 1,
+    "Standard": 1
+  },
+  "teams": 288,
+  "attempts": 0,
+  "eligible": 61733,
+  "updates": 434,
+  "events": 78245,
+  "environment_steps": 78245,
+  "retry_steps": 0,
+  "seconds": 524.070993600064,
+  "sample_s": 439.88224960002117,
+  "update_s": 81.04216119996272,
+  "events_s": 149.30229101691395,
+  "eligible_s": 117.79510935327687,
+  "sampling_rate": 177.87714796663673,
+  "peak_rss_bound_mib": 843.31,
+  "torch_cuda": false,
+  "statistics": {
+    "retry_wins": 0,
+    "winning_sources": 0,
+    "imitation_updates": 0
+  },
+  "evidence": "4872d97488fbb6065dcdc3c705fef5101925fbaf8a7824d9f1a2709f8e57e5ec",
+  "modes": {
+    "Dread": {
+      "n": 192,
+      "outcomes": {
+        "loss": 192
+      },
+      "steps": 49566,
+      "free": 39105,
+      "clears": 0,
+      "mean_wins": 2.75,
+      "mean_floor": 6.979166666666667,
+      "best": 13,
+      "four": 27,
+      "elite": 3,
+      "act2": 0,
+      "act3": 0,
+      "unique_seeds": 192,
+      "first": 192,
+      "two": 183,
+      "dom_frames": 1260
+    },
+    "Standard": {
+      "n": 96,
+      "outcomes": {
+        "loss": 96
+      },
+      "steps": 28679,
+      "free": 22628,
+      "clears": 0,
+      "mean_wins": 3.3854166666666665,
+      "mean_floor": 8.291666666666666,
+      "best": 16,
+      "four": 33,
+      "elite": 5,
+      "act2": 0,
+      "act3": 0,
+      "unique_seeds": 96,
+      "first": 96,
+      "two": 94,
+      "dom_frames": 0
+    }
+  },
+  "series": [
+    {
+      "epoch": 1,
+      "version": 0,
+      "age": 0,
+      "active": 2337,
+      "steps": 2948,
+      "retry_steps": 0,
+      "mse": 0.04222213849425316,
+      "scale": 1.0,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 1785,
+          "free": 1415,
+          "clears": 0,
+          "mean_wins": 2.625,
+          "mean_floor": 6.375,
+          "best": 11,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1163,
+          "free": 922,
+          "clears": 0,
+          "mean_wins": 3.5,
+          "mean_floor": 7.75,
+          "best": 8,
+          "four": 2,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 1,
+        "n": 384,
+        "eligible": 1944,
+        "kl": -2.0134178768671518e-09,
+        "entropy": 0.600277324517568,
+        "loss": 0.09030895587056875,
+        "clip_pos": 0.0,
+        "clip_neg": 0.0,
+        "max_grad": 0.4361976981163025,
+        "stop": true,
+        "frozen_error": 4.5299530029296875e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1179,
+        "eligible": 393,
+        "kl": 0.003375407521975299,
+        "entropy": 0.5835224740883371,
+        "loss": -0.0030801305081300354,
+        "clip_pos": 0.03686635944700461,
+        "clip_neg": 0.015151515151515152,
+        "max_grad": 0.0718359649181366,
+        "stop": false,
+        "frozen_error": 7.152557373046875e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 2,
+      "version": 1,
+      "age": 0,
+      "active": 5079,
+      "steps": 6453,
+      "retry_steps": 0,
+      "mse": 0.04442494735121727,
+      "scale": 0.9826086956521739,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2226,
+          "free": 1750,
+          "clears": 0,
+          "mean_wins": 3.0,
+          "mean_floor": 7.5,
+          "best": 12,
+          "four": 2,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1279,
+          "free": 992,
+          "clears": 0,
+          "mean_wins": 3.25,
+          "mean_floor": 9.25,
+          "best": 11,
+          "four": 2,
+          "elite": 1,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 2,
+        "n": 768,
+        "eligible": 2294,
+        "kl": 0.0065689292768834244,
+        "entropy": 0.6062424456079801,
+        "loss": 0.022717878688126802,
+        "clip_pos": 0.014814814814814815,
+        "clip_neg": 0.011019283746556474,
+        "max_grad": 1.039744257926941,
+        "stop": true,
+        "frozen_error": 1.9073486328125e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1344,
+        "eligible": 448,
+        "kl": 0.0016452668752020244,
+        "entropy": 0.5555240114529928,
+        "loss": -0.0026414238271259124,
+        "clip_pos": 0.01680672268907563,
+        "clip_neg": 0.020634920634920634,
+        "max_grad": 0.07743161171674728,
+        "stop": false,
+        "frozen_error": 5.960464477539062e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 3,
+      "version": 2,
+      "age": 0,
+      "active": 7636,
+      "steps": 9739,
+      "retry_steps": 0,
+      "mse": 0.029105834662914276,
+      "scale": 0.9652173913043478,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2054,
+          "free": 1584,
+          "clears": 0,
+          "mean_wins": 3.0,
+          "mean_floor": 8.375,
+          "best": 12,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1232,
+          "free": 973,
+          "clears": 0,
+          "mean_wins": 4.0,
+          "mean_floor": 8.0,
+          "best": 10,
+          "four": 3,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 1,
+        "n": 384,
+        "eligible": 2092,
+        "kl": -1.1460207042605457e-09,
+        "entropy": 0.5977285901705424,
+        "loss": 0.026005864143371582,
+        "clip_pos": 0.0,
+        "clip_neg": 0.0,
+        "max_grad": 0.21766416728496552,
+        "stop": true,
+        "frozen_error": 2.0265579223632812e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1395,
+        "eligible": 465,
+        "kl": 0.00267310329780419,
+        "entropy": 0.6398825778756091,
+        "loss": -0.003223724519052813,
+        "clip_pos": 0.044897959183673466,
+        "clip_neg": 0.019696969696969695,
+        "max_grad": 0.03743819147348404,
+        "stop": false,
+        "frozen_error": 9.5367431640625e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 4,
+      "version": 3,
+      "age": 0,
+      "active": 10413,
+      "steps": 13177,
+      "retry_steps": 0,
+      "mse": 0.02359423041343689,
+      "scale": 0.9478260869565217,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2326,
+          "free": 1849,
+          "clears": 0,
+          "mean_wins": 3.125,
+          "mean_floor": 7.875,
+          "best": 12,
+          "four": 2,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1112,
+          "free": 928,
+          "clears": 0,
+          "mean_wins": 3.25,
+          "mean_floor": 7.75,
+          "best": 11,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 2,
+        "n": 768,
+        "eligible": 2277,
+        "kl": 0.000485966535962834,
+        "entropy": 0.6198437412579855,
+        "loss": 0.019683435869713623,
+        "clip_pos": 0.0025252525252525255,
+        "clip_neg": 0.002688172043010753,
+        "max_grad": 0.8166171312332153,
+        "stop": true,
+        "frozen_error": 1.3113021850585938e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1500,
+        "eligible": 500,
+        "kl": 0.000928998245140671,
+        "entropy": 0.6609053904215495,
+        "loss": -0.002066096921761831,
+        "clip_pos": 0.012484394506866416,
+        "clip_neg": 0.005722460658082976,
+        "max_grad": 0.03168519213795662,
+        "stop": false,
+        "frozen_error": 3.5762786865234375e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 5,
+      "version": 4,
+      "age": 0,
+      "active": 13223,
+      "steps": 16687,
+      "retry_steps": 0,
+      "mse": 0.015422249212861061,
+      "scale": 0.9304347826086956,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2279,
+          "free": 1824,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 6.75,
+          "best": 8,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1231,
+          "free": 986,
+          "clears": 0,
+          "mean_wins": 3.0,
+          "mean_floor": 7.5,
+          "best": 8,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 7,
+        "n": 2382,
+        "eligible": 2382,
+        "kl": 0.011421067154394124,
+        "entropy": 0.5706395011905059,
+        "loss": -0.012783193943582594,
+        "clip_pos": 0.03554868624420402,
+        "clip_neg": 0.019301470588235295,
+        "max_grad": 1.1205307245254517,
+        "stop": true,
+        "frozen_error": 5.7220458984375e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1284,
+        "eligible": 428,
+        "kl": 0.0017573512579433842,
+        "entropy": 0.686191374639113,
+        "loss": -0.0017810014549445512,
+        "clip_pos": 0.008733624454148471,
+        "clip_neg": 0.021775544388609715,
+        "max_grad": 0.03367093205451965,
+        "stop": false,
+        "frozen_error": 8.344650268554688e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 6,
+      "version": 5,
+      "age": 0,
+      "active": 16048,
+      "steps": 20224,
+      "retry_steps": 0,
+      "mse": 0.0212863739579916,
+      "scale": 0.9130434782608696,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2121,
+          "free": 1717,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 6.625,
+          "best": 10,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1416,
+          "free": 1108,
+          "clears": 0,
+          "mean_wins": 4.25,
+          "mean_floor": 10.25,
+          "best": 16,
+          "four": 2,
+          "elite": 1,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 2,
+        "n": 768,
+        "eligible": 2358,
+        "kl": 0.011689928845340517,
+        "entropy": 0.5794923255840937,
+        "loss": -0.028700063315530617,
+        "clip_pos": 0.039473684210526314,
+        "clip_neg": 0.005154639175257732,
+        "max_grad": 0.818618893623352,
+        "stop": true,
+        "frozen_error": 2.1457672119140625e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1401,
+        "eligible": 467,
+        "kl": 0.0022738364232739706,
+        "entropy": 0.5962553929635919,
+        "loss": -0.002571611128731509,
+        "clip_pos": 0.03392330383480826,
+        "clip_neg": 0.011065006915629323,
+        "max_grad": 0.09939505159854889,
+        "stop": false,
+        "frozen_error": 2.0265579223632812e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 7,
+      "version": 6,
+      "age": 0,
+      "active": 18667,
+      "steps": 23567,
+      "retry_steps": 0,
+      "mse": 0.013969635590910912,
+      "scale": 0.8956521739130434,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2011,
+          "free": 1567,
+          "clears": 0,
+          "mean_wins": 2.875,
+          "mean_floor": 7.0,
+          "best": 12,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1332,
+          "free": 1052,
+          "clears": 0,
+          "mean_wins": 3.75,
+          "mean_floor": 7.75,
+          "best": 11,
+          "four": 2,
+          "elite": 1,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 4,
+        "n": 1536,
+        "eligible": 2192,
+        "kl": 0.008202524569762087,
+        "entropy": 0.6384658267100652,
+        "loss": -0.004068864742293954,
+        "clip_pos": 0.012330456226880395,
+        "clip_neg": 0.023448275862068966,
+        "max_grad": 0.6655084490776062,
+        "stop": true,
+        "frozen_error": 2.9802322387695312e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1281,
+        "eligible": 427,
+        "kl": 0.0007494683732662419,
+        "entropy": 0.6122339473489111,
+        "loss": -0.0013100089829569212,
+        "clip_pos": 0.011326860841423949,
+        "clip_neg": 0.004524886877828055,
+        "max_grad": 0.03456588834524155,
+        "stop": false,
+        "frozen_error": 7.152557373046875e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 8,
+      "version": 7,
+      "age": 0,
+      "active": 21112,
+      "steps": 26682,
+      "retry_steps": 0,
+      "mse": 0.028348978608846664,
+      "scale": 0.8782608695652174,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 1993,
+          "free": 1568,
+          "clears": 0,
+          "mean_wins": 2.375,
+          "mean_floor": 6.75,
+          "best": 11,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1122,
+          "free": 877,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 8.75,
+          "best": 11,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 7,
+        "n": 2398,
+        "eligible": 2014,
+        "kl": 0.010012448245532829,
+        "entropy": 0.5712284282210273,
+        "loss": 0.026832700583515216,
+        "clip_pos": 0.02320185614849188,
+        "clip_neg": 0.02262443438914027,
+        "max_grad": 0.6161376237869263,
+        "stop": true,
+        "frozen_error": 5.245208740234375e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1293,
+        "eligible": 431,
+        "kl": 0.0024942924071090344,
+        "entropy": 0.6928306249159764,
+        "loss": -0.00374492442801491,
+        "clip_pos": 0.021645021645021644,
+        "clip_neg": 0.03,
+        "max_grad": 0.06936536729335785,
+        "stop": false,
+        "frozen_error": 4.76837158203125e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 9,
+      "version": 8,
+      "age": 0,
+      "active": 23503,
+      "steps": 29709,
+      "retry_steps": 0,
+      "mse": 0.012049660086631775,
+      "scale": 0.8608695652173913,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 1991,
+          "free": 1574,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 7.5,
+          "best": 13,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1036,
+          "free": 817,
+          "clears": 0,
+          "mean_wins": 3.25,
+          "mean_floor": 6.25,
+          "best": 8,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 5,
+        "n": 1920,
+        "eligible": 1973,
+        "kl": 0.003672167752740796,
+        "entropy": 0.6297109593947728,
+        "loss": -0.012362488855918249,
+        "clip_pos": 0.012770137524557957,
+        "clip_neg": 0.007760532150776054,
+        "max_grad": 0.6346296072006226,
+        "stop": true,
+        "frozen_error": 4.410743713378906e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1254,
+        "eligible": 418,
+        "kl": 0.001365231293559517,
+        "entropy": 0.6621793354527231,
+        "loss": -0.0018209208759584685,
+        "clip_pos": 0.009389671361502348,
+        "clip_neg": 0.013008130081300813,
+        "max_grad": 0.05035581812262535,
+        "stop": false,
+        "frozen_error": 4.76837158203125e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 10,
+      "version": 9,
+      "age": 0,
+      "active": 26167,
+      "steps": 33049,
+      "retry_steps": 0,
+      "mse": 0.01803405024111271,
+      "scale": 0.8434782608695652,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2049,
+          "free": 1625,
+          "clears": 0,
+          "mean_wins": 2.875,
+          "mean_floor": 7.375,
+          "best": 13,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1291,
+          "free": 1039,
+          "clears": 0,
+          "mean_wins": 3.75,
+          "mean_floor": 9.5,
+          "best": 14,
+          "four": 2,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 12,
+        "n": 4328,
+        "eligible": 2164,
+        "kl": 0.007319068812261868,
+        "entropy": 0.5911714303515535,
+        "loss": -0.017028820768081328,
+        "clip_pos": 0.025221238938053097,
+        "clip_neg": 0.022243713733075435,
+        "max_grad": 0.7595086097717285,
+        "stop": false,
+        "frozen_error": 4.291534423828125e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1500,
+        "eligible": 500,
+        "kl": 0.001243840785869338,
+        "entropy": 0.5961617533365885,
+        "loss": -0.0016580810546875,
+        "clip_pos": 0.0056022408963585435,
+        "clip_neg": 0.015267175572519083,
+        "max_grad": 0.024751782417297363,
+        "stop": false,
+        "frozen_error": 5.960464477539062e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 11,
+      "version": 10,
+      "age": 0,
+      "active": 28451,
+      "steps": 35909,
+      "retry_steps": 0,
+      "mse": 0.02805476076900959,
+      "scale": 0.8260869565217391,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 1818,
+          "free": 1432,
+          "clears": 0,
+          "mean_wins": 2.375,
+          "mean_floor": 6.625,
+          "best": 8,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1042,
+          "free": 852,
+          "clears": 0,
+          "mean_wins": 3.0,
+          "mean_floor": 7.5,
+          "best": 10,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 5,
+        "n": 1846,
+        "eligible": 1846,
+        "kl": 0.011646995308222665,
+        "entropy": 0.5857796736166511,
+        "loss": 0.02470279032140486,
+        "clip_pos": 0.02028397565922921,
+        "clip_neg": 0.01627906976744186,
+        "max_grad": 0.41502076387405396,
+        "stop": true,
+        "frozen_error": 3.5762786865234375e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1314,
+        "eligible": 438,
+        "kl": 0.0020373801739916333,
+        "entropy": 0.6109837411564053,
+        "loss": -0.0022019849270809005,
+        "clip_pos": 0.0014184397163120568,
+        "clip_neg": 0.03284072249589491,
+        "max_grad": 0.05246725305914879,
+        "stop": false,
+        "frozen_error": 4.76837158203125e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 12,
+      "version": 11,
+      "age": 0,
+      "active": 31317,
+      "steps": 39540,
+      "retry_steps": 0,
+      "mse": 0.022248102352023125,
+      "scale": 0.808695652173913,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2147,
+          "free": 1694,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 6.875,
+          "best": 13,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1484,
+          "free": 1172,
+          "clears": 0,
+          "mean_wins": 4.25,
+          "mean_floor": 9.75,
+          "best": 13,
+          "four": 3,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 6,
+        "n": 2304,
+        "eligible": 2379,
+        "kl": 0.008031346384700981,
+        "entropy": 0.581909222735299,
+        "loss": 0.010935600239059163,
+        "clip_pos": 0.01972062448644207,
+        "clip_neg": 0.011959521619135235,
+        "max_grad": 0.49007195234298706,
+        "stop": true,
+        "frozen_error": 4.76837158203125e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1461,
+        "eligible": 487,
+        "kl": 0.001575841768940536,
+        "entropy": 0.6182115099186933,
+        "loss": -0.002263715706158794,
+        "clip_pos": 0.015625,
+        "clip_neg": 0.012987012987012988,
+        "max_grad": 0.021956482902169228,
+        "stop": false,
+        "frozen_error": 2.384185791015625e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 13,
+      "version": 12,
+      "age": 0,
+      "active": 33744,
+      "steps": 42640,
+      "retry_steps": 0,
+      "mse": 0.025132499635219574,
+      "scale": 0.7913043478260869,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 1897,
+          "free": 1486,
+          "clears": 0,
+          "mean_wins": 2.5,
+          "mean_floor": 7.125,
+          "best": 11,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1203,
+          "free": 941,
+          "clears": 0,
+          "mean_wins": 3.5,
+          "mean_floor": 9.0,
+          "best": 14,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 4,
+        "n": 1536,
+        "eligible": 1976,
+        "kl": 0.007175102700744247,
+        "entropy": 0.6540262835721175,
+        "loss": -0.012536613270640373,
+        "clip_pos": 0.01403061224489796,
+        "clip_neg": 0.010638297872340425,
+        "max_grad": 1.3342232704162598,
+        "stop": true,
+        "frozen_error": 6.67572021484375e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1353,
+        "eligible": 451,
+        "kl": 0.002961373284128607,
+        "entropy": 0.6315827493040278,
+        "loss": -0.002765646839000874,
+        "clip_pos": 0.03581267217630854,
+        "clip_neg": 0.02073365231259968,
+        "max_grad": 0.03363548591732979,
+        "stop": false,
+        "frozen_error": 8.940696716308594e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 14,
+      "version": 13,
+      "age": 0,
+      "active": 36060,
+      "steps": 45596,
+      "retry_steps": 0,
+      "mse": 0.01941787637770176,
+      "scale": 0.7739130434782608,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 1888,
+          "free": 1486,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 6.125,
+          "best": 8,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1068,
+          "free": 830,
+          "clears": 0,
+          "mean_wins": 2.5,
+          "mean_floor": 7.25,
+          "best": 8,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 8,
+        "n": 2713,
+        "eligible": 1945,
+        "kl": 0.005933649509813739,
+        "entropy": 0.6248117500330486,
+        "loss": 0.019951104568547533,
+        "clip_pos": 0.011821974965229486,
+        "clip_neg": 0.010980392156862745,
+        "max_grad": 0.36551886796951294,
+        "stop": true,
+        "frozen_error": 1.1324882507324219e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 9,
+        "n": 1113,
+        "eligible": 371,
+        "kl": 0.0006590248092741472,
+        "entropy": 0.6344538823185155,
+        "loss": -0.0015283326575698235,
+        "clip_pos": 0.006535947712418301,
+        "clip_neg": 0.005988023952095809,
+        "max_grad": 0.023025624454021454,
+        "stop": false,
+        "frozen_error": 5.960464477539062e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 15,
+      "version": 14,
+      "age": 0,
+      "active": 38477,
+      "steps": 48634,
+      "retry_steps": 0,
+      "mse": 0.013887513428926468,
+      "scale": 0.7565217391304347,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2064,
+          "free": 1661,
+          "clears": 0,
+          "mean_wins": 2.875,
+          "mean_floor": 6.5,
+          "best": 8,
+          "four": 2,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 974,
+          "free": 756,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 7.75,
+          "best": 8,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 12,
+        "n": 4000,
+        "eligible": 2000,
+        "kl": 0.010212528134006395,
+        "entropy": 0.6286445069313049,
+        "loss": -0.006749954875558615,
+        "clip_pos": 0.027725563909774435,
+        "clip_neg": 0.028311965811965812,
+        "max_grad": 0.7636407017707825,
+        "stop": false,
+        "frozen_error": 2.6226043701171875e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1251,
+        "eligible": 417,
+        "kl": 0.0038313695279581796,
+        "entropy": 0.6389230061873353,
+        "loss": -0.00221176688476718,
+        "clip_pos": 0.021505376344086023,
+        "clip_neg": 0.03,
+        "max_grad": 0.05044051259756088,
+        "stop": false,
+        "frozen_error": 7.152557373046875e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 16,
+      "version": 15,
+      "age": 0,
+      "active": 41003,
+      "steps": 51853,
+      "retry_steps": 0,
+      "mse": 0.01550762914121151,
+      "scale": 0.7391304347826086,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2255,
+          "free": 1759,
+          "clears": 0,
+          "mean_wins": 3.25,
+          "mean_floor": 7.625,
+          "best": 13,
+          "four": 3,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 964,
+          "free": 767,
+          "clears": 0,
+          "mean_wins": 3.0,
+          "mean_floor": 6.5,
+          "best": 8,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 3,
+        "n": 1152,
+        "eligible": 2080,
+        "kl": 0.00495460296102796,
+        "entropy": 0.5833501434988446,
+        "loss": -0.018358542687363096,
+        "clip_pos": 0.020442930153321975,
+        "clip_neg": 0.007079646017699115,
+        "max_grad": 0.38004523515701294,
+        "stop": true,
+        "frozen_error": 1.9073486328125e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1338,
+        "eligible": 446,
+        "kl": 0.0006861158076943124,
+        "entropy": 0.6142039078055298,
+        "loss": -0.0014233539724563804,
+        "clip_pos": 0.0031007751937984496,
+        "clip_neg": 0.010101010101010102,
+        "max_grad": 0.029124896973371506,
+        "stop": false,
+        "frozen_error": 4.76837158203125e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 17,
+      "version": 16,
+      "age": 0,
+      "active": 43659,
+      "steps": 55247,
+      "retry_steps": 0,
+      "mse": 0.013831157237291336,
+      "scale": 0.7217391304347827,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2108,
+          "free": 1648,
+          "clears": 0,
+          "mean_wins": 2.625,
+          "mean_floor": 7.5,
+          "best": 12,
+          "four": 2,
+          "elite": 1,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1286,
+          "free": 1008,
+          "clears": 0,
+          "mean_wins": 3.5,
+          "mean_floor": 8.0,
+          "best": 10,
+          "four": 2,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 12,
+        "n": 4348,
+        "eligible": 2174,
+        "kl": 0.007440197831835578,
+        "entropy": 0.6212591909989372,
+        "loss": -0.017763996148942914,
+        "clip_pos": 0.026455026455026454,
+        "clip_neg": 0.026442307692307692,
+        "max_grad": 0.6034989356994629,
+        "stop": false,
+        "frozen_error": 2.86102294921875e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1446,
+        "eligible": 482,
+        "kl": 0.0027211635600663743,
+        "entropy": 0.6733852560589423,
+        "loss": -0.003514285651480014,
+        "clip_pos": 0.0273224043715847,
+        "clip_neg": 0.023809523809523808,
+        "max_grad": 0.04563555121421814,
+        "stop": false,
+        "frozen_error": 5.960464477539062e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 18,
+      "version": 17,
+      "age": 0,
+      "active": 45841,
+      "steps": 57994,
+      "retry_steps": 0,
+      "mse": 0.014761234633624554,
+      "scale": 0.7043478260869565,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 1769,
+          "free": 1407,
+          "clears": 0,
+          "mean_wins": 2.125,
+          "mean_floor": 5.75,
+          "best": 7,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 978,
+          "free": 775,
+          "clears": 0,
+          "mean_wins": 3.0,
+          "mean_floor": 7.0,
+          "best": 8,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 5,
+        "n": 1823,
+        "eligible": 1823,
+        "kl": 0.0031190595869326613,
+        "entropy": 0.6457443708125798,
+        "loss": -0.005298143909713821,
+        "clip_pos": 0.011776251226692836,
+        "clip_neg": 0.004975124378109453,
+        "max_grad": 0.7328005433082581,
+        "stop": true,
+        "frozen_error": 5.4836273193359375e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 9,
+        "n": 1077,
+        "eligible": 359,
+        "kl": 0.0019997945161896306,
+        "entropy": 0.653788369124757,
+        "loss": -0.0020983298840961083,
+        "clip_pos": 0.011965811965811967,
+        "clip_neg": 0.026422764227642278,
+        "max_grad": 0.032017044723033905,
+        "stop": false,
+        "frozen_error": 4.76837158203125e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 19,
+      "version": 18,
+      "age": 0,
+      "active": 48590,
+      "steps": 61507,
+      "retry_steps": 0,
+      "mse": 0.021728074178099632,
+      "scale": 0.6869565217391305,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2268,
+          "free": 1774,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 7.375,
+          "best": 13,
+          "four": 2,
+          "elite": 1,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1245,
+          "free": 975,
+          "clears": 0,
+          "mean_wins": 3.25,
+          "mean_floor": 8.25,
+          "best": 11,
+          "four": 2,
+          "elite": 1,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 2,
+        "n": 768,
+        "eligible": 2279,
+        "kl": 0.0033304482629089214,
+        "entropy": 0.5945922484000524,
+        "loss": -0.03602528323729833,
+        "clip_pos": 0.005050505050505051,
+        "clip_neg": 0.008064516129032258,
+        "max_grad": 0.43337929248809814,
+        "stop": true,
+        "frozen_error": 2.6226043701171875e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1410,
+        "eligible": 470,
+        "kl": 0.0023429417809723366,
+        "entropy": 0.5884207272360511,
+        "loss": -0.002499429553958541,
+        "clip_pos": 0.010752688172043012,
+        "clip_neg": 0.03753753753753754,
+        "max_grad": 0.0300761666148901,
+        "stop": false,
+        "frozen_error": 4.76837158203125e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 20,
+      "version": 19,
+      "age": 0,
+      "active": 50920,
+      "steps": 64477,
+      "retry_steps": 0,
+      "mse": 0.014840622432529926,
+      "scale": 0.6695652173913043,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 1766,
+          "free": 1382,
+          "clears": 0,
+          "mean_wins": 2.125,
+          "mean_floor": 6.125,
+          "best": 8,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1204,
+          "free": 948,
+          "clears": 0,
+          "mean_wins": 3.5,
+          "mean_floor": 8.25,
+          "best": 12,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 2,
+        "n": 768,
+        "eligible": 1942,
+        "kl": 0.005589255368949719,
+        "entropy": 0.6522663806875547,
+        "loss": -0.006234078823278348,
+        "clip_pos": 0.016666666666666666,
+        "clip_neg": 0.008620689655172414,
+        "max_grad": 0.519692599773407,
+        "stop": true,
+        "frozen_error": 9.298324584960938e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1164,
+        "eligible": 388,
+        "kl": 0.0035652357501801844,
+        "entropy": 0.5967632584350625,
+        "loss": -0.001352321548560231,
+        "clip_pos": 0.023297491039426525,
+        "clip_neg": 0.009900990099009901,
+        "max_grad": 0.28011080622673035,
+        "stop": false,
+        "frozen_error": 7.152557373046875e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 21,
+      "version": 20,
+      "age": 0,
+      "active": 53712,
+      "steps": 68062,
+      "retry_steps": 0,
+      "mse": 0.014545341953635216,
+      "scale": 0.6521739130434783,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2237,
+          "free": 1758,
+          "clears": 0,
+          "mean_wins": 3.25,
+          "mean_floor": 7.0,
+          "best": 11,
+          "four": 2,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1348,
+          "free": 1034,
+          "clears": 0,
+          "mean_wins": 4.25,
+          "mean_floor": 10.0,
+          "best": 16,
+          "four": 3,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 13,
+        "n": 4616,
+        "eligible": 2312,
+        "kl": 0.013362061571681964,
+        "entropy": 0.5979984435712857,
+        "loss": -0.0034841604698675342,
+        "clip_pos": 0.03126356925749023,
+        "clip_neg": 0.028534370946822308,
+        "max_grad": 0.9801501631736755,
+        "stop": true,
+        "frozen_error": 3.337860107421875e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1440,
+        "eligible": 480,
+        "kl": 0.0013094718028800086,
+        "entropy": 0.5641504420174492,
+        "loss": -0.0017028022557497025,
+        "clip_pos": 0.02074688796680498,
+        "clip_neg": 0.011157601115760111,
+        "max_grad": 0.017263757064938545,
+        "stop": false,
+        "frozen_error": 2.384185791015625e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 22,
+      "version": 21,
+      "age": 0,
+      "active": 56216,
+      "steps": 71214,
+      "retry_steps": 0,
+      "mse": 0.016084296628832817,
+      "scale": 0.6347826086956522,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2111,
+          "free": 1668,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 6.375,
+          "best": 10,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1041,
+          "free": 836,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 6.75,
+          "best": 8,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 12,
+        "n": 4208,
+        "eligible": 2104,
+        "kl": 0.005670105725414264,
+        "entropy": 0.6006567464581913,
+        "loss": 0.003826741879883828,
+        "clip_pos": 0.01713796058269066,
+        "clip_neg": 0.017609391675560297,
+        "max_grad": 0.302482932806015,
+        "stop": false,
+        "frozen_error": 2.2649765014648438e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1200,
+        "eligible": 400,
+        "kl": 0.0016731088439115164,
+        "entropy": 0.6364364949862162,
+        "loss": -0.0014129715412855147,
+        "clip_pos": 0.013008130081300813,
+        "clip_neg": 0.017094017094017096,
+        "max_grad": 0.1119990274310112,
+        "stop": false,
+        "frozen_error": 7.152557373046875e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 23,
+      "version": 22,
+      "age": 0,
+      "active": 59160,
+      "steps": 74957,
+      "retry_steps": 0,
+      "mse": 0.01955544576048851,
+      "scale": 0.6173913043478261,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2222,
+          "free": 1760,
+          "clears": 0,
+          "mean_wins": 2.75,
+          "mean_floor": 7.375,
+          "best": 11,
+          "four": 1,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1521,
+          "free": 1184,
+          "clears": 0,
+          "mean_wins": 4.25,
+          "mean_floor": 12.5,
+          "best": 16,
+          "four": 3,
+          "elite": 1,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 13,
+        "n": 4699,
+        "eligible": 2395,
+        "kl": 0.006640048903559043,
+        "entropy": 0.5624736997771197,
+        "loss": -0.0066571807856254306,
+        "clip_pos": 0.019896538002387585,
+        "clip_neg": 0.0292772186642269,
+        "max_grad": 0.9936344027519226,
+        "stop": true,
+        "frozen_error": 7.62939453125e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 15,
+        "n": 1647,
+        "eligible": 549,
+        "kl": 0.0045633976101719905,
+        "entropy": 0.6028131845146508,
+        "loss": -0.002171322422890353,
+        "clip_pos": 0.02706027060270603,
+        "clip_neg": 0.045563549160671464,
+        "max_grad": 0.032497588545084,
+        "stop": false,
+        "frozen_error": 7.152557373046875e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    },
+    {
+      "epoch": 24,
+      "version": 23,
+      "age": 0,
+      "active": 61733,
+      "steps": 78245,
+      "retry_steps": 0,
+      "mse": 0.0218550655990839,
+      "scale": 0.6,
+      "batch": {
+        "Dread": {
+          "n": 8,
+          "outcomes": {
+            "loss": 8
+          },
+          "steps": 2181,
+          "free": 1717,
+          "clears": 0,
+          "mean_wins": 3.0,
+          "mean_floor": 7.0,
+          "best": 13,
+          "four": 2,
+          "elite": 1,
+          "act2": 0,
+          "act3": 0
+        },
+        "Standard": {
+          "n": 4,
+          "outcomes": {
+            "loss": 4
+          },
+          "steps": 1107,
+          "free": 856,
+          "clears": 0,
+          "mean_wins": 3.0,
+          "mean_floor": 7.75,
+          "best": 10,
+          "four": 0,
+          "elite": 0,
+          "act2": 0,
+          "act3": 0
+        }
+      },
+      "crn": {},
+      "successes": 0,
+      "combat": {
+        "steps": 9,
+        "n": 3296,
+        "eligible": 2144,
+        "kl": 0.01001909214316216,
+        "entropy": 0.6064211170650223,
+        "loss": -0.00384288207058189,
+        "clip_pos": 0.027252502780867632,
+        "clip_neg": 0.03471295060080107,
+        "max_grad": 0.80633944272995,
+        "stop": true,
+        "frozen_error": 2.562999725341797e-06,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      },
+      "menu": {
+        "steps": 12,
+        "n": 1287,
+        "eligible": 429,
+        "kl": 0.0016095906833915891,
+        "entropy": 0.5383738093164973,
+        "loss": -0.0014427827140019675,
+        "clip_pos": 0.00782472613458529,
+        "clip_neg": 0.010802469135802469,
+        "max_grad": 0.032205671072006226,
+        "stop": false,
+        "frozen_error": 9.5367431640625e-07,
+        "ess_fraction": 1.0,
+        "saturation": 0.0,
+        "sil": null
+      }
+    }
+  ]
+}

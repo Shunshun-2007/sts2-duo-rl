@@ -1,0 +1,2288 @@
+{
+  "schema": "local-seat-v1",
+  "utc": "2026-12-28T14:02:23.713498+00:00",
+  "key": "dread-9101",
+  "policy": "6ff38f26c6cea4f8ab4b7bcfb72fd2265fba3723cc4f0afcdb821ecaecef98f3",
+  "campaign": "9389a398155369daab883a8d710ea7426fad2fabc95c6f1009b4dd6476ad145c",
+  "clients": [
+    {
+      "seat": 0,
+      "calls": 5169,
+      "projection_bytes": 34494077,
+      "latency_ms_p50_p95_p99": [
+        2.9726,
+        4.836639999999998,
+        5.6920039999999945
+      ]
+    },
+    {
+      "seat": 1,
+      "calls": 5013,
+      "projection_bytes": 33078564,
+      "latency_ms_p50_p95_p99": [
+        2.9893,
+        4.96872,
+        5.769728000000001
+      ]
+    }
+  ],
+  "results": {
+    "Standard": [
+      {
+        "label": "reference",
+        "rows": [
+          {
+            "index": 0,
+            "seed": "0000005J17JF",
+            "mode": "Standard",
+            "trace": "7a38c7b44f4216cffaff6e12688f8fb390c812fb8ce8545d29480e6735863efa",
+            "steps": 226,
+            "actions": [
+              [
+                102,
+                85
+              ],
+              [
+                20,
+                19
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 20,
+              "CARD_SELECT": 21,
+              "MAP": 8,
+              "COMBAT": 167,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 1,
+            "seed": "0000005J17JG",
+            "mode": "Standard",
+            "trace": "39e14de3459abb9368fcbff3582c6fd0827d5d4aa17e855d95e6787c374853c4",
+            "steps": 324,
+            "actions": [
+              [
+                117,
+                145
+              ],
+              [
+                31,
+                31
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "CARD_SELECT": 21,
+              "MAP": 15,
+              "COMBAT": 242,
+              "REWARD": 26,
+              "CARD_REWARD": 8,
+              "REST": 4
+            }
+          },
+          {
+            "index": 2,
+            "seed": "0000005J17JH",
+            "mode": "Standard",
+            "trace": "27aa25cca4a63496775cc1745adef86b2b9c8274488d28108a797704f289f79f",
+            "steps": 310,
+            "actions": [
+              [
+                136,
+                129
+              ],
+              [
+                23,
+                22
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 6,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 5,
+              "MAP": 12,
+              "COMBAT": 236,
+              "CARD_SELECT": 29,
+              "REWARD": 20,
+              "CARD_REWARD": 6,
+              "SHOP": 2
+            }
+          },
+          {
+            "index": 3,
+            "seed": "0000005J17JJ",
+            "mode": "Standard",
+            "trace": "fea6bae805f9d8228fe9ba2d8cefe9d5f548bf6b9d4704c6dc9974916ff65529",
+            "steps": 331,
+            "actions": [
+              [
+                120,
+                148
+              ],
+              [
+                33,
+                30
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 1,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 30,
+              "CARD_REWARD": 9,
+              "MAP": 14,
+              "COMBAT": 244,
+              "CARD_SELECT": 24,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 4,
+            "seed": "0000005J17JK",
+            "mode": "Standard",
+            "trace": "309d57d41eaae00ad9bed819282af4db4786a3b0b6561484768cb5d706d62a15",
+            "steps": 279,
+            "actions": [
+              [
+                109,
+                112
+              ],
+              [
+                29,
+                29
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "CARD_SELECT": 19,
+              "MAP": 14,
+              "COMBAT": 203,
+              "REWARD": 20,
+              "CARD_REWARD": 6,
+              "REST": 4
+            }
+          },
+          {
+            "index": 5,
+            "seed": "0000005J17JL",
+            "mode": "Standard",
+            "trace": "7a69e598c481f69ab6d5aafa541f70e39953b34b2a399c6f4fd3a73181860999",
+            "steps": 329,
+            "actions": [
+              [
+                113,
+                109
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 13,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 19,
+              "BUNDLE": 1,
+              "CARD_SELECT": 17,
+              "MAP": 26,
+              "COMBAT": 208,
+              "REWARD": 30,
+              "CARD_REWARD": 8,
+              "SHOP": 4,
+              "TREASURE": 12,
+              "REST": 4
+            }
+          },
+          {
+            "index": 6,
+            "seed": "0000005J17JM",
+            "mode": "Standard",
+            "trace": "1a75c2c4c42e2c7c5df76067acdc48e2671208f7184cd4177d480fa8cd524290",
+            "steps": 527,
+            "actions": [
+              [
+                239,
+                158
+              ],
+              [
+                65,
+                65
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 16,
+            "highest_act": 1,
+            "fights_won": 6,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 12,
+              "MAP": 33,
+              "COMBAT": 371,
+              "CARD_SELECT": 26,
+              "REWARD": 46,
+              "CARD_REWARD": 12,
+              "SHOP": 2,
+              "REST": 19,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 7,
+            "seed": "0000005J17JN",
+            "mode": "Standard",
+            "trace": "dc2c2bd36a225fc399bdc01f1715111dd136daccd217617ac8794db7a7ebcfd7",
+            "steps": 422,
+            "actions": [
+              [
+                144,
+                178
+              ],
+              [
+                49,
+                51
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 12,
+            "highest_act": 1,
+            "fights_won": 5,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "BUNDLE": 1,
+              "MAP": 23,
+              "COMBAT": 305,
+              "CARD_SELECT": 17,
+              "REWARD": 36,
+              "CARD_REWARD": 12,
+              "REST": 9,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 8,
+            "seed": "0000005J17JP",
+            "mode": "Standard",
+            "trace": "dd324f3695cf5b13c89cf00b66e0a1ebd6022e05e474b8a5b503151e6d977a33",
+            "steps": 213,
+            "actions": [
+              [
+                89,
+                79
+              ],
+              [
+                21,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 1,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 12,
+              "CARD_SELECT": 16,
+              "REWARD": 8,
+              "CARD_REWARD": 4,
+              "MAP": 12,
+              "COMBAT": 155,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 9,
+            "seed": "0000005J17JQ",
+            "mode": "Standard",
+            "trace": "22f23617662d08cf4c0b1a2cabcbea69a88632f1f18756a5ebee625521700414",
+            "steps": 236,
+            "actions": [
+              [
+                93,
+                90
+              ],
+              [
+                26,
+                27
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "REWARD": 23,
+              "MAP": 14,
+              "COMBAT": 170,
+              "CARD_SELECT": 13,
+              "CARD_REWARD": 6,
+              "SHOP": 2
+            }
+          },
+          {
+            "index": 10,
+            "seed": "0000005J17JR",
+            "mode": "Standard",
+            "trace": "ee05f3900032ee971f2fa8947a48242a7fbae0129ecd6f8d848366977ff8a175",
+            "steps": 297,
+            "actions": [
+              [
+                105,
+                114
+              ],
+              [
+                38,
+                40
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 10,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 17,
+              "CARD_SELECT": 27,
+              "MAP": 19,
+              "COMBAT": 193,
+              "REWARD": 23,
+              "CARD_REWARD": 8,
+              "REST": 4,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 11,
+            "seed": "0000005J17JS",
+            "mode": "Standard",
+            "trace": "e97e1cb41b2515cd51864061ce2d6fe828b15439fad8edbeb28f9616d1c66f26",
+            "steps": 252,
+            "actions": [
+              [
+                108,
+                97
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 6,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "CARD_SELECT": 20,
+              "MAP": 10,
+              "COMBAT": 188,
+              "REWARD": 20,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 12,
+            "seed": "0000005J17JT",
+            "mode": "Standard",
+            "trace": "ef992234d7653489003c928be7b6f9e59097f2167346f30c2a09a7621ba06a10",
+            "steps": 531,
+            "actions": [
+              [
+                238,
+                183
+              ],
+              [
+                52,
+                58
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 13,
+            "highest_act": 1,
+            "fights_won": 7,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "CARD_SELECT": 28,
+              "MAP": 25,
+              "COMBAT": 394,
+              "REWARD": 50,
+              "CARD_REWARD": 14,
+              "SHOP": 2,
+              "REST": 8,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 13,
+            "seed": "0000005J17JU",
+            "mode": "Standard",
+            "trace": "c12be8b4e7a9edfb8ed3958c192f1a519002f0601a40c494a3d83e77fb963870",
+            "steps": 375,
+            "actions": [
+              [
+                138,
+                145
+              ],
+              [
+                46,
+                46
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 10,
+            "highest_act": 1,
+            "fights_won": 5,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 19,
+              "REWARD": 35,
+              "CARD_SELECT": 24,
+              "MAP": 19,
+              "COMBAT": 262,
+              "CARD_REWARD": 10,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 14,
+            "seed": "0000005J17JV",
+            "mode": "Standard",
+            "trace": "3cfb5dfe3fb60443b73654a03654498caa594a2e057a1f01be91f7ad9efd9873",
+            "steps": 349,
+            "actions": [
+              [
+                152,
+                154
+              ],
+              [
+                20,
+                23
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 5,
+              "REWARD": 22,
+              "CARD_REWARD": 8,
+              "MAP": 8,
+              "COMBAT": 282,
+              "CARD_SELECT": 24
+            }
+          },
+          {
+            "index": 15,
+            "seed": "0000005J17JW",
+            "mode": "Standard",
+            "trace": "8b86b6575d0f1b3184077b09ad76763606033f01cc8ee2dc6566f9b3341a81fd",
+            "steps": 535,
+            "actions": [
+              [
+                213,
+                198
+              ],
+              [
+                60,
+                64
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 16,
+            "highest_act": 1,
+            "fights_won": 6,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "REWARD": 43,
+              "CARD_REWARD": 14,
+              "MAP": 33,
+              "COMBAT": 385,
+              "CARD_SELECT": 26,
+              "SHOP": 4,
+              "REST": 16,
+              "TREASURE": 6
+            }
+          }
+        ],
+        "native": [
+          {
+            "mode": "Standard",
+            "teams": 16,
+            "wins": 0,
+            "deaths": 16,
+            "caps": 0,
+            "aborts": 0,
+            "abandoned": 0,
+            "decisions": 5536,
+            "errors": 0,
+            "debug": 0,
+            "refused": 0,
+            "order": 0,
+            "choice_order": 0,
+            "unmapped": 0,
+            "overflows": 0,
+            "unknown": 0
+          }
+        ],
+        "timing": {
+          "episodes": 16,
+          "events": 5536,
+          "eligible": 4395,
+          "with_prefix": 5536,
+          "wall_s": 32.437184799986426,
+          "events_s": 170.66832507617357,
+          "eligible_s": 135.49264608196947,
+          "host_read_and_verify_s": 13.33977230079472,
+          "host_send_s": 0.15510120330145583,
+          "infer_s": 14.23258099675877,
+          "batches": {
+            "1": 5536
+          }
+        }
+      },
+      {
+        "label": "two_process",
+        "rows": [
+          {
+            "index": 0,
+            "seed": "0000005J17JF",
+            "mode": "Standard",
+            "trace": "7a38c7b44f4216cffaff6e12688f8fb390c812fb8ce8545d29480e6735863efa",
+            "steps": 226,
+            "actions": [
+              [
+                102,
+                85
+              ],
+              [
+                20,
+                19
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 20,
+              "CARD_SELECT": 21,
+              "MAP": 8,
+              "COMBAT": 167,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 1,
+            "seed": "0000005J17JG",
+            "mode": "Standard",
+            "trace": "39e14de3459abb9368fcbff3582c6fd0827d5d4aa17e855d95e6787c374853c4",
+            "steps": 324,
+            "actions": [
+              [
+                117,
+                145
+              ],
+              [
+                31,
+                31
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "CARD_SELECT": 21,
+              "MAP": 15,
+              "COMBAT": 242,
+              "REWARD": 26,
+              "CARD_REWARD": 8,
+              "REST": 4
+            }
+          },
+          {
+            "index": 2,
+            "seed": "0000005J17JH",
+            "mode": "Standard",
+            "trace": "27aa25cca4a63496775cc1745adef86b2b9c8274488d28108a797704f289f79f",
+            "steps": 310,
+            "actions": [
+              [
+                136,
+                129
+              ],
+              [
+                23,
+                22
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 6,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 5,
+              "MAP": 12,
+              "COMBAT": 236,
+              "CARD_SELECT": 29,
+              "REWARD": 20,
+              "CARD_REWARD": 6,
+              "SHOP": 2
+            }
+          },
+          {
+            "index": 3,
+            "seed": "0000005J17JJ",
+            "mode": "Standard",
+            "trace": "fea6bae805f9d8228fe9ba2d8cefe9d5f548bf6b9d4704c6dc9974916ff65529",
+            "steps": 331,
+            "actions": [
+              [
+                120,
+                148
+              ],
+              [
+                33,
+                30
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 1,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 30,
+              "CARD_REWARD": 9,
+              "MAP": 14,
+              "COMBAT": 244,
+              "CARD_SELECT": 24,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 4,
+            "seed": "0000005J17JK",
+            "mode": "Standard",
+            "trace": "309d57d41eaae00ad9bed819282af4db4786a3b0b6561484768cb5d706d62a15",
+            "steps": 279,
+            "actions": [
+              [
+                109,
+                112
+              ],
+              [
+                29,
+                29
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "CARD_SELECT": 19,
+              "MAP": 14,
+              "COMBAT": 203,
+              "REWARD": 20,
+              "CARD_REWARD": 6,
+              "REST": 4
+            }
+          },
+          {
+            "index": 5,
+            "seed": "0000005J17JL",
+            "mode": "Standard",
+            "trace": "7a69e598c481f69ab6d5aafa541f70e39953b34b2a399c6f4fd3a73181860999",
+            "steps": 329,
+            "actions": [
+              [
+                113,
+                109
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 13,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 19,
+              "BUNDLE": 1,
+              "CARD_SELECT": 17,
+              "MAP": 26,
+              "COMBAT": 208,
+              "REWARD": 30,
+              "CARD_REWARD": 8,
+              "SHOP": 4,
+              "TREASURE": 12,
+              "REST": 4
+            }
+          },
+          {
+            "index": 6,
+            "seed": "0000005J17JM",
+            "mode": "Standard",
+            "trace": "1a75c2c4c42e2c7c5df76067acdc48e2671208f7184cd4177d480fa8cd524290",
+            "steps": 527,
+            "actions": [
+              [
+                239,
+                158
+              ],
+              [
+                65,
+                65
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 16,
+            "highest_act": 1,
+            "fights_won": 6,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 12,
+              "MAP": 33,
+              "COMBAT": 371,
+              "CARD_SELECT": 26,
+              "REWARD": 46,
+              "CARD_REWARD": 12,
+              "SHOP": 2,
+              "REST": 19,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 7,
+            "seed": "0000005J17JN",
+            "mode": "Standard",
+            "trace": "dc2c2bd36a225fc399bdc01f1715111dd136daccd217617ac8794db7a7ebcfd7",
+            "steps": 422,
+            "actions": [
+              [
+                144,
+                178
+              ],
+              [
+                49,
+                51
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 12,
+            "highest_act": 1,
+            "fights_won": 5,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "BUNDLE": 1,
+              "MAP": 23,
+              "COMBAT": 305,
+              "CARD_SELECT": 17,
+              "REWARD": 36,
+              "CARD_REWARD": 12,
+              "REST": 9,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 8,
+            "seed": "0000005J17JP",
+            "mode": "Standard",
+            "trace": "dd324f3695cf5b13c89cf00b66e0a1ebd6022e05e474b8a5b503151e6d977a33",
+            "steps": 213,
+            "actions": [
+              [
+                89,
+                79
+              ],
+              [
+                21,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 1,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 12,
+              "CARD_SELECT": 16,
+              "REWARD": 8,
+              "CARD_REWARD": 4,
+              "MAP": 12,
+              "COMBAT": 155,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 9,
+            "seed": "0000005J17JQ",
+            "mode": "Standard",
+            "trace": "22f23617662d08cf4c0b1a2cabcbea69a88632f1f18756a5ebee625521700414",
+            "steps": 236,
+            "actions": [
+              [
+                93,
+                90
+              ],
+              [
+                26,
+                27
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "REWARD": 23,
+              "MAP": 14,
+              "COMBAT": 170,
+              "CARD_SELECT": 13,
+              "CARD_REWARD": 6,
+              "SHOP": 2
+            }
+          },
+          {
+            "index": 10,
+            "seed": "0000005J17JR",
+            "mode": "Standard",
+            "trace": "ee05f3900032ee971f2fa8947a48242a7fbae0129ecd6f8d848366977ff8a175",
+            "steps": 297,
+            "actions": [
+              [
+                105,
+                114
+              ],
+              [
+                38,
+                40
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 10,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 17,
+              "CARD_SELECT": 27,
+              "MAP": 19,
+              "COMBAT": 193,
+              "REWARD": 23,
+              "CARD_REWARD": 8,
+              "REST": 4,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 11,
+            "seed": "0000005J17JS",
+            "mode": "Standard",
+            "trace": "e97e1cb41b2515cd51864061ce2d6fe828b15439fad8edbeb28f9616d1c66f26",
+            "steps": 252,
+            "actions": [
+              [
+                108,
+                97
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 6,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "CARD_SELECT": 20,
+              "MAP": 10,
+              "COMBAT": 188,
+              "REWARD": 20,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 12,
+            "seed": "0000005J17JT",
+            "mode": "Standard",
+            "trace": "ef992234d7653489003c928be7b6f9e59097f2167346f30c2a09a7621ba06a10",
+            "steps": 531,
+            "actions": [
+              [
+                238,
+                183
+              ],
+              [
+                52,
+                58
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 13,
+            "highest_act": 1,
+            "fights_won": 7,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "CARD_SELECT": 28,
+              "MAP": 25,
+              "COMBAT": 394,
+              "REWARD": 50,
+              "CARD_REWARD": 14,
+              "SHOP": 2,
+              "REST": 8,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 13,
+            "seed": "0000005J17JU",
+            "mode": "Standard",
+            "trace": "c12be8b4e7a9edfb8ed3958c192f1a519002f0601a40c494a3d83e77fb963870",
+            "steps": 375,
+            "actions": [
+              [
+                138,
+                145
+              ],
+              [
+                46,
+                46
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 10,
+            "highest_act": 1,
+            "fights_won": 5,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 19,
+              "REWARD": 35,
+              "CARD_SELECT": 24,
+              "MAP": 19,
+              "COMBAT": 262,
+              "CARD_REWARD": 10,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 14,
+            "seed": "0000005J17JV",
+            "mode": "Standard",
+            "trace": "3cfb5dfe3fb60443b73654a03654498caa594a2e057a1f01be91f7ad9efd9873",
+            "steps": 349,
+            "actions": [
+              [
+                152,
+                154
+              ],
+              [
+                20,
+                23
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 5,
+              "REWARD": 22,
+              "CARD_REWARD": 8,
+              "MAP": 8,
+              "COMBAT": 282,
+              "CARD_SELECT": 24
+            }
+          },
+          {
+            "index": 15,
+            "seed": "0000005J17JW",
+            "mode": "Standard",
+            "trace": "8b86b6575d0f1b3184077b09ad76763606033f01cc8ee2dc6566f9b3341a81fd",
+            "steps": 535,
+            "actions": [
+              [
+                213,
+                198
+              ],
+              [
+                60,
+                64
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 16,
+            "highest_act": 1,
+            "fights_won": 6,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "REWARD": 43,
+              "CARD_REWARD": 14,
+              "MAP": 33,
+              "COMBAT": 385,
+              "CARD_SELECT": 26,
+              "SHOP": 4,
+              "REST": 16,
+              "TREASURE": 6
+            }
+          }
+        ],
+        "native": [
+          {
+            "mode": "Standard",
+            "teams": 16,
+            "wins": 0,
+            "deaths": 16,
+            "caps": 0,
+            "aborts": 0,
+            "abandoned": 0,
+            "decisions": 5536,
+            "errors": 0,
+            "debug": 0,
+            "refused": 0,
+            "order": 0,
+            "choice_order": 0,
+            "unmapped": 0,
+            "overflows": 0,
+            "unknown": 0
+          }
+        ],
+        "timing": {
+          "episodes": 16,
+          "events": 5536,
+          "eligible": 4395,
+          "with_prefix": 5536,
+          "wall_s": 36.48460840003099,
+          "events_s": 151.73521774719933,
+          "eligible_s": 120.4617561414272,
+          "host_read_and_verify_s": 13.644235596468206,
+          "host_send_s": 0.11724370252341032,
+          "infer_s": 18.19885280111339,
+          "batches": {
+            "1": 5536
+          }
+        }
+      }
+    ],
+    "Dread": [
+      {
+        "label": "reference",
+        "rows": [
+          {
+            "index": 0,
+            "seed": "0000005J17JF",
+            "mode": "Dread",
+            "trace": "a26ba84844de0b41c045d76a5e062f52672e6c7d167a80799b91da95f142a2f3",
+            "steps": 179,
+            "actions": [
+              [
+                70,
+                70
+              ],
+              [
+                20,
+                19
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 20,
+              "CARD_SELECT": 13,
+              "MAP": 8,
+              "COMBAT": 128,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 1,
+            "seed": "0000005J17JG",
+            "mode": "Dread",
+            "trace": "7ab970da22b065958bb56a57845ca98cd3348e5675c2e063a3f09ffeb0126568",
+            "steps": 267,
+            "actions": [
+              [
+                89,
+                116
+              ],
+              [
+                31,
+                31
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "CARD_SELECT": 14,
+              "MAP": 15,
+              "COMBAT": 192,
+              "REWARD": 26,
+              "CARD_REWARD": 8,
+              "REST": 4
+            }
+          },
+          {
+            "index": 2,
+            "seed": "0000005J17JH",
+            "mode": "Dread",
+            "trace": "5f074189b1709017a24cfd12167310b582a4e6eaadfcd20776a5c8738f1fd35d",
+            "steps": 306,
+            "actions": [
+              [
+                132,
+                129
+              ],
+              [
+                23,
+                22
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 6,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 5,
+              "MAP": 12,
+              "COMBAT": 233,
+              "CARD_SELECT": 28,
+              "REWARD": 20,
+              "CARD_REWARD": 6,
+              "SHOP": 2
+            }
+          },
+          {
+            "index": 3,
+            "seed": "0000005J17JJ",
+            "mode": "Dread",
+            "trace": "7cd4ed1325e50c1da67ec677ced9ebe920ef566f1404aa0e05fe16e7c0a4f6be",
+            "steps": 246,
+            "actions": [
+              [
+                83,
+                114
+              ],
+              [
+                26,
+                23
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 20,
+              "CARD_REWARD": 7,
+              "MAP": 12,
+              "COMBAT": 178,
+              "CARD_SELECT": 19,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 4,
+            "seed": "0000005J17JK",
+            "mode": "Dread",
+            "trace": "02d5daf0294cab02fe298a259a1c12f3e3ea6608f605646acb002c67cf0c3009",
+            "steps": 294,
+            "actions": [
+              [
+                123,
+                113
+              ],
+              [
+                29,
+                29
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "CARD_SELECT": 22,
+              "MAP": 14,
+              "COMBAT": 215,
+              "REWARD": 20,
+              "CARD_REWARD": 6,
+              "REST": 4
+            }
+          },
+          {
+            "index": 5,
+            "seed": "0000005J17JL",
+            "mode": "Dread",
+            "trace": "8dd3988c6b90e1c270f7f47272e22070ef9238c6ac82b66607b0278747eea5a5",
+            "steps": 349,
+            "actions": [
+              [
+                122,
+                120
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 13,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 19,
+              "BUNDLE": 1,
+              "CARD_SELECT": 20,
+              "MAP": 26,
+              "COMBAT": 225,
+              "REWARD": 30,
+              "CARD_REWARD": 8,
+              "SHOP": 4,
+              "TREASURE": 12,
+              "REST": 4
+            }
+          },
+          {
+            "index": 6,
+            "seed": "0000005J17JM",
+            "mode": "Dread",
+            "trace": "fc1ca07f4d5055a18456d4525dac594e60d28c4004ebe8d04d1007a7ca01d59b",
+            "steps": 562,
+            "actions": [
+              [
+                259,
+                173
+              ],
+              [
+                65,
+                65
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 16,
+            "highest_act": 1,
+            "fights_won": 6,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 12,
+              "MAP": 33,
+              "COMBAT": 404,
+              "CARD_SELECT": 28,
+              "REWARD": 46,
+              "CARD_REWARD": 12,
+              "SHOP": 2,
+              "REST": 19,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 7,
+            "seed": "0000005J17JN",
+            "mode": "Dread",
+            "trace": "2c2efb2ba113ce26be93123e493d3914f06b6f40ead8c2a39ef7e8bea422d769",
+            "steps": 391,
+            "actions": [
+              [
+                135,
+                156
+              ],
+              [
+                49,
+                51
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 12,
+            "highest_act": 1,
+            "fights_won": 5,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "BUNDLE": 1,
+              "MAP": 23,
+              "COMBAT": 274,
+              "CARD_SELECT": 17,
+              "REWARD": 36,
+              "CARD_REWARD": 12,
+              "REST": 9,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 8,
+            "seed": "0000005J17JP",
+            "mode": "Dread",
+            "trace": "db761c3fd9ea2acf59ee3ac35cf3ed1c699ce508c3f1b6ff31d520d568997ff9",
+            "steps": 190,
+            "actions": [
+              [
+                87,
+                58
+              ],
+              [
+                21,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 1,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 12,
+              "CARD_SELECT": 14,
+              "REWARD": 8,
+              "CARD_REWARD": 4,
+              "MAP": 12,
+              "COMBAT": 134,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 9,
+            "seed": "0000005J17JQ",
+            "mode": "Dread",
+            "trace": "1cd92612567d46867ca0c7d5a66a39320466d4f13b8855dc4f8bf0845d5110e9",
+            "steps": 257,
+            "actions": [
+              [
+                109,
+                95
+              ],
+              [
+                26,
+                27
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "REWARD": 23,
+              "MAP": 14,
+              "COMBAT": 191,
+              "CARD_SELECT": 13,
+              "CARD_REWARD": 6,
+              "SHOP": 2
+            }
+          },
+          {
+            "index": 10,
+            "seed": "0000005J17JR",
+            "mode": "Dread",
+            "trace": "8f4536ee1cb387f896449628aad10dc549c997865290383fd8ce3d13d133e387",
+            "steps": 285,
+            "actions": [
+              [
+                99,
+                108
+              ],
+              [
+                38,
+                40
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 10,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 17,
+              "CARD_SELECT": 25,
+              "MAP": 19,
+              "COMBAT": 183,
+              "REWARD": 23,
+              "CARD_REWARD": 8,
+              "REST": 4,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 11,
+            "seed": "0000005J17JS",
+            "mode": "Dread",
+            "trace": "bedfc52c5a5ca9830223647fbe84effa0bfb38488e285429afdbc9148a39f43b",
+            "steps": 290,
+            "actions": [
+              [
+                132,
+                111
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 6,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "CARD_SELECT": 22,
+              "MAP": 10,
+              "COMBAT": 224,
+              "REWARD": 20,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 12,
+            "seed": "0000005J17JT",
+            "mode": "Dread",
+            "trace": "cc38ee1679441cc656f07da02576260ee23dfb6c1972e4d61bd24b2a9290e422",
+            "steps": 325,
+            "actions": [
+              [
+                151,
+                123
+              ],
+              [
+                25,
+                26
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "CARD_SELECT": 21,
+              "MAP": 12,
+              "COMBAT": 254,
+              "REWARD": 22,
+              "CARD_REWARD": 6,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 13,
+            "seed": "0000005J17JU",
+            "mode": "Dread",
+            "trace": "be1e189f5cc8b322aef266e9c9530c67eef30f5a84182d791de023f8e51ddfb3",
+            "steps": 254,
+            "actions": [
+              [
+                98,
+                116
+              ],
+              [
+                20,
+                20
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 21,
+              "CARD_SELECT": 18,
+              "MAP": 8,
+              "COMBAT": 197,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 14,
+            "seed": "0000005J17JV",
+            "mode": "Dread",
+            "trace": "804460a12b080a9a57db63d53289e2df971960d2d813026c85e96e73c9e6b53a",
+            "steps": 305,
+            "actions": [
+              [
+                133,
+                129
+              ],
+              [
+                20,
+                23
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 5,
+              "REWARD": 22,
+              "CARD_REWARD": 8,
+              "MAP": 8,
+              "COMBAT": 245,
+              "CARD_SELECT": 17
+            }
+          },
+          {
+            "index": 15,
+            "seed": "0000005J17JW",
+            "mode": "Dread",
+            "trace": "2e8e0a7f30064ec9aeca2db85feb86313678063a7ee957862bb0d5ddb75f796f",
+            "steps": 146,
+            "actions": [
+              [
+                55,
+                54
+              ],
+              [
+                18,
+                19
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 2,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 16,
+              "CARD_REWARD": 6,
+              "MAP": 9,
+              "COMBAT": 100,
+              "CARD_SELECT": 9,
+              "SHOP": 2
+            }
+          }
+        ],
+        "native": [
+          {
+            "mode": "Dread",
+            "teams": 16,
+            "wins": 0,
+            "deaths": 16,
+            "caps": 0,
+            "aborts": 0,
+            "abandoned": 0,
+            "decisions": 4646,
+            "errors": 0,
+            "debug": 0,
+            "refused": 0,
+            "order": 0,
+            "choice_order": 0,
+            "unmapped": 0,
+            "overflows": 0,
+            "unknown": 0
+          }
+        ],
+        "timing": {
+          "episodes": 16,
+          "events": 4646,
+          "eligible": 3697,
+          "with_prefix": 4646,
+          "wall_s": 27.8991842000396,
+          "events_s": 166.52816679827527,
+          "eligible_s": 132.5128352675901,
+          "host_read_and_verify_s": 12.864625499409158,
+          "host_send_s": 0.12395929725607857,
+          "infer_s": 11.168188600044232,
+          "batches": {
+            "1": 4646
+          }
+        }
+      },
+      {
+        "label": "two_process",
+        "rows": [
+          {
+            "index": 0,
+            "seed": "0000005J17JF",
+            "mode": "Dread",
+            "trace": "a26ba84844de0b41c045d76a5e062f52672e6c7d167a80799b91da95f142a2f3",
+            "steps": 179,
+            "actions": [
+              [
+                70,
+                70
+              ],
+              [
+                20,
+                19
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 20,
+              "CARD_SELECT": 13,
+              "MAP": 8,
+              "COMBAT": 128,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 1,
+            "seed": "0000005J17JG",
+            "mode": "Dread",
+            "trace": "7ab970da22b065958bb56a57845ca98cd3348e5675c2e063a3f09ffeb0126568",
+            "steps": 267,
+            "actions": [
+              [
+                89,
+                116
+              ],
+              [
+                31,
+                31
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "CARD_SELECT": 14,
+              "MAP": 15,
+              "COMBAT": 192,
+              "REWARD": 26,
+              "CARD_REWARD": 8,
+              "REST": 4
+            }
+          },
+          {
+            "index": 2,
+            "seed": "0000005J17JH",
+            "mode": "Dread",
+            "trace": "5f074189b1709017a24cfd12167310b582a4e6eaadfcd20776a5c8738f1fd35d",
+            "steps": 306,
+            "actions": [
+              [
+                132,
+                129
+              ],
+              [
+                23,
+                22
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 6,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 5,
+              "MAP": 12,
+              "COMBAT": 233,
+              "CARD_SELECT": 28,
+              "REWARD": 20,
+              "CARD_REWARD": 6,
+              "SHOP": 2
+            }
+          },
+          {
+            "index": 3,
+            "seed": "0000005J17JJ",
+            "mode": "Dread",
+            "trace": "7cd4ed1325e50c1da67ec677ced9ebe920ef566f1404aa0e05fe16e7c0a4f6be",
+            "steps": 246,
+            "actions": [
+              [
+                83,
+                114
+              ],
+              [
+                26,
+                23
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 20,
+              "CARD_REWARD": 7,
+              "MAP": 12,
+              "COMBAT": 178,
+              "CARD_SELECT": 19,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 4,
+            "seed": "0000005J17JK",
+            "mode": "Dread",
+            "trace": "02d5daf0294cab02fe298a259a1c12f3e3ea6608f605646acb002c67cf0c3009",
+            "steps": 294,
+            "actions": [
+              [
+                123,
+                113
+              ],
+              [
+                29,
+                29
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 8,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "CARD_SELECT": 22,
+              "MAP": 14,
+              "COMBAT": 215,
+              "REWARD": 20,
+              "CARD_REWARD": 6,
+              "REST": 4
+            }
+          },
+          {
+            "index": 5,
+            "seed": "0000005J17JL",
+            "mode": "Dread",
+            "trace": "8dd3988c6b90e1c270f7f47272e22070ef9238c6ac82b66607b0278747eea5a5",
+            "steps": 349,
+            "actions": [
+              [
+                122,
+                120
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 13,
+            "highest_act": 1,
+            "fights_won": 4,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 19,
+              "BUNDLE": 1,
+              "CARD_SELECT": 20,
+              "MAP": 26,
+              "COMBAT": 225,
+              "REWARD": 30,
+              "CARD_REWARD": 8,
+              "SHOP": 4,
+              "TREASURE": 12,
+              "REST": 4
+            }
+          },
+          {
+            "index": 6,
+            "seed": "0000005J17JM",
+            "mode": "Dread",
+            "trace": "fc1ca07f4d5055a18456d4525dac594e60d28c4004ebe8d04d1007a7ca01d59b",
+            "steps": 562,
+            "actions": [
+              [
+                259,
+                173
+              ],
+              [
+                65,
+                65
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 16,
+            "highest_act": 1,
+            "fights_won": 6,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 12,
+              "MAP": 33,
+              "COMBAT": 404,
+              "CARD_SELECT": 28,
+              "REWARD": 46,
+              "CARD_REWARD": 12,
+              "SHOP": 2,
+              "REST": 19,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 7,
+            "seed": "0000005J17JN",
+            "mode": "Dread",
+            "trace": "2c2efb2ba113ce26be93123e493d3914f06b6f40ead8c2a39ef7e8bea422d769",
+            "steps": 391,
+            "actions": [
+              [
+                135,
+                156
+              ],
+              [
+                49,
+                51
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 12,
+            "highest_act": 1,
+            "fights_won": 5,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 13,
+              "BUNDLE": 1,
+              "MAP": 23,
+              "COMBAT": 274,
+              "CARD_SELECT": 17,
+              "REWARD": 36,
+              "CARD_REWARD": 12,
+              "REST": 9,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 8,
+            "seed": "0000005J17JP",
+            "mode": "Dread",
+            "trace": "db761c3fd9ea2acf59ee3ac35cf3ed1c699ce508c3f1b6ff31d520d568997ff9",
+            "steps": 190,
+            "actions": [
+              [
+                87,
+                58
+              ],
+              [
+                21,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 1,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 12,
+              "CARD_SELECT": 14,
+              "REWARD": 8,
+              "CARD_REWARD": 4,
+              "MAP": 12,
+              "COMBAT": 134,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 9,
+            "seed": "0000005J17JQ",
+            "mode": "Dread",
+            "trace": "1cd92612567d46867ca0c7d5a66a39320466d4f13b8855dc4f8bf0845d5110e9",
+            "steps": 257,
+            "actions": [
+              [
+                109,
+                95
+              ],
+              [
+                26,
+                27
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "REWARD": 23,
+              "MAP": 14,
+              "COMBAT": 191,
+              "CARD_SELECT": 13,
+              "CARD_REWARD": 6,
+              "SHOP": 2
+            }
+          },
+          {
+            "index": 10,
+            "seed": "0000005J17JR",
+            "mode": "Dread",
+            "trace": "8f4536ee1cb387f896449628aad10dc549c997865290383fd8ce3d13d133e387",
+            "steps": 285,
+            "actions": [
+              [
+                99,
+                108
+              ],
+              [
+                38,
+                40
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 10,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 17,
+              "CARD_SELECT": 25,
+              "MAP": 19,
+              "COMBAT": 183,
+              "REWARD": 23,
+              "CARD_REWARD": 8,
+              "REST": 4,
+              "TREASURE": 6
+            }
+          },
+          {
+            "index": 11,
+            "seed": "0000005J17JS",
+            "mode": "Dread",
+            "trace": "bedfc52c5a5ca9830223647fbe84effa0bfb38488e285429afdbc9148a39f43b",
+            "steps": 290,
+            "actions": [
+              [
+                132,
+                111
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 6,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 8,
+              "CARD_SELECT": 22,
+              "MAP": 10,
+              "COMBAT": 224,
+              "REWARD": 20,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 12,
+            "seed": "0000005J17JT",
+            "mode": "Dread",
+            "trace": "cc38ee1679441cc656f07da02576260ee23dfb6c1972e4d61bd24b2a9290e422",
+            "steps": 325,
+            "actions": [
+              [
+                151,
+                123
+              ],
+              [
+                25,
+                26
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 7,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "CARD_SELECT": 21,
+              "MAP": 12,
+              "COMBAT": 254,
+              "REWARD": 22,
+              "CARD_REWARD": 6,
+              "SHOP": 2,
+              "REST": 4
+            }
+          },
+          {
+            "index": 13,
+            "seed": "0000005J17JU",
+            "mode": "Dread",
+            "trace": "be1e189f5cc8b322aef266e9c9530c67eef30f5a84182d791de023f8e51ddfb3",
+            "steps": 254,
+            "actions": [
+              [
+                98,
+                116
+              ],
+              [
+                20,
+                20
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 21,
+              "CARD_SELECT": 18,
+              "MAP": 8,
+              "COMBAT": 197,
+              "CARD_REWARD": 6
+            }
+          },
+          {
+            "index": 14,
+            "seed": "0000005J17JV",
+            "mode": "Dread",
+            "trace": "804460a12b080a9a57db63d53289e2df971960d2d813026c85e96e73c9e6b53a",
+            "steps": 305,
+            "actions": [
+              [
+                133,
+                129
+              ],
+              [
+                20,
+                23
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 3,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 5,
+              "REWARD": 22,
+              "CARD_REWARD": 8,
+              "MAP": 8,
+              "COMBAT": 245,
+              "CARD_SELECT": 17
+            }
+          },
+          {
+            "index": 15,
+            "seed": "0000005J17JW",
+            "mode": "Dread",
+            "trace": "2e8e0a7f30064ec9aeca2db85feb86313678063a7ee957862bb0d5ddb75f796f",
+            "steps": 146,
+            "actions": [
+              [
+                55,
+                54
+              ],
+              [
+                18,
+                19
+              ]
+            ],
+            "reason": "DEATH",
+            "highest_floor": 5,
+            "highest_act": 1,
+            "fights_won": 2,
+            "elites_won": 0,
+            "bosses_won": 0,
+            "prompts": {
+              "EVENT": 4,
+              "REWARD": 16,
+              "CARD_REWARD": 6,
+              "MAP": 9,
+              "COMBAT": 100,
+              "CARD_SELECT": 9,
+              "SHOP": 2
+            }
+          }
+        ],
+        "native": [
+          {
+            "mode": "Dread",
+            "teams": 16,
+            "wins": 0,
+            "deaths": 16,
+            "caps": 0,
+            "aborts": 0,
+            "abandoned": 0,
+            "decisions": 4646,
+            "errors": 0,
+            "debug": 0,
+            "refused": 0,
+            "order": 0,
+            "choice_order": 0,
+            "unmapped": 0,
+            "overflows": 0,
+            "unknown": 0
+          }
+        ],
+        "timing": {
+          "episodes": 16,
+          "events": 4646,
+          "eligible": 3697,
+          "with_prefix": 4646,
+          "wall_s": 30.167947899957653,
+          "events_s": 154.0045088716996,
+          "eligible_s": 122.54728138154832,
+          "host_read_and_verify_s": 11.70598490088014,
+          "host_send_s": 0.0939846028923057,
+          "infer_s": 14.67840900045121,
+          "batches": {
+            "1": 4646
+          }
+        }
+      }
+    ]
+  },
+  "checks": [
+    "misrouted",
+    "stale",
+    "extra_field"
+  ],
+  "live": false,
+  "steam": false,
+  "transport": "local stdio with a single native host",
+  "games_per_mode": 16
+}

@@ -49,6 +49,20 @@ Get-ChildItem .local\qa-*\proof.json | ForEach-Object { Get-Content -Raw $_.Full
 
 每 4 批提交一次完整进度，Smoke 每 2 批一次。重新运行同一条命令会校验并恢复上个完整进度。若上次意外中断，未提交的区块留作排错，重跑该区块。请不要同时启动两个进程写同一个实验目录和编号。换配置或切换代码版本请用新 `-Out`，例如 `-Out .local\study2`，之后所有命令带相同参数。
 
+### 查看本机进度
+
+在另一个 PowerShell 终端中执行以下任一条命令，目录取实际使用的 `-Out`。只读取已完整提交的批次，不加载优化器、不启动游戏、不写入实验目录。
+
+```powershell
+python -B -S .\tools\progress.py .local\pair
+python -B -S .\tools\progress.py .local\runs
+python -B -S .\tools\progress.py .local\stock
+python -B -S .\tools\progress.py .local\picks --json
+python -B -S .\tools\progress.py .local\rest
+```
+
+显示的剩余分钟按该模型已提交批次的均速估算，独立评测分片只计算本片的工作量。休息处交叉对照仅统计局数和决策数。正在处理的批次尚未计入，崩溃后也可能留下完整的旧记录。要判断进程是否还在运行，请看原终端。两人可互发这个简短快照核对分工，正式合并仍需用 `send` 目录下的评分文件。
+
 ## 任务二　传一个模型，分头验证
 
 电脑甲在训练完成后导出一个模型。
