@@ -1,0 +1,88 @@
+"""Standard-library corruption and partition tests. Synthetic fixtures exist only in memory."""
+import copy,unittest
+from merge_duo import signature,aggregate,panel,slice_ids,validate,digest
+from campaign import config,assignment,REPS,PLAN
+
+
+def fixture(p):
+    ids=slice_ids("dev",p,2)
+    s=signature("1"*64,"2"*64,"prior","3"*64,"Standard","dev",None)
+    rows=[dict(seed=panel()["partitions"]["dev"][i],index=i,trial=0,first_priority=i%2,sampling_pair=None,
+               highest_act=1,highest_floor=i%6+1,steps=10,free=6,trace="4"*64,result="loss",reason="DEATH",
+               final_fight=2,fights_won=1,bosses_won=0,elites_won=0,seat_steps=[4,6],
+               final_kind="COMBAT",end_in_battle=True,final_room="Monster") for i in ids]
+    counts=dict(teams=len(ids),wins=0,deaths=len(ids),decisions=len(ids)*10,caps=0,aborts=0,abandoned=0,
+                errors=0,debug=0,refused=0,order=0,choice_order=0,unmapped=0,overflows=0,unknown=0)
+    obj=dict(identity=s,part=p,parts=2,build=str(7+p)*64,counts=counts,rows=rows)
+    return dict(data=obj,sha256=digest(obj))
+
+
+class Contracts(unittest.TestCase):
+    def test_cross_build(self):
+        a,b=fixture(0),fixture(1)
+        r=aggregate([b,a])
+        self.assertEqual(len(r["rows"]),128)
+        self.assertEqual(r["report"]["events"],1280)
+        self.assertEqual(r["report"]["successful_seeds"],0)
+        self.assertNotEqual(*r["builds"])
+
+    def test_reject(self):
+        a,b=fixture(0),fixture(1)
+        for bad in ([],[a],[a,a],[a,b,a]):
+            with self.assertRaises(RuntimeError):
+                aggregate(bad)
+        for k,v in (("policy_sha256","c"*64),("host_sha256","c"*64),("mode","Dread"),("search",True),
+                    ("panel_sha256","c"*64),("campaign","c"*64),("key","act1-9101")):
+            x=copy.deepcopy(a)
+            x["data"]["identity"][k]=v
+            x["sha256"]=digest(x["data"])
+            with self.assertRaises(RuntimeError):
+                aggregate([x,b])
+        for k,v in (("seed","X"*12),("first_priority",1),("reason","CAP"),("trial",1),("index",1)):
+            x=copy.deepcopy(a)
+            x["data"]["rows"][0][k]=v
+            x["sha256"]=digest(x["data"])
+            with self.assertRaises(RuntimeError):
+                validate(x)
+        a["data"]["counts"]["errors"]=1
+        with self.assertRaises(RuntimeError):
+            validate(a)
+        a["sha256"]=digest(a["data"])
+        with self.assertRaises(RuntimeError):
+            validate(a)
+
+    def test_aggregate_partition(self):
+        for n in range(1,65):
+            groups=[slice_ids("dev",i,n) for i in range(n)]
+            self.assertEqual(sorted(sum(groups,[])),list(range(128)))
+            self.assertTrue(all(2*sum(i%2 for i in g)==len(g) for g in groups))
+
+    def test_paired_arms(self):
+        fields=(("plain","gate","gate"),("plain","gauss","hl"),("plain","decouple","stale"),
+                ("decouple","higher","high"),("retry0","sil","sil"),("crn0","rloo","alpha"),
+                ("dread","mixed","mode"))
+        for left,right,only in fields:
+            a,b=config(left),config(right)
+            self.assertEqual({k for k in a if a[k]!=b[k]},{"name",only})
+            for e in range(a["epochs"]):
+                self.assertEqual([j[1:] for j in assignment(a,9101,e)],[j[1:] for j in assignment(b,9101,e)])
+
+    def test_split_training(self):
+        seen=set()
+        for rep in REPS:
+            for arm in ("act1","full","mixed","plain","smoke"):
+                cfg=config(arm)
+                for e in range(cfg["epochs"]):
+                    jobs=assignment(cfg,rep,e)
+                    ids=[i for _,i,_ in jobs]
+                    self.assertEqual(len(ids),cfg["teams"])
+                    self.assertTrue(seen.isdisjoint(ids))
+                    self.assertEqual(len(ids),len(set(ids)))
+                    seen.update(ids)
+                    if arm=="mixed":
+                        self.assertEqual(sum(m=="Dread" for m,i,k in jobs),8)
+        self.assertLess(max(seen),PLAN["per_replica"]*len(REPS))
+
+
+if __name__=="__main__":
+    unittest.main()

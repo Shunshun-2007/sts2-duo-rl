@@ -1,0 +1,70 @@
+[CmdletBinding()]
+param(
+  [Parameter(Position=0,Mandatory=$true)]
+  [ValidateSet('QA','Smoke','Native','Train','Dev','Lock','Test','Merge','Export','Accept','Published')]
+  [string]$Action,
+  [string[]]$Arms=@('act1','full'), [int[]]$Reps=@(9101),
+  [string[]]$Models=@('prior'), [ValidateSet('Standard','Dread')][string]$Mode='Standard',
+  [ValidateRange(1,12)][int]$Workers=2, [int]$Until=0, [int]$Part=0, [int]$Parts=1,
+  [string]$Out, [string]$Folder, [string[]]$Inputs, [string]$Result, [string]$Sha256,
+  [string]$Compiler, [switch]$Fast
+)
+$ErrorActionPreference='Stop'
+$Root=Split-Path -Parent $PSScriptRoot
+$Code=Join-Path $Root 'training\sts2-duo\route'
+$Local=Join-Path $Root '.local'
+$Config=Join-Path $Local 'machine.json'
+if (!$Out) { $Out=Join-Path $Local 'runs' }
+$Env:PYTHONUTF8='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+$env:OPENBLAS_NUM_THREADS='1'
+$env:DOTNET_gcServer='0'
+$env:DOTNET_CLI_TELEMETRY_OPTOUT='1'
+$env:DUO_SKILL=Join-Path $Root 'skills\sts2-duo-rl'
+$Native=Join-Path $Local 'native\duo_checks.dll'
+if ($Action -eq 'Native') {
+  & "$Root\training\sts2-duo\two\build_checks.ps1" -Out "$Local\native" -Compiler $Compiler
+  return
+}
+if (Test-Path -LiteralPath $Config) {
+  $Machine=Get-Content -LiteralPath $Config -Raw -Encoding utf8 | ConvertFrom-Json
+  $Python=$Machine.python
+  $env:DUO_DIST=$Machine.dist
+  $env:DUO_CHECKOUT=$Machine.checkout
+} elseif ($Action -eq 'Merge') {
+  $Python='python'
+} else { throw 'Run tools\setup.ps1 on this machine first.' }
+$Extras=@()
+if ($Fast) {
+  if (!(Test-Path -LiteralPath $Native)) {throw 'Build the optional checks using .\tools\duo.ps1 Native or omit -Fast.'}
+  $Extras=@('--native',$Native)
+}
+switch ($Action) {
+ 'QA' {
+   $Dest=Join-Path $Out ('qa-'+[guid]::NewGuid().ToString('N'))
+   & $Python -B -u "$Code\verify_duo.py" --out $Dest --workers $Workers @Extras
+ }
+ 'Smoke' {
+   & $Python -B -u "$Code\run_train.py" --out $Out --arms smoke --reps @Reps --workers $Workers @Extras
+ }
+ 'Train' {
+   if ($Until) { $Extras+=@('--until',$Until) }
+   & $Python -B -u "$Code\run_train.py" --out $Out --arms @Arms --reps @Reps --workers $Workers @Extras
+ }
+ 'Merge' {
+   if (!$Inputs -or !$Result) {throw 'Specify -Inputs fileA,fileB and a new -Result file.'}
+   & $Python -B -S "$Code\merge_duo.py" --inputs @Inputs --out $Result
+ }
+ {$_ -in @('Export','Accept','Published')} {
+   if ($Models.Count -ne 1) {throw 'Select one -Models entry at a time.'}
+   $Copy=@()
+   if ($Folder) {$Copy+=@('--folder',$Folder)}
+   if ($Sha256) {$Copy+=@('--sha256',$Sha256)}
+   & $Python -B -u "$Code\exchange_duo.py" $Action.ToLowerInvariant() --out $Out --model $Models[0] @Copy
+ }
+ default {
+   & $Python -B -u "$Code\evaluate_duo.py" $Action.ToLowerInvariant() --out $Out --models @Models --mode $Mode --part $Part --parts $Parts --workers $Workers @Extras
+ }
+}
+if ($LASTEXITCODE -ne 0) {throw "Duo $Action failed ($LASTEXITCODE), no result accepted."}

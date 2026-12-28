@@ -24,6 +24,33 @@ Set-Location sts2-duo-rl
 
 默认安装检查会在标准 A0 用两个 QA 种子分别运行原模型和第一份新模型，并逐动作核对原模型轨迹。两台电脑各自保存 `.local/qa-*/proof.json`，先对照规则标识、种子、步数与轨迹摘要。构建时间和绝对路径不要求相同。游戏版本或词表不一致时分开研究，不混合成绩。
 
+## 第二步　两台电脑分别试跑
+
+在 PowerShell 7 的仓库根目录运行。所有命令只启动离线宿主。训练、评测、模型导入和导出都使用 `.local` 目录。
+
+```powershell
+.\tools\duo.ps1 QA -Workers 1
+.\tools\duo.ps1 Smoke -Workers 1
+```
+
+QA 检查两种模式下的分席隔离、原生计数、回放、梯度与断点恢复。Smoke 在单独的 8 个标准 A10 训练种子上执行两次采样更新，作为安装测试。带 Visual Studio x64 C++ 工具的电脑可先执行 `.\tools\duo.ps1 Native`，之后运行训练和评测时加 `-Fast`。该选项只加速通信表校验。
+
+## 第三步　两人分工
+
+**电脑甲**在独立重复 9101 先练第一幕，再从第一幕最终 EMA 迁移到整局。
+
+```powershell
+.\tools\duo.ps1 Train -Arms act1,full -Reps 9101 -Workers 2
+```
+
+**电脑乙**使用另一份训练种子。为方便合并，建议两台电脑使用相同的 Git 提交和相同的并发数。
+
+```powershell
+.\tools\duo.ps1 Train -Arms act1,full -Reps 9102 -Workers 2
+```
+
+两台电脑也可以各评一半的同一模型。详细命令、检查点交换、消融、故障处理与计分口径见 [双机操作手册](docs/COOP.md)。新实验建议使用 9104 至 9108，避免与本仓库报告所用的 9101 至 9103 重复。
+
 ## 训练路线与材料
 
 | 阶段 | 代码和依据 |

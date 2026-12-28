@@ -1,0 +1,49 @@
+{
+  "name": "duo-a10-full-20261228-r1",
+  "game": "0.115.0",
+  "ascension": 10,
+  "seats": ["SILENT","SILENT"],
+  "scheduler": "alternate_on_joint_combat",
+  "replicas": [9101,9102,9103,9104,9105,9106,9107,9108],
+  "per_replica": 4096,
+  "dev": 128,
+  "test": 256,
+  "batch_config": {
+    "root": 728811, "teams": 12, "block": 4, "goal": "clear",
+    "aux": true, "anneal": 0.40, "parent": null, "mode": "Standard",
+    "gate": false, "hl": false, "stale": false, "high": 0.20,
+    "group": false, "alpha": 0.0, "retry": 0, "sil": 0.0,
+    "lr_encoder": 0.000025, "lr_state": 0.0009, "lr_readout": 0.002, "lr_menu": 0.003,
+    "kl": 0.025, "entropy": 0.001, "grad_clip": 0.5, "ema": 0.7,
+    "batch": 384, "micro": 64, "menu_batch": 128, "passes": 2, "menu_passes": 3
+  },
+  "panels": {
+    "smoke": {"offset": 3000, "epochs": 2, "teams": 4, "block": 2},
+    "act1": {"offset": 0, "epochs": 32, "goal": "act1"},
+    "pure": {"offset": 0, "epochs": 32, "aux": false, "entropy": 0.0},
+    "full": {"offset": 448, "epochs": 40, "parent": "act1"},
+    "compare": {"offset": 1024, "epochs": 16, "parent": "full"},
+    "transfer": {"offset": 1536, "epochs": 24, "parent": "full"}
+  },
+  "arms": {
+    "smoke": ["smoke", {}],
+    "act1": ["act1", {}],
+    "pure": ["pure", {}],
+    "full": ["full", {}],
+    "plain": ["compare", {}],
+    "gate": ["compare", {"gate": true}],
+    "gauss": ["compare", {"hl": true}],
+    "decouple": ["compare", {"stale": true}],
+    "higher": ["compare", {"stale": true, "high": 0.28}],
+    "crn0": ["compare", {"group": true}],
+    "rloo": ["compare", {"group": true, "alpha": 0.25}],
+    "retry0": ["compare", {"retry": 3}],
+    "sil": ["compare", {"retry": 3, "sil": 0.05}],
+    "dread": ["transfer", {"mode": "Dread"}],
+    "mixed": ["transfer", {"mode": "mixed"}]
+  },
+  "primary": "One natural team WIN at greedy@1, shared weights, no evaluator retries. Secondary floor, four fights, elite, act 2 and 3. Unfinished games invalidate a shard.",
+  "local_plan": "Independent act1 and full on 9101,9102,9103. Pure on 9101. One-axis comparisons on 9101, exploratory. Compare final EMA only. Mixed is 8 Dread plus 4 Standard each batch. Standard and Dread are scored separately.",
+  "holdout": "Freeze prior, act1-9101, full-9101, dread-9101, mixed-9101 before the first test play. Standard all five. Dread prior, full, dread and mixed. No selection or retuning from this test.",
+  "pairing": [["prior","act1"],["act1","full"],["plain","gate"],["plain","gauss"],["plain","decouple"],["decouple","higher"],["crn0","rloo"],["retry0","sil"],["full","dread"],["dread","mixed"]]
+}

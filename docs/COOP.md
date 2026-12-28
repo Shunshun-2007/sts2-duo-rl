@@ -1,0 +1,119 @@
+# 双静默猎手 · 两台电脑怎么分工
+
+先看 [安装说明](../README.md)。命令在 Windows x64 的 PowerShell 7 中从仓库根目录执行。以下简称电脑甲和电脑乙。所有运行文件默认写进各自的 `.local`，不需要开端口、互传账号或运行远程控制。
+
+## 先统一版本
+
+两边分别执行并对照 Git 提交、规则指纹和两份 QA 轨迹。用户目录、构建时间、本地发行目录摘要可能不同。只要更换了游戏版本、词表、协议、补丁或模型，就要另开实验。机器之间优先使用相同的 CPU 依赖和并行数。
+
+```powershell
+git rev-parse HEAD
+.\tools\check.ps1
+.\tools\setup.ps1 -Game "D:\SteamLibrary\steamapps\common\Slay the Spire 2"
+.\tools\duo.ps1 QA -Workers 1
+.\tools\duo.ps1 Smoke -Workers 1
+Get-ChildItem .local\qa-*\proof.json | ForEach-Object { Get-Content -Raw $_.FullName }
+```
+
+安装脚本先检查 `sts2.dll`，只接受固定规则版本 0.115.0。在本地独立目录构建 SpireNet，保留已有游戏目录和存档。仓库不含游戏、游戏素材、宿主发行包或 Steam 账号。本人拥有不同游戏版本时，请在自己合法可用的匹配版本上重做安装检查。不要改哈希跳过检查。
+
+`QA` 会同时检验 Standard 与 Dread、分席可见性、同种子四次采样、致死战前缀、门控初值、价值分布、有限差分、微批梯度和断点恢复。`Smoke` 仅检查训练链路。默认 CPU 单线程推理和更新，`-Workers` 控制并行离线宿主数。有 Visual Studio C++ x64 工具可选用下列本机编译的传输校验加速，模型和奖励不变。
+
+```powershell
+.\tools\duo.ps1 Native
+.\tools\duo.ps1 Smoke -Fast -Workers 1 -Out .local\fast-smoke
+```
+
+## 任务一　并行训练独立重复
+
+先确定谁负责哪个编号。电脑甲、乙用不同的 `-Reps`。9101 至 9103 用于仓库内的预定实验。9104 至 9108 给后续独立复核。两台电脑共享策略架构与初始历史模型，各自训练一个完整副本。每局内两席永远使用同一版本。请保留每个重复的结果，不能把两个独立优化器或其权重逐元素平均。
+
+| 运行 | 电脑甲 | 电脑乙 |
+|---|---|---|
+| 复现前两个重复 | 9101 | 9102 |
+| 新增两个重复 | 9104 | 9105 |
+| 电脑甲处理标准强化，电脑乙处理恐惧 | 甲先交付同一编号的 `full` EMA | 乙校验后从该 EMA 开始 |
+
+电脑甲的快速起步先跑 4 个批次。检查 `.local\runs\train\act1-9104\completed-000.json` 的原生计数和内存，再继续。电脑乙将下列 9104 全部换为 9105。
+
+```powershell
+.\tools\duo.ps1 Train -Arms act1 -Reps 9104 -Workers 2 -Until 4
+.\tools\duo.ps1 Train -Arms act1,full -Reps 9104 -Workers 2
+.\tools\duo.ps1 Dev -Models prior,act1-9104,full-9104 -Workers 1
+```
+
+每 4 批提交一次完整进度，Smoke 每 2 批一次。重新运行同一条命令会校验并恢复上个完整进度。若上次意外中断，未提交的区块留作排错，重跑该区块。请不要同时启动两个进程写同一个实验目录和编号。换配置或切换代码版本请用新 `-Out`，例如 `-Out .local\study2`，之后所有命令带相同参数。
+
+## 任务二　传一个模型，分头验证
+
+电脑甲在训练完成后导出一个模型。
+
+```powershell
+.\tools\duo.ps1 Export -Models full-9104
+```
+
+把 `.local\runs\share\full-9104` 里的 `final.json` 和 `final-ema.pt` 交给乙，其他文件不需要传。另行告知终端打印的 SHA-256。只交换可信来源的权重。SHA-256 用来核对文件一致性，无法证明发送者身份。乙把该文件夹放到 `.local\inbox\full-9104` 后执行下面命令，替换占位字符串。已导入的 EMA 可用于评估或初始化下个阶段，同阶段断点续训需要原机有完整状态。
+
+```powershell
+.\tools\duo.ps1 Accept -Models full-9104 -Folder .local\inbox -Sha256 "甲提供的64位摘要"
+```
+
+随后甲执行第一行，乙执行第二行。若只想验证两台电脑能否配合，两台均将模型改为 `prior`，无需先训练或传权重。
+
+```powershell
+.\tools\duo.ps1 Dev -Models full-9104 -Mode Standard -Part 0 -Parts 2 -Workers 1
+.\tools\duo.ps1 Dev -Models full-9104 -Mode Standard -Part 1 -Parts 2 -Workers 1
+```
+
+各自会打印 `SHARD` 和一个 JSON 路径。每两个相邻种子分配到同一台电脑，平衡先行动的席位。不要把某个角色、某场战斗或同一局的中途轨迹拆给另一台。甲把自己的文件和乙发来的文件放在同一文件夹，例如 `.local\inbox`，按下例汇总。
+
+```powershell
+$a = ".local\inbox\full-9104-Standard-dev-00-of-02.json"
+$b = ".local\inbox\full-9104-Standard-dev-01-of-02.json"
+.\tools\duo.ps1 Merge -Inputs $a,$b -Result .local\combined-9104.json
+(Get-Content -Raw .local\combined-9104.json | ConvertFrom-Json).report
+```
+
+汇总只读取 JSON。验证模型和代码指纹、宿主规则、模式、难度、角色、先手、种子分区、独立队局数、原生决策总数、终局状态和异常计数。摘要用于发现差错，不能代替两边保留原始日志。`-Parts 1` 的完整评测自动产生 `scores.json`。两台电脑分别训练的模型可在同一批开发种子上做配对差分，不能合并成同一个模型的成绩。
+
+## 任务三　逐项比较和迁移
+
+从同一编号的 `full` 最终 EMA 启动，所有组都重新初始化独立团队价值网络和优化器。每组用相同的训练预算和预先指定的采样流。额外重试单独报告。下面以 9104 为例，甲乙可按行拆分。
+
+```powershell
+.\tools\duo.ps1 Train -Arms plain,gate,gauss,decouple,higher -Reps 9104
+.\tools\duo.ps1 Train -Arms crn0,rloo,retry0,sil -Reps 9104
+.\tools\duo.ps1 Train -Arms dread,mixed -Reps 9104 -Workers 2
+.\tools\duo.ps1 Dev -Models full-9104,dread-9104,mixed-9104 -Mode Dread
+.\tools\duo.ps1 Dev -Models full-9104,dread-9104,mixed-9104 -Mode Standard
+```
+
+| 对照组 → 实验组 | 实际改变 |
+|---|---|
+| `prior` → `act1` | 从前两战历史模型出发，训练 384 局，进入第二幕计第一幕达标。仍跑到原生终局，第二幕后不参与该阶段更新 |
+| `prior` → `pure` | 同样 384 局，仅整局胜负。批内全败且无其他目标时不更新策略 |
+| `act1` → `full` | 继续 480 局，目标改为原生整局通关，同时保留逐步降权的辅助项 |
+| `plain` → `gate` | 战斗注意力在输出投影前逐头、投影后逐通道加门，初值恒等 |
+| `plain` → `gauss` | 三个团队价值标量改为各 101 箱，HL-Gauss，标准差 0.75 个箱宽 |
+| `plain` → `decouple` → `higher` | 使用滞后一版的采样策略与截断权重，再单独将上裁剪从 0.20 改为 0.28 |
+| `crn0` → `rloo` | 同种子 4 条完整队局，宏观优势的留一项系数 0 → 0.25。若四局同胜负，该项为零 |
+| `retry0` → `sil` | 两组同样重试每批最先符合条件的至多三场致死战，各尝试两次。只有 SIL 组从同一场获胜片段学习 |
+| `dread` → `mixed` | 每批 12 局恐惧改为 8 局恐惧和 4 局标准。需要至少两个宿主，分模式报告 |
+
+标准 A10 与恐惧 A10 计分独立。开发集各 128 个种子，测试集各 256 个种子。完整实验的测试名额预定给编号 9101。所有五个文件就位时先统一锁定，再分别运行。后续开发不要把这些公开种子当作新的盲测集。
+
+```powershell
+.\tools\duo.ps1 Lock
+.\tools\duo.ps1 Test -Models prior,act1-9101,full-9101,dread-9101,mixed-9101 -Mode Standard
+.\tools\duo.ps1 Test -Models prior,full-9101,dread-9101,mixed-9101 -Mode Dread
+```
+
+## 读结果和协作提交
+
+- 主指标是从正常新局到 `WIN` 的团队通关率。两席共用一次团队结果。进入第二幕、战胜第四战、打赢至少一场精英、平均与最远楼层只表示局部进展。没有通关样本时仍给分母和区间。
+- 训练使用采样，正式评测每个种子只做一次贪心推理。辅助目标来自已发生的伤害、消除的防御缺口、实际掉血、战斗结束血量、进度和资源变化。只训练时使用，同样不能保证提升通关率。
+- 同一主机的 `Workers` 增多时可能遇到内存不足。先降到 1，混训至少为 2。基础实现为 CPU，显卡全局显存占用不能解释为本程序的显存。看到 `abort`、`cap`、`unmapped`、重复种子或轨迹校验失败就隔离该次结果。
+- 同伴可以 Fork、建分支、提交代码或脱敏汇总，再发起拉取请求。先用 `git status --short` 和 `git diff --cached --stat` 核对。不要将 `.local`、`host`、`.env`、游戏文件、Steam ID、机器路径、令牌、完整训练记录或中间状态推送到公开仓库。
+- 真双客户端联机需要两位知情参与者、真实客户端、合法解锁和受控私有房间。离线双席、两台训练电脑、通信协议回环均不能证明真联机已经通过。
+
+详细参数见 [实验配置](../training/sts2-duo/route/plan_duo.json)、[策略输入](../training/sts2-duo/route/shared_duo.py)、[信用分配](../training/sts2-duo/route/signal_duo.py)、[训练器](../training/sts2-duo/route/trainer_duo.py) 和 [评测规则](../skills/sts2-duo-rl/references/evaluation.md)。
