@@ -1,0 +1,92 @@
+{
+  "schema": "local-seat-delta/1",
+  "key": "within-9803",
+  "binding": {
+    "key": "within-9803",
+    "campaign": "9389a398155369daab883a8d710ea7426fad2fabc95c6f1009b4dd6476ad145c",
+    "parent": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+    "study": "f59f42eaad5739eef10fd6c14d16529d7e5661ade7ebfd9c91183e5dce10b0cc",
+    "model": "ab4285700e9f11cb739d14c2e5933dc05ed50712f3b70d5cb0593273fbf9fe2e",
+    "panel": "c95f9972438d2a703155f2570a945e82177696668e7c22014fd75209343537df",
+    "weights": "9947ec36fbc44d8e859502cddee71d49b70e2c61898f02a00d812304eebcded6",
+    "code": "e9642007f39675e1b4110018cdf3e85e2960bdb15682c8d731eafeacf41dfe44"
+  },
+  "scope": "Standard A10 test case 27, historical replay",
+  "live": false,
+  "checks": [
+    "seat",
+    "seq",
+    "extra",
+    "potions",
+    "local"
+  ],
+  "games": [
+    {
+      "index": 27,
+      "seed": "T0WQ2N6HDQNP",
+      "priority": 1,
+      "trace": "882413c08332b4cb4e10ed103bf73b1b4a5856722dfc82244d040b3e5b38bafd",
+      "steps": 890,
+      "actions": [
+        [
+          355,
+          344
+        ],
+        [
+          97,
+          94
+        ]
+      ],
+      "floor": 21,
+      "four": 1,
+      "elite": 0,
+      "win": 0
+    }
+  ],
+  "hosts": 1,
+  "clients": [
+    {
+      "seat": 0,
+      "calls": 452,
+      "projection_bytes": 3095082,
+      "latency_ms_p50_p95_p99": [
+        3.45125,
+        4.40166,
+        4.780822
+      ],
+      "applicable": 15
+    },
+    {
+      "seat": 1,
+      "calls": 438,
+      "projection_bytes": 2885286,
+      "latency_ms_p50_p95_p99": [
+        3.42805,
+        4.402554999999999,
+        4.792395999999999
+      ],
+      "applicable": 12
+    }
+  ],
+  "decisions": 890,
+  "native": [
+    {
+      "mode": "Standard",
+      "teams": 1,
+      "wins": 0,
+      "deaths": 1,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 890,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    }
+  ]
+}
