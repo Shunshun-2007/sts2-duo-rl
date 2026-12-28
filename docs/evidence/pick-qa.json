@@ -1,0 +1,42 @@
+{
+  "scope": "local Standard A10, diagnostic teams only",
+  "identity": "f59f42eaad5739eef10fd6c14d16529d7e5661ade7ebfd9c91183e5dce10b0cc",
+  "sampled": 12,
+  "steps": 4095,
+  "choices": 103,
+  "gap_quartiles": [
+    0.5238535404205322,
+    0.9582080245018005,
+    1.4357160329818726
+  ],
+  "methods": {
+    "across": {
+      "grad": 0.5550088286399841,
+      "updates": 5,
+      "kl": 0.029275158420205116,
+      "varying": 3,
+      "eligible": 103,
+      "groups": 3
+    },
+    "within": {
+      "grad": 0.6242989897727966,
+      "updates": 5,
+      "kl": 0.026298178359866142,
+      "varying": 3,
+      "eligible": 103,
+      "groups": 3
+    }
+  },
+  "control_checks": [
+    "cross-group perturbation",
+    "constant outcome"
+  ],
+  "greedy": 3,
+  "greedy_steps": 762,
+  "zero_matches": [
+    "006b331c9ac630e315f21e0baed971e1652a7c2be31b56dd0fd0239bcc299784",
+    "f74e9246309dbdeac1d8ea08f4cf861a418123ff6b34828dd73748eda48a2a86",
+    "e1d5b95fcb1625e391a713f5088a1d13ae890f010ffe8102d535feb6325129f1"
+  ],
+  "parent_unchanged": true
+}
