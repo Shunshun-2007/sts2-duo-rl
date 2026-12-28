@@ -88,8 +88,9 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-size:14px}
 <p class="notes">按实际战斗顺序编号，商店和休息处不占场次。该战胜率只看打到这一战的队伍。后面的队伍经历过前几战的筛选，沿途遇敌也可能不同。</p>
 </section>
 <div class="grid">
-<section><div class="head"><h2>第四战</h2><small>只统计打到该战的队伍</small></div><div id="fourth" class="scroll"></div>
-<p class="notes">血量为入战时两席当前生命之和除以上限之和。净损失为入战与离场的团队生命差。改道会改变遇敌构成。</p></section>
+<section><div class="head"><h2>开战时还剩多少血</h2><label>查看<select id="fight-filter"></select></label></div>
+<p class="sub" id="health-note"></p><div id="fourth" class="scroll"></div>
+<p class="notes">血量为开战时两席当前生命之和除以上限之和。净损失为开战与离场的总生命差。按血量分组时包含下限，不包含上限。改道会改变遇敌构成，不能根据分组胜率推断回血的效果。</p></section>
 <section><div class="head"><h2>资源与出牌</h2><small>两席合计</small></div><div id="decisions"></div>
 <p class="notes">漏领按点击继续时仍有对应奖励的次数计算。使用与丢弃为两席的原生动作次数，不对应同一批物品。</p></section>
 </div>
@@ -238,6 +239,30 @@ function train(){
  if(t.series.some(b=>b.age))more.push("采样最多滞后一版，最小有效样本比例 "+pct(Math.min(...t.series.flatMap(b=>[b.combat.ess_fraction,b.menu.ess_fraction])))+"。");
  el("methods").textContent=Object.entries(t.modes).map(([k,v])=>(k==="Dread"?"恐惧":"标准")+" "+v.n+" 局，独立种子 "+v.unique_seeds+" 个，四战 "+v.four+" 局，第二幕 "+v.act2+" 局，通关 "+v.clears+" 局。").join(" ")+more.join(" ");
 }
+let fightChoice="4";
+function showHealth(){
+ const play=data.sets[group].models[current].play,h=play.by_health;
+ const id=el("fight-filter").value;
+ const cell=key=>h?h[id][key]:play.rates["battle4"+(key==="all"?"":"_"+key)];
+ const rows=[["all","全部"],["Monster","普通"],["Elite","精英"],["Boss","首领"]];
+ if(h&&cell("Other").n)rows.push(["Other","其他"]);
+ if(id==="Elite"||id==="Boss")rows.length=1;
+ rows.push(["hp0","低于 30%"],["hp30","30 – 50%"],["hp50","50 – 70%"],["hp70","至少 70%"]);
+ const low=cell("hp0"),mid=cell("hp30"),high=cell("hp50"),top=cell("hp70");
+ function band(a,b){return a.n+b.n?"打赢 "+(a.wins+b.wins)+" / "+(a.n+b.n)+" 场":"没有样本"}
+ el("health-note").textContent=cell("all").n?"低于半血时"+band(low,mid)+"，至少半血时"+band(high,top)+"。":"这份策略在本组没有进入该类战斗。";
+ el("fourth").innerHTML=table(["分组","胜 / 场","该组胜率","开战血量","净损失","用药次数"],
+  rows.map(([k,name])=>{const b=cell(k);return [name,b.n?b.wins+" / "+b.n:"—",ratio(b.wins,b.n),b.n?pct(b.mean_hp):"—",dec(b.mean_net_loss,1),b.n?b.potions:"—"]}));
+}
+function setHealth(p){
+ const menu=el("fight-filter"),keys=p.by_health?Object.keys(p.by_health):["4"];
+ const caption={Elite:"所有精英战",Boss:"所有首领战"};
+ menu.innerHTML=keys.map(k=>'<option value="'+safe(k)+'">'+(caption[k]||"第 "+safe(k)+" 战")+'</option>').join("");
+ if(!keys.includes(fightChoice))fightChoice=keys.includes("4")?"4":keys[0];
+ menu.value=fightChoice;
+ menu.onchange=()=>{fightChoice=menu.value;showHealth()};
+ showHealth();
+}
 function display(){
  const t=data.sets[group].models[current],p=t.play;
  el("kpi").innerHTML=card("整局通关",t.clear+" / "+t.n,"95% 区间 "+pct(t.lower,2)+" – "+pct(t.upper,2))+
@@ -253,8 +278,7 @@ function display(){
  el("progressnote").textContent="前三战每次净失血 "+dec(t.early_loss/Math.max(t.early_n,1))+" 点。第四战开始前已结束 "+(t.n-t.f4_reached)+" 局，战中死亡 "+t.died_four+" 局。";
  el("room").innerHTML=chips(Object.entries(t.failures).map(([k,v])=>pretty(k)+" "+v));
  el("losses").innerHTML=lines(Object.entries(p.last_encounter).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[enemies(k),v+" 局"]));
- el("fourth").innerHTML=table(["分组","胜 / 场","条件胜率","入战血量","净损失"],
- [["","全部"],["_Monster","普通"],["_Elite","精英"],["_Boss","首领"],["_hp0","低于 30%"],["_hp30","30 – 50%"],["_hp50","50 – 70%"],["_hp70","不低于 70%"]].map(([k,name])=>{const b=p.rates["battle4"+k];return [name,b.wins+" / "+b.n,ratio(b.wins,b.n),b.n?pct(b.mean_hp):"—",dec(b.mean_net_loss,1)]}));
+ setHealth(p);
  el("decisions").innerHTML=lines([["金币奖励 · 领取 / 漏领",t.take_gold+" / "+t.left_gold],["遗物奖励 · 领取 / 漏领",t.take_relic+" / "+t.left_relic],["卡牌选取 / 宝箱投票",t.pick+" / "+t.treasure],["商店购买次数 / 金币支出",t.shop+" / "+int(t.shop_gold)],["休息处 · 休息 / 援护 / 锻造",t.heal+" / "+t.mend+" / "+t.smith],["战斗用药 · 全部 / 精英 / 首领",t.bottle_battle+" / "+t.elite_use+" / "+t.boss_use],["丢弃药水 · 战斗 / 菜单",t.battle_discard+" / "+t.menu_discard],["战斗打牌 / 回合",int(p.summary.cards)+" / "+int(p.summary.rounds)]]);
  el("source").href="scores/"+group+"/"+current+".json";
  el("audit").innerHTML=chips(["决定 "+int(t.steps),"席一 "+int(p.seats[0]),"席二 "+int(p.seats[1]),"中位延迟 "+dec(t.p50_us/1000)+" ms","P95 "+dec(t.p95_us/1000)+" ms","P99 "+dec(t.p99_us/1000)+" ms"]);

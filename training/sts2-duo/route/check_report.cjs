@@ -18,6 +18,10 @@ const dir=path.resolve(process.argv[2]),save=process.argv[3];
    if(save&&await page.locator("#stage-box").isVisible()){
     await page.locator("#stage-box").screenshot({path:path.join(save,"dash-stages-"+width+".png")});
    }
+   if(save&&await page.locator('#fight-filter option[value="5"]').count()){
+    await page.locator("#fight-filter").selectOption("5");
+    await page.locator("section").filter({has:page.locator("#fight-filter")}).screenshot({path:path.join(save,"dash-health-"+width+".png")});
+   }
    const result=await page.evaluate(()=>{
      const issues=[];
      const inspect=(name)=>{
@@ -46,6 +50,16 @@ const dir=path.resolve(process.argv[2]),save=process.argv[3];
              deaths+=s.lost;
            }
            if(ref.n!==ref.clear+deaths||!el("guide").textContent)issues.push("stage totals "+key);
+         }
+         const menu=el("fight-filter");
+         if(ref.play.by_health){
+           const h=ref.play.by_health;
+           if(menu.options.length!==Object.keys(h).length)issues.push("health count "+key);
+           for(const n of Object.keys(h)){
+             menu.value=n;menu.dispatchEvent(new Event("change"));
+             const a=h[n].all, cells=el("fourth").querySelectorAll("tbody tr:first-child td");
+             if(cells[1].textContent!==(a.n?a.wins+" / "+a.n:"—")||cells[2].textContent!==ratio(a.wins,a.n))issues.push("health band "+key);
+           }
          }
          if(el("kpi").querySelector(".big").textContent!==ref.clear+" / "+ref.n)issues.push("wins "+key);
          if(!el("source").href.endsWith(k+"/"+key+".json"))issues.push("score link "+key);

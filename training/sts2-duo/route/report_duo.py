@@ -1,9 +1,9 @@
 """Make a portable, offline A10 report. The input is a complete local, unsharded run tree."""
 from campaign import (PLAN,BASE,Path,HOLDOUT,panel,digest,require,load,normalized,parse,config,sha)
 from audit_training import verify_plan,inspect
-from audit_play import read_games,diagnostic
+from audit_play import read_games,diagnostic,battle_rate
 from compare_scores import confirmed,compare
-import argparse,csv,json,io
+import argparse,csv,json,io,math
 
 CORE=("act1-9101","full-9101","act1-9102","full-9102","act1-9103","full-9103")
 EXP=tuple(k+"-9101" for k in ("plain","gate","gauss","decouple","higher","crn0","rloo","retry0","sil"))
@@ -79,6 +79,58 @@ def battle_path(rows):
     return dict(stages=stages,outside=outside)
 
 
+ROOMS=("Monster","Elite","Boss")
+HP_BINS=((0,.30),(.30,.50),(.50,.70),(.70,2))
+
+
+def by_health(fights):
+    def group(g):
+        cells={"all":battle_rate(g)}
+        for kind in ROOMS:
+            cells[kind]=battle_rate([b for b in g if b["room"]==kind])
+        cells["Other"]=battle_rate([b for b in g if b["room"] not in ROOMS])
+        for lo,hi in HP_BINS:
+            cells[f"hp{round(100*lo)}"]=battle_rate([b for b in g if lo<=b["health"]<hi])
+        return cells
+    summary={str(i):group([b for b in fights if b["number"]==i]) for i in sorted({b["number"] for b in fights})}
+    summary.update({k:group([b for b in fights if b["room"]==k]) for k in ("Elite","Boss")})
+    return summary
+
+
+def verify_health(play,path):
+    breakdown=play["by_health"]
+    ids=[str(i+1) for i in range(len(path["stages"]))]
+    require(set(breakdown)==set(ids)|{"Elite","Boss"},"missing battles")
+    for i,key in enumerate(ids):
+        row=path["stages"][i]
+        group=breakdown[key]
+        require(group["all"]["wins"]==row["won"] and group["all"]["losses"]==row["lost"] and
+                all(group[k]["losses"]==row[k] for k in (*ROOMS,"Other")),"battle counts")
+        if "battle"+key in play["rates"]:
+            require(group["all"]==play["rates"]["battle"+key],"independent fight summary")
+    for key in ("Elite","Boss"):
+        require(breakdown[key]["all"]==play["rates"][key],"room summary")
+    for group in breakdown.values():
+        all_games=group["all"]
+        bins=["hp"+str(round(lo*100)) for lo,hi in HP_BINS]
+        require(set(group)=={"all",*ROOMS,"Other",*bins},"unknown band")
+        for cell in group.values():
+            require(cell["n"]==cell["wins"]+cell["losses"] and
+                    all(type(cell[k]) is int and cell[k]>=0 for k in ("wins","losses","potions")) and
+                    (0<=cell["mean_hp"]<=1 and math.isfinite(cell["mean_net_loss"]) if cell["n"] else
+                     cell["mean_hp"] is None and cell["mean_net_loss"] is None),"health counts")
+        for parts in ((*ROOMS,"Other"),bins):
+            for name in ("n","wins","losses","potions"):
+                require(sum(group[k][name] for k in parts)==all_games[name],"health totals")
+            for name in ("mean_hp","mean_net_loss"):
+                total=sum((group[k][name] or 0)*group[k]["n"] for k in parts)
+                require(math.isclose(total,(all_games[name] or 0)*all_games["n"],abs_tol=1.e-7),
+                        "health averages")
+        for k,(lo,hi) in zip(bins,HP_BINS,strict=True):
+            cell=group[k]
+            require(not cell["n"] or lo-1.e-9<=cell["mean_hp"]<hi+1.e-9,"health outside band")
+
+
 def supplement(d):
     q=d["summary"]
     def v(k):
@@ -148,6 +200,8 @@ def input_data(root,folder,partial):
                 sig["host_sha256"]==digest(plan["host"]) and (split=="dev" or
                 (meta["holdout"] and sig["lock"]==digest(meta["holdout"]))),"wrong environment, policy or lock")
             info,teams,fights=diagnostic(read_games(root,key,mode,split))
+            info["by_health"]=by_health(fights)
+            verify_health(info,battle_path(obj["rows"]))
             result=reported(obj)
             q=info["summary"]
             require(info["n"]==result["n"] and q["win"]==result["clear"] and
@@ -280,6 +334,8 @@ def verify(folder):
                     (sig["split"]=="dev" or (sig["lock"]==digest(result["holdout"]) and
                      result["holdout"]["policies"][key]==sig["policy_sha256"])),"score binding")
             require(d==dict(**reported(obj),**supplement(d["play"]),play=d["play"]),"summary changed")
+            if "by_health" in d["play"]:
+                verify_health(d["play"],battle_path(obj["rows"]))
             docs[key]=obj
         if "battles" in cell:
             require(cell["battles"]=={k:battle_path(o["rows"]) for k,o in docs.items()},"battle tables")
