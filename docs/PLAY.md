@@ -13,6 +13,34 @@
 
 表中的“修正前”取同一帧上冻结菜单分支的输出。“得分”是最终策略分数，只能在本次请求内排序。分数不代表胜率。仅展示当前席的手牌、合法选项和可见状态。生命与金币的变化取自宿主回执，一次动作还可能触发自动结算或敌方行动。
 
+## 先看两局打到首领的记录
+
+这是从固定模型开发评测中挑出的两个例子。两局各赢了七场战斗，其中有一场精英战，都在第 16 层败给第一幕首领。原始模型在相同的种子上分别只走到第 11 层和第 6 层。两局按进度挑选，不能据此估计胜率。
+
+| 对局 | 旧模型 | 新模型 | 建议先看 |
+|---|---|---|---|
+| 标准 A10 · `UVBNNCU8FT3E` | 第 11 层，272 次操作 | `full-9101` 第 16 层，641 次操作 | 第 14 层打赢精英，两人只剩 7 血和 1 血。再看进首领战时补回多少 |
+| 恐惧 A10 · `KPKL6RSKLJ9Y` | 第 6 层，166 次操作 | `dread-9101` 第 16 层，497 次操作 | 第 14 层战后只剩 2 血和 7 血。首领战开始时两人合计有 51 血 |
+
+在本机读取中文名称时，把 `$Game` 改成自己的安装根目录。两局都按原评测的索引启动。两人同时可行动时，二号优先。输出写入新目录，原来的训练和评测记录不会改变。
+
+```powershell
+$Game = 'D:\SteamLibrary\steamapps\common\Slay the Spire 2'
+.\tools\play.ps1 -Mode Standard -Models prior,full-9101 -Seeds UVBNNCU8FT3E -Start 13 -Game $Game -Twin -Dest .local\parallel-UVBNNCU8FT3E
+.\tools\play.ps1 -Mode Dread -Models prior,dread-9101 -Seeds KPKL6RSKLJ9Y -Start 123 -Game $Game -Twin -Dest .local\parallel-KPKL6RSKLJ9Y
+```
+
+打开对应文件夹里的 `replay.html`。先选择新模型，跳到精英战和首领战，再切回旧模型看第一次分歧。两台电脑可通过 `games.csv` 的 `trace` 核对结果。训练时随机抽样的动作无法仅凭最终权重和种子还原，复现时优先用这里的固定模型记录。
+
+以下两条命令用 Python 标准库对照仓库中原来的逐局成绩。它们会核对两次离线运行、本地文件和选择记录，再检查模式、策略权重、种子索引、优先席、两席操作数、最终遭遇和完整轨迹摘要。只有本来就在相应评测表内的对局能通过。复现不增加样本量。
+
+```powershell
+python -B -S tools\check_replay.py --result .local\parallel-UVBNNCU8FT3E --split dev --twin
+python -B -S tools\check_replay.py --result .local\parallel-KPKL6RSKLJ9Y --split dev --twin
+```
+
+例如第一局，两套模型都到第 11 层打同一类敌人。旧模型之前已经打过精英，带着 1 血和 24 血进场。新模型在第 10 层休息，两人满血进场，打完还剩 65 血和 66 血。路线和出牌都发生了变化，仅凭这一局不能把差别归因于某次选牌或休息。
+
 ## 两台电脑各自验证两个独立进程
 
 ```powershell

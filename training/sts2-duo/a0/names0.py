@@ -72,6 +72,16 @@ def build_names(source,cases,risk,more=()):
                 result["names"]["cards"]["DINGY_DAGGER"+suffix]=text["DINGY_DAGGER.title."+kind]
         for category in ("cards","powers"):
             result["unknown"][category]=sorted(ids[category]-set(result["names"][category]))
+    # In 0.115.0 these two effects refer to a card/potion title via OriginModel.
+    # Look up only observed effects lacking a dedicated power title.
+    for power, category, origin in (("COORDINATE_POWER", "cards", "COORDINATE"),
+                                    ("SPEED_POTION_POWER", "potions", "SPEED_POTION")):
+        if power in result["unknown"]["powers"]:
+            raw = relic_table(source, category)
+            require(hashlib.sha256(raw).hexdigest() == result["sha256"][category],
+                    category + " localization drift")
+            result["names"]["powers"][power] = json.loads(raw)[origin + ".title"] + "效果"
+            result["unknown"]["powers"].remove(power)
     return result
 
 
