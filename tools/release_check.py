@@ -102,6 +102,9 @@ def core(contract,ids,records,complete):
 
 
 def extra():
+    from stock_bundle import verify as verify_stock_bundle
+    verify_stock_bundle(check_scores=True)
+    subprocess.run([sys.executable,"-B","-S",str(ROOT/"tools/battles.py"),"--check"],check=True)
     def check(script,flag,folder):
         subprocess.run([sys.executable,"-B","-S",str(script),flag,str(DOCS/folder)],check=True)
     check(ROOT/"tools/a0_summary.py","--folder","results-a0")

@@ -1,8 +1,20 @@
 # 药水决策 · 两台电脑复现实验
 
-[开发集报告](results-stock-dev/) · [六份推理增量](../models/stock/) · [权重与报告校验](../tools/stock_bundle.py)
+[独立留出集报告](results-stock-test/) · [开发集报告](results-stock-dev/) · [六份推理增量](../models/stock/) · [权重与报告校验](../tools/stock_bundle.py)
 
-在独立的 96 个开发种子上，只用团队目标的模型确认消耗药水 43 次，额外学习用药的模型为 510 次。两组赢下第四战的队局分别是 60 局和 58 局，平均楼层差 +0.29 层，配对 95% 区间为 −0.05 至 +0.65 层。两组均未进入第二幕。这里只展示训练编号 9701，留出集单独检验全部三个编号。
+**三次训练都提高了第四战达标数和平均楼层。** 用 192 个不同于开发集的游戏种子，分别测试三对训练结果。每对从同一份父模型开始，训练时共同使用对应的种子流。每个种子每个模型只跑一局。
+
+| 训练编号 | 赢下第四战的局数 | 胜过精英的局数 | 平均楼层 | 首领战用药次数 |
+|---|---:|---:|---:|---:|
+| 9701 | 103 → 119 | 16 → 26 | 8.65 → 9.22 | 0 → 29 |
+| 9702 | 110 → 122 | 20 → 27 | 8.99 → 9.26 | 13 → 28 |
+| 9703 | 107 → 120 | 18 → 27 | 8.78 → 9.25 | 0 → 28 |
+
+箭头左侧只用团队目标，右侧额外奖励本席实际用药。按种子配对后，第四战达标率平均从 55.56% 提高到 62.67%，差为 +7.12 个百分点，95% 区间为 +3.12 至 +11.28 个百分点。平均楼层差为 +0.43 层，区间为 +0.25 至 +0.62 层。至少赢过一次精英的比例提高 4.51 个百分点，区间为 +1.74 至 +7.47 个百分点。每局确认消耗药水平均从 1.32 次增至 4.98 次。三次重复共用同一批游戏种子，区间不包含换一个父模型重新训练的波动。
+
+三份额外奖励组各有 20、19、19 局到达首领，都没有打赢。三份对照和父模型也均未进入第二幕。观察到的提升集中在前期推进，主指标整局通关依然是 0/192。所有其余比较均为探索性指标。
+
+开发集只测试 9701。在 96 个开发种子上，只用团队目标的模型确认消耗药水 43 次，额外学习用药的模型为 510 次。两组赢下第四战的队局分别是 60 局和 58 局，平均楼层差 +0.29 层，配对 95% 区间为 −0.05 至 +0.65 层。两组均未进入第二幕。开发集与留出集的第四战差值方向不同。
 
 本实验独立于主体 A10 留出集。两台电脑都从 `full-9101` 开始，冻结它的战斗、选牌和路线参数。在它的一次前向打分之上增加 2,144 个初值为零的参数。它们只调整当前席可见的用药、丢弃、领取药水和购买药水的分数。所有合法候选都保留。两席共用这份增量，推理过程不读取回报。
 
@@ -40,6 +52,14 @@ python -B -S .\tools\stock_bundle.py
 ```powershell
 .\tools\quiet.ps1 stock Dev -Options @{Out='.local\stock-released'}
 .\tools\stock.ps1 Report -Out .local\stock-released -Split dev -Result .local\stock-replay-dev
+python -B -S .\tools\stock_bundle.py --compare-local .local\stock-released --split dev
+```
+
+也可以只复现一份药水增量。以下命令在已导入六份增量的目录里只评测 `convert-9701`，共 96 局。第二行只读本地日志，逐个检查种子、行动轨迹摘要、用药与终局，并和公开记录比对。已完成的批次会复用。
+
+```powershell
+.\tools\quiet.ps1 stock Dev -Options @{Out='.local\stock-released'; Models='convert-9701'}
+python -B -S .\tools\stock_bundle.py --compare-local .local\stock-released --models convert-9701
 ```
 
 需要复现公开留出结果时，在同一输出目录先 `Lock` 再 `Test`。必须同时导入六份模型，留出集共 7 份策略各 192 局。导入和完整训练请使用不同运行目录。推理文件没有优化器状态。
@@ -48,6 +68,7 @@ python -B -S .\tools\stock_bundle.py
 .\tools\stock.ps1 Lock -Out .local\stock-released
 .\tools\quiet.ps1 stock Test -Options @{Out='.local\stock-released'}
 .\tools\stock.ps1 Report -Out .local\stock-released -Split test -Result .local\stock-replay-test
+python -B -S .\tools\stock_bundle.py --compare-local .local\stock-released --split test
 ```
 
 ## 电脑甲

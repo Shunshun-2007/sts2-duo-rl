@@ -81,17 +81,51 @@ def verify(folder=BUNDLE, check_scores=False):
     return design, files
 
 
+def compare_local(local, expected, split, names):
+    """Rebuild a local score from accepted actions before comparing it with the released one."""
+    from stock_scoring import verify_eval
+    from stock_spec import pick
+    public = ROOT/("docs/results-stock-"+split)
+    receipt = load(public/"files.json")
+    require(sha(public/"evidence.json") == receipt["evidence.json"], "score digest mismatch")
+    data = load(public/"evidence.json")
+    identity = digest(expected)
+    registry = load(local/"study.json")
+    require(registry["design"] == expected and registry["identity"] == identity == data["identity"]
+            and data["split"] == split and data["panel"] == expected["panel"], "different study or panel")
+    if split == "test":
+        require(data["lock"] == digest(load(local/"lock.json")), "model lock mismatch")
+    for key in names or pick(split):
+        require(key in pick(split), "model outside this panel")
+        actor = None
+        if key != PARENT:
+            actor = fingerprint(load(local/"train"/key/"final.json")["actor"])
+        model = digest(dict(parent=PARENT,study=identity,model=actor))
+        require(model == data["models"][key], "local actor differs")
+        rebuilt = verify_eval(local,key,split,identity,model,data["lock"])
+        require(rebuilt == load(local/"eval"/split/key/"scores.json"), "local score was changed")
+        reference = data["scores"][key]
+        require(all(rebuilt[k] == reference[k] for k in ("teams","rows","wilson95")) and
+                rebuilt["behavior"]["summary"].get("boss_reached",0) == reference["boss_reached"],
+                "a local score or trajectory differs from the release")
+        print("PASS", key, split, len(rebuilt["rows"]), "trajectories,", rebuilt["teams"]["steps"], "decisions.")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--scores",action="store_true")
-    p.add_argument("--accept",type=Path)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--accept",type=Path)
+    mode.add_argument("--compare-local",type=Path,help="recheck a completed local evaluation against the release")
+    p.add_argument("--split",choices=("dev","test"),default="dev")
     p.add_argument("--parent",type=Path)
-    p.add_argument("--models",choices=KEYS[1:],nargs="+")
+    p.add_argument("--models",choices=KEYS,nargs="+")
     args = p.parse_args()
     expected, hashes = verify(check_scores=args.scores)
     if args.accept:
         from stock_spec import design, register
         from stock_exchange import exchange, local_or_peer
+        require(PARENT not in (args.models or []), "install the parent with duo.ps1")
         require(args.parent is not None, "supply --parent for import")
         spec, _ = design(args.parent)
         require(spec == expected, "different local study")
@@ -102,5 +136,8 @@ if __name__ == "__main__":
             require(receipt["ema"] == load(BUNDLE/(k+".json"))["final"]["actor"]["model"],
                     "installed model and release differ")
             print("PASS", k, receipt["source"], receipt["counts"]["games"], "games")
+    elif args.compare_local:
+        require(not args.parent, "--parent is for imports")
+        compare_local(args.compare_local,expected,args.split,args.models)
     else:
-        require(not args.parent and not args.models, "use --accept to install models")
+        require(not args.parent and not args.models, "provide --accept or --compare-local")
