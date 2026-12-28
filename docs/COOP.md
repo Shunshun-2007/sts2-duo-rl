@@ -95,6 +95,16 @@ $b = ".local\runs\eval\dev\Standard\full-9104\scores.json"
 .\tools\duo.ps1 Reproduce -Inputs $b,.local\combined-9104.json -Result .local\reproduce-9104.json
 ```
 
+若甲乙分别训练了 9104 和 9105，可把双方的四个完整开发成绩另存为对应模型名，放到 `.local\inbox`。只交换小型 JSON 即可，文件顺序任意。下面的命令计算从第一幕课程到整局训练的平均变化。同时保留每个重复各自的变化，独立游戏种子仍为 128 个。
+
+```powershell
+$left = ".local\inbox\act1-9104.json", ".local\inbox\act1-9105.json"
+$right = ".local\inbox\full-9104.json", ".local\inbox\full-9105.json"
+.\tools\duo.ps1 Replicas -BaseScores $left -TreatmentScores $right -Result .local\change-both.json
+```
+
+可以把 `-BaseScores` 换成一份共同的 `prior` 成绩。每侧必须使用同一种训练配置，不允许重复编号、漏掉一侧的对应模型、混入不同难度或将两种算法当成独立重复。区间只反映评测种子的不确定性。
+
 若两台电脑的 `git rev-parse HEAD` 不同，先保存自己的修改，再同步到相同的实验提交。已有可用镜像或代理时可按所在网络配置。只有当前机器的 Git 代理已经失效且允许直连时，才用 `git -c http.proxy= -c http.https://github.com.proxy= pull --ff-only` 对此次命令临时禁用代理。
 
 ## 任务三　逐项比较和迁移

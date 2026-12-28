@@ -4,6 +4,7 @@ from merge_duo import signature,aggregate,panel,slice_ids,validate,digest
 from campaign import config,assignment,REPS,PLAN
 from compare_scores import confirmed,compare
 from reproduce_duo import match
+from replicas_duo import repeats
 
 
 def fixture(p):
@@ -20,6 +21,27 @@ def fixture(p):
 
 
 class Contracts(unittest.TestCase):
+    def test_independent_repetitions(self):
+        def model(name,extra=0):
+            a,b=fixture(0),fixture(1)
+            for x in (a,b):
+                x["data"]["identity"]["key"]=name
+                for r in x["data"]["rows"]:
+                    r["highest_floor"]+=extra
+                x["sha256"]=digest(x["data"])
+            return aggregate([a,b])
+        p=model("prior")
+        x,y=model("act1-9105",1),model("act1-9104",2)
+        a,b=model("full-9104",3),model("full-9105",5)
+        paired=repeats([x,y],[a,b])
+        self.assertEqual(paired["seeds"],128)
+        self.assertEqual(paired["repetition_ids"],[9104,9105])
+        self.assertEqual(paired["metrics"]["floor"]["per_replica"],[1,4])
+        self.assertEqual(repeats([p],[x,y])["metrics"]["floor"]["change"],1.5)
+        for before,after in [([x,y],[a]),([x,x],[a,b]),([p],[x,b]),([x,y],[x,y])]:
+            with self.assertRaises(RuntimeError):
+                repeats(before,after)
+
     def test_reproduction(self):
         one,two=fixture(0),fixture(1)
         original=copy.deepcopy(aggregate([one,two]))
