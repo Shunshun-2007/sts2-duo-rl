@@ -43,13 +43,17 @@ const {runs,names,single,splits}=JSON.parse(document.getElementById('data').text
 const txt=(id,s)=>$(id).textContent=s,esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const name=(k,id)=>names[k]?.[id]||id||'—', map={COMBAT:'战斗',REWARD:'战后奖励',EVENT:'事件',TREASURE:'宝箱',REST:'休息处',SHOP:'商店',CARD_REWARD:'选牌',CARD_SELECT:'选择卡牌',MAP:'地图',BUNDLE:'卡包',Monster:'普通战',Elite:'精英战',Boss:'首领战',RestSite:'休息处',Event:'事件',Treasure:'宝箱',Shop:'商店',Unknown:'未知',PLAY_CARD:'打出',PICK_OFFER_CARD:'选取',SELECT_CARD:'选择',USE_POTION:'使用',DISCARD_POTION:'丢弃',END_TURN:'结束回合',PROCEED:'继续',SKIP:'跳过',OPEN_CHEST:'开宝箱',CHARACTER_CARD:'角色牌',COLORLESS_CARD:'无色牌',RELIC:'遗物',POTION:'药水',CARD_REMOVAL:'移除卡牌',HEAL:'休息',SMITH:'锻造',MEND:'帮助队友',DIG:'挖掘',Card:'卡牌',Potion:'药水',Gold:'金币',Relic:'遗物',TREASURE_RELIC:'遗物投票',RELIC_OPTION:'遗物选项',TRAVEL:'前往',CONFIRM:'确认'};
 const pretty=k=>map[k]||k;
+function cardLabel(id,level=0){
+ const phase=level>=6?'@6':level>=3?'@3':'';
+ return (names.cards?.[id+phase]||name('cards',id))+(level?'+'+level:'');
+}
 function label(o){
  const [a,b,c]=o.label.split('/');let s=pretty(a);
  if(a==='TRAVEL')s+=' '+pretty(b)+' · '+c;
  else if(a==='CHOOSE_OPTION')s=b==='TREASURE_RELIC'?'遗物投票 #'+(1+Number(c)):(pretty(c||b));
- else if(o.card)s+=' '+name("cards",o.card)+(o.upgrade?'+'+o.upgrade:'');
+ else if(o.card)s+=' '+cardLabel(o.card,o.upgrade);
  else if(o.potion)s+=' '+name('potions',o.potion);
- else if(b)s+=' '+name('cards',b.split('+')[0])+(b.endsWith('+0')?'':b.includes('+')?'+'+b.split('+')[1]:'');
+ else if(b)s+=' '+cardLabel(b.split('+')[0],Number(b.split('+')[1]||0));
  if(o.item)s+=' · '+name(o.item[0]+'s',o.item[1]);
  if(c==='Gold'&&o.amount>0)s+=' ×'+o.amount;
  if(o.price>0)s+=' · '+o.price+' 金';
@@ -71,7 +75,7 @@ function draw(){
  for (let i=0;i<2;i++)st+='<tr class="'+(s.seat===i?'primary':'')+'"><td>'+seat(i)+(s.seat===i?' ◂':'')+'</td><td>'+sign(s.hp[i],s.hp_after[i])+'</td><td>'+s.block[i]+'</td><td>'+sign(s.gold[i],s.gold_after[i])+'</td></tr>';
  st+='</tbody></table>';
  if(s.combat){
-  st+='<h3>行动席手牌 · 剩余能量 '+s.energy+'</h3>'+(s.own_hand.map(([id,n])=>pill(name('cards',id)+(n?'+'+n:''))).join('')||'—');
+  st+='<h3>行动席手牌 · 剩余能量 '+s.energy+'</h3>'+(s.own_hand.map(([id,n])=>pill(cardLabel(id,n))).join('')||'—');
   if(s.own_powers.length)st+='<h3>行动席状态</h3>'+power(s.own_powers);
   st+='<h3>敌方 · 对行动席显示的攻击意图</h3>';
   for(const m of s.enemies)st+='<div class="enemy"><b>'+esc(name('monsters',m.id))+' #'+(1+m.pos)+'</b>'+m.hp+' 生命 · '+m.block+' 格挡<div class="hint">'+(m.attacks.map(a=>a.per_hit+' × '+a.hits).join('、')||'未显示攻击数值')+'</div>'+power(m.powers)+'</div>';

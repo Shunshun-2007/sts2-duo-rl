@@ -6,7 +6,7 @@ import hashlib,struct,argparse
 
 RELIC_HASH="d613694868bc43351800418e1933d8f04febffa963020516053a2456b5d91982"
 
-def relic_table(source):
+def relic_table(source, category="relics"):
     # Only the short Chinese names of items already encountered in audited replays.
     with source.open("rb") as f:
         require(f.read(8)==b"GDPC"+struct.pack("<I",3),"package version")
@@ -17,10 +17,10 @@ def relic_table(source):
             name=f.read(struct.unpack("<I",f.read(4))[0]).rstrip(b"\x00").decode()
             offset,n=struct.unpack("<QQ",f.read(16))
             f.seek(20,1)
-            if name=="localization/zhs/relics.json":
+            if name==f"localization/zhs/{category}.json":
                 f.seek(start+offset)
                 return f.read(n)
-    raise RuntimeError("relic names unavailable")
+    raise RuntimeError(f"missing {category} names")
 
 
 def build_names(source,cases,risk,more=()):
@@ -59,6 +59,19 @@ def build_names(source,cases,risk,more=()):
     result["sha256"]=dict(result["sha256"],relics=RELIC_HASH)
     known=result["names"]["relics"]={k:lookup[k+".title"] for k in sorted(items) if k+".title" in lookup}
     result["unknown"]["relics"]=sorted(items-set(known))
+    # 0.115.0 PiercingWailPower takes its name from the card. DingyDagger changes
+    # its display key at upgrades 3 and 6. Only read the local table for observed IDs.
+    if "PIERCING_WAIL_POWER" in ids["powers"] or "DINGY_DAGGER" in ids["cards"]:
+        raw=relic_table(source,"cards")
+        require(hashlib.sha256(raw).hexdigest()==result["sha256"]["cards"],"card localization drift")
+        text=json.loads(raw)
+        if "PIERCING_WAIL_POWER" in ids["powers"]:
+            result["names"]["powers"]["PIERCING_WAIL_POWER"]=text["PIERCING_WAIL.title"]
+        if "DINGY_DAGGER" in ids["cards"]:
+            for suffix,kind in (("","dingy"),("@3","fine"),("@6","pristine")):
+                result["names"]["cards"]["DINGY_DAGGER"+suffix]=text["DINGY_DAGGER.title."+kind]
+        for category in ("cards","powers"):
+            result["unknown"][category]=sorted(ids[category]-set(result["names"][category]))
     return result
 
 

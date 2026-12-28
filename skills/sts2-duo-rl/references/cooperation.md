@@ -41,3 +41,10 @@
 - 离线双进程验证使用一个无头宿主、两个独立策略进程。两边分别加载相同模型，只在自己的输入上前向。用 `Published` 导入权重，再用 `Twin -Models full-9101 -Runs 16` 对照单进程。标准与恐惧分别报告种子数、逐局轨迹一致数、两席决策数、战斗与菜单步数和请求延迟。延迟不含真实网络。
 - 按[双进程复现说明](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/TWIN.md)执行 `TwinCheck`，用 `-Folder .\models\a10` 绑定模型。两份记录用 `-CompareRuns` 比较，核对模型指纹、实验标识与同一组 QA 种子的全部轨迹。对照重跑不计入胜率。同机两次构建需要明确标为同机。
 - 只有另行安排真实联机时才使用[观察器手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/OBSERVER.md)。成对的只读客户端记录可以验证采样到的状态同步，仍不能证明两个 AI 实际操作了整局。
+
+## 复现某一局和诊断具体决定
+
+- 无需运行游戏即可先用 `python -B -S tools/release_check.py` 核对仓库的模型、配对分数和两席回执。运行期间用 `python -B -S tools/progress.py <运行目录>` 查看已提交批次。目录中断后止于最后一个完整批次的快照不能证明进程仍在工作。
+- 自选种子用[逐步复盘](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/PLAY.md)。输入相同模式、种子、权重和优先席。`tools/play.ps1` 支持一至两份模型，加 `-Twin` 可独立核验双进程。时间线的候选分数来自单进程参考，子进程只返回本席下标与协议回执。首个分歧后同号步骤可能处在不同状态。自选种子均标为诊断，不进入胜率。
+- 对某一菜单的因果疑问，先冻结外部策略，再限定哪些可见提示允许替换决策，核对首次分歧、未暴露种子的轨迹、干预后的两席生命和整局成绩。参见[休息处互换](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/REST.md)。两个角色分别自疗和互相治疗可能达到同一结果。
+- 对训练信用分配的问题，分开统计主实验的终局 RLOO、[战后选牌进度回报](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/PICKS.md)及[药水使用](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/STOCK.md)。同种子四次完整采样属于训练成本，不能当作四个独立测试样本。同一父模型的三次增量重复也不能替代三套独立父模型。

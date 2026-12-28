@@ -6,7 +6,7 @@
 
 ## 实测进展
 
-[A10 评测与消融](docs/results-a10/) · [下载离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-a10/index.html) · [模型目录](models/a10/) · [协作手册](docs/COOP.md) · [双进程复现](docs/TWIN.md)
+[A10 评测与消融](docs/results-a10/) · [下载离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-a10/index.html) · [模型目录](models/a10/) · [协作手册](docs/COOP.md) · [双进程复现](docs/TWIN.md) · [自选种子复盘](docs/PLAY.md)
 
 本机已验证 `full-9101`、`dread-9101` 和 `mixed-9101`。两个独立策略进程各控制一席。三份模型分别在标准和恐惧 A10 上使用相同的 16 个 QA 种子。共 96 条轨迹、28,465 次决策，全部与单进程参考一致。未进行真实联机测试。
 
@@ -28,6 +28,7 @@ Windows x64，PowerShell 7，Git，Python 3.12。先做无需游戏和第三方 
 git clone https://github.com/Shunshun-2007/sts2-duo-rl.git
 Set-Location sts2-duo-rl
 .\tools\check.ps1
+python -B -S .\tools\release_check.py
 ```
 
 正式运行还需 .NET 9 SDK 及本机合法安装的 0.115.0 游戏。把下面的路径改为各自的游戏安装根目录。
