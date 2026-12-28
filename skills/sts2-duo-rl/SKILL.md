@@ -9,6 +9,7 @@ description: "为《杀戮尖塔 2》Slay the Spire 2 的双人合作强化学�
 
 ## 先分辨当前任务
 
+- 继续现有双猎手训练、多人分工、导入权重、复现实验或生成报告时，先读 [可执行流程](references/cooperation.md)。工作目录可包含独立的 `sts2-duo-rl` 仓库，优先核对其 Git 提交、运行目录和注册记录。
 - 查可行性、模型或训练配方时，读 [迁移依据](references/methods.md) 和 [训练步骤](references/training.md)。区分作者报告、本机观测、设计参数和未知数。
 - 做宿主适配、观测、动作或真联机时，读 [双人环境](references/environment.md)。若要开发客户端 Mod，再使用本机可用的 `slay-the-spire-2-mod-skill` 核对当前安装版本。
 - 建立种子、算分、比模型或判断能否进入下一阶段时，读 [评测与验收](references/evaluation.md)。

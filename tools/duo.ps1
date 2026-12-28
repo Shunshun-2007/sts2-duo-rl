@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Position=0,Mandatory=$true)]
-  [ValidateSet('QA','LearnQA','Smoke','Native','Train','Dev','Lock','Test','Merge','Compare','Audit','Export','Accept','Published','Twin','Report','VerifyReport','Diagnose')]
+  [ValidateSet('QA','LearnQA','Smoke','Native','Train','Dev','Lock','Test','Merge','Compare','Audit','Export','Accept','Published','Twin','Report','VerifyReport','Diagnose','Reproduce')]
   [string]$Action,
   [string[]]$Arms=@('act1','full'), [int[]]$Reps=@(9101),
   [string[]]$Models=@('prior'), [ValidateSet('Standard','Dread')][string]$Mode='Standard',
@@ -33,7 +33,7 @@ if (Test-Path -LiteralPath $Config) {
   $Python=$Machine.python
   $env:DUO_DIST=$Machine.dist
   $env:DUO_CHECKOUT=$Machine.checkout
-} elseif ($Action -in @('Merge','Compare','Audit','Report','VerifyReport','Diagnose')) {
+} elseif ($Action -in @('Merge','Compare','Audit','Report','VerifyReport','Diagnose','Reproduce')) {
   $Python='python'
 } else { throw 'Run tools\setup.ps1 on this machine first.' }
 $Extras=@()
@@ -84,6 +84,10 @@ switch ($Action) {
  'Compare' {
    if ($Inputs.Count -ne 2 -or !$Result) {throw 'Specify -Inputs scoreA,scoreB and a new -Result file.'}
    & $Python -B -S "$Code\compare_scores.py" --inputs @Inputs --out $Result
+ }
+ 'Reproduce' {
+   if ($Inputs.Count -ne 2 -or !$Result) {throw 'Specify -Inputs scoreA,scoreB and a new -Result file.'}
+   & $Python -B -S "$Code\reproduce_duo.py" --inputs @Inputs --out $Result
  }
  {$_ -in @('Export','Accept','Published')} {
    if ($Models.Count -ne 1) {throw 'Select one -Models entry at a time.'}

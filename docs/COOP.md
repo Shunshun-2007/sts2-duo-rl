@@ -89,6 +89,12 @@ $b = ".local\runs\eval\dev\Standard\full-9104\scores.json"
 .\tools\duo.ps1 Compare -Inputs $a,$b -Result .local\delta-9104.json
 ```
 
+同一策略如果既有整份单机成绩，又有两机合并成绩，可核对每个种子的完整轨迹摘要、先手、步数和结局。该检查要求模型权重和推理设置相同。两份输出即使胜率相同也可能有动作差异，遇到差异会保留记录并返回失败。
+
+```powershell
+.\tools\duo.ps1 Reproduce -Inputs $b,.local\combined-9104.json -Result .local\reproduce-9104.json
+```
+
 若两台电脑的 `git rev-parse HEAD` 不同，先保存自己的修改，再同步到相同的实验提交。已有可用镜像或代理时可按所在网络配置。只有当前机器的 Git 代理已经失效且允许直连时，才用 `git -c http.proxy= -c http.https://github.com.proxy= pull --ff-only` 对此次命令临时禁用代理。
 
 ## 任务三　逐项比较和迁移

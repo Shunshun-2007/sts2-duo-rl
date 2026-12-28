@@ -3,6 +3,7 @@ import copy,unittest
 from merge_duo import signature,aggregate,panel,slice_ids,validate,digest
 from campaign import config,assignment,REPS,PLAN
 from compare_scores import confirmed,compare
+from reproduce_duo import match
 
 
 def fixture(p):
@@ -19,6 +20,24 @@ def fixture(p):
 
 
 class Contracts(unittest.TestCase):
+    def test_reproduction(self):
+        one,two=fixture(0),fixture(1)
+        original=copy.deepcopy(aggregate([one,two]))
+        for fixture_doc in (one,two):
+            fixture_doc["data"]["build"]="f"*64
+            fixture_doc["sha256"]=digest(fixture_doc["data"])
+        self.assertTrue(match(original,aggregate([one,two]))["exact"])
+        one["data"]["rows"][1]["trace"]="c"*64
+        one["sha256"]=digest(one["data"])
+        result=match(original,aggregate([one,two]))
+        self.assertFalse(result["exact"])
+        self.assertEqual(result["divergent_indices"],[1])
+        for doc in (one,two):
+            doc["data"]["identity"]["policy_sha256"]="e"*64
+            doc["sha256"]=digest(doc["data"])
+        with self.assertRaises(RuntimeError):
+            match(original,aggregate([one,two]))
+
     def test_cross_build(self):
         a,b=fixture(0),fixture(1)
         r=aggregate([b,a])

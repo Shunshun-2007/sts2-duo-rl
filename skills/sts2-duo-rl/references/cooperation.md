@@ -1,0 +1,41 @@
+# 已实现的训练与合作流程
+
+双静默猎手的公开仓库为 [Shunshun-2007/sts2-duo-rl](https://github.com/Shunshun-2007/sts2-duo-rl)。实际可执行配置见 [plan_duo.json](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/training/sts2-duo/route/plan_duo.json)，工作流见 [双机操作手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/COOP.md)。本技能的 `assets/duo-silent.json` 保留初始设计。复现实验时以目标 Git 提交内的脚本、锁定文件和参数为准。
+
+## 识别工作目录
+
+1. 在用户已有项目内找 `tools/duo.ps1` 与 `training/sts2-duo/route/plan_duo.json`，也可查找独立仓库 `sts2-duo-rl`。先看 `git status --short`、Git 提交以及 `.local/runs` 下最后完整区块。避免操作相邻游戏模组项目的 Git 历史。
+2. 已有运行目录时先 `Audit`，根据注册信息决定断点续训还是另开实验。验证通过前不删除孤立区块或失败日志。每次训练以已提交的区块为恢复单位。训练或评测在运行时，不改已注册的源文件、种子或权重。功能改变另建实验标识。
+3. 只有技能或源码归档时，读仓库说明。若需要完整可执行环境，在独立本地目录克隆公开仓库。每台 Windows 电脑都需要自己的 0.115.0 游戏与 .NET 9 SDK。使用 PowerShell 7 和 Python 3.12。仓库根目录 `.\tools\check.ps1` 可先做无游戏自检。`.\tools\setup.ps1 -Game "<本机游戏根目录>"` 使用固定版本的 SpireNet 与仓库补丁，在 `.local` 生成隔离运行环境。安装后核对同一批保留种子的动作摘要。
+
+## 先做便宜、可诊断的检查
+
+- `.\tools\duo.ps1 QA -Workers 1` 检验两种模式的独立观察、交换对称性、门控初值、HL-Gauss、梯度、断点与重试前缀。`LearnQA` 使用保留的恐惧种子核验一次成功战斗片段的梯度和小批次拟合。两者都不计入训练成绩。
+- `.\tools\duo.ps1 Smoke -Workers 1` 做两批小规模训练。先看每秒有效决定和进程峰值，再选择并行数。正式训练命令可选 `-Fast`，前提是本机构建了 `Native` 校验加速件。默认仅用 CPU，记录是否初始化 CUDA。不要将整机显存当作模型占用。
+- 先确认原生无异常与步数对齐，再检查每席有效样本、动作熵、裁剪比例、稳定性、回放来源和额外算力。主采样、前缀回放、纯 QA 和正式评测分开累计。
+
+## 并行两台电脑
+
+以仓库根目录为基准。甲取 9104，乙取 9105，各自保留完整轨迹、优化器与中断恢复文件。两台电脑不需要互通端口。先跑首个区块再检查。
+
+```powershell
+.\tools\duo.ps1 Train -Arms act1 -Reps 9104 -Workers 2 -Until 4
+.\tools\duo.ps1 Audit -Models act1-9104
+.\tools\duo.ps1 Train -Arms act1,full -Reps 9104 -Workers 2
+.\tools\duo.ps1 Dev -Models prior,act1-9104,full-9104 -Workers 1
+```
+
+分工遵循以下规则。
+
+- 独立训练使用不同重复编号，不平均两台电脑权重。9101 至 9103 已用于本轮计划，9104 至 9108 可用于独立训练复核。开发评测仍复用同一批种子，另作盲测要重新注册。
+- 进行单因素消融时，两边从同一个 `full` EMA 开始。`Export` 与 `Accept` 只传核准的模型目录及摘要。`Published` 导入公开权重到单独的 `-Out`，避免覆盖自己正在训练的编号。模型导入不含优化器或完整轨迹。
+- 评同一模型可将 `Dev` 分成 `-Part 0 -Parts 2` 与 `-Part 1 -Parts 2`。保留种子、行动优先级和权重指纹。`Merge` 只合并一致且无重叠的完整分片。`Compare` 对两份完整成绩做逐种子差分。没有联机记录时只报告独立宿主评测。
+- 模型与代码交流使用经过检查的源文件、最终 EMA 及不含个人标识的逐局成绩。提交前检查路径和差异。排除游戏程序集、素材、账号、原始客户端日志、本机路径、令牌、内存转储和重型中间状态。是否向外部发布按用户授权执行。
+
+## 如何解释各阶段
+
+- `act1` 训练到第一幕边界。环境仍走到自然终局，后续幕的训练样本不计入该课程。`full` 从课程最终 EMA 启动。`pure` 只看终局，整批相同胜负且无熵项时，策略没有学习信号。三者都可在相同种子上跑完整对局。
+- `plain` 与 `gate`、`gauss`、`decouple` 分别比较。`higher` 的直接基线为 `decouple`。`crn0` 与 `rloo` 同样用四条同种子采样。先核实有多少组同时存在胜负，再解释留一项。`retry0` 与 `sil` 都计入重试成本，只有后者用同一战获胜片段作辅助学习。禁止在正式评测重试。
+- `dread` 与 `mixed` 使用同一标准模型。混训每批八局恐惧、四局标准，至少两个宿主。对比标准模式保留能力以及恐惧模式迁移能力。按实际出现的可见效果说明覆盖，不把模式标记当成完整的 Dominion 观测。
+- 本轮留出集只允许 `Lock` 中的固定模型。开发、留出和 QA 不能混用。`Diagnose` 复原逐局行为。`Report` 与 `VerifyReport` 按照手册重建本机整组数据及复核便携报告。没有通关时给出分母、区间、各幕进度、最远层和战败分布。不能用训练采样成绩宣称模型已过关。
+- `Twin` 是两个隔离推理进程连接同一无头宿主，只检验观察隔离和动作一致性。真实联机另读 [观察器手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/OBSERVER.md)。成对的只读客户端记录可验证状态同步，仍不能证明两个 AI 实际操作了整局。
