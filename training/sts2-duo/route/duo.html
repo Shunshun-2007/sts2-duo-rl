@@ -72,7 +72,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-size:14px}
 <section><div class="head"><h2>第四战</h2><small>只统计打到该战的队伍</small></div><div id="fourth" class="scroll"></div>
 <p class="notes">血量为入战时两席当前生命之和除以上限之和。净损失为入战与离场的团队生命差。改道会改变遇敌构成。</p></section>
 <section><div class="head"><h2>资源与出牌</h2><small>两席合计</small></div><div id="decisions"></div>
-<p class="notes">漏领按点击继续时仍有对应奖励的次数计算。战斗药水用量和菜单弃药为动作次数，不对应同一批物品。</p></section>
+<p class="notes">漏领按点击继续时仍有对应奖励的次数计算。使用与丢弃为两席的原生动作次数，不对应同一批物品。</p></section>
 </div>
 <section id="pairArea"><div class="head"><div><h2>配对差异</h2><p>右侧减左侧。方括号内为 95% 区间。pp 表示百分点。</p></div>
 <label>指标<select id="metric"><option value="floor">平均层数</option><option value="four">四战率</option><option value="elite">至少一场精英胜利</option><option value="a2">进入第二幕</option><option value="a3">进入第三幕</option><option value="win">整局通关</option><option value="battles">平均胜场</option></select></label></div>
@@ -188,7 +188,7 @@ function display(){
  el("losses").innerHTML=lines(Object.entries(p.last_encounter).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>["<span class='enemy'>"+safe(k).replaceAll("+"," + ")+"</span>",v+" 局"]));
  el("fourth").innerHTML=table(["分组","胜 / 场","条件胜率","入战血量","净损失"],
  [["","全部"],["_Monster","普通"],["_Elite","精英"],["_Boss","首领"],["_hp0","低于 30%"],["_hp30","30 – 50%"],["_hp50","50 – 70%"],["_hp70","不低于 70%"]].map(([k,name])=>{const b=p.rates["battle4"+k];return [name,b.wins+" / "+b.n,ratio(b.wins,b.n),b.n?pct(b.mean_hp):"—",dec(b.mean_net_loss,1)]}));
- el("decisions").innerHTML=lines([["金币奖励 · 领取 / 漏领",t.take_gold+" / "+t.left_gold],["遗物奖励 · 领取 / 漏领",t.take_relic+" / "+t.left_relic],["卡牌选取 / 宝箱投票",t.pick+" / "+t.treasure],["商店购买次数 / 金币支出",t.shop+" / "+int(t.shop_gold)],["休息处 · 休息 / 援护 / 锻造",t.heal+" / "+t.mend+" / "+t.smith],["药水 · 战斗使用 / 菜单丢弃",t.bottle_battle+" / "+t.menu_discard],["战斗打牌 / 回合",int(p.summary.cards)+" / "+int(p.summary.rounds)]]);
+ el("decisions").innerHTML=lines([["金币奖励 · 领取 / 漏领",t.take_gold+" / "+t.left_gold],["遗物奖励 · 领取 / 漏领",t.take_relic+" / "+t.left_relic],["卡牌选取 / 宝箱投票",t.pick+" / "+t.treasure],["商店购买次数 / 金币支出",t.shop+" / "+int(t.shop_gold)],["休息处 · 休息 / 援护 / 锻造",t.heal+" / "+t.mend+" / "+t.smith],["战斗用药 · 全部 / 精英 / 首领",t.bottle_battle+" / "+t.elite_use+" / "+t.boss_use],["丢弃药水 · 战斗 / 菜单",t.battle_discard+" / "+t.menu_discard],["战斗打牌 / 回合",int(p.summary.cards)+" / "+int(p.summary.rounds)]]);
  el("source").href="scores/"+group+"/"+current+".json";
  el("audit").innerHTML=chips(["决定 "+int(t.steps),"席一 "+int(p.seats[0]),"席二 "+int(p.seats[1]),"中位延迟 "+dec(t.p50_us/1000)+" ms","P95 "+dec(t.p95_us/1000)+" ms","P99 "+dec(t.p99_us/1000)+" ms"]);
  el("provenance").textContent="最远种子 "+t.best_seeds.slice(0,4).join("、")+(t.best_seeds.length>4?" 等":"")+"。延迟从读取当前可操作帧后算至选出动作，包含同批等候。可见的三类 Dominion 状态共出现 "+t.dom_frames+" 帧。";

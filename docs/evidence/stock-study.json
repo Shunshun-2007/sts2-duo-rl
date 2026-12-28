@@ -1,0 +1,63 @@
+{
+  "utc": "2026-12-28T13:13:43.841345+00:00",
+  "design": {
+    "schema": "duo-conversion/1",
+    "spec": {
+      "name": "a10-silent-consumables-20261228-v1",
+      "ascension": 10,
+      "mode": "Standard",
+      "seats": [
+        "SILENT",
+        "SILENT"
+      ],
+      "parent": "full-9101",
+      "scheduler": "alternate_on_joint_combat",
+      "replicas": [
+        9701,
+        9702,
+        9703
+      ],
+      "arms": [
+        "team",
+        "convert"
+      ],
+      "epochs": 16,
+      "teams": 24,
+      "block": 4,
+      "root": 1068074,
+      "dev": 96,
+      "test": 192,
+      "passes": 4,
+      "batch": 192,
+      "lr": 0.034,
+      "clip": 0.2,
+      "kl": 0.028,
+      "entropy": 0.002,
+      "grad": 0.5,
+      "ema": 0.65,
+      "cap": 6.0,
+      "bonus": 0.65,
+      "main": "Natural team wins at greedy@1. Secondary mean floor, four wins, elite, entering Act 2, successful use by the next encounter, discards outside battle and combat potion uses.",
+      "comparison": "Team return alone vs the same return with a future own-seat conversion indicator. Same streams and parent, equal planned main games; no retries. No promotion or selection by dev.",
+      "scope": "Independent additional experiment. Three training streams with matched game seeds per arm. Final EMA on all streams, 96 dev seeds for first stream only; lock all before 192 test seeds. A single parent run remains a source of uncertainty. No fine tuning on reserved test scores."
+    },
+    "campaign": "9389a398155369daab883a8d710ea7426fad2fabc95c6f1009b4dd6476ad145c",
+    "parent": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+    "sources": {
+      "stock_spec.py": "66df1830bdbb27f3cda3f39ecda241dd2eb3c4ede453a0eb3575df78ca7a2262",
+      "stock_actor.py": "e48316b13f2ecba0ad963e8163f31b54a81199bce7a680e1c01f7e41137f58e4",
+      "stock_train.py": "a371188472509c5548288576a99ac8c166d04a01ad7b9b331c51373484492fed",
+      "stock_cli.py": "4544603ca48739c4ef8bb80d332a4edf5fc3c8bfa9c2773aedfc3a25110eccdd",
+      "stock_scoring.py": "2c76243d0c644baba34e83388ba0903837f05bdfb8c3190a7cb5d20f8d99b253",
+      "stock_exchange.py": "ae9bd530cc1d3b0eddbe371dde48d0537afd37b5a2cb6d75ba9aff719ba42965"
+    },
+    "scoring": {
+      "audit_play.py": "e871625e36334cb4753087cfd00425168af182bf2ac83c30208aeaa21c24e222",
+      "merge_duo.py": "4667c1eedf46515a5ff0de9dce426cf05140f825d1810c15f97284d48ec28f9e",
+      "compare_scores.py": "b609bd1d3896b426dcf8aa43c888f0ac38c48ac716abdb682517f48a0300cc0d"
+    },
+    "panel": "9dd2ab0cf6ae27c9911414947d9b89715e4bf0757cb68f91fc71d6e5e16fa15c",
+    "host": "d3f5bdc8b590c35655171b59dcf45f457fbef14ae51e6477e529fbf20ea4c1ce"
+  },
+  "identity": "dacdaf781bfa1c1785726e3d9289ecd73eaa81c20a0e784c6d032b8b459897ca"
+}

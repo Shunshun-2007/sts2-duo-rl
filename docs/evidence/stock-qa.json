@@ -1,0 +1,125 @@
+{
+  "qa": true,
+  "n": 12,
+  "parent": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+  "events": 3698,
+  "active": {
+    "menu": 161,
+    "seat0": 108,
+    "future_use": 58,
+    "seat1": 121,
+    "battle": 68
+  },
+  "private": {
+    "menu0": 6,
+    "menu1": 6,
+    "battle1": 6,
+    "battle0": 6
+  },
+  "hidden_and_swap_max_error": 9.5367431640625e-07,
+  "initial_delta": 0.0,
+  "resume": true,
+  "gradient": [
+    -0.012916884385049343,
+    -0.012916326522827148
+  ],
+  "ledger": {
+    "battle_use": 7,
+    "removed_use": 7,
+    "menu_discard": 18,
+    "removed_discard": 24,
+    "battle_discard": 6
+  },
+  "arms": [
+    {
+      "epoch": 1,
+      "valid": 229,
+      "counts": {
+        "menu": 161,
+        "seat0": 108,
+        "future_use": 58,
+        "seat1": 121,
+        "battle": 68
+      },
+      "updates": 8,
+      "visits": 916,
+      "kl": 0.008723550954397781,
+      "stop": false,
+      "max_ref_error": 4.76837158203125e-07,
+      "critic_mse": 0.0535270981490612,
+      "adv_std": 0.270677775144577,
+      "learning_s": 0.12156199995661154,
+      "model": "5e2c2582bdd0689cd3393d38cf8551b8e1d0f309f0015433ce0921dc679d1038",
+      "ema": "b5ba46dc93b5319adab4f8908f2e39dfa0408c5dd4c9b4c4f882bb0a48239fe3"
+    },
+    {
+      "epoch": 1,
+      "valid": 229,
+      "counts": {
+        "menu": 161,
+        "seat0": 108,
+        "future_use": 58,
+        "seat1": 121,
+        "battle": 68
+      },
+      "updates": 8,
+      "visits": 916,
+      "kl": 0.0054915791074392805,
+      "stop": false,
+      "max_ref_error": 4.76837158203125e-07,
+      "critic_mse": 0.0535270981490612,
+      "adv_std": 0.35246503353118896,
+      "learning_s": 0.11490149999735877,
+      "model": "5876c58b693dd83de7c682be1ae017d233ec77b09e4840d557dcee7c4c1f7e2e",
+      "ema": "6a5773d2af498f0747ab9b1381b7a881c834e59fa5a170f2b8f2b12b6c926e7f"
+    }
+  ],
+  "native": [
+    {
+      "mode": "Standard",
+      "teams": 12,
+      "wins": 0,
+      "deaths": 12,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 3698,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    }
+  ],
+  "greedy_native": [
+    {
+      "mode": "Standard",
+      "teams": 4,
+      "wins": 0,
+      "deaths": 4,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 1151,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    }
+  ],
+  "greedy_ledger": {
+    "battle_discard": 3,
+    "removed_discard": 6,
+    "menu_discard": 3,
+    "battle_use": 4,
+    "removed_use": 4
+  },
+  "tampered_rejected": true
+}

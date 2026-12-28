@@ -88,6 +88,13 @@ def team(r):
     c["energy_left"]=sum(sum(b["energy_at_end"]) for b in f)
     c["rounds"]=sum(b["rounds"] for b in f)
     c["bottle_battle"]=sum(sum(b["potions"]) for b in f)
+    # The pinned 0.115.0 wire protocol encodes USE_POTION as 4 and DISCARD_POTION as 5.
+    c["battle_discard"]=sum(r["moves"][j][2]==5 for b in f for j in range(b["step"],b["end"]))
+    c["total_discard"]=c["battle_discard"]+c["menu_discard"]
+    c["boss_use"]=sum(sum(b["potions"]) for b in f if b["room"]=="Boss")
+    c["elite_use"]=sum(sum(b["potions"]) for b in f if b["room"]=="Elite")
+    require(c["total_discard"]==sum(m[2]==5 for m in r["moves"]) and
+            c["bottle_battle"]+c["menu_use"]==sum(m[2]==4 for m in r["moves"]),"unreconciled potion action")
     c["cards"]=sum(sum(b["cards"]) for b in f)
     c["early_loss"]=sum(sum(b["hp"])-sum(b["end_hp"]) for b in f[:3])
     c["early_n"]=min(3,len(f))

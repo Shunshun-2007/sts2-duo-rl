@@ -37,6 +37,36 @@ QA 检查两种模式下的分席隔离、原生计数、回放、梯度与断�
 
 ## 第三步　两人分工
 
+### 初次协作只做一次分片评测
+
+两台电脑各跑 64 个完整队局，默认使用已发布的 `full-9101`。电脑甲执行第一行，电脑乙执行第二行。两台电脑不必同时在线。
+
+```powershell
+.\tools\pair.ps1 Evaluate -PC A
+.\tools\pair.ps1 Evaluate -PC B
+```
+
+乙把终端输出 `SHARE` 后的单个 JSON 文件交给甲。甲保存到 `.local\inbox`，保留文件名，执行以下命令。
+
+```powershell
+.\tools\pair.ps1 Merge -PC A -Peer .local\inbox
+```
+
+### 独立训练新重复
+
+两边各执行自己的一行。甲训练 9104，乙训练 9105。中断时重新运行原命令，已核验的区块会被复用。训练完成后各自评测第一幕与整局模型，打印两个可交换的成绩文件。
+
+```powershell
+.\tools\pair.ps1 Train -PC A -Workers 2
+.\tools\pair.ps1 Train -PC B -Workers 2
+```
+
+乙把两个成绩文件发给甲，甲保留文件名存入 `.local\inbox`，运行 `.\tools\pair.ps1 Pool -PC A -Peer .local\inbox`。输出保留每次独立训练的变化，并按相同游戏种子做配对汇总。`Train` 生成的两个模型各自保留。推理权重交换请看[操作手册](docs/COOP.md)。
+
+两人想在同一个冻结模型上分工对照时，也可以运行[药水决策实验](docs/STOCK.md)。甲乙分别训练一个目标，操作相同的三个种子流。只交换新增参数的 JSON 和摘要。该实验使用单独的训练、开发和留出种子。
+
+### 逐阶段复现仓库实验
+
 **电脑甲**在独立重复 9101 先练第一幕，再从第一幕最终 EMA 迁移到整局。
 
 ```powershell

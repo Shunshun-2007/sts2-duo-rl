@@ -59,7 +59,8 @@ def supplement(d):
         return q.get(k,0)
     names=("take_gold","left_gold","take_relic","left_relic","pick","shop","shop_gold","rest","heal","mend",
            "smith","menu_use","menu_discard","bottle_battle","elite_reached","boss_reached","f4_reached",
-           "early_loss","early_n","travel","take_potion","left_potion","buy_potion","treasure")
+           "early_loss","early_n","travel","take_potion","left_potion","buy_potion","treasure",
+           "battle_discard","total_discard","boss_use","elite_use")
     return dict(**{k:v(k) for k in names},**dict(zip(("p50_us","p95_us","p99_us"),d["latency_us_p50_p95_p99"],strict=True)))
 
 
