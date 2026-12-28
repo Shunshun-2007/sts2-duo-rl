@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Position=0,Mandatory=$true)]
-  [ValidateSet('QA','LearnQA','Smoke','Native','Train','Dev','Lock','Test','Merge','Compare','Audit','Export','Accept','Published','Twin','Report','VerifyReport','Diagnose','Reproduce','Replicas')]
+  [ValidateSet('QA','LearnQA','Smoke','Native','Train','Dev','Lock','Test','Merge','Compare','Audit','Export','Accept','Published','Twin','TwinCheck','Report','VerifyReport','Diagnose','Reproduce','Replicas')]
   [string]$Action,
   [string[]]$Arms=@('act1','full'), [int[]]$Reps=@(9101),
   [string[]]$Models=@('prior'), [ValidateSet('Standard','Dread')][string]$Mode='Standard',
@@ -9,7 +9,7 @@ param(
   [string]$Out, [string]$Folder, [string[]]$Inputs, [string]$Result, [string]$Sha256,
   [string]$Compiler, [switch]$Fast, [ValidateRange(1,80)][int]$Runs=4,
   [switch]$Partial, [ValidateSet('dev','test')][string]$Split='dev',
-  [string[]]$BaseScores, [string[]]$TreatmentScores
+  [string[]]$BaseScores, [string[]]$TreatmentScores, [switch]$CompareRuns
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -34,7 +34,7 @@ if (Test-Path -LiteralPath $Config) {
   $Python=$Machine.python
   $env:DUO_DIST=$Machine.dist
   $env:DUO_CHECKOUT=$Machine.checkout
-} elseif ($Action -in @('Merge','Compare','Audit','Report','VerifyReport','Diagnose','Reproduce','Replicas')) {
+} elseif ($Action -in @('Merge','Compare','Audit','Report','VerifyReport','Diagnose','Reproduce','Replicas','TwinCheck')) {
   $Python='python'
 } else { throw 'Run tools\setup.ps1 on this machine first.' }
 $Extras=@()
@@ -62,6 +62,13 @@ switch ($Action) {
    $AuditArgs=@()
    if ($Result) {$AuditArgs=@('--result',$Result)}
    & $Python -B -S "$Code\audit_training.py" --out $Out --models @Models @AuditArgs
+ }
+ 'TwinCheck' {
+   if (!$Inputs) { throw 'Specify one or more proof.json files with -Inputs.' }
+   $Flags=@()
+   if ($Folder) { $Flags+=@('--models',$Folder) }
+   if ($CompareRuns) { $Flags+=@('--compare') }
+   & $Python -B -S "$Code\twin_verify.py" --inputs @Inputs @Flags
  }
  'Twin' {
    if ($Models.Count -ne 1) {throw 'Select one model.'}

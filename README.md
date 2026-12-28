@@ -6,7 +6,9 @@
 
 ## 实测进展
 
-[A10 评测与消融](docs/results-a10/) · [下载离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-a10/index.html) · [模型目录](models/a10/) · [协作手册](docs/COOP.md)
+[A10 评测与消融](docs/results-a10/) · [下载离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-a10/index.html) · [模型目录](models/a10/) · [协作手册](docs/COOP.md) · [双进程复现](docs/TWIN.md)
+
+本机使用正式模型 `full-9101` 做了离线双进程验证。两个独立策略进程各控制一席。标准和恐惧 A10 各 16 局，合计 9,106 次决策，所有轨迹与单进程参考一致。未进行真实联机测试。
 
 在 128 个标准 A10 开发种子中，历史策略、第一幕课程和整局 PPO 分别有 36、70、77 局赢下第四战。整局 PPO 相对历史策略提高 32.03 个百分点，95% 配对区间为 21.88 至 42.19 个百分点。相对第一幕课程的增量为 5.47 个百分点，区间跨零。三份策略均未通关。这里列的是第一次训练重复，后续重复、独立留出和恐惧模式成绩单列。
 
