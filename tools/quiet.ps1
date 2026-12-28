@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory,Position=1)]
     [ValidateSet('Smoke','Train','Dev','Test','Run','Evaluate','Reproduce')][string]$Action,
     [hashtable]$Options=@{},
+    [int[]]$CpuIndex,
     [switch]$Preview
 )
 $ErrorActionPreference='Stop'
@@ -38,13 +39,23 @@ $OriginalClass=$Current.PriorityClass
 $OriginalMask=$Current.ProcessorAffinity
 $Mask=0L
 $Count=0
-for ($i=[IntPtr]::Size*8-1; $i -ge 0 -and $Count -lt 2; $i--) {
-    $Bit=1L -shl $i
-    if (($OriginalMask.ToInt64() -band $Bit) -ne 0) {
-        $Mask=$Mask -bor $Bit
-        $Count++
+$Selected=@()
+if ($PSBoundParameters.ContainsKey('CpuIndex')) {
+    if ($CpuIndex.Count -notin 1,2) {throw 'Choose one or two logical CPU indices.'}
+    foreach ($Index in $CpuIndex) {
+        if ($Index -lt 0 -or $Index -ge [IntPtr]::Size*8 -or $Index -in $Selected -or
+            ($OriginalMask.ToInt64() -band (1L -shl $Index)) -eq 0) {
+            throw 'Choose distinct logical CPU indices currently allowed for this process.'
+        }
+        $Selected+=$Index
+    }
+} else {
+    for ($i=[IntPtr]::Size*8-1; $i -ge 0 -and $Selected.Count -lt 2; $i--) {
+        if (($OriginalMask.ToInt64() -band (1L -shl $i)) -ne 0) {$Selected+=$i}
     }
 }
+foreach ($Index in $Selected) {$Mask=$Mask -bor (1L -shl $Index)}
+$Count=$Selected.Count
 if (!$Count) { throw 'No eligible logical processor.' }
 $Previous=@{}
 foreach ($Name in @('DOTNET_PROCESSOR_COUNT','DOTNET_gcServer','DOTNET_CLI_TELEMETRY_OPTOUT',
@@ -71,9 +82,9 @@ try {
     }
     if ($Preview) {
         [pscustomobject]@{Tool=$Tool;Action=$Action;Workers=$Workers;Priority=$Current.PriorityClass.ToString()
-                         LogicalProcessors=$Count;Affinity=$Mask}
+                         LogicalProcessors=$Count;Affinity=$Mask;CpuIndex=$Selected}
     } else {
-        Write-Host "Quiet $Tool $Action | idle priority | $Count logical processors | $Workers host(s)"
+        Write-Host "Quiet $Tool $Action | idle priority | CPU $($Selected -join ',') | $Workers host(s)"
         & $CommandPath @Arguments
         if (!$?) { throw "$Tool $Action failed." }
     }

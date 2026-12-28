@@ -23,6 +23,11 @@ function Assert-DuoQuietRejection([scriptblock]$Test,[string]$Expected) {
     throw "Expected failure $Expected"
 }
 $Default=& $Live duo Train -Options $Options -Preview
+$First=$Default.CpuIndex[0]
+$Single=& $Live duo Train -Options $Options -CpuIndex $First -Preview
+if ($Single.LogicalProcessors -ne 1 -or $Single.Affinity -ne (1L -shl $First)) {throw 'Invalid single processor mask.'}
+$Exact=& $Live duo Train -Options $Options -CpuIndex $Default.CpuIndex -Preview
+if ($Exact.Affinity -ne $Default.Affinity) {throw 'Incorrect manual CPU selection.'}
 $Mixed=& $Live duo Train -Options @{Arms='mixed'} -Preview
 $Pair=& $Live pair Evaluate -Options @{PC='B'} -Preview
 $Stock=& $Live stock Train -Options @{Arms='team'} -Preview
@@ -38,6 +43,10 @@ Assert-DuoQuietRejection { & $Live duo Train -Options @{Workers=4} -Preview } 'U
 Assert-DuoQuietRejection { & $Live duo Train -Options @{Wor=4} -Preview } 'Unknown or managed*'
 Assert-DuoQuietRejection { & $Live pair Train -Preview } 'Choose PC*'
 Assert-DuoQuietRejection { & $Live rest Train -Preview } 'Unsupported*'
+Assert-DuoQuietRejection { & $Live duo Train -CpuIndex $First,$First -Preview } 'Choose distinct*'
+Assert-DuoQuietRejection { & $Live duo Train -CpuIndex 0,1,2 -Preview } 'Choose one or two*'
+Assert-DuoQuietRejection { & $Live duo Train -CpuIndex 64 -Preview } 'Choose distinct*'
+Assert-DuoQuietRejection { & $Live duo Train -CpuIndex -1 -Preview } 'Choose distinct*'
 $TestDir=New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ('duo-quiet-'+[guid]::NewGuid().ToString('N')))
 $Stub=Join-Path $TestDir.FullName 'duo.ps1'
 $Probe=Join-Path $TestDir.FullName 'quiet.ps1'
@@ -66,6 +75,8 @@ $Self=[Diagnostics.Process]::GetCurrentProcess()
 if ($LASTEXITCODE -ne 0) { throw 'Child did not inherit CPU settings.' }
 '@ | Set-Content -LiteralPath $Stub -Encoding utf8
     & $Probe duo Train -Options ($Options+@{Python=$Python})
+    Assert-DuoQuietRestored
+    & $Probe duo Train -Options ($Options+@{Python=$Python}) -CpuIndex $First
     Assert-DuoQuietRestored
     Assert-DuoQuietRejection { & $Probe duo Dev } 'Mock failure'
 } finally {
