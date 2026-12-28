@@ -1,0 +1,68 @@
+{
+  "utc": "2026-12-28T20:25:42.256101+00:00",
+  "design": {
+    "schema": "stock-transfer/1",
+    "spec": {
+      "name": "duo-potion-transfer-20261228-01",
+      "seeds": 128,
+      "batch": 32,
+      "ascension": 10,
+      "seats": [
+        "SILENT",
+        "SILENT"
+      ],
+      "modes": [
+        "Standard",
+        "Dread"
+      ],
+      "models": [
+        "full-9101",
+        "team-9701",
+        "convert-9701",
+        "team-9702",
+        "convert-9702",
+        "team-9703",
+        "convert-9703"
+      ],
+      "streams": [
+        9701,
+        9702,
+        9703
+      ],
+      "policy": "Frozen single-state greedy@1. One host and one call per decision.",
+      "primary": "Dread: convert minus team, probability of winning at least four fights, averaged across three fixed streams.",
+      "secondary": "Standard replication, Dread minus Standard change in the effect, floor, elite, boss reached, Act 2, Act 3, full clears, use and decisions. All seeds included including early deaths.",
+      "inference": "Pair by game seed including modes and replicas. 95% bootstrap over game seeds. No correction for secondary comparisons, no model or hyperparameter selection.",
+      "scope": "Follow-up motivated by the earlier Standard study. All seven policies locked first, same 128 new seeds in both modes. Evaluation only, no learning or action overrides."
+    },
+    "stock": "dacdaf781bfa1c1785726e3d9289ecd73eaa81c20a0e784c6d032b8b459897ca",
+    "models": {
+      "full-9101": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+      "team-9701": "82b33dd24acc903f9763cfdac0690db509bffd3784ae2574425dbdb04ab6b1a7",
+      "convert-9701": "fa59ce95269727508fea50b0ad149f443fb840334cc93f27f981e832fc099a12",
+      "team-9702": "566b4027896278ea524c923d21f49b3df156e3c724bb26968a58ac1a6c7c32ea",
+      "convert-9702": "dec3a49792d9b5889259e00430dbec7058be60a6786c19038d806181e7263f7a",
+      "team-9703": "936dd16a9612c62dd0ad43b4465c4be4b96d6cdfb014e9354b079236ca4e665d",
+      "convert-9703": "b9d5ab36e69ce9f06dd048fc2f1d64a1e939a682635ebefb83b83e88a0c0d2f1"
+    },
+    "files": {
+      "team-9701": "79f24d3ad4060c6f67c19a035a1fa808ea21f9c06c698b630118c9fc848468fb",
+      "convert-9701": "97aafd0b281987aa6ea1f6c02f7d0310c99906741e1f8ed8e8191b744a46aab6",
+      "team-9702": "26ddf92a2428339fa16d8e0e14491073d64c2b70cf63d8632ccbd31b1e1e1af7",
+      "convert-9702": "1d92b6596ce0777aaf79d39a38f6678d0e0736edca161ddeaa61124a89689707",
+      "team-9703": "fd1ec8a441844747afec5c13d49427d72761ac306740b804d45514ee927c5299",
+      "convert-9703": "416385582430720a6383198a1df3b62a2e4131478221774329ef21ca5e6d18fd"
+    },
+    "seeds": "9a0835918d5826ee8efbf7c2f086940cc4d759853649610b8efa890f7dc2e118",
+    "sources": {
+      "mode_probe.py": "f1b0203f5b3ad89295b442e10fc351c451109d5fec324582e89cc46db9ef13d9",
+      "stock_bundle.py": "3cd03b113033bcac58c3274229e4b94d670f3925e7dc90e63a8315433c2a05e4",
+      "rest_compare.py": "15c0a0c188405a32cc0e6df692f07538d5a861f0bdda1bdd310274bb6ca00921",
+      "pick_plan.py": "3039706de2e0ea8e2efd65c0225ce00313a64cc0eb84e4c9f834ea4f1520b5f3",
+      "venue.py": "bb360eb1a3d5fa64d26bb0aeddc6765b4e399f51f90e016b9c67c5b707d53c1b",
+      "shared_duo.py": "20e545afd062489952dab8a36f97cc6c6ae2d6fa8191e23378b98ff08df9beef",
+      "metrics0.py": "0b0c37216eba7918b8f6f3b1bcabccac99f5b7396580f1a184daf4aa4e843d43"
+    }
+  },
+  "identity": "1bb5b61e60a0d2164f9054b6a24a8b3e5b8f67fd810dfcd8b6d0305a068364cc"
+}

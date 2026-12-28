@@ -33,7 +33,9 @@ $Pair=& $Live pair Evaluate -Options @{PC='B'} -Preview
 $Stock=& $Live stock Train -Options @{Arms='team'} -Preview
 $Cards=& $Live picks Train -Options @{Arms='within'} -Preview
 $Rest=& $Live rest Run -Options @{Cells='AA'} -Preview
-foreach ($item in @($Default,$Pair,$Stock,$Cards,$Rest)) {
+$Seats=& $Live adjusted Run -Options @{Model='convert-9701'; Runs=4} -Preview
+$Transfer=& $Live transfer Run -Options @{Models='convert-9701'} -Preview
+foreach ($item in @($Default,$Pair,$Stock,$Cards,$Rest,$Seats,$Transfer)) {
     if ($item.Workers -ne 1 -or $item.Priority -ne 'Idle' -or $item.LogicalProcessors -notin @(1,2) -or
        ($item.Affinity -band $Mask.ToInt64()) -ne $item.Affinity) { throw 'Unexpected quiet settings.' }
 }
