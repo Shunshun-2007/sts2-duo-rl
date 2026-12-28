@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true,Position=0)]
-  [ValidateSet('QA','Register','Train','Dev','Lock','Test','Audit','Report','Export','Accept','Verify','Summary')]
+  [ValidateSet('QA','Register','Train','Dev','Lock','Test','Audit','Report','Export','Accept','Published','Verify','Summary')]
   [string]$Action,
   [ValidateSet('team','convert')][string[]]$Arms=@('team','convert'),
   [int[]]$Reps=@(9701),
@@ -43,6 +43,13 @@ if (!$Parent) { $Parent=Join-Path $Local 'released' }
 if (!$Out) { $Out=Join-Path $Local 'stock' }
 if (!(Test-Path -LiteralPath (Join-Path $Parent 'train\full-9101\final.json'))) {
  throw 'First run .\tools\duo.ps1 Published -Models full-9101 -Out .local\released'
+}
+if ($Action -eq 'Published') {
+  $Options=@()
+  if ($Models) {$Options+=@('--models')+$Models}
+  & $Machine.python -B -u "$PSScriptRoot\stock_bundle.py" --accept $Out --parent $Parent @Options
+  if ($LASTEXITCODE) {throw 'Stock import failed.'}
+  return
 }
 if ($Action -eq 'QA') {$Out=Join-Path $Out ('qa-'+[guid]::NewGuid().ToString('N'))}
 $Extra=@()

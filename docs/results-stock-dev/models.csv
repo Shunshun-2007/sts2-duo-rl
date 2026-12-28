@@ -1,0 +1,4 @@
+model,n,floor,best,boss_reached,steps,win,a2,a3,four,elite,menu_discard,battle_discard,total_discard,bottle_battle,boss_use,success_use,at_least_one,take_potion,left_potion
+full-9101,96,9.114583333333334,16,7,31091,0,0,0,59,13,158,145,303,95,0,104,58,366,0
+team-9701,96,9.052083333333334,16,8,30255,0,0,0,60,14,4,0,4,43,0,43,26,0,359
+convert-9701,96,9.34375,16,9,32197,0,0,0,58,16,4,0,4,493,15,510,96,378,0

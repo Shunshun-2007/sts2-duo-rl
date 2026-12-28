@@ -1,5 +1,9 @@
 # 药水决策 · 两台电脑复现实验
 
+[开发集报告](results-stock-dev/) · [六份推理增量](../models/stock/) · [权重与报告校验](../tools/stock_bundle.py)
+
+在独立的 96 个开发种子上，只用团队目标的模型确认消耗药水 43 次，额外学习用药的模型为 510 次。两组赢下第四战的队局分别是 60 局和 58 局，平均楼层差 +0.29 层，配对 95% 区间为 −0.05 至 +0.65 层。两组均未进入第二幕。这里只展示训练编号 9701，留出集单独检验全部三个编号。
+
 本实验独立于主体 A10 留出集。两台电脑都从 `full-9101` 开始，冻结它的战斗、选牌和路线参数。在它的一次前向打分之上增加 2,144 个初值为零的参数。它们只调整当前席可见的用药、丢弃、领取药水和购买药水的分数。所有合法候选都保留。两席共用这份增量，推理过程不读取回报。
 
 ## 只改变一项信用分配
@@ -19,6 +23,32 @@
 ```
 
 `QA` 会分别检查交换席位、隐藏信息扰动、分支初始输出、梯度、恢复、非法权重和真实贪心局。`Register` 的实验指纹必须一致。以下命令支持 `-Fast`，先使用 `.\tools\duo.ps1 Native` 构建本机加速件。内存紧张时用 `-Workers 1`。复现同一次训练时并发数也需要一致。
+
+## 直接复现已发布的药水模型
+
+每台电脑完成上面的安装和父模型导入后，可以跳过重新训练，直接在独立的推理目录复现。下面的 `Published` 读取[六份增量文件](../models/stock/)，核对登记计划、父模型、参数、各批样本数和文件摘要，再通过和同伴传文件时相同的接口导入。它不启动游戏宿主。只想导入其中一份时可加 `-Models convert-9701`。
+
+```powershell
+python -B -S .\tools\stock_bundle.py
+.\tools\stock.ps1 Published -Out .local\stock-released
+```
+
+`Audit` 会读取每个训练区块的原始日志，只适用于在本机亲自训练的分支。`Published` 导入后会核对收到的推理权重和训练摘要，报告里标记为 `remote_summary_only`。
+
+复跑开发评测需要 `team-9701`、`convert-9701` 和父模型。先执行上面不带 `-Models` 的完整导入，随后可运行下面这组命令。`Dev` 会用本机宿主独立完成 288 局，按队局记录，两名决策者合计只算一局。
+
+```powershell
+.\tools\quiet.ps1 stock Dev -Options @{Out='.local\stock-released'}
+.\tools\stock.ps1 Report -Out .local\stock-released -Split dev -Result .local\stock-replay-dev
+```
+
+需要复现公开留出结果时，在同一输出目录先 `Lock` 再 `Test`。必须同时导入六份模型，留出集共 7 份策略各 192 局。导入和完整训练请使用不同运行目录。推理文件没有优化器状态。
+
+```powershell
+.\tools\stock.ps1 Lock -Out .local\stock-released
+.\tools\quiet.ps1 stock Test -Options @{Out='.local\stock-released'}
+.\tools\stock.ps1 Report -Out .local\stock-released -Split test -Result .local\stock-replay-test
+```
 
 ## 电脑甲
 
@@ -70,3 +100,5 @@ foreach ($i in 9701,9702,9703) {
 ## 读数
 
 每次训练 16 批，每批 24 局。两组内分别用 9701、9702 和 9703 三个独立的训练流，组间相同编号一一对应。单一父模型的选择仍是局限。96 个开发种子只对比父模型及 9701 的两份模型。另留 192 个新种子，锁定后对父模型与所有六份最终 EMA 做完整贪心评测。首要结果始终为整局胜率。配对区间按种子重抽 5,000 次，同一游戏种子上的所有训练重复一起采样，不能把 192 个种子算成 576 个独立样本。
+
+本机 `9701` 两组与 `team-9702` 均用两个模拟器。`convert-9702` 前四批用两个，第五批开始改为一个。`9703` 两组全程用一个。调整只涉及离线并发，与用户同时使用电脑时的负载有关。每个实验都有相同的计划队局数和种子分配。
