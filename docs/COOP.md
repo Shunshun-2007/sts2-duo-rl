@@ -180,6 +180,16 @@ $right = ".local\inbox\full-9104.json", ".local\inbox\full-9105.json"
 .\tools\duo.ps1 Test -Models prior,full-9101,dread-9101,mixed-9101 -Mode Dread
 ```
 
+### 核对同种子实验
+
+训练同一对消融时，尽量让两边每个阶段的 `Workers`、库版本和 CPU 设置一致。如果中途调整过并发数，也记录调整发生的批次。`compare_crn.py` 读取两份本地训练记录，按每个种子、采样编号和起始局面逐局对齐，检查每四次采样有没有胜负差异，比较动作、轨迹和推理权重。命令只读训练目录，结果用新文件名。
+
+```powershell
+python -B -S .\tools\compare_crn.py --control .local\runs --rep 9104 --result .local\crn-9104.json
+```
+
+如果两个实验分开存放，加上 `--treatment` 指向包含 `rloo` 的运行根目录。需要原始训练轨迹，只有推理权重时可直接查阅[本机对照摘要](evidence/crn-original.json)。本机 9101 每组 48 个种子，各独立采样四次，全败使通关留一项恒为零。前 14 批的 168 局完全相同，最后两批有 15 局动作或轨迹不同。对照组四段并发均为 2，实验组从第 5 批起降为 1，最终权重出现差异。不能把差异归因于通关留一奖励。
+
 ## 学习检查的预期结果
 
 `LearnQA` 用一个隔离的恐惧模式 QA 种子检查梯度是否真正作用于模型。检查会完整运行原局，按同一前缀重试一次，再做正负对照。此过程不会导出可评测的策略。可对照 [实测 JSON](evidence/learn-qa.json)。
