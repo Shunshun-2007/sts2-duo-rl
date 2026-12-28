@@ -3,7 +3,7 @@ param([string]$Python='python')
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
 $env:PYTHONUTF8='1'
-foreach ($Script in @('skills\sts2-duo-rl\scripts\selftest.py','training\sts2-duo\a0\test0.py','training\sts2-duo\route\test_exchange.py','tools\test_twin.py','tools\test_review.py','observer\test_observer.py')) {
+foreach ($Script in @('skills\sts2-duo-rl\scripts\selftest.py','training\sts2-duo\a0\test0.py','training\sts2-duo\route\test_exchange.py','tools\test_twin.py','tools\test_review.py','tools\test_progress.py','observer\test_observer.py')) {
   & $Python -B -S (Join-Path $Root $Script)
   if ($LASTEXITCODE -ne 0){ throw "Test failed for $Script" }
 }

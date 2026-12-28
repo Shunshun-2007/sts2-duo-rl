@@ -39,6 +39,21 @@ def item(source, task, model, done, total, steps, seconds, state):
                 state=state)
 
 
+def add_segment(history, marker, start, stop):
+    """Record one-based training batch ranges with the same simulator count."""
+    workers = marker["workers"]
+    if isinstance(workers,dict):
+        check(set(workers) in ({"Standard"},{"Dread"},{"Standard","Dread"}))
+        check(all(type(n) is int and n > 0 for n in workers.values()))
+        workers = sum(workers.values())
+    check(type(workers) is int and workers > 0 and stop > start and marker["seconds"] > 0)
+    if not history or history[-1]["workers"] != workers:
+        history.append(dict(first=start+1, last=stop, workers=workers, seconds=0.))
+    part = history[-1]
+    part["last"] = stop
+    part["seconds"] += marker["seconds"]
+
+
 def train(folder,kind,spec):
     key = folder.name
     if kind=="A10":
@@ -54,10 +69,12 @@ def train(folder,kind,spec):
         prefix = "done"
     goal = c["epochs"]*n
     last = done = steps = seconds = 0
+    segments = []
     for stamp in sorted(folder.glob(prefix+"-*.json")):
         check(stamp.name==f"{prefix}-{last:03}.json")
         m = read(stamp)
         check(m["key"]==key and m["seconds"]>0)
+        add_segment(segments,m,last,last+c["block"])
         last += c["block"]
         done = n*last
         if kind=="A10":
@@ -74,7 +91,13 @@ def train(folder,kind,spec):
     elif final.is_file():
         check(not done and read(final)["key"]==key)
         state = "仅有导入权重"
-    return item(kind,"train",key,done,goal,steps,seconds,state)
+    row = item(kind,"train",key,done,goal,steps,seconds,state)
+    row["worker_history"] = segments
+    if done < goal and len(segments) > 1:
+        recent = segments[-1]
+        seconds_per_batch = recent["seconds"]/(recent["last"]-recent["first"]+1)
+        row["remaining_min"] = round((c["epochs"]-last)*seconds_per_batch/60,1)
+    return row
 
 
 def eval_main(folder,spec):
@@ -174,7 +197,12 @@ def main():
               f"{rate:>8}  {eta:>7}  {r['state']}")
     if not rows:
         print("尚无训练目录或已提交的评测记录。")
-    print("余时按本条记录均速估计。训练含更新与额外重试，评测按采样时长计算。正式结果以审计和评分为准。")
+    for r in rows:
+        parts = r.get("worker_history", [])
+        if len(parts) > 1:
+            changes = "，".join(f"第 {s['first']}–{s['last']} 批用 {s['workers']} 个" for s in parts)
+            print(f"模拟器数量有变化　{r['model']}　{changes}。")
+    print("训练速度含更新与额外重试，预计剩余时间按最近一段相同并发数的均速估计。评测按采样时长计算。正式结果以审计和评分为准。")
 
 
 if __name__=="__main__":
