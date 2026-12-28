@@ -58,7 +58,12 @@ foreach ($i in 9701,9702,9703) {
 .\tools\stock.ps1 Lock
 .\tools\stock.ps1 Test
 .\tools\stock.ps1 Report -Split test -Result .local\stock-test
+.\tools\stock.ps1 Summary -Split dev -Source .local\stock-dev -Result .local\stock-dev-tables
+.\tools\stock.ps1 Summary -Split test -Source .local\stock-test -Result .local\stock-test-tables
+.\tools\stock.ps1 Verify -Result .local\stock-test-tables
 ```
+
+`Summary` 从逐局统计重算配对差，核对原始分析后写入新目录。`Verify` 只用 Python 标准库即可检查该目录中模型标识、种子顺序、队局统计、区间与文件摘要。核对原生动作和训练过程仍需各自保留的本机日志。
 
 甲能在本地重新评测乙的推理权重。乙的训练摘要会标记为 `remote_summary_only`，原始训练日志与检查点仍由乙保留。不可用小型 JSON 继续原优化器。`Report` 只写入新目录。每个结果目录内的 `changes.json` 记录逐种子配对效应，`training.json` 给出训练成本和逐批变化。遇到中断可用原命令恢复，程序先核对已提交批次的内容和模型指纹。
 

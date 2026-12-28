@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true,Position=0)]
-  [ValidateSet('QA','Register','Train','Dev','Lock','Test','Audit','Report','Export','Accept')]
+  [ValidateSet('QA','Register','Train','Dev','Lock','Test','Audit','Report','Export','Accept','Verify','Summary')]
   [string]$Action,
   [ValidateSet('team','convert')][string[]]$Arms=@('team','convert'),
   [int[]]$Reps=@(9701),
@@ -9,12 +9,24 @@ param(
   [ValidateRange(1,8)][int]$Workers=1,
   [ValidateSet(4,8,12,16)][int]$Until=16,
   [ValidateSet('dev','test')][string]$Split='test',
-  [string]$Result, [string]$Sha256, [switch]$Fast
+  [string]$Result, [string]$Sha256, [switch]$Fast, [string]$Source
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
 $Local=Join-Path $Root '.local'
 $Code=Join-Path $Root 'training\sts2-duo\route'
+if ($Action -in @('Verify','Summary')) {
+  $env:PYTHONUTF8='1'
+  if (!$Result) {throw 'Provide a portable report directory with -Result.'}
+  $Opts=@()
+  if ($Action -eq 'Summary') {
+    if (!$Source) {throw 'Provide a local report with -Source.'}
+    $Opts=@('--source',$Source,'--split',$Split)
+  }
+  & python -B -S "$Code\stock_portable.py" --folder $Result @Opts
+  if ($LASTEXITCODE) {throw 'Stock score verification failed.'}
+  return
+}
 $Config=Join-Path $Local 'machine.json'
 if (!(Test-Path -LiteralPath $Config)) {throw 'Run tools\setup.ps1 on this machine first.'}
 $Machine=Get-Content -LiteralPath $Config -Encoding utf8 -Raw | ConvertFrom-Json

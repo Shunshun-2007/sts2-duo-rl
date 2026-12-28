@@ -1,0 +1,102 @@
+{
+  "identity": {
+    "schema": "duo-shard/2",
+    "mode": "Standard",
+    "ascension": 10,
+    "characters": [
+      "SILENT",
+      "SILENT"
+    ],
+    "method": "greedy@1",
+    "split": "dev",
+    "panel_sha256": "ea024a0531c98c9847c29904092a0f076c87b46b3b2b3b02eeadeebb20e0abb4",
+    "scope": "seat_local",
+    "search": false,
+    "forced_hp": false,
+    "auto_gold": false,
+    "auto_single": false,
+    "team_votes": false,
+    "fallback": false,
+    "hidden": false,
+    "trained": true,
+    "shared_policy": true,
+    "n_actors": 2,
+    "undo_end_turn": false,
+    "diagnostic": false,
+    "scheduler": "alternate_on_joint_combat",
+    "game_sha256": "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0",
+    "host_sha256": "d3f5bdc8b590c35655171b59dcf45f457fbef14ae51e6477e529fbf20ea4c1ce",
+    "policy_sha256": "f6e20a7fb8e1bf1fbd4242e1b8e0f979cdff581aa1642e64be62bf184e0107e3",
+    "interface_sha256": "9ae808da7a05113af6facb2b70fdb1b11bdd062d79bf96bf8a84f0154e79df2a",
+    "campaign": "9389a398155369daab883a8d710ea7426fad2fabc95c6f1009b4dd6476ad145c",
+    "key": "full-9101",
+    "lock": null
+  },
+  "seeds": 128,
+  "exact": true,
+  "identical_rows": 128,
+  "score_mismatch": [],
+  "divergent_indices": [],
+  "builds": [
+    [
+      "f3d7c259e82f4f86a9f0fff023774d158fa493da246228a5b4fc399a16d0148e"
+    ],
+    [
+      "f3d7c259e82f4f86a9f0fff023774d158fa493da246228a5b4fc399a16d0148e",
+      "9c27607d874598a51ed1f9cd4d482eea7b805ffaee56629563f53bf8d860291e"
+    ]
+  ],
+  "sources": [
+    [
+      "a7b8c64a9948e3c5d13db951a761230a742444d5663e94a8b61d95535280f2b3"
+    ],
+    [
+      "3fdbf997cab7018b36aea07e52319909dabc4395c3574d05dee4cef16895c3ab",
+      "88f3d111f3270f2dfb021a49248683e00c4c5e5e085d5005bc7b0bb0d32b6b16"
+    ]
+  ],
+  "trace_sets": [
+    "8f09bf1ad1d3644d529b10fd48115bcb3f6a39e133e7bf75cb4525400d7a52f2",
+    "8f09bf1ad1d3644d529b10fd48115bcb3f6a39e133e7bf75cb4525400d7a52f2"
+  ],
+  "decisions": [
+    42535,
+    42535
+  ],
+  "native": [
+    {
+      "teams": 128,
+      "wins": 0,
+      "deaths": 128,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 42535,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    },
+    {
+      "teams": 128,
+      "wins": 0,
+      "deaths": 128,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 42535,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    }
+  ]
+}
