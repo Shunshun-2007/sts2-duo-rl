@@ -38,4 +38,6 @@
 - `plain` 与 `gate`、`gauss`、`decouple` 分别比较。`higher` 的直接基线为 `decouple`。`crn0` 与 `rloo` 同样用四条同种子采样。先核实有多少组同时存在胜负，再解释留一项。`retry0` 与 `sil` 都计入重试成本，只有后者用同一战获胜片段作辅助学习。禁止在正式评测重试。
 - `dread` 与 `mixed` 使用同一标准模型。混训每批八局恐惧、四局标准，至少两个宿主。对比标准模式保留能力以及恐惧模式迁移能力。按实际出现的可见效果说明覆盖，不把模式标记当成完整的 Dominion 观测。
 - 本轮留出集只允许 `Lock` 中的固定模型。开发、留出和 QA 不能混用。`Diagnose` 复原逐局行为。`Report` 与 `VerifyReport` 按照手册重建本机整组数据及复核便携报告。没有通关时给出分母、区间、各幕进度、最远层和战败分布。不能用训练采样成绩宣称模型已过关。
-- `Twin` 是两个隔离推理进程连接同一无头宿主，只检验观察隔离和动作一致性。真实联机另读 [观察器手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/OBSERVER.md)。成对的只读客户端记录可验证状态同步，仍不能证明两个 AI 实际操作了整局。
+- 离线双进程验证使用一个无头宿主、两个独立策略进程。两边分别加载相同模型，只在自己的输入上前向。用 `Published` 导入权重，再用 `Twin -Models full-9101 -Runs 16` 对照单进程。标准与恐惧分别报告种子数、逐局轨迹一致数、两席决策数、战斗与菜单步数和请求延迟。延迟不含真实网络。
+- 按[双进程复现说明](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/TWIN.md)执行 `TwinCheck`，用 `-Folder .\models\a10` 绑定模型。两份记录用 `-CompareRuns` 比较，核对模型指纹、实验标识与同一组 QA 种子的全部轨迹。对照重跑不计入胜率。同机两次构建需要明确标为同机。
+- 只有另行安排真实联机时才使用[观察器手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/OBSERVER.md)。成对的只读客户端记录可以验证采样到的状态同步，仍不能证明两个 AI 实际操作了整局。

@@ -20,12 +20,17 @@
 
 这些轨迹专用于执行一致性验证，未计入开发或留出成绩。模型即使选错策略，两种执行方式仍可完全一致。胜率和推进能力见[正式评测](results-a10/)。
 
+## 同机独立构建复验
+
+在同一台电脑另建匿名克隆，使用独立 Python 环境和另一套本地宿主构建，从仓库导入 `full-9101`。两套构建标识前缀分别为 `f3d7c259e82f`、`9c27607d8745`，均通过相同的宿主规则校验。重跑两种模式后，标准 16 局、恐惧 16 局仍与第一套结果全部一致。[第二份原始记录](evidence/twin-rebuild-full-9101.json) 中两席请求的 P95 分别为 5.652 和 5.713 毫秒。复验沿用相同的 16 个种子，不能把两次构建当成独立的胜率样本。
+
 ## 先复核已发布记录
 
 仅需 PowerShell 7 和 Python 3.12，在仓库根目录执行。
 
 ```powershell
 .\tools\duo.ps1 TwinCheck -Inputs .\docs\evidence\twin-full-9101.json -Folder .\models\a10
+.\tools\duo.ps1 TwinCheck -Inputs '.\docs\evidence\twin-full-9101.json','.\docs\evidence\twin-rebuild-full-9101.json' -Folder .\models\a10 -CompareRuns
 ```
 
 `TwinCheck` 检查两次运行的逐局摘要、诊断种子、分席计数、原生计数和时序统计。指定 `-Folder` 时还会重算本地权重文件 SHA-256 并比对模型指纹。它无法从摘要还原原始帧。需要独立复现时，按下面的流程重新运行。`.\tools\check.ps1` 还会测试调换轨迹、改写种子和计数、错误标注联机等异常能否被拒绝。
