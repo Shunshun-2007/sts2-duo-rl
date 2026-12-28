@@ -49,6 +49,15 @@ python -B -S .\tools\release_check.py
 
 在 PowerShell 7 的仓库根目录运行。所有命令只启动离线宿主。训练、评测、模型导入和导出都使用 `.local` 目录。
 
+如果还要用这台电脑做其他事，可以用[低负载运行](docs/COOP.md#边用电脑边训练)。默认只启一个模拟器，整个命令共用至多两个逻辑处理器，Windows 优先级为最低。下面第一行只检查设置，第二行才开始小规模试跑。
+
+```powershell
+.\tools\quiet.ps1 duo Smoke -Preview
+.\tools\quiet.ps1 duo Smoke
+```
+
+普通方式的 QA 与试跑命令如下。两种方式任选其一试跑即可。
+
 ```powershell
 .\tools\duo.ps1 QA -Workers 1
 .\tools\duo.ps1 Smoke -Workers 1

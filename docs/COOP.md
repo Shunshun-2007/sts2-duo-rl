@@ -2,6 +2,31 @@
 
 先看 [安装说明](../README.md)。命令在 Windows x64 的 PowerShell 7 中从仓库根目录执行。以下简称电脑甲和电脑乙。所有运行文件默认写进各自的 `.local`，不需要开端口、互传账号或运行远程控制。
 
+## 边用电脑边训练
+
+在 Windows PowerShell 7 中，用 `quiet.ps1` 运行一个任务。先执行 `-Preview` 查看限制。常规训练与评测只用一个模拟器，在一个 Windows 会话里同时只能运行一条通过这个入口启动的任务。普通命令行已经启动的任务不受此限制。双模式 `mixed` 训练需要两个模式同时采样，这一项会使用两个模拟器。
+
+进程使用 Windows 的 `Idle` 优先级，在当前进程允许使用的处理器中选至多两个逻辑处理器。脚本退出时恢复调用它的 PowerShell 设置。此限制没有指定内存上限。训练与评测分时执行，内存不够时先停在完整批次。
+
+以下命令以电脑甲的 9104 为例。乙改为 9105。两台电脑使用不同的编号和各自的本机目录。
+
+```powershell
+.\tools\quiet.ps1 duo Train -Options @{Arms='act1'; Reps=9104; Until=4} -Preview
+.\tools\quiet.ps1 duo Train -Options @{Arms='act1'; Reps=9104; Until=4}
+python -B -S tools\progress.py .local\runs
+.\tools\quiet.ps1 duo Train -Options @{Arms='act1'; Reps=9104; Until=8}
+```
+
+`Until` 是从开头累计的批次上限。标准训练每 4 批提交一次，第一次到 4，第二次到 8。要继续到完整训练，可省略上限。突然中断后，重跑相同命令会从已核验的检查点恢复。没有完整进度标记的区块会保留并重算。先前使用多个采样进程时，记下切换处的区块和并行数，核对动作是否一致。
+
+```powershell
+.\tools\quiet.ps1 duo Train -Options @{Arms=@('act1','full'); Reps=9104}
+.\tools\quiet.ps1 duo Dev -Options @{Models=@('act1-9104','full-9104')}
+.\tools\quiet.ps1 pair Evaluate -Options @{PC='A'}
+```
+
+也可把 `duo` 换成已登记的 `stock`、`picks`，或用 `rest Run`。把原脚本支持的参数放在 `-Options` 里，参数名写全。`Action` 放在工具名后，`Workers` 由入口管理。不想启动游戏宿主时，可运行 `.\tools\test_quiet.ps1` 测试参数转发、子进程限制和异常退出后的恢复。
+
 ## 先统一版本
 
 只看发布结果时，两台电脑都可以运行 `python -B -S .\tools\release_check.py`。它逐个核对 A10 权重、训练统计、两席回执和已发布的逐种子分数，不依赖游戏或 PyTorch。若要观察具体操作，完成安装后再按[自选种子复盘](PLAY.md)运行。

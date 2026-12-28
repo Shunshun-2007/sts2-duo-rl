@@ -9,3 +9,4 @@ foreach ($Script in @('skills\sts2-duo-rl\scripts\selftest.py','training\sts2-du
 }
 & $Python -B -S (Join-Path $Root 'training\sts2-duo\route\platform_duo.py') offline
 if ($LASTEXITCODE -ne 0){throw 'Policy lineage check failed'}
+if ($IsWindows) { & (Join-Path $PSScriptRoot 'test_quiet.ps1') -Python $Python }
