@@ -1,5 +1,27 @@
 # 标准 A10 战后选牌的同种子对照
 
+## 开发集先看到了什么
+
+[开发集逐局结果](results-pick-dev/) · [可复现的数值权重和种子](results-pick-dev/evidence.json)
+
+开发集只评测首个训练编号 9801。下表每行都是同一批 96 个种子，每个模型每个种子只跑一局。两种训练方法都只调整战后选牌。
+
+| 模型 | 四胜 | 打赢精英 | 打到首领 | 平均楼层 | 跳过选牌 / 提示 |
+|---|---:|---:|---:|---:|---:|
+| 冻结的父模型 | 59 | 10 | 4 | 8.92 | 27 / 806 |
+| 跨种子比较 `across` | 61 | 9 | 4 | 8.79 | 17 / 784 |
+| 同种子比较 `within` | 63 | 12 | 7 | 9.07 | 98 / 843 |
+
+三份策略都停在第一幕，最高到第 16 层。两种训练方法相差 2 局四胜，配对 95% 区间为 −6.25 至 +10.42 个百分点。变化最明显的行为是跳过选牌，`within` 比 `across` 每局多跳过 0.84 次，区间为 +0.59 至 +1.10 次。两组遇到的选牌提示数量也不同。这批结果不足以说明更常跳过会提高胜率。
+
+在各自的电脑导入一次 `full-9101` 后，可按公开的数值参数在独立目录重跑上表第三行。只做结果核验时，第一条命令即可，无须启动游戏。
+
+```powershell
+.\tools\picks.ps1 Verify -Result docs\results-pick-dev
+.\tools\duo.ps1 Published -Models full-9101 -Out .local\published
+.\tools\quiet.ps1 picks Reproduce -Options @{Result='docs\results-pick-dev';Models='within-9801';Parent='.local\published'}
+```
+
 ## 为什么单独测选牌
 
 `full-9101` 在原标准 A10 开发集的 1,084 次战后选牌提示中拿牌 1,060 次、跳过 24 次。11 次第一幕首领战均失败。这两个现象只用于提出问题，不足以证明选牌导致失败。
@@ -42,12 +64,12 @@
 .\tools\duo.ps1 Published -Models full-9101 -Out .local\published
 .\tools\picks.ps1 QA -Workers 1
 .\tools\picks.ps1 Register
-.\tools\picks.ps1 Train -Reps 9801 -Arms across -Until 4 -Workers 2
-.\tools\picks.ps1 Train -Reps 9801,9802,9803 -Workers 2
-.\tools\picks.ps1 Dev
+.\tools\quiet.ps1 picks Train -Options @{Reps=9801;Arms='across';Until=4}
+.\tools\quiet.ps1 picks Train -Options @{Reps=@(9801,9802,9803)}
+.\tools\quiet.ps1 picks Dev
 .\tools\picks.ps1 Report -Split dev -Result .local\pick-dev
 .\tools\picks.ps1 Lock
-.\tools\picks.ps1 Test
+.\tools\quiet.ps1 picks Test
 .\tools\picks.ps1 Report -Split test -Result .local\pick-test
 .\tools\picks.ps1 Verify -Result .local\pick-test
 ```
