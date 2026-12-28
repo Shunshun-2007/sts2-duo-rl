@@ -139,9 +139,13 @@ def pooled_summary(groups):
 
 
 def matched(pair):
+    return encounter_table(pair["matched"])
+
+
+def encounter_table(stats):
     rows=[]
     for key,c in [("fourth","第四战"),("first_elite","首次精英战")]:
-        x=pair["matched"][key];a=x["base"];b=x["new"]
+        x=stats[key];a=x["base"];b=x["new"]
         rows.append([c,x["both"],x["same"],f"{a['wins']} → {b['wins']}",f"{x['gain']} / {x['loss']}",
              decimal(a["hp"])+" → "+decimal(b["hp"]),decimal(a["rounds"])+" → "+decimal(b["rounds"])])
     return table(["场景","两者均遭遇","敌方阵容相同","胜利数","翻胜 / 翻败","入场生命","回合数"],rows)
@@ -356,7 +360,7 @@ def technical(dest,r,qa,checks,main,out):
     save(dest/"技术与审计.md",doc)
 
 
-def cases_report(dest,r,sets,risk,runs,points,labels):
+def cases_report(dest,r,sets,risk,runs,points,labels,main=OUT0):
     n=labels["names"]
     def tr(code):
         return "、".join(n["monsters"].get(k,k) for k in code.split("+")) if code else "—"
@@ -412,12 +416,12 @@ def cases_report(dest,r,sets,risk,runs,points,labels):
             row=[tr(encounter)]
             for name in ("baseline",MAIN):
                 games=by_name[name]
-                n=len(games)
+                count=len(games)
                 won=sum(g["status"]=="won" for g in games)
-                rounds=mean(int(g["rounds"]) for g in games) if n else None
-                hp=mean(sum(json.loads(g["hp"])) for g in games) if n else None
-                exposure.append(dict(stage=key,lineup=encounter,model=name,n=n,won=won,entry_hp=hp,rounds=rounds))
-                row.extend([frac(won,n),decimal(hp),decimal(rounds)])
+                rounds=mean(int(g["rounds"]) for g in games) if count else None
+                hp=mean(sum(json.loads(g["hp"])) for g in games) if count else None
+                exposure.append(dict(stage=key,lineup=encounter,model=name,n=count,won=won,entry_hp=hp,rounds=rounds))
+                row.extend([frac(won,count),decimal(hp),decimal(rounds)])
             lines.append(row)
         if lines:
             add("主留出集"+label+"按双方遭遇场次之和排序，列出最常见的六种初始敌方阵容。战斗条件随路线与构筑改变，下列数字不作单一机制归因。")
@@ -426,9 +430,9 @@ def cases_report(dest,r,sets,risk,runs,points,labels):
     add("查看[全部阵容记录](test-encounters.csv)。同一场精英战可以恰好也是第四战，两类不可加总。")
     add("开发集比较两份策略都走到同一编号、同样起始阵容的子集。第四战另要求房间类型相同。完整的每场记录包括两席进场生命、金钱、回合与出牌次数。")
     add("原模型 → 完整 6201")
-    add(matched(same_encounter([sets["dev"]["baseline"]],[sets["dev"][MAIN]])))
+    add(encounter_table(same_encounter([sets["dev"]["baseline"]],[sets["dev"][MAIN]])))
     add("原模型 → 限定 6201")
-    add(matched(same_encounter([sets["dev"]["baseline"]],[sets["dev"][F]])))
+    add(encounter_table(same_encounter([sets["dev"]["baseline"]],[sets["dev"][F]])))
     add("## 训练败局中最后一步为出牌的情况")
     events=risk["cases"]
     target=[x for x in events if x["thorns"] and x["thorns"][0]["unsafe"]]
@@ -450,7 +454,29 @@ def cases_report(dest,r,sets,risk,runs,points,labels):
           [[f"{i+1}. {choice(o)}"]+[f"{x['logits'][i]:.3f}"+(" ✓" if x["selected"]==i else "")
              for x in [chosen["scores"]["baseline"],chosen["scores"][MAIN],chosen["scores"]["mask_status"],chosen["without_thorns"]]]+
              ["✓" if i==chosen["sampled"] else ""] for i,o in enumerate(s["options"])]))
-        add("四列得分来自训练结束后加载的只读模型，✓ 标出它们各自的贪心首选。末列是原训练局的随机采样结果。这里只比较同一状态的决策，没有尝试其他动作，更不推断改为结束回合就能存活。")
+        add("四列得分来自训练结束后加载的只读模型，✓ 标出它们各自的贪心首选。末列是原训练局的随机采样结果。")
+        branch=main/"last-choice"
+        if (branch/"choice.json").exists():
+            from runner import native
+            audit=load(branch/"choice.json")
+            paths=sorted(audit["outcomes"],key=lambda z:z["local_index"])
+            require(audit["original"]==chosen["trace"]==paths[chosen["sampled"]]["trace"] and
+                    audit["seed"]==chosen["seed"] and audit["step"]==s["step"] and
+                    [x["local_index"] for x in paths]==list(range(len(s["options"]))) and
+                    len({x["prefix"] for x in paths})==1 and len({x["trace"] for x in paths})==3 and
+                    all(x["steps"]==s["step"]+1 and x["receipt"]=="DEATH" and x["hp"]==[0,0] for x in paths)
+                    and native(branch/"host.log",audit["receipts"])==audit["counters"] and
+                    audit["counters"]["deaths"]==3,"training branch receipt")
+            add("### 改为结束回合能否活下来")
+            add(f"不能。固定前 {s['step']} 次动作和最后一个观测，逐一提交本席的三个合法选项。"
+                "原动作重现了完整轨迹，另两个选择也都在同一步触发团队死亡。没有出现新的决策机会。"
+                "这只说明这条训练轨迹在最后一个决策点已无生路。要判断能否更早避险，还需检查此前的决策。")
+            add(table(["末步选择","行动后生命（席一 / 席二）","下一次决策","宿主结果"],
+                [[f"{i+1}. {choice(s['options'][i])}","0 / 0","无","团队死亡"] for i,x in enumerate(paths)]))
+            add("三次[诊断重放](../evidence/main/last-choice/choice.json)都来自同一条训练轨迹。"
+                "它们不参与模型选择、更新、胜率统计或正式对局中的动作选择。")
+        else:
+            add("这里仅比较同一状态的动作分数。没有重放替代动作，不能据此推断结束回合的结果。")
     add("[训练末步记录](terminal-plays.csv)　·　[主留出战斗](test-fights.csv)　·　[主留出荆棘机会](test-thorns.csv)　·　[主留出菜单操作](test-actions.csv)　·　[开发集逐场](dev-fights.csv)")
     save(dest/"复盘.md",d)
 
@@ -467,7 +493,7 @@ def render(main=OUT0,out=EVID,proof=PROOF,dest=DEFAULT,expect_resume=True):
     labels=load(HOME0/"labels.json")
     bench_report(dest,r,sets,qa,checks,risk,main)
     technical(dest,r,qa,checks,main,out)
-    cases_report(dest,r,sets,risk,runs,points,labels)
+    cases_report(dest,r,sets,risk,runs,points,labels,main)
     sprint(dest,r,checks)
     dashboard(dest/"index.html",r,sets,checks,risk)
     timeline(dest/"replay.html",runs,labels["names"])

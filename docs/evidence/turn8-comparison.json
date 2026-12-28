@@ -1,0 +1,278 @@
+{
+  "schema": "a0-turn8/1",
+  "model": "focus-6203",
+  "seed": "FFFHFWJJULSW",
+  "action": 830,
+  "old_trace": "b338af9530123b5dde2a4d941fcb3f92c7af54d76c7dbc7d016b17e10518eda0",
+  "code": "1aff9f3fdfaebaba1f1424c2863fd8ce1bd4a0a12d49f24880311fe6daf36441",
+  "fixed": "76bc4c2b16d097585d69153dabb67ad437da3f94f55d620ac8cbd4bbe8db92f3",
+  "reports": [
+    {
+      "switched": false,
+      "prefix": "2760d38a64752c7911416e3494c39d663cc0fdfae84d37aa266851908d8c7a02",
+      "trace": "b338af9530123b5dde2a4d941fcb3f92c7af54d76c7dbc7d016b17e10518eda0",
+      "steps": 831,
+      "floor": 29,
+      "result": "DEATH",
+      "hp": [
+        0,
+        0
+      ],
+      "stats": [
+        {
+          "teams": 1,
+          "wins": 0,
+          "deaths": 1,
+          "caps": 0,
+          "aborts": 0,
+          "abandoned": 0,
+          "decisions": 831,
+          "errors": 0,
+          "debug": 0,
+          "refused": 0,
+          "order": 0,
+          "choice_order": 0,
+          "unmapped": 0,
+          "overflows": 0,
+          "unknown": 0
+        }
+      ],
+      "scores_at_choice": [
+        -8.414958953857422,
+        -6.459513187408447,
+        2.901808738708496,
+        -1.0947262048721313
+      ],
+      "lines": [
+        {
+          "n": 830,
+          "round": 8,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            10
+          ],
+          "energy": 1,
+          "action": "PLAY_CARD/STRIKE_SILENT",
+          "after": [
+            0,
+            1
+          ],
+          "enemy": [
+            84
+          ]
+        },
+        {
+          "n": 831,
+          "round": 8,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            11
+          ],
+          "energy": 0,
+          "action": "END_TURN",
+          "after": [
+            0,
+            0
+          ],
+          "enemy": [
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "switched": true,
+      "prefix": "2760d38a64752c7911416e3494c39d663cc0fdfae84d37aa266851908d8c7a02",
+      "trace": "af7b629061b05d4ac4fa0986bb893c962e0ce7bf9dd8373fe0db43fe0ad912fe",
+      "steps": 836,
+      "floor": 29,
+      "result": "DEATH",
+      "hp": [
+        0,
+        0
+      ],
+      "stats": [
+        {
+          "teams": 1,
+          "wins": 0,
+          "deaths": 1,
+          "caps": 0,
+          "aborts": 0,
+          "abandoned": 0,
+          "decisions": 836,
+          "errors": 0,
+          "debug": 0,
+          "refused": 0,
+          "order": 0,
+          "choice_order": 0,
+          "unmapped": 0,
+          "overflows": 0,
+          "unknown": 0
+        }
+      ],
+      "scores_at_choice": [
+        -8.414958953857422,
+        -6.459513187408447,
+        2.901808738708496,
+        -1.0947262048721313
+      ],
+      "lines": [
+        {
+          "n": 830,
+          "round": 8,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            10
+          ],
+          "energy": 1,
+          "action": "PLAY_CARD/DEFEND_SILENT",
+          "after": [
+            0,
+            1
+          ],
+          "enemy": [
+            84
+          ]
+        },
+        {
+          "n": 831,
+          "round": 8,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            16
+          ],
+          "energy": 0,
+          "action": "END_TURN",
+          "after": [
+            0,
+            1
+          ],
+          "enemy": [
+            84
+          ]
+        },
+        {
+          "n": 832,
+          "round": 9,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            0
+          ],
+          "energy": 3,
+          "action": "PLAY_CARD/DEFEND_SILENT",
+          "after": [
+            0,
+            1
+          ],
+          "enemy": [
+            84
+          ]
+        },
+        {
+          "n": 833,
+          "round": 9,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            6
+          ],
+          "energy": 2,
+          "action": "PLAY_CARD/DEFEND_SILENT",
+          "after": [
+            0,
+            1
+          ],
+          "enemy": [
+            84
+          ]
+        },
+        {
+          "n": 834,
+          "round": 9,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            12
+          ],
+          "energy": 1,
+          "action": "PLAY_CARD/DEFEND_SILENT",
+          "after": [
+            0,
+            1
+          ],
+          "enemy": [
+            84
+          ]
+        },
+        {
+          "n": 835,
+          "round": 9,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            18
+          ],
+          "energy": 0,
+          "action": "PLAY_CARD/NEUTRALIZE",
+          "after": [
+            0,
+            1
+          ],
+          "enemy": [
+            84
+          ]
+        },
+        {
+          "n": 836,
+          "round": 9,
+          "hp": [
+            0,
+            1
+          ],
+          "block": [
+            0,
+            19
+          ],
+          "energy": 0,
+          "action": "END_TURN",
+          "after": [
+            0,
+            0
+          ],
+          "enemy": [
+            80
+          ]
+        }
+      ]
+    }
+  ]
+}

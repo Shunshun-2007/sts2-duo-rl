@@ -1,0 +1,11 @@
+{
+  "combat": "b37764e8a2afe94708c3b0fe0413b583f0adb1f49672d833b04d0035ef0bff93",
+  "resources": "1396e030e56b48c4df09c773c87f1f9893a1305748688807f327e8cf7650be48",
+  "actor": "7659f5505d413723571f56b4a32d3130546379110b54493397e7db8fc543f437",
+  "counts": {
+    "combat_base": 995968,
+    "state": 18048,
+    "resources": 72840,
+    "total": 1086856
+  }
+}

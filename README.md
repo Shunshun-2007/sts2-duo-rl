@@ -6,7 +6,7 @@
 
 ## 实测进展
 
-[A10 评测与消融](docs/results-a10/) · [下载离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-a10/index.html) · [模型目录](models/a10/) · [协作手册](docs/COOP.md) · [双进程复现](docs/TWIN.md) · [自选种子复盘](docs/PLAY.md)
+[A10 评测与消融](docs/results-a10/) · [A0 评测与消融](docs/results-a0/) · [下载离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-a10/index.html) · [模型目录](models/a10/) · [协作手册](docs/COOP.md) · [双进程复现](docs/TWIN.md) · [自选种子复盘](docs/PLAY.md)
 
 本机已验证 `full-9101`、`dread-9101` 和 `mixed-9101`。两个独立策略进程各控制一席。三份模型分别在标准和恐惧 A10 上使用相同的 16 个 QA 种子。共 96 条轨迹、28,465 次决策，全部与单进程参考一致。未进行真实联机测试。
 
@@ -21,6 +21,8 @@
 只用通关奖励的训练对照在 384 局中没有取得通关，策略更新为零。其后 128 个开发种子的 27,079 次动作与初始策略完全相同。另设[战后选牌信用分配实验](docs/PICKS.md)，用独立种子检验同种子进度差能否带来额外收益。
 
 在 128 个恐惧 A10 开发种子上，初始策略、整局模型、恐惧专项、双模式混训分别有 13、47、44、40 局赢下第四战。专项模型在标准和恐惧的平均楼层均高于混训，差值分别为 1.12 层和 0.87 层。这两种迁移配方各做了一次训练，开发集不用于判断最终胜率。
+
+[标准 A0](docs/results-a0/) 另做了 5,760 局训练和 7,424 局固定模型评测。主评测中两份模型各有 2/256 局进入第二幕，均没有通关。最远的训练样本到第 29 层，固定模型主评测最远第 23 层。通过 `python -B -S tools/a0_summary.py` 可用公开表格复核各组结果和配对区间。
 
 ## 第一步　两台电脑分别准备
 

@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-28T13:48:21.445523+00:00",
+  "ema": {
+    "schema": "a0-ema/1",
+    "interface": "cae4e810730468e1efa72411343e12ce52a8d552c8476f9c36b79f0519351475",
+    "cfg": {
+      "combat": true,
+      "powers": true,
+      "resources": true,
+      "focus": true,
+      "aux": true,
+      "lr_encoder": 2.5e-05,
+      "lr_state": 0.0009,
+      "lr_readout": 0.002,
+      "lr_resources": 0.004,
+      "kl": 0.025,
+      "grad_clip": 0.5,
+      "clip": 0.2,
+      "entropy": 0.001,
+      "ema": 0.7,
+      "batch": 384,
+      "micro": 64,
+      "menu_batch": 128,
+      "passes": 2,
+      "menu_passes": 3,
+      "reward_scope": true,
+      "guard_multiplier": 1.0
+    },
+    "rep": 6201,
+    "epoch": 24,
+    "steps": 75108,
+    "teams": 288,
+    "updates": 445,
+    "fingerprint": "95e187fc121bb9949b334a0bb45056d8b7ed4a9a247f476bb5496ca34ab07c74",
+    "prior": "d4243ab697a17e511fa640f88d4ea9726c64e7916851e91757276ef8e86d06e4",
+    "heads": "d37048f2b0a303349e3c26a99b32a41b503dc66c7c1d96bb51d6cb0e6273183c",
+    "sha256": "e38b86f71979c761dabed0ff35b0cb4cc45a5f8ff19c494c2a2a5b72d3f49192"
+  },
+  "interface": "cae4e810730468e1efa72411343e12ce52a8d552c8476f9c36b79f0519351475",
+  "arm": "focus",
+  "variant": "guard_equal",
+  "rep": 6201,
+  "epoch": 24,
+  "teams": 288,
+  "steps": 75108,
+  "updates": 445,
+  "post": {
+    "combat": "2777ac9d95524acf39f347ab3911703e9ed3f42d9dd534627072678b34929212",
+    "resources": "9550a4bf8c35561e605ed41f1c76754cf085906200783e78fdaae8e6163ec9d4"
+  }
+}

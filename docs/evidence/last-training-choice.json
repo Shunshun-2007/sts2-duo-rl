@@ -1,0 +1,93 @@
+{
+  "schema": "duo-a0-final-choice/1",
+  "scope": "one training loss, fixed prefix, no scoring",
+  "source": "focus-6201",
+  "seed": "V121HGDX9WH5",
+  "original": "26c1784748b1371634373b3c57902a15eeaa248abcb9693be54342d79cc48d01",
+  "step": 757,
+  "floor": 23,
+  "act": 2,
+  "hp": [
+    2,
+    0
+  ],
+  "block": [
+    3,
+    0
+  ],
+  "seat": 0,
+  "stacks": 5,
+  "sampled": 1,
+  "outcomes": [
+    {
+      "local_index": 1,
+      "action": "PLAY_CARD",
+      "receipt": "DEATH",
+      "hp": [
+        0,
+        0
+      ],
+      "prefix": "0fbc86c1d0c5f8807ca3697a78f87c21956cb3fa9cef894b15cab3087d571279",
+      "trace": "26c1784748b1371634373b3c57902a15eeaa248abcb9693be54342d79cc48d01",
+      "steps": 758
+    },
+    {
+      "local_index": 0,
+      "action": "END_TURN",
+      "receipt": "DEATH",
+      "hp": [
+        0,
+        0
+      ],
+      "prefix": "0fbc86c1d0c5f8807ca3697a78f87c21956cb3fa9cef894b15cab3087d571279",
+      "trace": "27ab9bdb6c5e6ebdff5558d8ffdec5f243227798f1f376ab1730a98ce5307013",
+      "steps": 758
+    },
+    {
+      "local_index": 2,
+      "action": "PLAY_CARD",
+      "receipt": "DEATH",
+      "hp": [
+        0,
+        0
+      ],
+      "prefix": "0fbc86c1d0c5f8807ca3697a78f87c21956cb3fa9cef894b15cab3087d571279",
+      "trace": "fb92c512cb0a675fd5bf48cc25d3e7272c1f4361ca87c673aa8c1c15041ab717",
+      "steps": 758
+    }
+  ],
+  "counters": {
+    "teams": 3,
+    "wins": 0,
+    "deaths": 3,
+    "caps": 0,
+    "aborts": 0,
+    "abandoned": 0,
+    "decisions": 2274,
+    "errors": 0,
+    "debug": 0,
+    "refused": 0,
+    "order": 0,
+    "choice_order": 0,
+    "unmapped": 0,
+    "overflows": 0,
+    "unknown": 0
+  },
+  "receipts": [
+    {
+      "episode": 1,
+      "result": "loss",
+      "steps": 758
+    },
+    {
+      "episode": 2,
+      "result": "loss",
+      "steps": 758
+    },
+    {
+      "episode": 3,
+      "result": "loss",
+      "steps": 758
+    }
+  ]
+}
