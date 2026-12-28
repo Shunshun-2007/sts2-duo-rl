@@ -3,9 +3,9 @@ const {chromium}=require("playwright");
 const {pathToFileURL}=require("url"),fs=require("fs"),path=require("path"),assert=require("assert/strict");
 const dir=path.resolve(process.argv[2]),save=process.argv[3];
 (async()=>{
- const b=await chromium.launch({headless:true,executablePath:process.env.DUO_BROWSER||undefined,args:["--disable-background-networking","--mute-audio"]});
+ const b=await chromium.launch({headless:true,executablePath:process.env.DUO_BROWSER||undefined,args:["--disable-background-networking","--mute-audio","--disable-gpu"]});
  try{
-  for(const width of [1280,384]){
+  for(const width of [1280,384,336]){
    const page=await b.newPage({viewport:{width,height:935},offline:true});
    const errors=[];
    page.on("pageerror",e=>errors.push(e.message));
@@ -15,6 +15,9 @@ const dir=path.resolve(process.argv[2]),save=process.argv[3];
    assert.deepEqual(errors,[]);
    const shot=async label=>{if(save){fs.mkdirSync(save,{recursive:true});await page.screenshot({path:path.join(save,"dash-"+label+"-"+width+".png")})}};
    await shot("top");
+   if(save&&await page.locator("#stage-box").isVisible()){
+    await page.locator("#stage-box").screenshot({path:path.join(save,"dash-stages-"+width+".png")});
+   }
    const result=await page.evaluate(()=>{
      const issues=[];
      const inspect=(name)=>{
@@ -32,6 +35,18 @@ const dir=path.resolve(process.argv[2]),save=process.argv[3];
        for(const key of Object.keys(data.sets[k].models)){
          Array.from(el("table").querySelectorAll("button")).find(x=>x.dataset.key===key).click();
          const ref=data.sets[k].models[key];
+         const path=data.sets[k].battles?.[key];
+         if(path){
+           const rows=[...el("stages").querySelectorAll("tbody tr")];
+           if(rows.length!==path.stages.length||el("stage-model").textContent!==key||el("stage-box").hidden)issues.push("stage "+key);
+           let deaths=path.outside;
+           for(const [i,s] of path.stages.entries()){
+             const cells=[...rows[i].querySelectorAll("td")].map(x=>x.textContent);
+             if(+cells[1]!==s.lost+s.won||+cells[2]!==s.won||+cells[3]!==s.lost||cells[4]!==ratio(s.won,s.won+s.lost))issues.push("stage numbers "+key);
+             deaths+=s.lost;
+           }
+           if(ref.n!==ref.clear+deaths||!el("guide").textContent)issues.push("stage totals "+key);
+         }
          if(el("kpi").querySelector(".big").textContent!==ref.clear+" / "+ref.n)issues.push("wins "+key);
          if(!el("source").href.endsWith(k+"/"+key+".json"))issues.push("score link "+key);
          inspect(k+"/"+key);
@@ -57,7 +72,7 @@ const dir=path.resolve(process.argv[2]),save=process.argv[3];
    });
    assert.deepEqual(errors,[]);assert.deepEqual(result.issues,[]);
    await page.locator("#budget").scrollIntoViewIfNeeded();await shot("chart");
-   console.log("PASS",width,result.cases,"evaluations, selectors, curves, offline, layout");
+   console.log("PASS",width,result.cases,"evaluations, selectors, battle counts, curves, offline, layout");
    await page.close();
   }
  }finally{await b.close()}

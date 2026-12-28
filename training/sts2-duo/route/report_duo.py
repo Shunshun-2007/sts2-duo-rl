@@ -53,6 +53,32 @@ def reported(obj):
         trace_set=obj["trace_set"],policy=obj["identity"]["policy_sha256"])
 
 
+def battle_path(rows):
+    """Counts by team battle number, computed entirely from the published score rows."""
+    stages=[]
+    outside=0
+    for r in rows:
+        wins=r["fights_won"]
+        require(type(wins) is int and 0<=wins<=r["steps"],"invalid battles won")
+        lost=r["result"]=="loss" and r["end_in_battle"]
+        if lost:
+            require(r["final_fight"]==wins+1 and r["reason"]=="DEATH","out-of-order battle")
+        elif r["result"]=="loss":
+            outside+=1
+        while len(stages)<wins+int(lost):
+            stages.append(dict(won=0,lost=0,Monster=0,Elite=0,Boss=0,Other=0))
+        for i in range(wins):
+            stages[i]["won"]+=1
+        if lost:
+            s=stages[wins]
+            s["lost"]+=1
+            room=r["final_room"]
+            s[room if room in ("Monster","Elite","Boss") else "Other"]+=1
+    require(outside+sum(s["lost"] for s in stages)==sum(r["result"]=="loss" for r in rows),
+            "missing deaths")
+    return dict(stages=stages,outside=outside)
+
+
 def supplement(d):
     q=d["summary"]
     def v(k):
@@ -133,7 +159,8 @@ def input_data(root,folder,partial):
             write(folder/"scores"/section/(key+".json"),encode(obj)+"\n")
             print("verified score",section,key,result["n"],flush=True)
         if docs:
-            meta["sets"][section]=dict(models=stats,pairs=compare_groups(docs,section))
+            meta["sets"][section]=dict(models=stats,pairs=compare_groups(docs,section),
+                                       battles={k:battle_path(o["rows"]) for k,o in docs.items()})
     require(meta["sets"],"no complete scores")
     return meta
 
@@ -254,6 +281,8 @@ def verify(folder):
                      result["holdout"]["policies"][key]==sig["policy_sha256"])),"score binding")
             require(d==dict(**reported(obj),**supplement(d["play"]),play=d["play"]),"summary changed")
             docs[key]=obj
+        if "battles" in cell:
+            require(cell["battles"]=={k:battle_path(o["rows"]) for k,o in docs.items()},"battle tables")
         require(cell["pairs"]==compare_groups(docs,label),"paired statistics")
     print("PASS portable scores and pairings",sum(len(d["models"]) for d in result["sets"].values()),
           "evaluations. Local native traces are required to regenerate behavior diagnostics.")

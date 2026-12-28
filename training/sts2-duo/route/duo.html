@@ -26,6 +26,16 @@ select{font-family:ui-monospace,Consolas,monospace;max-width:100%;font-weight:60
 .cards>div:first-child{border-left:4px solid var(--teal)}.big{font-size:clamp(24px,2.7vw,34px);font-weight:650;line-height:1.45;letter-spacing:-.7px}
 section{margin:14px 0 0}.head{margin-bottom:13px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.smallgap{gap:10px}
 .scroll{max-width:100%;overflow-x:auto;scrollbar-width:thin}table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%;font-size:14px}
+.hint{display:none}.guide{margin:0 0 14px;line-height:1.7}.guide b{color:var(--teal)}
+.route-summary{margin:8px 0 12px;line-height:1.7}.route-summary strong{color:var(--teal)}
+#stages .rail{min-width:88px;background:#f4dcd4}#stages .fill{border-radius:4px 0 0 4px}
+#stages .mini{display:grid;grid-template-columns:minmax(88px,1fr) 62px;gap:8px;align-items:center}
+@media screen and (max-width:1000px){
+ .hint{display:block;color:var(--muted);font-size:12px;margin-top:7px}
+ #table :is(td,th):first-child,#stages :is(td,th):first-child{position:sticky;z-index:1;left:0;box-shadow:1px 0 0 #dde6df}
+ #table tbody tr:not(.hot) td:first-child,#stages tbody tr:not(.hot) td:first-child{background:var(--card)}
+ #table button{font-size:13px}#stages .mini{display:block}#stages .rail{display:none}
+}
 th{font-weight:520;font-size:13px;color:var(--muted);background:#f2f6f1}td,th{padding:8px 10px;border-bottom:1px solid #e7eae6}
 td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tr:last-child td{border-bottom:0}tr.hot td{background:var(--tint)}
 tr:hover td{background:#f1f5ef}tr.hot:hover td{background:#d7eee3}td button{padding:2px 3px;min-height:25px;border:none;background:transparent;color:var(--teal);font:600 14px ui-monospace,Consolas,monospace;text-decoration:underline;text-underline-offset:3px}
@@ -57,9 +67,11 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-size:14px}
 <div class="bar"><nav class="tabs" aria-label="评测分组" id="panels"></nav>
 <label>查看策略<select id="model"></select></label></div>
 <div class="cards" aria-live="polite" id="kpi"></div>
+<div class="guide" id="guide"></div>
 <section>
 <div class="head"><div><h2>同种子对照</h2><p id="caption"></p></div><label>排序<select id="sort"><option value="none">实验顺序</option><option value="clear">通关</option><option value="floor">平均层数</option><option value="four">四战</option><option value="elite">精英</option></select></label></div>
 <div id="table" class="scroll"></div>
+<span class="hint">左右滑动表格可查看更多指标，第一列会固定在左侧。</span>
 <p class="notes">点击模型名可查看该策略的统计。各项为队局数，四战指累计至少打赢四场，精英指至少赢过一次精英战。进入第二幕和第三幕按实际到达计。完整通关只认原生胜利。</p>
 </section>
 <div class="grid">
@@ -68,6 +80,13 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-size:14px}
 <section><div class="head"><h2>战败时所在房间</h2><small>按队局计</small></div><div id="room" class="chips"></div><div id="losses"></div>
 <p class="notes">按最后一次遭遇的敌人组合列出前五组。只说明在哪里战败，无法单独推断选择失误。</p></section>
 </div>
+<section id="stage-box">
+<div class="head"><h2>队伍在哪一战出局</h2><small id="stage-model"></small></div>
+<p class="route-summary" id="stage-text"></p>
+<div class="scroll" id="stages" tabindex="0" role="region" aria-label="各场战斗的到达与胜负"></div>
+<span class="hint">左右滑动可查看战败时的房间类型。</span>
+<p class="notes">按实际战斗顺序编号，商店和休息处不占场次。该战胜率只看打到这一战的队伍。后面的队伍经历过前几战的筛选，沿途遇敌也可能不同。</p>
+</section>
 <div class="grid">
 <section><div class="head"><h2>第四战</h2><small>只统计打到该战的队伍</small></div><div id="fourth" class="scroll"></div>
 <p class="notes">血量为入战时两席当前生命之和除以上限之和。净损失为入战与离场的团队生命差。改道会改变遇敌构成。</p></section>
@@ -112,6 +131,52 @@ const lines=rows=>rows.map(([t,v])=>"<div class='row'><div>"+t+"</div><strong>"+
 const bar=(name,v,n,cls="")=>'<div class="stat '+cls+'"><span>'+name+'</span><div class="rail"><div class="fill" style="width:'+pct(v/n,3)+'"></div></div><strong>'+int(v)+" · "+ratio(v,n)+"</strong></div>";
 const label={"Monster":"普通战","Elite":"精英战","Boss":"首领战","outside/EVENT":"事件"};
 const pretty=s=>safe(label[s]||s);
+const methods={
+ prior:["历史策略","沿用首战和连续两胜时期的模型。"],
+ pure:["只奖励通关","整局胜负相同时，这一批没有策略更新。"],
+ act1:["第一幕课程","把跨进第二幕作为这一阶段的训练目标。"],
+ full:["整局 PPO","从第一幕课程继续训练，目标改为整局胜利。"],
+ plain:["继续训练对照","用原配方增加训练，作为门控、价值头和采样策略的对照。"],
+ gate:["门控注意力","给战斗网络的注意力输出加两道门，和 plain 对照。"],
+ gauss:["分布式价值头","用 101 个区间预测每个团队目标，和 plain 对照。"],
+ decouple:["滞后一批采样","用早一版的策略采样，更新时校正概率差异，和 plain 对照。"],
+ higher:["放宽上裁剪","在 decouple 上把上裁剪从 0.20 放宽到 0.28。"],
+ crn0:["同种子对照","每个种子训练时采样四次，不加同组胜负差。"],
+ rloo:["同种子留一法","把本局胜负与另三局比较。四局全败时这项为零。"],
+ retry0:["致死战重试对照","训练时重试相同的致死战，成功的片段不用于更新。"],
+ sil:["致死战自模仿","训练时从重试中学成功打法，评测仍只走一次。"],
+ dread:["恐惧专项","从标准整局模型继续训练，每批 12 局恐惧。"],
+ mixed:["双模式混训","从标准整局模型继续训练，每批 8 局恐惧、4 局标准。"]
+};
+function enemies(raw){
+ const ids=new Map();
+ for(const k of raw.split("+").map(x=>x.trim()))ids.set(k,(ids.get(k)||0)+1);
+ const compact=[...ids.entries()].map(([id,n])=>id.toLowerCase().replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase())+(n>1?" × "+n:"")).join(" + ");
+ return '<span class="enemy" title="'+safe(raw)+'">'+safe(compact)+'</span>';
+}
+function stages(){
+ const path=data.sets[group].battles?.[current];
+ el("stage-box").hidden=!path;
+ if(!path)return;
+ const arr=path.stages,peak=Math.max(0,...arr.map(s=>s.lost));
+ const largest=arr.flatMap((s,i)=>s.lost===peak?[i]:[]);
+ el("stage-model").textContent=current;
+ let note="本组没有队伍在战斗中落败。";
+ if(peak&&largest.length===1){
+   const i=largest[0],s=arr[i];
+   note="出局队伍最多的是 <strong>第 "+(i+1)+" 战</strong>。有 "+(s.won+s.lost)+" 局打到这里，"+s.won+" 局获胜，"+s.lost+" 局战败。";
+ }else if(peak){
+   note="第 "+largest.map(i=>i+1).join("、")+" 战并列最多，各有 "+peak+" 局在这里战败。";
+ }
+ if(path.outside)note+=" 另有 "+path.outside+" 局在战斗外结束并战败。";
+ el("stage-text").innerHTML=note;
+ const extra=arr.some(s=>s.Other);
+ el("stages").innerHTML=table(["场次","打到","获胜","战败","该战胜率","普通战败","精英战败","首领战败",...(extra?["其他战败"]:[])],
+  arr.map((s,i)=>{
+    const n=s.won+s.lost,rate=ratio(s.won,n);
+    return ["第 "+(i+1)+" 战",n,s.won,s.lost,'<div class="mini"><div class="rail"><div class="fill" style="width:'+rate+'"></div></div>'+rate+'</div>',s.Monster,s.Elite,s.Boss,...(extra?[s.Other]:[])];
+  }),peak&&largest.length===1?largest[0]:-1);
+}
 let group=order[0],current="full-9101";
 el("stamp").innerHTML=(data.complete?"已完成":"阶段快照")+"　/　greedy@1<br>"+Object.keys(data.training).length+" 个训练分支 · "+Object.values(data.sets).reduce((a,b)=>a+Object.keys(b.models).length,0)+" 组评测";
 function choose(g){
@@ -180,12 +245,14 @@ function display(){
  card("赢下第四战",ratio(t.four,t.n),t.four+" 局 · "+t.f4_reached+" 局打到该战")+
  card("至少赢一场精英",ratio(t.elite,t.n),t.elite+" 局 · "+t.elite_reached+" 局遇到精英");
  el("caption").textContent=data.labels[group]+" · 每份策略 "+t.n+" 个种子 · 每局只打一次";
- modelTable();paired();
+ const how=methods[current.split("-")[0]]||[current,""];
+ el("guide").innerHTML="<b>"+safe(how[0])+"</b>　"+safe(how[1]);
+ modelTable();paired();stages();
  el("scope").textContent=current;
  el("progress").innerHTML=[["首战",t.first],["两战",t.two],["三战",t.three],["四战",t.four],["遇到首领",t.boss_reached],["进入二幕",t.act2],["进入三幕",t.act3]].map(([k,v],i)=>bar(k,v,t.n,i>=4?"gold":"")).join("");
  el("progressnote").textContent="前三战每次净失血 "+dec(t.early_loss/Math.max(t.early_n,1))+" 点。第四战开始前已结束 "+(t.n-t.f4_reached)+" 局，战中死亡 "+t.died_four+" 局。";
  el("room").innerHTML=chips(Object.entries(t.failures).map(([k,v])=>pretty(k)+" "+v));
- el("losses").innerHTML=lines(Object.entries(p.last_encounter).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>["<span class='enemy'>"+safe(k).replaceAll("+"," + ")+"</span>",v+" 局"]));
+ el("losses").innerHTML=lines(Object.entries(p.last_encounter).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[enemies(k),v+" 局"]));
  el("fourth").innerHTML=table(["分组","胜 / 场","条件胜率","入战血量","净损失"],
  [["","全部"],["_Monster","普通"],["_Elite","精英"],["_Boss","首领"],["_hp0","低于 30%"],["_hp30","30 – 50%"],["_hp50","50 – 70%"],["_hp70","不低于 70%"]].map(([k,name])=>{const b=p.rates["battle4"+k];return [name,b.wins+" / "+b.n,ratio(b.wins,b.n),b.n?pct(b.mean_hp):"—",dec(b.mean_net_loss,1)]}));
  el("decisions").innerHTML=lines([["金币奖励 · 领取 / 漏领",t.take_gold+" / "+t.left_gold],["遗物奖励 · 领取 / 漏领",t.take_relic+" / "+t.left_relic],["卡牌选取 / 宝箱投票",t.pick+" / "+t.treasure],["商店购买次数 / 金币支出",t.shop+" / "+int(t.shop_gold)],["休息处 · 休息 / 援护 / 锻造",t.heal+" / "+t.mend+" / "+t.smith],["战斗用药 · 全部 / 精英 / 首领",t.bottle_battle+" / "+t.elite_use+" / "+t.boss_use],["丢弃药水 · 战斗 / 菜单",t.battle_discard+" / "+t.menu_discard],["战斗打牌 / 回合",int(p.summary.cards)+" / "+int(p.summary.rounds)]]);
