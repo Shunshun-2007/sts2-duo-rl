@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>双静默猎手 · A10 实验记录</title>
+<style>
+:root{--ink:#183c38;--muted:#536b66;--teal:#106c5e;--gold:#b27929;--danger:#aa513c;--paper:#f3f3ec;--card:#fffffc;--line:#d9e1db;--tint:#dfefe8;--navy:#102f2d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1240px,93vw);margin:auto}
+header{background:var(--navy);color:#f8f7ee;border-bottom:4px solid #b99354}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);line-height:1.42;font-weight:630}
+h2{font-size:20px;line-height:1.5;letter-spacing:.02em}h3{font-size:15px}p{color:var(--muted);font-size:14px}
+small,.dim{font-size:13px;color:var(--muted)}.kicker{font-size:12px;color:#addbce;letter-spacing:2.6px;font-weight:700}
+.stamp{border:1px solid #497671;border-radius:6px;padding:10px 15px;font:13px/1.7 ui-monospace,Consolas,monospace;color:#d6e8df}
+.bar,.tabs,.head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.bar{padding:20px 0 16px}.tabs{justify-content:flex-start;gap:5px}
+button,select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid #b7cac2;border-radius:7px;padding:8px 13px;cursor:pointer;min-height:40px}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d3a453;outline-offset:2px}
+label{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+select{font-family:ui-monospace,Consolas,monospace;max-width:100%;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.cards>div,section{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:19px}
+.cards>div:first-child{border-left:4px solid var(--teal)}.big{font-size:clamp(24px,2.7vw,34px);font-weight:650;line-height:1.45;letter-spacing:-.7px}
+section{margin:14px 0 0}.head{margin-bottom:13px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.smallgap{gap:10px}
+.scroll{max-width:100%;overflow-x:auto;scrollbar-width:thin}table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%;font-size:14px}
+th{font-weight:520;font-size:13px;color:var(--muted);background:#f2f6f1}td,th{padding:8px 10px;border-bottom:1px solid #e7eae6}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tr:last-child td{border-bottom:0}tr.hot td{background:var(--tint)}
+tr:hover td{background:#f1f5ef}tr.hot:hover td{background:#d7eee3}td button{padding:2px 3px;min-height:25px;border:none;background:transparent;color:var(--teal);font:600 14px ui-monospace,Consolas,monospace;text-decoration:underline;text-underline-offset:3px}
+.rail{height:10px;background:#ecf1ec;border-radius:4px;overflow:hidden}.fill{height:100%;background:var(--teal);border-radius:4px}.gold .fill{background:var(--gold)}.red .fill{background:#b96a51}
+.stat{display:grid;grid-template-columns:100px 1fr 110px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.stat strong{text-align:right;font-weight:600}.row{display:grid;grid-template-columns:1fr 96px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid #ebefeb}.row:last-child{border:0}
+.row strong{text-align:right;white-space:nowrap}.enemy{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:13px}.chips span{background:#edf4ee;padding:3px 10px;border-radius:5px;font-size:13px}
+.notes{margin-top:12px;color:var(--muted);font-size:13px}.sub{margin-top:8px}.green{color:var(--teal);font-weight:600}.negative{color:var(--danger);font-weight:600}
+.chart{display:block;width:100%;height:auto;min-width:430px}.plot text{font-size:13px;fill:var(--muted)}.plot .number{font-size:11px}
+[hidden]{display:none!important}a{color:var(--teal);text-underline-offset:3px}
+footer{padding:24px 0 38px;overflow-wrap:anywhere}.footlink{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px}code{overflow-wrap:anywhere;font:13px ui-monospace,Consolas,monospace}
+details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-size:14px}.help{padding:15px 0}
+@media(max-width:890px){.grid{grid-template-columns:1fr;gap:0}.cards{grid-template-columns:repeat(2,1fr)}.stamp{display:none}main,header>div,footer{width:94vw}.bar{align-items:flex-start}.stat{grid-template-columns:88px 1fr 105px}header>div{padding:18px 0}}
+@media(max-width:540px){section,.cards>div{padding:13px}.cards{gap:8px}.tabs button{padding:6px 9px;font-size:13px}.head{align-items:flex-start}h2{font-size:18px}td,th{padding:7px 8px}.stat{gap:6px;font-size:13px}.row{grid-template-columns:1fr 72px}.cards small{font-size:12px}.head label{width:100%}.head select{max-width:80%}}
+@media print{.scroll{overflow:visible}header{background:white;color:var(--ink)}button,select{appearance:none}.cards,section{break-inside:avoid}table{font-size:10px}td,th{padding:3px}main,header>div,footer{width:100%}}
+.row{grid-template-columns:minmax(0,1fr) max-content}
+.row>div{min-width:0;overflow-wrap:anywhere}
+.row strong{justify-self:end}
+@media(max-width:540px){.row{font-size:13px;gap:8px}#losses .row strong{min-width:42px}}
+</style>
+</head>
+<body>
+<header><div>
+<div><div class="kicker">DUO RL　 /　A10　 ·　0.115.0</div><h1>双静默猎手 · 训练与实战评测</h1></div>
+<div class="stamp" id="stamp"></div>
+</div></header>
+<main>
+<div class="bar"><nav class="tabs" aria-label="评测分组" id="panels"></nav>
+<label>查看策略<select id="model"></select></label></div>
+<div class="cards" aria-live="polite" id="kpi"></div>
+<section>
+<div class="head"><div><h2>同种子对照</h2><p id="caption"></p></div><label>排序<select id="sort"><option value="none">实验顺序</option><option value="clear">通关</option><option value="floor">平均层数</option><option value="four">四战</option><option value="elite">精英</option></select></label></div>
+<div id="table" class="scroll"></div>
+<p class="notes">点击模型名可查看该策略的统计。各项为队局数，四战指累计至少打赢四场，精英指至少赢过一次精英战。进入第二幕和第三幕按实际到达计。完整通关只认原生胜利。</p>
+</section>
+<div class="grid">
+<section><div class="head"><h2>战斗进度</h2><small id="scope"></small></div><div id="progress"></div>
+<p class="notes" id="progressnote"></p></section>
+<section><div class="head"><h2>战败时所在房间</h2><small>按队局计</small></div><div id="room" class="chips"></div><div id="losses"></div>
+<p class="notes">按最后一次遭遇的敌人组合列出前五组。只说明在哪里战败，无法单独推断选择失误。</p></section>
+</div>
+<div class="grid">
+<section><div class="head"><h2>第四战</h2><small>只统计打到该战的队伍</small></div><div id="fourth" class="scroll"></div>
+<p class="notes">血量为入战时两席当前生命之和除以上限之和。净损失为入战与离场的团队生命差。改道会改变遇敌构成。</p></section>
+<section><div class="head"><h2>资源与出牌</h2><small>两席合计</small></div><div id="decisions"></div>
+<p class="notes">漏领按点击继续时仍有对应奖励的次数计算。战斗药水用量和菜单弃药为动作次数，不对应同一批物品。</p></section>
+</div>
+<section id="pairArea"><div class="head"><div><h2>配对差异</h2><p>右侧减左侧。方括号内为 95% 区间。pp 表示百分点。</p></div>
+<label>指标<select id="metric"><option value="floor">平均层数</option><option value="four">四战率</option><option value="elite">至少一场精英胜利</option><option value="a2">进入第二幕</option><option value="a3">进入第三幕</option><option value="win">整局通关</option><option value="battles">平均胜场</option></select></label></div>
+<div class="scroll" id="pairs"></div>
+<p class="notes">按独立种子做 5,000 次配对重采样，同种子的训练重复一起抽取。“更好”和“更差”按种子与重复的组合计数。区间未校正多重比较，不计重新训练引起的全部不确定性。全零差值不表示等效。</p>
+</section>
+<section><div class="head"><div><h2>训练过程</h2><p>每个点为一个采样批次。随机采样成绩与上面的贪心评测分开看。</p></div>
+<label>分支<select id="train"></select></label></div>
+<div class="chips" id="budget"></div>
+<div class="scroll" id="curve"></div>
+<div id="parameters" class="scroll"></div>
+<p class="notes" id="methods"></p>
+<p class="notes">CPU 训练，未初始化 CUDA。RSS 为各进程采样峰值之和的估计，进程峰值未必同时发生。总步速计入重试及更新耗时，可更新步速只计参与主目标的决定。混训按模式分线统计。</p>
+</section>
+<section><div class="head"><h2>推理与复核</h2><a id="source">逐种子记录</a></div><div id="audit" class="chips"></div>
+<p id="provenance"></p><details><summary>实验指纹与统计边界</summary><div id="metadata" class="help"></div></details>
+</section>
+</main>
+<footer><div class="footlink"><a href="README.md">文字报告</a><a href="greedy.csv">评测 CSV</a><a href="paired.csv">配对 CSV</a><a href="training.csv">训练 CSV</a><a href="files.json">文件摘要</a></div>
+<p>本地离线宿主 · 共享权重 · 每席独立观察 · 无搜索 · 不读抽牌顺序与未来随机数。未涵盖 Steam 双客户端联机验证。</p></footer>
+<script id="payload" type="application/json">%%DUO_DATA%%</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("payload").textContent);
+const order=["test-Standard","test-Dread","dev-Standard","dev-Dread"].filter(k=>data.sets[k]);
+const pct=(v,n=1)=>(100*v).toFixed(n)+"%";
+const ratio=(n,d)=>d?pct(n/d):"—";
+const dec=(v,n=2)=>v==null?"—":v.toFixed(n);
+const int=v=>v.toLocaleString("en-US");
+const safe=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const table=(heads,rows,hot=-1)=>"<table><thead><tr>"+heads.map(v=>"<th>"+v+"</th>").join("")+"</tr></thead><tbody>"+rows.map((r,i)=>'<tr class="'+(hot===i?"hot":"")+'">'+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+const opts=list=>list.map(v=>"<option>"+safe(v)+"</option>").join("");
+const card=(h,v,n)=>"<div><div class='dim'>"+h+"</div><div class='big'>"+v+"</div><small>"+n+"</small></div>";
+const chips=list=>list.map(v=>"<span>"+v+"</span>").join("");
+const lines=rows=>rows.map(([t,v])=>"<div class='row'><div>"+t+"</div><strong>"+v+"</strong></div>").join("");
+const bar=(name,v,n,cls="")=>'<div class="stat '+cls+'"><span>'+name+'</span><div class="rail"><div class="fill" style="width:'+pct(v/n,3)+'"></div></div><strong>'+int(v)+" · "+ratio(v,n)+"</strong></div>";
+const label={"Monster":"普通战","Elite":"精英战","Boss":"首领战","outside/EVENT":"事件"};
+const pretty=s=>safe(label[s]||s);
+let group=order[0],current="full-9101";
+el("stamp").innerHTML=(data.complete?"已完成":"阶段快照")+"　/　greedy@1<br>"+Object.keys(data.training).length+" 个训练分支 · "+Object.values(data.sets).reduce((a,b)=>a+Object.keys(b.models).length,0)+" 组评测";
+function choose(g){
+ group=g;
+ const ids=Object.keys(data.sets[g].models);
+ if(!ids.includes(current))current=ids[ids.length-1];
+ el("model").innerHTML=opts(ids);el("model").value=current;
+ el("panels").innerHTML=order.map(k=>'<button aria-pressed="'+(k===g)+'" data-key="'+k+'">'+safe(data.labels[k].replace(" A10",""))+'</button>').join("");
+ el("panels").querySelectorAll("button").forEach(b=>b.onclick=()=>choose(b.dataset.key));
+ display();
+}
+function modelTable(){
+ const models=data.sets[group].models;
+ const s=el("sort").value,ids=Object.keys(models);
+ if(s!=="none")ids.sort((a,b)=>models[b][s]-models[a][s]);
+ el("table").innerHTML=table(["策略","队局","通关","第二幕","第三幕","平均层数","最远","平均胜场","两战","四战","精英","死于第四战"],
+  ids.map(k=>{const t=models[k];return ['<button data-key="'+safe(k)+'">'+safe(k)+'</button>',t.n,t.clear,t.act2,t.act3,dec(t.floor),t.best,dec(t.battles),t.two,t.four,t.elite,t.died_four]}),ids.indexOf(current));
+ el("table").querySelectorAll("button").forEach(b=>b.onclick=()=>{current=b.dataset.key;el("model").value=current;display()});
+}
+function paired(){
+ const metric=el("metric").value,rows=Object.values(data.sets[group].pairs);
+ el("pairArea").hidden=!rows.length;
+ const factor=["floor","battles"].includes(metric)?1:100;
+ const raw=x=>dec(x*factor)+(factor===1?"":"%");
+ const fmt=x=>(x>0?"+":"")+dec(factor*x);
+ const name=v=>v.length===1?v[0]:v[0].replace("-9101","");
+ el("pairs").innerHTML=table(["基线 → 处理","种子 × 重复","基线","处理","变化","配对区间","更好","更差","轨迹改变"],
+ rows.map(r=>{const v=r.metrics[metric],b=v.ci95;let c=b[0]>0?"green":b[1]<0?"negative":"";
+ return [safe(name(r.base))+" → "+safe(name(r.treated)),r.seeds+" × "+r.replicas,raw(v.base),raw(v.treatment),'<span class="'+c+'">'+fmt(v.change)+(factor===1?"":" pp")+"</span>","["+fmt(b[0])+", "+fmt(b[1])+"]",v.improved,v.regressed,r.changed_traces.reduce((a,b)=>a+b,0)]}));
+}
+function plot(t){
+ const width=1000,height=230,n=t.series.length;
+ const max=Math.ceil(Math.max(2,...t.series.flatMap(b=>Object.values(b.batch).map(g=>g.mean_floor)))/2)*2;
+ const Y=v=>height-32-v/max*(height-62);
+ const X=i=>52+(width-78)*i/Math.max(1,n-1);
+ let s='<svg class="chart plot" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="各批次平均到达楼层"><title>各批次平均到达楼层</title>';
+ for(let j=0;j<=4;j++){let v=j*max/4; s+='<path d="M47 '+Y(v)+' H982" stroke="#d8e2dd"/><text x="37" y="'+(Y(v)+4)+'" text-anchor="end">'+String(v)+'</text>'}
+ for(let i=0;i<n;i++){if(i&&i!==n-1&&(i+1)%4)continue;s+='<text text-anchor="middle" x="'+X(i)+'" y="218">'+(i+1)+'</text>'}
+ s+='<text x="12" y="15">均层</text><text x="901" y="15">训练批次</text>';
+ Object.keys(t.modes).forEach((m,j)=>{
+  const color=m==="Dread"?"#b27929":"#106c5e",label=m==="Dread"?"恐惧":"标准";
+  const series=t.series.map((b,i)=>[X(i),Y(b.batch[m].mean_floor),b.batch[m]]);
+  s+='<path fill="none" stroke="'+color+'" stroke-width="2" d="M'+series.map(v=>v.slice(0,2).join(",")).join(" L")+'"/>';
+  s+='<circle cx="'+(430+j*85)+'" cy="10" r="5" fill="'+color+'"/><text x="'+(443+j*85)+'" y="15">'+label+'</text>';
+  series.forEach(([x,y,d],i)=>{s+='<circle r="3.5" cx="'+x+'" cy="'+y+'" fill="'+color+'"><title>'+label+" · 第 "+(i+1)+" 批 · "+d.n+" 局 · 均层 "+dec(d.mean_floor)+" · 四战 "+d.four+'</title></circle>'});
+ });
+ return s+"</svg>";
+}
+function train(){
+ const k=el("train").value,t=data.training[k];
+ el("curve").innerHTML=plot(t);
+ el("budget").innerHTML=chips(["主采样 "+int(t.teams)+" 局","额外重试 "+int(t.attempts)+" 局","环境 "+int(t.events)+" 步","可更新 "+int(t.eligible)+" 步","耗时 "+dec(t.seconds/60,1)+" 分钟"]);
+ el("parameters").innerHTML=table(["策略参数","价值参数","更新次数","采样步/秒","总步/秒","可更新步/秒","RSS 估计"],
+ [[int(t.params),int(t.team_value),int(t.updates),dec(t.sampling_rate,1),dec(t.events_s,1),dec(t.eligible_s,1),dec(t.peak_rss_bound_mib,1)+" MiB"]]);
+ const st=t.statistics;
+ const more=[];
+ if("all_loss" in st||"mixed" in st)more.push("同种子全败 "+(st.all_loss||0)+" 组，胜负混合 "+(st.mixed||0)+" 组。");
+ if(t.attempts)more.push("重试中的目标战获胜 "+st.retry_wins+" 次，不同来源 "+st.winning_sources+" 个，模仿梯度更新 "+st.imitation_updates+" 次。");
+ if(t.series.some(b=>b.age))more.push("采样最多滞后一版，最小有效样本比例 "+pct(Math.min(...t.series.flatMap(b=>[b.combat.ess_fraction,b.menu.ess_fraction])))+"。");
+ el("methods").textContent=Object.entries(t.modes).map(([k,v])=>(k==="Dread"?"恐惧":"标准")+" "+v.n+" 局，独立种子 "+v.unique_seeds+" 个，四战 "+v.four+" 局，第二幕 "+v.act2+" 局，通关 "+v.clears+" 局。").join(" ")+more.join(" ");
+}
+function display(){
+ const t=data.sets[group].models[current],p=t.play;
+ el("kpi").innerHTML=card("整局通关",t.clear+" / "+t.n,"95% 区间 "+pct(t.lower,2)+" – "+pct(t.upper,2))+
+ card("平均层数",dec(t.floor),"最远第 "+t.best+" 层 · "+t.best_seeds.length+" 局")+
+ card("赢下第四战",ratio(t.four,t.n),t.four+" 局 · "+t.f4_reached+" 局打到该战")+
+ card("至少赢一场精英",ratio(t.elite,t.n),t.elite+" 局 · "+t.elite_reached+" 局遇到精英");
+ el("caption").textContent=data.labels[group]+" · 每份策略 "+t.n+" 个种子 · 每局只打一次";
+ modelTable();paired();
+ el("scope").textContent=current;
+ el("progress").innerHTML=[["首战",t.first],["两战",t.two],["三战",t.three],["四战",t.four],["遇到首领",t.boss_reached],["进入二幕",t.act2],["进入三幕",t.act3]].map(([k,v],i)=>bar(k,v,t.n,i>=4?"gold":"")).join("");
+ el("progressnote").textContent="前三战每次净失血 "+dec(t.early_loss/Math.max(t.early_n,1))+" 点。第四战开始前已结束 "+(t.n-t.f4_reached)+" 局，战中死亡 "+t.died_four+" 局。";
+ el("room").innerHTML=chips(Object.entries(t.failures).map(([k,v])=>pretty(k)+" "+v));
+ el("losses").innerHTML=lines(Object.entries(p.last_encounter).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>["<span class='enemy'>"+safe(k).replaceAll("+"," + ")+"</span>",v+" 局"]));
+ el("fourth").innerHTML=table(["分组","胜 / 场","条件胜率","入战血量","净损失"],
+ [["","全部"],["_Monster","普通"],["_Elite","精英"],["_Boss","首领"],["_hp0","低于 30%"],["_hp30","30 – 50%"],["_hp50","50 – 70%"],["_hp70","不低于 70%"]].map(([k,name])=>{const b=p.rates["battle4"+k];return [name,b.wins+" / "+b.n,ratio(b.wins,b.n),b.n?pct(b.mean_hp):"—",dec(b.mean_net_loss,1)]}));
+ el("decisions").innerHTML=lines([["金币奖励 · 领取 / 漏领",t.take_gold+" / "+t.left_gold],["遗物奖励 · 领取 / 漏领",t.take_relic+" / "+t.left_relic],["卡牌选取 / 宝箱投票",t.pick+" / "+t.treasure],["商店购买次数 / 金币支出",t.shop+" / "+int(t.shop_gold)],["休息处 · 休息 / 援护 / 锻造",t.heal+" / "+t.mend+" / "+t.smith],["药水 · 战斗使用 / 菜单丢弃",t.bottle_battle+" / "+t.menu_discard],["战斗打牌 / 回合",int(p.summary.cards)+" / "+int(p.summary.rounds)]]);
+ el("source").href="scores/"+group+"/"+current+".json";
+ el("audit").innerHTML=chips(["决定 "+int(t.steps),"席一 "+int(p.seats[0]),"席二 "+int(p.seats[1]),"中位延迟 "+dec(t.p50_us/1000)+" ms","P95 "+dec(t.p95_us/1000)+" ms","P99 "+dec(t.p99_us/1000)+" ms"]);
+ el("provenance").textContent="最远种子 "+t.best_seeds.slice(0,4).join("、")+(t.best_seeds.length>4?" 等":"")+"。延迟从读取当前可操作帧后算至选出动作，包含同批等候。可见的三类 Dominion 状态共出现 "+t.dom_frames+" 帧。";
+ el("metadata").innerHTML=[["实验",data.campaign],["种子",data.panel],["策略",t.policy],["轨迹集",t.trace_set]].map(([s,v])=>"<p>"+s+"　<code>"+safe(v)+"</code></p>").join("")+"<p class='sub'>开发集在多次实验间复用。留出集按预先指定的策略固定。模式之间使用相同种子，不能合并为更多独立样本。只统计已编码的三类可见 Dominion，不涵盖所有恐惧机制。</p>";
+ if(data.training[current])el("train").value=current;
+ train();
+}
+el("train").innerHTML=opts(Object.keys(data.training));
+el("train").onchange=train;
+el("model").onchange=()=>{current=el("model").value;display()};
+el("sort").onchange=modelTable;el("metric").onchange=paired;
+choose(group);
+</script>
+</body>
+</html>

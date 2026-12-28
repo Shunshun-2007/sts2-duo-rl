@@ -1,13 +1,14 @@
 [CmdletBinding()]
 param(
   [Parameter(Position=0,Mandatory=$true)]
-  [ValidateSet('QA','Smoke','Native','Train','Dev','Lock','Test','Merge','Compare','Audit','Export','Accept','Published','Twin')]
+  [ValidateSet('QA','LearnQA','Smoke','Native','Train','Dev','Lock','Test','Merge','Compare','Audit','Export','Accept','Published','Twin','Report','VerifyReport','Diagnose')]
   [string]$Action,
   [string[]]$Arms=@('act1','full'), [int[]]$Reps=@(9101),
   [string[]]$Models=@('prior'), [ValidateSet('Standard','Dread')][string]$Mode='Standard',
   [ValidateRange(1,12)][int]$Workers=2, [int]$Until=0, [int]$Part=0, [int]$Parts=1,
   [string]$Out, [string]$Folder, [string[]]$Inputs, [string]$Result, [string]$Sha256,
-  [string]$Compiler, [switch]$Fast, [ValidateRange(1,80)][int]$Runs=4
+  [string]$Compiler, [switch]$Fast, [ValidateRange(1,80)][int]$Runs=4,
+  [switch]$Partial, [ValidateSet('dev','test')][string]$Split='dev'
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -32,7 +33,7 @@ if (Test-Path -LiteralPath $Config) {
   $Python=$Machine.python
   $env:DUO_DIST=$Machine.dist
   $env:DUO_CHECKOUT=$Machine.checkout
-} elseif ($Action -in @('Merge','Compare','Audit')) {
+} elseif ($Action -in @('Merge','Compare','Audit','Report','VerifyReport','Diagnose')) {
   $Python='python'
 } else { throw 'Run tools\setup.ps1 on this machine first.' }
 $Extras=@()
@@ -41,6 +42,21 @@ if ($Fast) {
   $Extras=@('--native',$Native)
 }
 switch ($Action) {
+ 'LearnQA' {
+   $Dest=Join-Path $Out ('learnqa-'+[guid]::NewGuid().ToString('N'))
+   & $Python -B -u "$Code\check_learning.py" --out $Dest @Extras
+ }
+ 'Diagnose' {
+   if ($Models.Count -ne 1 -or !$Result) {throw 'Select one -Models entry and a new -Result file.'}
+   & $Python -B -S "$Code\audit_play.py" --out $Out --model $Models[0] --mode $Mode --split $Split --result $Result
+ }
+ {$_ -in @('Report','VerifyReport')} {
+   if (!$Folder) {throw 'Specify -Folder for the report.'}
+   $Flags=@()
+   if ($Action -eq 'VerifyReport') { $Flags+=@('--verify') }
+   if ($Partial) { $Flags+=@('--partial') }
+   & $Python -B -S "$Code\report_duo.py" --out $Out --folder $Folder @Flags
+ }
  'Audit' {
    $AuditArgs=@()
    if ($Result) {$AuditArgs=@('--result',$Result)}

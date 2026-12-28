@@ -11,6 +11,7 @@ git rev-parse HEAD
 .\tools\check.ps1
 .\tools\setup.ps1 -Game "D:\SteamLibrary\steamapps\common\Slay the Spire 2"
 .\tools\duo.ps1 QA -Workers 1
+.\tools\duo.ps1 LearnQA
 .\tools\duo.ps1 Smoke -Workers 1
 Get-ChildItem .local\qa-*\proof.json | ForEach-Object { Get-Content -Raw $_.FullName }
 ```
@@ -121,6 +122,28 @@ $b = ".local\runs\eval\dev\Standard\full-9104\scores.json"
 .\tools\duo.ps1 Test -Models prior,act1-9101,full-9101,dread-9101,mixed-9101 -Mode Standard
 .\tools\duo.ps1 Test -Models prior,full-9101,dread-9101,mixed-9101 -Mode Dread
 ```
+
+## 学习检查的预期结果
+
+`LearnQA` 用一个隔离的恐惧模式 QA 种子检查梯度是否真正作用于模型。检查会完整运行原局，按同一前缀重试一次，再做正负对照。此过程不会导出可评测的策略。可对照 [实测 JSON](evidence/learn-qa.json)。
+
+1. 原局第三战全灭。重试赢下第三战，两局最终都没有通关。拒绝篡改前缀，重复来源只记一次。
+2. 只有恒定失败标签、关闭辅助项时，策略更新为 0。两次 PPO 更新使用相同主样本，其中一份加入获胜片段。战斗参数出现差异，菜单和团队价值参数差异均为 0。
+3. 在 33 个可选动作上单独做拟合检查。平均负对数似然从 1.350 降至 1.141，最初 24 次更新的降幅没有达到 20%。将训练拉长到 128 次仍采用同一标准，最终为 0.362。该结果只确认这批数据可以被学习，泛化能力见独立种子上的 `retry0` 与 `sil` 对照。
+
+## 核验一次完整的本地实验
+
+已有本机整组数据时可以复核原生计数和贪心推理记录。下面的 `Diagnose` 要求 `full-9101` 已在同一台电脑跑完 128 个开发种子。它会读取每批原始记录，比对操作数、席位、难度、敌人、结束原因与采样摘要。输出文件和报告目录使用新名字。
+
+```powershell
+.\tools\duo.ps1 Diagnose -Models full-9101 -Mode Standard -Split dev -Result .local\full-diagnostics.json
+.\tools\duo.ps1 Report -Partial -Folder .local\report-first
+.\tools\duo.ps1 VerifyReport -Folder .local\report-first
+```
+
+`Report -Partial` 只收入本机完整结束的分支和评测，至少需要一份完整训练与一份整组评测。`Report` 去掉 `-Partial` 后会要求 18 个训练分支、23 组开发评测与 9 组留出评测全部齐备。两者都只适用于 `plan_duo.json` 中本轮 9101 至 9103 的本地计划。用 `-Out` 指定包含 `schedule.json` 的本机运行目录，`-Folder` 是生成的报告目录。打开 `index.html` 查看模型、分模式曲线、第四战和局部指标的配对差。同一行的主采样局数和额外重试分开列出。
+
+`VerifyReport` 无需游戏或 PyTorch，能从 `scores` 重算主要指标、配对区间并核对文件摘要。它无法从简表恢复每帧操作或证明一台远程电脑的运行经过。两人各有一半或只交换模型时，用前文 `Merge` 和 `Compare` 合并逐种子成绩即可，分机成绩不强行补齐成本和行为字段。
 
 ## 读结果和协作提交
 
