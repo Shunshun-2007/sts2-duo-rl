@@ -12,6 +12,9 @@ from act_path_eval import PATH_KEYS,FILE,path_test
 from act_path_report import OUT as PATHS
 from act_continue import seal,reserve,LONG
 from act_continue_report import OUT as EXT
+from act_prep_spec import reserve as reserve_prep,SCOPES
+from act_prep import seal as seal_prep
+from act_prep_report import OUT as PREP
 from act_scores import aligned,KINDS
 
 PAGE = TARGET/"index.html"
@@ -23,6 +26,7 @@ for r in STREAMS:
     for h,name in zip("GBEP",("沿途战斗","加首领专训","加第二幕专训","再加选路"),strict=True):
         TITLES[f"{h}-{r}"] = f"{name} · {r}"
 TITLES.update(dict(zip(LONG,("加练沿途","加练首领","三段续训"),strict=True)))
+TITLES.update(dict(zip(SCOPES,("再练选牌","再练整备","选牌与整备"),strict=True)))
 
 
 def encode(sets,metrics):
@@ -51,11 +55,13 @@ def gather():
     lock,bank = training()
     primary = lock_test(lock)
     paths = path_test(lock,load(FILE))
-    extra = seal(lock,reserve(lock,bank)[0])
+    reg,_ = reserve(lock,bank)
+    extra = seal(lock,reg)
+    ready = seal_prep(lock,reg,reserve_prep(reg))
     runs = {}
     docs = []
     for folder,study,keys,group in ((TARGET,primary,KEYS,"groups"),(PATHS,paths,PATH_KEYS,"arms"),
-                                    (EXT,extra,LONG,"groups")):
+                                    (EXT,extra,LONG,"groups"),(PREP,ready,SCOPES,"groups")):
         d = load(folder/"effects.json")
         docs.append(d)
         for k in keys:
@@ -69,7 +75,8 @@ def gather():
     return encode(runs,[
         ("战斗专训与合并策略",docs[0]["effects"]["E-merged"]["enter"],e,["merged"]),
         ("增加选路训练",docs[1]["changes"]["P-E"]["enter"],p,e),
-        ("在新路线上续训",docs[2]["effects"]["long-E_P-9901"]["enter"],["long-E"],["P-9901"])])
+        ("在新路线上续训",docs[2]["effects"]["long-E_P-9901"]["enter"],["long-E"],["P-9901"]),
+        ("再训练选牌和整备",docs[3]["effects"]["两项合计"]["enter"],["ready-both"],["long-E"])])
 
 
 def render(data):

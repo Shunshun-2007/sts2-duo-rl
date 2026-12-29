@@ -95,11 +95,36 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(set(nums)),len(nums))
         self.assertLess(max(nums),SIZES["train"])
         self.assertEqual(len(seeds()["partitions"]["dev"]),SIZES["dev"])
+        from act_prep_spec import schedule_check
+        from act_continue import assignment,ROUNDS
+        prepared = schedule_check()
+        for epoch in range(ROUNDS["climb"]):
+            nums.extend(assignment(epoch))
+        self.assertEqual(len(set(nums+prepared)),len(nums)+len(prepared))
+        self.assertLess(max(prepared),SIZES["train"])
+
+    def test_preparations(self):
+        from act_prep_report import calculate,KEY,BOTH,CAMP,DECK
+        from act_prep_spec import ITEMS,WIDTH,BUCKETS,initial,validate_weights
+        r = calculate({KEY:self.a,BOTH:self.b,CAMP:self.a,DECK:self.b})
+        self.assertEqual(r["effects"]["两项合计"]["enter"]["change"],1/BATCH)
+        self.assertEqual(r["effects"]["两项交互"]["enter"]["change"],0)
+        self.assertEqual(r["changes"]["只改选牌"],dict(added=1,lost=0,changed=1))
+        d = dict(params=dict(card=[0.]*ITEMS,weights=[[0.]*WIDTH for _ in range(BUCKETS)]),model=initial())
+        validate_weights(d)
+        d["params"]["card"][2] = .1
+        d["model"] = digest(d["params"])
+        with self.assertRaises(RuntimeError):
+            validate_weights(d)
 
     def test_seats(self):
         from act_twin import header,WIRE
         msg = dict(wire=WIRE,seat=0,seq=7,counts=[1,3],local={"stage":0},phase="boss")
         header(msg,0,7)
+        for phase in ("offer","camp","shop"):
+            header(dict(msg,phase=phase,local={"stage":1}),0,7)
+            with self.assertRaises(RuntimeError):
+                header(dict(msg,phase=phase),0,7)
         for change in (dict(seat=1),dict(seq=8),dict(seed=5),dict(phase="future"),dict(counts=[1]),
                        dict(local={"stage":1})):
             with self.assertRaises(RuntimeError):

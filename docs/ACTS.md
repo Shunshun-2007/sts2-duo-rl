@@ -142,7 +142,7 @@ python -B -S tools\test_act_scores.py
 ```powershell
 python -B -S tools\test_act_path.py
 .\tools\quiet.ps1 acts Run -Options @{Phase='path-fit'}
-.\tools\quiet.ps1 acts Run -Options @{Phase='path-dev';Models=@('L-9901','P-9901');Size=128;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='path-dev';Models=@('L-9901','P-9901','M');Size=128;Fast=$true}
 python -B -S tools\act_path_eval.py verify
 .\tools\quiet.ps1 acts Run -Options @{Phase='path-test';Fast=$true}
 python -B -S tools\act_path_report.py
@@ -151,6 +151,18 @@ python -B -S tools\act_path_report.py
 ### 路线训练记录
 
 [路线权重与训练统计](../models/acts-v2/path.json)包含 8,678 次实际到访，按队局分组的四折预测均方误差从 0.4129 下降到 0.2301。只在训练库上增加房间类型后，能更准确地估计这项综合回报。要判断是否更常进入第二幕，仍需整局配对消融。用 `python -B -S tools\act_path_eval.py verify` 可以不加载游戏重算全部回归系数。
+
+### 相同开发开局的三种走法
+
+[七组开发对照](results-acts-dev/path.md)中，给 E-9901 增加选路得到的 P-9901 有 68 局见首领，4 局过幕，4 局都赢下第二幕前两战。只加选路的 M 有 45 局见首领，3 局过幕，1 局赢下第二幕前两战。两种方法的过幕数仅差 1 局，仍需独立评测。
+
+以开发集索引 67、种子 `SSK0LM7V73AE` 为例。E-9901 在第 8 层普通战落败。M 在第 16 层用 8 回合打赢首领，队伍还剩 2、8 点血，最后走到 21 层。P-9901 的两名猎手以满血进入首领战，11 回合后剩 7、8 点血，止步第 29 层精英战。该例按 P-9901 走得最远挑选，不代表平均成绩。做过本机开发评测后，可以生成按楼层展开的中文复盘。
+
+```powershell
+foreach ($Model in @('E-9901','M','P-9901')) {
+    python -B -S tools\act_story.py --split dev --size 128 --key $Model --index 67 --pck "$Game\SlayTheSpire2.pck"
+}
+```
 
 ### 换路线后继续训练
 
@@ -174,6 +186,33 @@ python -B -S tools\act_path_report.py
 
 以上训练用同一个本机输出目录中的 9901 和路线模型。下载已发布的续训权重后，`python -B -S tools\act_continue.py verify` 可单独核对，`long-dev` 可加 `Published=$true`。正式登记后用 `long-test` 复现三组成绩。
 
+### 追加消融　第一幕首领前的选牌与整备
+
+在首批 B-9901 的开发记录中，休息处有 322 次可升级的选择，全部选择自疗，其中 23 次没有增加自身血量。28 个首领开场中，双人合计平均还留有约 285 金币。这些现象不能直接说明应该买什么或什么时候升级。为检验战前决策的影响，单独进行整备实验。
+
+固定 `long-E` 的全部参数。增加一组两席共享的 5,627 个数值参数，只在第一幕首领前、基础策略本来要在该类菜单中操作时，重排可选项。可用特征有公开血量、自己的牌组、卡牌文字、价格和剩余金币等。保留本席的用药和弃药决策，保持事件、路线、首领战和后续战斗策略不变。没有加入优先购买、必选卡、满血禁休息等规则。
+
+每轮使用 8 个没有参与过前面训练的新种子。每个种子从正常开局运行 4 次，其中 1 次使用冻结参照，3 次只在指定菜单采样。每条采样轨迹的团队回报减去同种子另外三条轨迹的均值，作为该队菜单动作的相对收益。最主要的单项奖励为进入第二幕，另考虑过层、首领战进度与后续存活。进度仅采用当前可见的敌方总血量，可能受增援、回血和多阶段机制影响，不能替代实际胜负。96 轮后保留最后的 EMA。
+
+| 部署组 | 奖励选牌与跳过 | 休息处与商店 |
+|---|---|---|
+| `long-E` | 原策略 | 原策略 |
+| `ready-deck` | 新策略 | 原策略 |
+| `ready-camp` | 原策略 | 新策略 |
+| `ready-both` | 新策略 | 新策略 |
+
+训练与测试分开登记。只用非评测种子做 `ready-qa`，检查零初始化和对照轨迹完全一致、采样动作合法以及一次更新可恢复。它只依赖已有的 P-9901。正式训练需要本机的续训结果，或加 `Published=$true` 读取已发布的模型。请依次执行，勿与其他训练共用宿主。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='ready-qa';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='ready-train';Until=1;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='ready-train';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='ready-train';VerifyOnly=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='ready-dev';Size=128;Fast=$true}
+```
+
+只在整备测试登记、模型和结果发布后运行 `ready-test` 或 `python -B -S tools\act_prep_report.py`。使用与其他组完全相同的测试开局，报告关闭选牌、关闭整备、同时开启相对全部关闭的变化和交互效应。新实验不参与最初三条训练流的平均值。
+
 ### 发布与复核
 
 `tools/act_proof.py` 在本机核对每轮更新的团队数、有效动作、前缀长度、原生计数、梯度和最终浮点权重。所有断点只存为本机数值文件。只有各阶段的 `final.json`、补充开局摘要和训练库摘要进入公开模型包。统计报告保留每个种子一行的成绩和轨迹摘要。标准库复算可以核对数字的一致性，独立重跑仍需要合法本机游戏和宿主。
@@ -187,7 +226,9 @@ python -B -S tools\act_report.py
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;WithPath=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Continued=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Prepared=$true;Fast=$true}
 python -B -S tools\act_continue_report.py
+python -B -S tools\act_prep_report.py
 ```
 
-`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
+`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。

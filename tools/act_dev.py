@@ -9,6 +9,8 @@ from act_proof import RELEASE
 from act_continue import LONG,reserve,specification,deploy,model,BUNDLE
 from act_scores import totals,aligned
 from act_report import data_file
+from act_prep_spec import SCOPES,reserve as prep_reserve
+from act_prep import weights,specification as prep_spec,publish as prep_publish,model as prep_model
 
 DEST = ROOT/"docs/results-acts-dev"
 FIRST = ("merged","G-9901","B-9901","E-9901")
@@ -24,6 +26,11 @@ def expected(lock,bank,k):
         verify(d,bank,load(RELEASE/"bank.json"))
         sig,_ = deployment(d,RELEASE,lock,k)
         cfg = design(lock,"dev",N,{k:sig})
+    elif k in SCOPES:
+        reg,_ = reserve(lock,bank)
+        prep = prep_reserve(reg)
+        actor = prep_publish(lock,reg,prep)
+        cfg = prep_spec(lock,prep,"dev",N,{k:prep_model(weights(lock,reg),actor,k)})
     else:
         reg,_ = reserve(lock,bank)
         w = deploy(lock,reg,BUNDLE,k)
@@ -40,7 +47,9 @@ def report(runs):
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     pairs = [("merged","G-9901"),("G-9901","B-9901"),("B-9901","E-9901"),
              ("merged","M"),("E-9901","L-9901"),("L-9901","P-9901"),
-             ("P-9901","long-G"),("long-G","long-B"),("long-B","long-E")]
+             ("P-9901","long-G"),("long-G","long-B"),("long-B","long-E"),
+             ("long-E","ready-deck"),("long-E","ready-camp"),("long-E","ready-both"),
+             ("ready-camp","ready-both"),("ready-deck","ready-both")]
     for k,rows in runs.items():
         t = totals(rows)
         nums = [t[c] for c in ("four","elite","boss","boss_win","enter","fight2","first2","both2","act3","win")]
@@ -50,6 +59,8 @@ def report(runs):
         legend += "M 只给合并策略加选路。L 与 P 都给 E 加选路，L 只对眼前房间评分，P 还参考后续两层的公开节点。"
     if "long-E" in runs:
         legend += "long 系列从 P 继续训练，依次替换沿途、首领和第二幕头两场。"
+    if "ready-both" in runs:
+        legend += "ready 系列在 long-E 上分别改选牌、休息处与商店，最后同时开启两项改动。"
     lines += ["",legend,"",
               "## 哪些种子的结局变化了","",
               "前两列计第一幕通过情况，两列相减就是净新增的过幕局数。最后两列比较每个种子的最高楼层。","",
@@ -71,13 +82,15 @@ def report(runs):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--export",type=Path)
-    p.add_argument("--through",choices=("first","path","continue"),default="continue")
+    p.add_argument("--through",choices=("first","path","continue","ready"),default="continue")
     a = p.parse_args()
     lock,bank = training()
     keys = FIRST if a.through=="first" else FIRST+MAP if a.through=="path" else FIRST+MAP+LONG
+    if a.through=="ready":
+        keys += tuple(SCOPES)
     runs,files = {},{}
     for k in keys:
-        sub = "" if k in FIRST else "path" if k in MAP else "continue"
+        sub = "" if k in FIRST else "path" if k in MAP else "continue" if k in LONG else "ready"
         src = a.export/sub/f"dev-{N}/share" if a.export else DEST/"scores"
         obj = load(src/(k+".json"))
         runs[k] = validate(obj,expected(lock,bank,k),k)

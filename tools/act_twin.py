@@ -14,23 +14,27 @@ from act_proof import RELEASE, state
 from act_eval import validate, lock_test
 from act_scores import score, clean
 
-WIRE = "act-seat/2"
+WIRE = "act-seat/3"
 FIELDS = ("seat","seq","local","counts","phase","wire")
 PHASES = (None,"climb","boss","early")
+MENUS = ("path","offer","camp","shop")
 CHECKS = ("seat","sequence","seed","inventory","hidden","phase")
 
 
 def code_id():
     return digest({q.name:normalized(q) for q in
                    (Path(__file__),ROUTE/"twin_probe.py",ROUTE/"seat_worker.py",TOOL/"act_model.py",
-                    TOOL/"act_controller.py",TOOL/"act_path.py",ROUTE/"pick_model.py",ROUTE/"stock_actor.py")})
+                    TOOL/"act_controller.py",TOOL/"act_path.py",ROUTE/"pick_model.py",ROUTE/"stock_actor.py",
+                    TOOL/"act_prep_model.py",TOOL/"act_prep_spec.py")})
 
 
-def binding(rep,path=False,continued=False):
+def binding(rep,path=False,continued=False,prepared=False):
     lock,bank = training()
     weights = state(RELEASE,lock,f"E-{rep}")
     route = None
-    if continued:
+    prep = None
+    require(sum((path,continued,prepared))<=1,"choose one evaluation")
+    if continued or prepared:
         from act_continue import BASE,reserve,seal,deploy,BUNDLE
         require(rep==BASE and not path,"continued replay has its own model and route")
         reg,route = reserve(lock,bank)
@@ -38,6 +42,14 @@ def binding(rep,path=False,continued=False):
         key = "long-E"
         weights = deploy(lock,reg,BUNDLE,key)
         folder = ROOT/"docs/results-acts-continue/scores"
+        if prepared:
+            from act_prep import seal as prep_study,publish
+            from act_prep_spec import reserve as prep_protocol
+            ready = prep_protocol(reg)
+            study = prep_study(lock,reg,ready)
+            key = "ready-both"
+            prep = publish(lock,reg,ready)
+            folder = ROOT/"docs/results-acts-ready/scores"
     elif path:
         from act_path_eval import path_test,FILE,verify
         d = load(FILE)
@@ -61,7 +73,7 @@ def binding(rep,path=False,continued=False):
     parent = bank["design"]["models"][PARENT]
     campaign = load(ROOT/"models/a10/index.json")["identity"]
     packet = dict(campaign=campaign,parent=parent,stock=load(STOCK_FILE)["final"]["actor"],
-                  cards=card_state(),heads=weights["heads"],route=route)
+                  cards=card_state(),heads=weights["heads"],route=route,prep=prep)
     tag = dict(schema=WIRE,code=code_id(),model=key,weights=digest(packet),test=study["identity"],
                indices=sorted(selected),live=False,checks=list(CHECKS))
     return tag,packet,subset,bank
@@ -70,9 +82,9 @@ def binding(rep,path=False,continued=False):
 def header(d,seat,seq):
     require(type(d) is dict and set(d)==set(FIELDS) and d["wire"]==WIRE
             and type(d["seat"]) is type(d["seq"]) is int and (d["seat"],d["seq"])==(seat,seq)
-            and (d["phase"] in PHASES or d["phase"]=="path") and type(d["counts"]) is list and len(d["counts"])==2
+            and (d["phase"] in PHASES+MENUS) and type(d["counts"]) is list and len(d["counts"])==2
             and all(type(x) is int and 0<=x<=4096 for x in d["counts"])
-            and (d["phase"] is None or d["local"]["stage"]==int(d["phase"]=="path")),"unexpected local request")
+            and (d["phase"] is None or d["local"]["stage"]==int(d["phase"] in MENUS)),"unexpected local request")
 
 
 def worker(a):
@@ -85,11 +97,12 @@ def worker(a):
     from pick_model import factors,Delta
     from act_model import CombatDelta,inputs
     from act_path import rerank
+    from act_prep_model import Update,SCOPES,project as menu_input,revise
     from menu import Kind
     runtime()
     verified0(live=False)
     packet = load(a.packet)
-    require(set(packet)=={"campaign","parent","stock","cards","heads","route"} and
+    require(set(packet)=={"campaign","parent","stock","cards","heads","route","prep"} and
             set(packet["heads"])==set(PHASES[1:]),"numeric models only")
     campaign = packet["campaign"]
     require(verify_ema(a.parent/"train"/PARENT,PARENT,campaign)["model"]==packet["parent"],"wrong parent")
@@ -97,6 +110,7 @@ def worker(a):
     stock = decode(packet["stock"])
     card = Delta.load(packet["cards"]).requires_grad_(False)
     heads = {k:CombatDelta.unpack(v) for k,v in packet["heads"].items()}
+    prep = Update.unpack(packet["prep"]) if packet["prep"] is not None else None
     send(dict(wire=WIRE,seat=a.seat,code=code_id(),weights=digest(packet)))
     seq = 0
     with torch.no_grad():
@@ -119,6 +133,11 @@ def worker(a):
             if d["phase"]=="path":
                 require(packet["route"] is not None and q.kind==Kind.MAP,"unexpected travel request")
                 z = rerank(q,z,packet["route"],3)
+            elif d["phase"] in MENUS:
+                allowed = {"camp":(Kind.REST,Kind.CARD_SELECT),"shop":(Kind.SHOP,Kind.CARD_SELECT),
+                           "offer":(Kind.CARD_REWARD,)}
+                require(prep is not None and q.kind in allowed[d["phase"]],"invalid menu phase")
+                z = revise(z,menu_input(q,z,d["phase"],SCOPES["ready-both"]),prep)
             elif d["phase"] is not None:
                 info = inputs(q)
                 if info is not None:
@@ -158,6 +177,7 @@ def replay(a,tag,packet,rows,bank):
     from stock_actor import own
     from shared_duo import S,T,G,Kind,LocalState,project,runtime,np
     from act_controller import Phase
+    from act_prep_model import room_marker
     from venue import RunJob
     from act_host import Arenas
     from stock_scoring import verify_native
@@ -183,6 +203,8 @@ def replay(a,tag,packet,rows,bank):
         slot = phase.read(f,q,args[-1])
         if packet["route"] is not None and q.kind==Kind.MAP and f.gvals[G.ACT_INDEX]==0:
             slot = "path"
+        elif packet["prep"] is not None and q.stage:
+            slot = room_marker(f,q,args[-1])
         return Local(**{x.name:getattr(q,x.name) for x in fields(LocalState)},
                      counts=counts,slot=slot)
 
@@ -249,6 +271,7 @@ if __name__=="__main__":
     p.add_argument("--rep",type=int,choices=STREAMS,default=STREAMS[0])
     p.add_argument("--route",action="store_true")
     p.add_argument("--continued",action="store_true")
+    p.add_argument("--prepared",action="store_true")
     p.add_argument("--seat",type=int,choices=[0,1])
     for name in ("packet","parent","out","native","receipt"):
         p.add_argument("--"+name,type=Path)
@@ -256,7 +279,7 @@ if __name__=="__main__":
     if a.action=="worker":
         worker(a)
     else:
-        ref,weights,games,bank = binding(a.rep,a.route,a.continued)
+        ref,weights,games,bank = binding(a.rep,a.route,a.continued,a.prepared)
         if a.action=="verify":
             check(load(a.receipt),ref,games)
         else:
