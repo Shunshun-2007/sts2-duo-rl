@@ -117,6 +117,20 @@ class Tests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             validate_weights(d)
 
+    def test_sil(self):
+        from act_rescue_report import calculate
+        groups = {"long-E":self.a,"sil-B":self.b,"sil-E":self.e,
+                  "ready-both":self.a,"ready-sil-B":self.b,"ready-sil-E":self.e}
+        report = calculate(groups)
+        self.assertEqual(report["matched"]["sil-B"]["n"],2)
+        self.assertEqual(report["matched"]["sil-B"]["better"],1)
+        self.assertEqual(report["effects"]["ready-sil-B_ready-both"]["enter"]["change"],1/BATCH)
+        self.assertEqual(report["effects"]["sil-E_sil-B"]["enter"]["change"],0.)
+        groups["sil-B"] = deepcopy(self.b)
+        groups["sil-B"][1]["boss_hp"] += 1
+        with self.assertRaises(RuntimeError):
+            calculate(groups)
+
     def test_seats(self):
         from act_twin import header,WIRE
         msg = dict(wire=WIRE,seat=0,seq=7,counts=[1,3],local={"stage":0},phase="boss")

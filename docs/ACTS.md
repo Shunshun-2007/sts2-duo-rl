@@ -213,6 +213,26 @@ foreach ($Model in @('E-9901','M','P-9901')) {
 
 只在整备测试登记、模型和结果发布后运行 `ready-test` 或 `python -B -S tools\act_prep_report.py`。使用与其他组完全相同的测试开局，报告关闭选牌、关闭整备、同时开启相对全部关闭的变化和交互效应。新实验不参与最初三条训练流的平均值。
 
+### 追加消融　从打输了的战斗中学习
+
+一场队伍已经输掉的战斗，换一套出牌顺序能否打赢？这个问题只用训练记录来研究。门槛是原生结算确认为团队死亡，最后一战恰好是第一幕首领或第二幕头两场之一。
+
+1. 从整备训练中取真实败局。第二幕也使用三条原训练流及续训的第二幕战斗记录。每个阶段、每个种子只取一个致死开场。首领最多 448 个开场，前半名额按失败时可见的敌方剩余生命从低到高排列，余下按固定散列顺序取样。第二幕最多 64 个。
+2. 从正常开局复现全部操作，包括死亡前已经打赢的第二幕首战。进入目标战时核对完整前缀、当前合法动作与两席执行顺序。同一开场采用八组独立采样流，只在该战可出牌的决策上采样。战后继续到自然终局，统计包括前缀在内的全部操作。
+3. 只有确实赢下原致死战时才保留该场的示范。每个种子最多两场，选择不取决于后面又走了几层。对各个种子等权，再在种子内对示范等权，最后在一场示范内对受理动作等权。使用梯度受限的负对数似然与 KL 约束，最多更新 12 次。没有合格示范就沿用原参数并记录零次更新。
+4. 固定两套战前准备方式。以 `long-E` 为参照依次换成 `sil-B` 和 `sil-E`。以 `ready-both` 为参照依次换成 `ready-sil-B` 和 `ready-sil-E`。前一次只替换首领，后一次再替换第二幕前两场。推理时没有重试、挑局和搜索。两套结果单列。
+
+测试程序 `rescue-qa` 使用专用 QA 种子和已发布的第一条完整训练流，与训练和留出分开。自模仿的实际训练要求本机具备与已发布权重对应的整备及第二幕训练原始记录。只复现冻结模型的评测不需要这些记录。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='rescue-qa';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='rescue-train';Until=1;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='rescue-train';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='rescue-train';VerifyOnly=$true;Fast=$true}
+```
+
+训练权重发布后才能用 `rescue-dev` 在开发集复查。独立评测登记后才能运行 `rescue-test`。训练中已有明确记录的死亡会被刻意重复，不能据此推断新局胜率。
+
 ### 发布与复核
 
 `tools/act_proof.py` 在本机核对每轮更新的团队数、有效动作、前缀长度、原生计数、梯度和最终浮点权重。所有断点只存为本机数值文件。只有各阶段的 `final.json`、补充开局摘要和训练库摘要进入公开模型包。统计报告保留每个种子一行的成绩和轨迹摘要。标准库复算可以核对数字的一致性，独立重跑仍需要合法本机游戏和宿主。
@@ -227,8 +247,10 @@ python -B -S tools\act_report.py
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;WithPath=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Continued=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Prepared=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Rescue=$true;Fast=$true}
 python -B -S tools\act_continue_report.py
 python -B -S tools\act_prep_report.py
+python -B -S tools\act_rescue_report.py
 ```
 
-`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
+`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`，`Rescue=$true` 复查 `ready-sil-E`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。

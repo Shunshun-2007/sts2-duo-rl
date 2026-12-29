@@ -28,13 +28,13 @@ def code_id():
                     TOOL/"act_prep_model.py",TOOL/"act_prep_spec.py")})
 
 
-def binding(rep,path=False,continued=False,prepared=False):
+def binding(rep,path=False,continued=False,prepared=False,rescue=False):
     lock,bank = training()
     weights = state(RELEASE,lock,f"E-{rep}")
     route = None
     prep = None
-    require(sum((path,continued,prepared))<=1,"choose one evaluation")
-    if continued or prepared:
+    require(sum((path,continued,prepared,rescue))<=1,"choose one evaluation")
+    if continued or prepared or rescue:
         from act_continue import BASE,reserve,seal,deploy,BUNDLE
         require(rep==BASE and not path,"continued replay has its own model and route")
         reg,route = reserve(lock,bank)
@@ -42,7 +42,7 @@ def binding(rep,path=False,continued=False,prepared=False):
         key = "long-E"
         weights = deploy(lock,reg,BUNDLE,key)
         folder = ROOT/"docs/results-acts-continue/scores"
-        if prepared:
+        if prepared or rescue:
             from act_prep import seal as prep_study,publish
             from act_prep_spec import reserve as prep_protocol
             ready = prep_protocol(reg)
@@ -50,6 +50,13 @@ def binding(rep,path=False,continued=False,prepared=False):
             key = "ready-both"
             prep = publish(lock,reg,ready)
             folder = ROOT/"docs/results-acts-ready/scores"
+            if rescue:
+                import act_rescue as sil
+                registered = sil.reserve(ready)
+                study = sil.seal(lock,reg,ready,registered)
+                key = "ready-sil-E"
+                weights = sil.variant(weights,sil.publish(registered,weights),key)
+                folder = ROOT/"docs/results-acts-rescue/scores"
     elif path:
         from act_path_eval import path_test,FILE,verify
         d = load(FILE)
@@ -272,6 +279,7 @@ if __name__=="__main__":
     p.add_argument("--route",action="store_true")
     p.add_argument("--continued",action="store_true")
     p.add_argument("--prepared",action="store_true")
+    p.add_argument("--rescue",action="store_true")
     p.add_argument("--seat",type=int,choices=[0,1])
     for name in ("packet","parent","out","native","receipt"):
         p.add_argument("--"+name,type=Path)
@@ -279,7 +287,7 @@ if __name__=="__main__":
     if a.action=="worker":
         worker(a)
     else:
-        ref,weights,games,bank = binding(a.rep,a.route,a.continued,a.prepared)
+        ref,weights,games,bank = binding(a.rep,a.route,a.continued,a.prepared,a.rescue)
         if a.action=="verify":
             check(load(a.receipt),ref,games)
         else:

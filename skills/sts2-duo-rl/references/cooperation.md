@@ -2,6 +2,10 @@
 
 ## 标准 A10 第一幕和第二幕初期
 
+- 追加实验按 `long` 续训、`ready` 选牌与整备、`rescue` 致死战自模仿的顺序核对。每项对应独立的训练登记、权重和测试登记。不要把同一个种子的重试、不同策略或不同训练流当成独立开局。遇到 `long-E` 之后的模型要查具体启用了哪些菜单和战斗权重。
+- 只从完整训练记录中选择死亡开场。若死于第二幕第二场，第一场也必须按原操作复现。完整重放前缀核对通过后，只有指定战斗的胜局可以做自模仿示范。没有示范时记录零次更新，核对部署模型与父模型相同。报告中保留所有失败尝试及总步数。
+- `tools/act_dev.py --through rescue` 是开发对照。`tools/act_board.py` 展示冻结留出结果。逐项核对 `act_continue_report.py`、`act_prep_report.py`、`act_rescue_report.py` 的样本量和配对效应。把新种子第一幕通过率、同开场首领胜率以及第二幕实际遇战后连胜两场的比例分开表述。
+
 - 在独立的 `sts2-duo-rl` 仓库中按[第一幕实验手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS.md)操作。确认 `.local/acts-host.json` 与 `.local/acts-v2`，读取 `docs/evidence/acts-panel-v2.json` 和 `acts-training-v2.json`。旧版 `.local/acts` 仅供核对。升级宿主后从相同种子重建批次，不能把旧记录移入新目录。
 - 首次使用 `tools/act_build.ps1 -Game $Game` 构建单独的实验宿主。它防止状态的显示字段因上局缓存而漂移。保留旧宿主和原始游戏，任何重放分歧都应保留记录。用 `order` 复现训练索引 1195 的冷、热启动差异。
 - 先用 `python -B -S tools/act_progress.py` 看完整批次，再核对相应进程。用 `.\tools\quiet.ps1 acts Run -Options @{Phase='train';Reps=9901;Fast=$true}` 续跑。只用一个宿主。若要停止，在输出目录建 `STOP`，确认正常停在批次边界后保留断点。

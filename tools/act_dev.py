@@ -11,6 +11,7 @@ from act_scores import totals,aligned
 from act_report import data_file
 from act_prep_spec import SCOPES,reserve as prep_reserve
 from act_prep import weights,specification as prep_spec,publish as prep_publish,model as prep_model
+import act_rescue as sil
 
 DEST = ROOT/"docs/results-acts-dev"
 FIRST = ("merged","G-9901","B-9901","E-9901")
@@ -31,6 +32,14 @@ def expected(lock,bank,k):
         prep = prep_reserve(reg)
         actor = prep_publish(lock,reg,prep)
         cfg = prep_spec(lock,prep,"dev",N,{k:prep_model(weights(lock,reg),actor,k)})
+    elif k in sil.ARMS:
+        reg,_ = reserve(lock,bank)
+        prep = prep_reserve(reg)
+        actor = prep_publish(lock,reg,prep)
+        w = weights(lock,reg)
+        saved = sil.reserve(prep)
+        nets = sil.publish(saved,w)
+        cfg = sil.design(lock,saved,"dev",N,{k:sil.model(w,actor,nets,k)})
     else:
         reg,_ = reserve(lock,bank)
         w = deploy(lock,reg,BUNDLE,k)
@@ -49,7 +58,8 @@ def report(runs):
              ("merged","M"),("E-9901","L-9901"),("L-9901","P-9901"),
              ("P-9901","long-G"),("long-G","long-B"),("long-B","long-E"),
              ("long-E","ready-deck"),("long-E","ready-camp"),("long-E","ready-both"),
-             ("ready-camp","ready-both"),("ready-deck","ready-both")]
+             ("ready-camp","ready-both"),("ready-deck","ready-both"),
+             ("long-E","sil-B"),("sil-B","sil-E"),("ready-both","ready-sil-B"),("ready-sil-B","ready-sil-E")]
     for k,rows in runs.items():
         t = totals(rows)
         nums = [t[c] for c in ("four","elite","boss","boss_win","enter","fight2","first2","both2","act3","win")]
@@ -61,6 +71,8 @@ def report(runs):
         legend += "long 系列从 P 继续训练，依次替换沿途、首领和第二幕头两场。"
     if "ready-both" in runs:
         legend += "ready 系列在 long-E 上分别改选牌、休息处与商店，最后同时开启两项改动。"
+    if "sil-B" in runs:
+        legend += "sil 与 ready-sil 分别在原续训与新整备策略上替换首领、第二幕前两战的自模仿权重。"
     lines += ["",legend,"",
               "## 哪些种子的结局变化了","",
               "前两列计第一幕通过情况，两列相减就是净新增的过幕局数。最后两列比较每个种子的最高楼层。","",
@@ -82,15 +94,17 @@ def report(runs):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--export",type=Path)
-    p.add_argument("--through",choices=("first","path","continue","ready"),default="continue")
+    p.add_argument("--through",choices=("first","path","continue","ready","rescue"),default="continue")
     a = p.parse_args()
     lock,bank = training()
     keys = FIRST if a.through=="first" else FIRST+MAP if a.through=="path" else FIRST+MAP+LONG
-    if a.through=="ready":
+    if a.through in ("ready","rescue"):
         keys += tuple(SCOPES)
+    if a.through=="rescue":
+        keys += sil.ARMS
     runs,files = {},{}
     for k in keys:
-        sub = "" if k in FIRST else "path" if k in MAP else "continue" if k in LONG else "ready"
+        sub = "" if k in FIRST else "path" if k in MAP else "continue" if k in LONG else "ready" if k in SCOPES else "rescue"
         src = a.export/sub/f"dev-{N}/share" if a.export else DEST/"scores"
         obj = load(src/(k+".json"))
         runs[k] = validate(obj,expected(lock,bank,k),k)
@@ -99,6 +113,10 @@ def main():
     if "long-E" in runs:
         aligned(runs["long-G"],runs["long-B"],"boss")
         aligned(runs["long-B"],runs["long-E"],"early")
+    if "sil-E" in runs:
+        for x,b,e in (("long-E","sil-B","sil-E"),("ready-both","ready-sil-B","ready-sil-E")):
+            aligned(runs[x],runs[b],"boss")
+            aligned(runs[b],runs[e],"early")
     files["README.md" if a.through=="continue" else a.through+".md"] = report(runs)
     for name,raw in files.items():
         path = DEST/name

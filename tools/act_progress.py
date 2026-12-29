@@ -8,6 +8,7 @@ from act_proof import RELEASE, publish, KEYS
 from act_path_eval import PATH_KEYS,DEV_KEYS
 from act_continue import ROUNDS,LONG,REP
 from act_prep_spec import SCOPES,N
+import act_rescue as rescue
 
 STAGE = {"climb":"沿途战斗","boss":"第一幕首领","early":"第二幕前两战"}
 DEST = ROOT/"docs/ACTS-TRAINING.md"
@@ -87,7 +88,15 @@ def progress(out,reps):
         games = sum(m["line"]["games"]["teams"] for m in prep)
         sps = total/sum(m["seconds"] for m in prep)
         print(f"首领前整备　{len(prep)}/{N} 轮　{games} 次尝试　{total:,} 次决策　每秒 {sps:.1f} 步")
-    for root,keys in ((out,KEYS),(out/"path",DEV_KEYS),(out/"continue",LONG),(out/"ready",SCOPES)):
+    for goal in rescue.GOALS:
+        marks = [load(f) for f in sorted((out/"rescue/learn"/goal).glob("done-*.json"))]
+        if marks:
+            require(all(m["batch"]==i and m["goal"]==goal for i,m in enumerate(marks)),"rescue order")
+            n = marks[0]["sources"]
+            done = min(n,len(marks)*rescue.WIDTH)
+            print(f"自模仿 {STAGE[goal]}　已核对 {done}/{n} 个开场，重试 {done*len(rescue.TEMPS)} 次")
+    for root,keys in ((out,KEYS),(out/"path",DEV_KEYS),(out/"continue",LONG),(out/"ready",SCOPES),
+                      (out/"rescue",rescue.ARMS)):
         for pat,label in (("dev-*","开发"),("test-*","留出")):
             for panel in sorted(root.glob(pat)):
                 keys_here = PATH_KEYS if pat=="test-*" and root==out/"path" else keys
