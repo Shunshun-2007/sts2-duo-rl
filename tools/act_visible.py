@@ -13,7 +13,7 @@ from act_exposure import analyze,collect
 from act_path_eval import FILE
 
 KEY = "visible-B"
-TRAIN = ROOT/"docs/evidence/acts-visible.json"
+TRAIN = ROOT/"docs/evidence/acts-visible-v2.json"
 TEST = ROOT/"docs/evidence/acts-visible-test.json"
 DEST = RELEASE/"visible"
 
@@ -34,6 +34,8 @@ def reserve(reg,write=False):
         primary="Exploratory. Replace long-E's boss head only. Evaluate on the same panel, matched at "
                 "boss entry. No changes to any other registered run or best-checkpoint selection.",
         sources={n:normalized(TOOL/("act_"+n+".py")) for n in names})
+    from act_batch import revision
+    revision("visible",cfg)
     if write and not TRAIN.exists():
         atomic(TRAIN,dict(identity=digest(cfg),design=cfg,utc=now()))
     obj = load(TRAIN)

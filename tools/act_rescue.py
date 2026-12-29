@@ -20,7 +20,7 @@ REP,ROOT_RNG = 9931,4713987
 EPOCHS,KL,CAP,REGULARIZE = 12,.06,2.,.20
 ARMS = ("sil-B","sil-E","ready-sil-B","ready-sil-E")
 DEST = RELEASE/"rescue"
-TRAIN = ROOT/"docs/evidence/acts-rescue.json"
+TRAIN = ROOT/"docs/evidence/acts-rescue-v2.json"
 TEST = ROOT/"docs/evidence/acts-rescue-test.json"
 
 
@@ -49,6 +49,8 @@ def reserve(ready,write=False):
        files={p.name:normalized(p) for p in (Path(__file__),TOOL/"act_rescue_train.py",
               TOOL/"act_rescue_fit.py",TOOL/"act_roll.py",TOOL/"act_ppo.py",TOOL/"act_prep_model.py",
               TOOL/"act_controller.py",TOOL/"act_eval.py",TOOL/"act_prep.py")})
+    from act_batch import revision
+    revision("rescue",spec)
     if write and not TRAIN.exists():
         atomic(TRAIN,dict(design=spec,identity=digest(spec),utc=now()))
     r = load(TRAIN)

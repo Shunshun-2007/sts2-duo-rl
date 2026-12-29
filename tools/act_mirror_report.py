@@ -47,7 +47,7 @@ def brief(r,n):
         f"{d['seconds']/60:.1f} 分钟，平均每秒 {h['steps']/d['seconds']:.1f} 步。"
         "公开数字可重新计算全部扰动、更新与最终权重。原始游戏轨迹只在本机核对。","",
         f"正式评测新增 {t['steps']:,} 次受理动作，无宿主错误、截断、顺序或映射异常。本机离线回环。","",
-        "[训练登记](../evidence/acts-mirror.json) · [训练记录](../../models/acts-v2/mirror.json) · "
+        "[训练登记](../evidence/acts-mirror-v2.json) · [训练记录](../../models/acts-v2/mirror.json) · "
         "[测试登记](../evidence/acts-mirror-test.json) · [每局对照](teams.csv) · [完整统计](effects.json) · "
         "[方法](../ACTS.md)",""]
     return "\n".join(lines).encode("utf-8")

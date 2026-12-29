@@ -12,7 +12,7 @@ from act_mirror_math import (SEEDS,EPOCHS,WIDTH,RNG,REP,RANGE,verify)
 
 KEY = "mirror-B"
 REF = "long-E"
-TRAIN = ROOT/"docs/evidence/acts-mirror.json"
+TRAIN = ROOT/"docs/evidence/acts-mirror-v2.json"
 TEST = ROOT/"docs/evidence/acts-mirror-test.json"
 DEST = RELEASE/"mirror.json"
 
@@ -38,6 +38,8 @@ def reserve(reg,write=False):
         test="One additional locked, matched test arm. Compare against long-E only. No checkpoint selection, "
              "no pooling with earlier training or with the self-imitation study.",
         sources={n:normalized(TOOL/("act_"+n+".py")) for n in names})
+    from act_batch import revision
+    revision("mirror",spec)
     if write and not TRAIN.exists():
         atomic(TRAIN,dict(design=spec,identity=digest(spec),utc=now()))
     d = load(TRAIN)

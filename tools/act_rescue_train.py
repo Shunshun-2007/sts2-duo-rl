@@ -4,6 +4,7 @@ from time import perf_counter
 from act_base import (require,digest,load,read_rows,write_rows,agreement,atomic,token,
                       headroom,now,MODE,check)
 from act_plan import STREAMS
+from act_batch import in_queue_order
 from act_proof import RELEASE
 from act_train import block_at,persist
 from act_host import Arenas
@@ -129,7 +130,7 @@ class Rescue(Sampler):
     def attach(self,trials):
         rows = []
         require(len(self.jobs)==self.next==len(trials) and self.pending is None,"incomplete rescue")
-        for trial,t in zip(trials,self.jobs,strict=True):
+        for trial,t in zip(in_queue_order(trials,self.jobs),self.jobs,strict=True):
             r = trial.row
             src = self.sources[t.index]
             r.update(target=self.goal,source=src.source,prefix_actions=src.step,randomized=list(self.raw[keys(t)]))

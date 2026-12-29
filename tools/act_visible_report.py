@@ -42,7 +42,7 @@ def report(d,n):
         "未到首领的所有轨迹完全一致。每个开局按最高分行动直到自然胜负。无中断和宿主错误。","",
         "方括号是按开局配对重采样 5,000 次的 95% 区间。这是发现问题后追加的一次敏感性分析。"
         "无法据此估计更换训练流的波动。没有校正多重比较。","",
-        "[训练协议](../evidence/acts-visible.json) · [逐组记录](../../models/acts-v2/visible/exposure.json) · "
+        "[训练协议](../evidence/acts-visible-v2.json) · [逐组记录](../../models/acts-v2/visible/exposure.json) · "
         "[测试协议](../evidence/acts-visible-test.json) · [开局对照](teams.csv) · [统计结果](effects.json)",""]
     return "\n".join(text).encode("utf-8")
 

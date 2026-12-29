@@ -5,6 +5,7 @@ from time import perf_counter
 from act_base import (require,load,digest,agreement,token,atomic,read_rows,write_rows,MODE,now,headroom)
 from act_train import persist,block_at
 from act_host import Arenas
+from act_batch import in_queue_order
 from act_roll import Sampler,source,inspect,keys,only
 from act_model import CombatDelta,inputs,np,torch
 from act_mirror_math import (EPOCHS,RNG,REP,SEEDS,initial_state,shuffled,group,perturbed,advance,summary,
@@ -66,7 +67,7 @@ class Mirrored(Sampler):
     def finish(self,trials):
         require(self.pending is None and self.next==len(self.jobs)==len(trials),"missing trial")
         rows = []
-        for trial,t in zip(trials,self.jobs,strict=True):
+        for trial,t in zip(in_queue_order(trials,self.jobs),self.jobs,strict=True):
             s = self.sources[t.index]
             r = trial.row
             # The job sampling mode draws from a one-hot distribution. There is no action noise.
