@@ -1,0 +1,100 @@
+"""Fixed pilot checks at 128 paired development seeds. Never include these in blind totals."""
+from pathlib import Path
+import argparse
+from act_base import ROOT,load,digest,require
+from act_plan import training
+from act_eval import evaluate_spec,validate,compare_prefixes
+from act_path_eval import FILE,verify,deployment,design
+from act_proof import RELEASE
+from act_continue import LONG,reserve,specification,deploy,model,BUNDLE
+from act_scores import totals,aligned
+from act_report import data_file
+
+DEST = ROOT/"docs/results-acts-dev"
+FIRST = ("merged","G-9901","B-9901","E-9901")
+MAP = ("M","L-9901","P-9901")
+N = 128
+
+
+def expected(lock,bank,k):
+    if k in FIRST:
+        return evaluate_spec(lock,RELEASE,k,"dev",N)[0]
+    d = load(FILE)
+    if k in MAP:
+        verify(d,bank,load(RELEASE/"bank.json"))
+        sig,_ = deployment(d,RELEASE,lock,k)
+        cfg = design(lock,"dev",N,{k:sig})
+    else:
+        reg,_ = reserve(lock,bank)
+        w = deploy(lock,reg,BUNDLE,k)
+        cfg = specification(lock,reg,"dev",N,{k:model(d,w)})
+    return dict(identity=digest(cfg),design=cfg)
+
+
+def report(runs):
+    units = sum(sum(v["steps"] for v in rows) for rows in runs.values())
+    lines = ["# 128 个开发开局，固定第一条训练流","",
+        "这是开发集对照，与独立留出集分开统计。本表固定使用第一条训练流 9901，"
+        "每种策略对每个种子只从头运行一次，直到团队自然胜负。","",
+        "| 策略 | 至少四胜 | 赢过精英 | 见首领 | 首领胜 | 到第二幕 | 二幕遇战 | 首战胜 | 连胜两场 | 第三幕 | 全局胜 | 均层 | 最远 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    pairs = [("merged","G-9901"),("G-9901","B-9901"),("B-9901","E-9901"),
+             ("merged","M"),("E-9901","L-9901"),("L-9901","P-9901"),
+             ("P-9901","long-G"),("long-G","long-B"),("long-B","long-E")]
+    for k,rows in runs.items():
+        t = totals(rows)
+        nums = [t[c] for c in ("four","elite","boss","boss_win","enter","fight2","first2","both2","act3","win")]
+        lines.append(f"| {k} | "+" | ".join(map(str,nums))+f" | {t['floor']/N:.2f} | {t['best']} |")
+    legend = "G 在合并策略上加通用战斗，B 再换首领战，E 再换第二幕前两战。"
+    if "M" in runs:
+        legend += "M 只给合并策略加选路。L 与 P 都给 E 加选路，L 只对眼前房间评分，P 还参考后续两层的公开节点。"
+    if "long-E" in runs:
+        legend += "long 系列从 P 继续训练，依次替换沿途、首领和第二幕头两场。"
+    lines += ["",legend,"",
+              "## 哪些种子的结局变化了","",
+              "前两列计第一幕通过情况，两列相减就是净新增的过幕局数。最后两列比较每个种子的最高楼层。","",
+              "| 对照 → 处理 | 仅处理过幕 | 仅对照过幕 | 处理走更远 | 处理走更近 |",
+              "|---|---:|---:|---:|---:|"]
+    for a,b in pairs:
+        if b not in runs:
+            continue
+        def gain(x,y,k):
+            return sum(v[k]>u[k] for u,v in zip(runs[x],runs[y],strict=True))
+        lines.append(f"| {a} → {b} | {gain(a,b,'enter')} | {gain(b,a,'enter')} | "
+                     f"{gain(a,b,'floor')} | {gain(b,a,'floor')} |")
+    lines += ["",f"共 {len(runs)*N:,} 次完整队局、{units:,} 次受理决策，未记录到宿主错误或中止。"
+              "替换首领和第二幕策略时均逐局核对干预前缀。没有遇到目标战的轨迹也要完全一致。","",
+              "[方法](../ACTS.md) · [逐种子记录](scores/)",""]
+    return "\n".join(lines).encode("utf-8")
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--export",type=Path)
+    p.add_argument("--through",choices=("first","path","continue"),default="continue")
+    a = p.parse_args()
+    lock,bank = training()
+    keys = FIRST if a.through=="first" else FIRST+MAP if a.through=="path" else FIRST+MAP+LONG
+    runs,files = {},{}
+    for k in keys:
+        sub = "" if k in FIRST else "path" if k in MAP else "continue"
+        src = a.export/sub/f"dev-{N}/share" if a.export else DEST/"scores"
+        obj = load(src/(k+".json"))
+        runs[k] = validate(obj,expected(lock,bank,k),k)
+        files[f"scores/{k}.json"] = data_file(obj)
+    compare_prefixes(runs)
+    if "long-E" in runs:
+        aligned(runs["long-G"],runs["long-B"],"boss")
+        aligned(runs["long-B"],runs["long-E"],"early")
+    files["README.md" if a.through=="continue" else a.through+".md"] = report(runs)
+    for name,raw in files.items():
+        path = DEST/name
+        if a.export and not path.exists():
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(raw)
+        require(path.read_bytes()==raw,"different development report")
+    print("PASS",len(keys),"policies on",N,"distinct development seeds")
+
+
+if __name__=="__main__":
+    main()
