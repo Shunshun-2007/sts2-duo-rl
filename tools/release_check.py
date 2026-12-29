@@ -112,11 +112,21 @@ def extra():
     for split in ("dev","test"):
         check(ROUTE/"pick_report.py","--verify","results-pick-"+split)
         check(ROUTE/"stock_portable.py","--folder","results-stock-"+split)
+    for item in ("card_prompts.py","continuity.py","matched_workers.py"):
+        subprocess.run([sys.executable,"-B","-S",str(ROOT/"tools"/item)],check=True)
+    requirements={"convert-9701":96,"within-9801":96,"within-9803":1}
+    for name,size in requirements.items():
+        path=PROOF/("seats-"+name+".json")
+        packet=load(path)
+        require(packet["key"]==name and len(packet["games"])==size,"incomplete adjusted policy verification")
+        subprocess.run([sys.executable,"-B","-S",str(ROOT/"tools/twin_extras.py"),"check",str(path)],check=True)
+    subprocess.run([sys.executable,"-B","-S",str(ROOT/"tools/mode_probe.py"),"check","--result",
+                    str(DOCS/"results-transfer")],check=True)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--all",action="store_true",help="also require final A10 scores and all six supplemental reports")
+    p.add_argument("--all",action="store_true",help="also verify supplemental studies, training controls and two-seat reproductions")
     args=p.parse_args()
     campaign,ids,records=actors()
     seats(campaign,ids)
