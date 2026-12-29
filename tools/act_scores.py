@@ -107,6 +107,10 @@ def conditioned(left,right,phase):
     subset = "boss" if phase=="boss" else "fight2"
     a,b = ([x for x in seq if x[subset]] for seq in (left,right))
     metrics = ("enter","boss_turns") if phase=="boss" else ("first2","both2","one2","two2","floor")
-    if phase=="boss" and all(x["boss_read"] for x in (*a,*b)):
-        metrics += ("boss_left",)
-    return dict(n=len(a),effects=contrast([a],[b],metrics) if a else {})
+    effects = contrast([a],[b],metrics) if a else {}
+    if phase=="boss":
+        valid = [(x,y) for x,y in zip(a,b,strict=True) if x["boss_read"] and y["boss_read"]]
+        if valid:
+            left,right = zip(*valid,strict=True)
+            effects.update(contrast([list(left)],[list(right)],("boss_left",)))
+    return dict(n=len(a),effects=effects)

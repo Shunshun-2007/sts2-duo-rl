@@ -35,6 +35,11 @@ class Tests(unittest.TestCase):
         c = conditioned(self.a,self.b,"boss")
         self.assertEqual(c["n"],2)
         self.assertEqual(c["effects"]["enter"]["change"],.5)
+        masked = deepcopy(self.a)
+        masked[0].update(boss_read=0,boss_left=0)
+        check = conditioned(masked,self.b,"boss")
+        self.assertEqual(check["effects"]["boss_left"]["n_seeds"],1)
+        self.assertEqual(check["effects"]["enter"]["n_seeds"],2)
         self.assertEqual(conditioned(self.b,self.e,"early")["effects"]["one2"]["change"],.5)
         self.assertEqual(totals(self.e)["one2"],1)
         for i,key in ((0,"boss_prefix"),(1,"a2_prefix"),(2,"trace")):

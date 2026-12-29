@@ -124,10 +124,10 @@ def brief(report,n,streams):
         g,b,e = (groups[f"{k}-{rep}"]["totals"] for k in ("G","B","E"))
         q = report["conditional"][str(rep)]
         change = q["boss"]["effects"].get("boss_left")
-        left = show(change,False) if change else "无完整读数"
+        left = (show(change,False)+f"（{change['n_seeds']} 对）") if change else "无完整读数"
         lines.append(f"| {rep} | {q['boss']['n']} | {g['enter']} → {b['enter']} | {left} | "
                      f"{q['early']['n']} | {b['first2']} → {e['first2']} | {b['both2']} → {e['both2']} |")
-    lines += ["","残血为败局最后一次行动前画面上所有存活敌人的总血量，胜局记 0。负值表示残血减少。有召唤、再生或多形态时要结合胜负一起看。","",
+    lines += ["","残血为败局最后一次行动前画面上所有存活敌人的总血量，胜局记 0。变化为负表示残血减少。若宿主对存活敌人报告负数生命，该对仅从残血比较中移除，原始胜负和其余统计全部保留。有召唤、再生或多形态时要结合胜负一起看。","",
               "## 出局地点","",
               "| 策略 | 普通战 | 精英 | 首领 | 其他战斗 | 战斗外 | 整局胜利 |",
               "|---|---:|---:|---:|---:|---:|---:|"]
