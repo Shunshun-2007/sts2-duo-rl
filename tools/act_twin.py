@@ -26,11 +26,19 @@ def code_id():
                     TOOL/"act_controller.py",TOOL/"act_path.py",ROUTE/"pick_model.py",ROUTE/"stock_actor.py")})
 
 
-def binding(rep,path=False):
+def binding(rep,path=False,continued=False):
     lock,bank = training()
     weights = state(RELEASE,lock,f"E-{rep}")
     route = None
-    if path:
+    if continued:
+        from act_continue import BASE,reserve,seal,deploy,BUNDLE
+        require(rep==BASE and not path,"continued replay has its own model and route")
+        reg,route = reserve(lock,bank)
+        study = seal(lock,reg)
+        key = "long-E"
+        weights = deploy(lock,reg,BUNDLE,key)
+        folder = ROOT/"docs/results-acts-continue/scores"
+    elif path:
         from act_path_eval import path_test,FILE,verify
         d = load(FILE)
         route = verify(d,bank,load(RELEASE/"bank.json"))
@@ -240,6 +248,7 @@ if __name__=="__main__":
     p.add_argument("action",choices=("run","verify","worker"))
     p.add_argument("--rep",type=int,choices=STREAMS,default=STREAMS[0])
     p.add_argument("--route",action="store_true")
+    p.add_argument("--continued",action="store_true")
     p.add_argument("--seat",type=int,choices=[0,1])
     for name in ("packet","parent","out","native","receipt"):
         p.add_argument("--"+name,type=Path)
@@ -247,7 +256,7 @@ if __name__=="__main__":
     if a.action=="worker":
         worker(a)
     else:
-        ref,weights,games,bank = binding(a.rep,a.route)
+        ref,weights,games,bank = binding(a.rep,a.route,a.continued)
         if a.action=="verify":
             check(load(a.receipt),ref,games)
         else:

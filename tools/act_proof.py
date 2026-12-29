@@ -65,11 +65,14 @@ def check_bank(record,lock):
     native_check(record["batches"],BANK,g["steps"],BANK//BATCH)
 
 
-def check_curve(item,goal,rep,lock,initial):
+def check_curve(item,goal,rep,lock,initial,*,rounds=None):
+    expected = EPOCHS[goal] if rounds is None else rounds
+    require(expected>0 and expected%BLOCK==0 and (rounds is None or rep not in STREAMS),
+            "cannot override the original schedule")
     require(set(item)=={"study","rep","goal","pool","size","starts","init","actor","curve","totals",
                         "proof","seconds"} and item["study"]==lock["identity"] and item["rep"]==rep and
             item["goal"]==goal and item["init"]==initial and item["seconds"]>0 and valid_hash(item["pool"])
-            and len(item["curve"])==EPOCHS[goal],"bad training evidence")
+            and len(item["curve"])==expected,"bad training evidence")
     if goal=="climb":
         require(item["size"]==item["starts"]==0,"unexpected replay")
         n = GROUPS[goal]
@@ -96,7 +99,7 @@ def check_curve(item,goal,rep,lock,initial):
         prev = p["last"]
     require(item["totals"]==dict(total) and total["seat0"]>0 and total["seat1"]>0 and
             verify_delta(item["actor"])==p["ema"] and p["ema"]!=initial,"EMA or campaign totals changed")
-    native_check(item["proof"],total["teams"],total["steps"],EPOCHS[goal]//BLOCK)
+    native_check(item["proof"],total["teams"],total["steps"],expected//BLOCK)
     for j,(tr,c,after) in enumerate(item["proof"]):
         block = item["curve"][j*BLOCK:(j+1)*BLOCK]
         require(valid_hash(after) and c["teams"]==BLOCK*n and c["decisions"]==sum(x["games"]["steps"] for x in block),

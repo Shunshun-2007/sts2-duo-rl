@@ -6,6 +6,7 @@ from act_base import ROOT, require, load, BATCH
 from act_plan import training, STREAMS, EPOCHS, BLOCK, BANK
 from act_proof import RELEASE, publish, KEYS
 from act_path_eval import PATH_KEYS,DEV_KEYS
+from act_continue import ROUNDS,LONG,REP
 
 STAGE = {"climb":"沿途战斗","boss":"第一幕首领","early":"第二幕前两战"}
 DEST = ROOT/"docs/ACTS-TRAINING.md"
@@ -68,10 +69,20 @@ def progress(out,reps):
         if (scout/"summary.json").is_file():
             g = load(scout/"summary.json")["games"]
             print(f"{rep} 额外训练开局 {g['teams']} 局，其中 {g['enter']} 局到第二幕，{g['early']} 局实际遇战。")
-    for root,keys in ((out,KEYS),(out/"path",DEV_KEYS)):
+    for goal,budget in ROUNDS.items():
+        folder = out/"continue/learn"/goal
+        marks = [load(f) for f in sorted(folder.glob("done-*.json"))]
+        if marks:
+            require(all(m["first"]==i*BLOCK and m["goal"]==goal and m["rep"]==REP and len(m["curve"])==BLOCK
+                        for i,m in enumerate(marks)),"invalid continuation sequence")
+            lines = [v for m in marks for v in m["curve"]]
+            t = summarize(goal,lines,sum(m["seconds"] for m in marks))
+            print(f"续训 {STAGE[goal]}　{len(lines)}/{budget} 轮　{t['teams']} 次尝试　"
+                  f"有效学习动作 {t['eligible']:,}　每秒 {t['sps']:.1f} 步")
+    for root,keys in ((out,KEYS),(out/"path",DEV_KEYS),(out/"continue",LONG)):
         for pat,label in (("dev-*","开发"),("test-*","留出")):
             for panel in sorted(root.glob(pat)):
-                keys_here = PATH_KEYS if pat=="test-*" and root!=out else keys
+                keys_here = PATH_KEYS if pat=="test-*" and root==out/"path" else keys
                 for k in keys_here:
                     n,rate = throughput((panel/k).glob("done-*.json"))
                     if n:

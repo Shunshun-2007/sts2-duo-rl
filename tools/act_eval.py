@@ -81,7 +81,7 @@ def controller(base,w):
 
 def result(out,reg,key,pi,*,auxiliary=None):
     split,n = reg["design"]["split"],reg["design"]["teams"]
-    require(auxiliary in (None,"path"),"unknown evaluation directory")
+    require(auxiliary in (None,"path","continue"),"unknown evaluation directory")
     root = out/auxiliary if auxiliary else out
     folder = root/f"{split}-{n}"/key
     folder.mkdir(parents=True,exist_ok=True)

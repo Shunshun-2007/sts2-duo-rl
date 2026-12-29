@@ -131,6 +131,28 @@ python -B -S tools\act_path_report.py
 
 [路线权重与训练统计](../models/acts-v2/path.json)包含 8,678 次实际到访，按队局分组的四折预测均方误差从 0.4129 下降到 0.2301。只在训练库上增加房间类型后，能更准确地估计这项综合回报。要判断是否更常进入第二幕，仍需整局配对消融。用 `python -B -S tools\act_path_eval.py verify` 可以不加载游戏重算全部回归系数。
 
+### 换路线后继续训练
+
+先固定第一条训练流 `P-9901`，不以开发分数选初始权重。让它沿新路线练习，在[单独登记](evidence/acts-continue.json)的训练索引 6144 至 7679 上再开 1,536 局。三段都从各自的已训练参数出发，重置优化器和价值回归。药水、选牌和选路在续训中始终冻结。
+
+| 实验组 | 相对上一组的改动 | 续训数据 |
+|---|---|---|
+| `P-9901` | 参照策略 | 已完成的三段训练与路线拟合 |
+| `long-G` | 只加练首领前的战斗 | 128 轮，每轮 12 个新开局 |
+| `long-B` | 换用加练后的首领策略 | 上述开局里的第一幕首领，128 轮，每轮最多 4 个种子各 3 次 |
+| `long-E` | 换用加练后的第二幕策略 | 前两段成功到达的第二幕开场，64 轮，每轮最多 3 个种子各 4 次 |
+
+每次只训练目标范围，非目标阶段沿用原来冻结的 P 策略。正式测试依次叠加各阶段的最终权重，检查替换首领或第二幕策略之前所有观察和操作是否一致。这是单独一次续训，不能当成三条流都复现过。补充评测仍用主实验的配对种子。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='long-train';Until=4;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='long-train';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='long-train';VerifyOnly=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='long-dev';Size=128;Fast=$true}
+```
+
+以上训练用同一个本机输出目录中的 9901 和路线模型。下载已发布的续训权重后，`python -B -S tools\act_continue.py verify` 可单独核对，`long-dev` 可加 `Published=$true`。正式登记后用 `long-test` 复现三组成绩。
+
 ### 发布与复核
 
 `tools/act_proof.py` 在本机核对每轮更新的团队数、有效动作、前缀长度、原生计数、梯度和最终浮点权重。所有断点只存为本机数值文件。只有各阶段的 `final.json`、补充开局摘要和训练库摘要进入公开模型包。统计报告保留每个种子一行的成绩和轨迹摘要。标准库复算可以核对数字的一致性，独立重跑仍需要合法本机游戏和宿主。
@@ -143,6 +165,8 @@ python -B -S tools\act_report.py
 .\tools\quiet.ps1 acts Run -Options @{Phase='test';Models=@('merged','G-9901','B-9901','E-9901');Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;WithPath=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Continued=$true;Fast=$true}
+python -B -S tools\act_continue_report.py
 ```
 
-`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
+`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。

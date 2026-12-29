@@ -6,6 +6,9 @@ from act_base import token
 from act_path import KINDS,ROOMS,rank,examples,empty,add,derive
 from act_path_eval import base_key,PATH_KEYS
 from act_migration import changes
+from act_continue import assignment,ROUNDS,REP,LONG
+from act_plan import STREAMS,MAX_SCOUT
+from act_twin import WIRE,header
 
 
 def fixture():
@@ -35,6 +38,23 @@ class PathTest(unittest.TestCase):
         self.assertEqual(list(map(base_key,PATH_KEYS[1:])),["E-9901","E-9902","E-9903"])
         with self.assertRaises(Exception):
             base_key("P-9999")
+
+    def test_continued_split(self):
+        ids = [i for epoch in range(ROUNDS["climb"]) for i in assignment(epoch)]
+        self.assertEqual(ids,list(range(6144,7680)))
+        self.assertGreaterEqual(min(ids),3072+len(STREAMS)*MAX_SCOUT)
+        self.assertNotIn(REP,STREAMS)
+        self.assertEqual(tuple(LONG),("long-G","long-B","long-E"))
+        with self.assertRaises(Exception):
+            assignment(ROUNDS["climb"])
+
+    def test_public_phase(self):
+        d = dict(wire=WIRE,seat=0,seq=5,counts=[1,2],phase="path",local={"stage":1})
+        header(d,0,5)
+        for bad in (dict(phase="boss"),dict(local={"stage":0}),dict(seed=0),dict(counts=[0,1,2]),
+                    dict(seq=4),dict(seat=1),dict(phase="private")):
+            with self.assertRaises(Exception):
+                header(dict(d,**bad),0,5)
 
     def test_neighborhood(self):
         z = [3.,4.,-5.]

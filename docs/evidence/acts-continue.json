@@ -1,0 +1,39 @@
+{
+  "design": {
+    "schema": "acts-continuation/1",
+    "parent": "8888ae8cf6b8f639ef7f580f91910d8840bca35e719a41827c2bfdc5dd756f6d",
+    "rep": 9911,
+    "initial": 9901,
+    "first": 6144,
+    "rounds": {
+      "climb": 128,
+      "boss": 128,
+      "early": 64
+    },
+    "rng": 3304561,
+    "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9",
+    "groups": {
+      "climb": 12,
+      "boss": 4,
+      "early": 3
+    },
+    "lanes": {
+      "climb": 1,
+      "boss": 3,
+      "early": 4
+    },
+    "sources": {
+      "act_continue.py": "398e5331c17f4cdc1b1a349a794ca3912bb35b8e0a6562a6eb99e183c0a509a4",
+      "act_continue_train.py": "2731c35d11d638e4d96486f4ae95106eb649587ac5a46116d7124a6140bd61b7",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_path.py": "4a699130dc23253a62527ab34036a7d1e04e4faeebf02a852716a015709bc25e",
+      "act_path_eval.py": "9fe656c1ca31d9c491caf91949821b1527c64413d5c8376ccbbd1a27d1207990",
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e"
+    },
+    "purpose": "More practice on the learned routing distribution. Use the first stream P-9901, regardless of development outcomes. No averaging or best-of-three selection.",
+    "method": "Initialize each scoring head from its own final EMA. Restart optimizer and critics. Keep the same PPO and role visibility. Rerank public routes in Act 1. All inactive combat segments use the other original heads. Update G before boss on 1536 disjoint fresh resets. B uses the verified first-boss openings in those games. E uses first Act 2 encounters from G and B runs. Sample distinct source seeds uniformly and one verified prefix per seed per update. No external substitutes if a pool is empty. Keep every attempted team.",
+    "evaluation": "Incrementally replace the corresponding G, B and E of P-9901. Freeze final EMAs. Separate supplementary comparisons on the original matched panel. This is one warm start."
+  },
+  "identity": "52cc16f17e6abb95321a8580b5b31e5ea23fd74423fcc8dd1247bb77882ebf24",
+  "utc": "2026-12-29T06:19:50.721030+00:00"
+}
