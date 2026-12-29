@@ -1,0 +1,82 @@
+"""Public score invariants and tamper tests with synthetic QA rows. No game artifacts needed."""
+from copy import deepcopy
+import unittest
+from act_base import token, digest, BATCH, SIZES, seeds
+from act_eval import validate, compare_prefixes
+from act_proof import zero_id, verify_delta
+from act_plan import climb_ids, scout_ids, EPOCHS, MAX_SCOUT, STREAMS, BANK
+from act_scores import conditioned, aligned, clean, totals, INTS, TEXT
+
+
+def example(i):
+    x = {**dict.fromkeys(INTS,0),**dict.fromkeys(TEXT,"")}
+    x.update(index=i,seed=token("qa",i),priority=i%2,trace=digest(["fixture",i]),
+             floor=7,battles=3,steps=99,outcome="normal")
+    if i in (0,1):
+        x.update(boss=1,boss_read=1,battles=6,floor=16,four=1,outcome="boss",boss_hp=90,boss_turns=5,
+                 boss_prefix=digest(["first",i]),boss_enemy="FIXTURE")
+    if i==1:
+        x.update(boss_win=1,enter=1,fight2=1,a2_prefix=digest(["second",i]),a2_enemy="MONSTER",floor=18,
+                 outcome="normal",battles=7)
+    return x
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.a = [example(i) for i in range(BATCH)]
+        self.b = deepcopy(self.a)
+        self.b[0].update(boss_win=1,enter=1,fight2=1,a2_prefix=digest(["second",0]),a2_enemy="MONSTER",
+                         outcome="elite",floor=18,battles=7,trace=digest(["B",0]))
+        self.e = deepcopy(self.b)
+        self.e[1].update(one2=1,battles=8,floor=19,trace=digest(["E",1]))
+
+    def test_alignment(self):
+        compare_prefixes({"G-9901":self.a,"B-9901":self.b,"E-9901":self.e})
+        c = conditioned(self.a,self.b,"boss")
+        self.assertEqual(c["n"],2)
+        self.assertEqual(c["effects"]["enter"]["change"],.5)
+        self.assertEqual(conditioned(self.b,self.e,"early")["effects"]["one2"]["change"],.5)
+        self.assertEqual(totals(self.e)["one2"],1)
+        for i,key in ((0,"boss_prefix"),(1,"a2_prefix"),(2,"trace")):
+            x = deepcopy(self.e)
+            x[i][key] = digest("wrong")
+            with self.assertRaises(RuntimeError):
+                aligned(self.b,x,"early")
+
+    def test_scores(self):
+        mark = dict(design=dict(split="qa",teams=BATCH,models={"base":{}}),identity="local")
+        for rows in (self.a,self.b,self.e):
+            raw = dict(id="local",key="base",rows=rows,native=[clean(rows)])
+            validate(dict(**raw,digest=digest(raw)),mark,"base")
+        for tamper in (lambda z:z["rows"].reverse(),lambda z:z["native"][0].update(errors=1),
+                       lambda z:z["native"][0].update(teams=BATCH-1),lambda z:z["rows"][3].update(one2=1),
+                       lambda z:z["rows"][1].update(priority=0),lambda z:z["rows"][3].update(steps=1),
+                       lambda z:z["rows"][4].update(seed="wrong")):
+            item = deepcopy(raw)
+            tamper(item)
+            item["digest"] = digest(item)
+            with self.assertRaises(RuntimeError):
+                validate(item,mark,"base")
+
+    def test_actor(self):
+        a = dict(model=zero_id(),card=[0.]*1024,weights=[0.]*102)
+        self.assertEqual(verify_delta(a),zero_id())
+        for bad in (1.,float("nan"),float("inf")):
+            a["weights"][20] = bad
+            with self.assertRaises(RuntimeError):
+                verify_delta(a)
+
+    def test_partition(self):
+        nums = list(range(BANK))
+        for rep in STREAMS:
+            for j in range(EPOCHS["climb"]):
+                nums.extend(climb_ids(rep,j))
+            for j in range(MAX_SCOUT//BATCH):
+                nums.extend(scout_ids(rep,j))
+        self.assertEqual(len(set(nums)),len(nums))
+        self.assertLess(max(nums),SIZES["train"])
+        self.assertEqual(len(seeds()["partitions"]["dev"]),SIZES["dev"])
+
+
+if __name__=="__main__":
+    unittest.main()

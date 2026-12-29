@@ -2,10 +2,11 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
+    [string[]]$Models,[int]$Size=0,[switch]$Published,[switch]$VerifyOnly,
     [string]$Parent, [string]$Out, [switch]$Fast
 )
 $ErrorActionPreference='Stop'
@@ -32,7 +33,12 @@ if ($Fast) {
     if (!(Test-Path -LiteralPath $Native)) {throw 'Build with .\tools\duo.ps1 Native or omit -Fast.'}
     $Extra+=@('--native',$Native)
 }
-if ($Phase -in 'smoke','bank') {
+if ($Phase -in 'dev','test') {
+    if ($Published) {$Extra+='--published'}
+    if ($VerifyOnly) {$Extra+='--audit'}
+    if ($Models) {$Extra+='--keys'; $Extra+=$Models}
+    & $Machine.python -B -u "$PSScriptRoot\act_eval.py" $Phase --parent $Parent --out $Out --size $Size @Extra
+} elseif ($Phase -in 'smoke','bank') {
     & $Machine.python -B -u "$PSScriptRoot\act_base.py" $Phase --parent $Parent --out $Out --count $Count @Extra
 } else {
     & $Machine.python -B -u "$PSScriptRoot\act_train.py" $Phase --parent $Parent --out $Out --until $Until --reps @Reps @Extra
