@@ -1,0 +1,45 @@
+{
+  "schema": "acts-migration/1",
+  "source": "596d0c0c40d81b39356b6ffec3ba0e2b05260751af0d2a9ddc67ab5693bff24b",
+  "old_panel": "b828c1ee358e84bc5033344ee3efa2ff83c759a70a417f425f47d48d4a7880d1",
+  "new_panel": "9abcbfbf42babead19fb0a76c993559f365f5ee401dd2e7b7e5d1e832a1a9667",
+  "old_training": "c6a4d9660dbf996fcfb37501dae16d4df0ccb6f5b1a2ce741cfccbbca58616d3",
+  "new_training": "8888ae8cf6b8f639ef7f580f91910d8840bca35e719a41827c2bfdc5dd756f6d",
+  "bank": {
+    "blocks": 32,
+    "paired": "4826b0ca0932003f95f1b581b58dbca7f95a9d5a98d568560ff9393ba0cc3555",
+    "behavior_changes": 0,
+    "teams": 1024,
+    "decisions": 356787,
+    "encounters": 5408,
+    "trace_changes": 54,
+    "prefix_changes": 136,
+    "source_digest_changes": 0,
+    "act2": 1
+  },
+  "climb": {
+    "blocks": 12,
+    "paired": "4f65354b288a42b38eaef0e0519b0418124c2a4ac08921aef30e8b6a3d70783e",
+    "behavior_changes": 0,
+    "teams": 576,
+    "decisions": 194939,
+    "encounters": 3152,
+    "trace_changes": 40,
+    "prefix_changes": 100,
+    "source_digest_changes": 0,
+    "act2": 1,
+    "model": "be8f00d7d9d1fbaedf1e9bb9efa6e607f768bf76821a76404798a27cbfccf8be"
+  },
+  "boss": {
+    "blocks": 1,
+    "paired": "e9f59618cad4beb915f44b5a20043259fa9a371de1d835d311b37ea6815b6e8d",
+    "behavior_changes": 0,
+    "teams": 48,
+    "decisions": 26174,
+    "encounters": 367,
+    "trace_changes": 6,
+    "prefix_changes": 24,
+    "source_digest_changes": 6,
+    "act2": 5
+  }
+}
