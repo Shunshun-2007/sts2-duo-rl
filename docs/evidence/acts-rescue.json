@@ -1,0 +1,46 @@
+{
+  "design": {
+    "schema": "acts-rescue/1",
+    "parent": "e9b4a1fed1775acd3278a16c128bd8070f9e8fe8725db46315e635dbed08c89e",
+    "replica": 9931,
+    "rng": 4713987,
+    "limits": {
+      "boss": 448,
+      "early": 64
+    },
+    "temperatures": [
+      0.55,
+      0.8,
+      1.0,
+      1.2,
+      1.35,
+      1.6,
+      2.0,
+      2.6
+    ],
+    "keep": 2,
+    "source_batch": 4,
+    "epochs": 12,
+    "kl": 0.06,
+    "cap": 2.0,
+    "regularizer": 0.2,
+    "purpose": "Supplement only. The pilot reached the boss but often died there. Try self-imitation from genuine failed training encounters. Never select a seed or checkpoint on the test panel.",
+    "sources": "Choose only first-act boss deaths or deaths in Act 2 encounters one or two. Boss deaths come from the preparation training runs. Early deaths also include continuation and original early-specialist training. One eligible failure per phase and train seed by deterministic hash. Prioritize the closest half of first-boss attempts by last visible HP, then fill remaining slots uniformly by hash. Do not manufacture encounters or alter HP, cards or RNG.",
+    "collection": "Eight independent seat-local Gumbel lanes per selected opening, in the order of the listed temperatures. Use frozen long-E. Force the exact accepted prefix from RESET. Require the full observation and action digest through the fatal opening, including all prior encounters. Sample only at eligible card decisions within that single fight. Finish the team game normally. Record every attempt. Only verified wins of the target may teach.",
+    "method": "For each recovered seed, keep up to two wins chosen by hash of phase, index and lane. Share mass equally by seed, then winning episode, then decision. Use capped supervised negative log likelihood and a KL penalty to the original head at scale 1.35. Train once offline, no PPO ratios. Stop on the fixed KL limit, deploy the final EMA. If no successful examples exist the corresponding head remains unchanged. Never reuse a test trajectory.",
+    "comparisons": "Swap only the boss head and then only the early head on each of long-E and ready-both. All four extra arms use the original paired test panel. No changes to any earlier arm.",
+    "files": {
+      "act_rescue.py": "99565002c841ce913ed9c3ec41fdb4f5cfde7692117000e5301780291bb44501",
+      "act_rescue_train.py": "266547d20482f7dba9526b6e9e174cfd7a8979c093c624f3404e8fa00ead51b7",
+      "act_rescue_fit.py": "515f0988a51d68b57d8691b3ebfb11314a9e3fcc90d9529b30d4af68a7fd49da",
+      "act_roll.py": "f34feed644fcb16233af076d7cc16b25ee21e7da300ea3940b2bef6f617208ed",
+      "act_ppo.py": "35f937963cb71be9621d2be698d22f71c64eeb6a79b5af453d493d6e4c529e68",
+      "act_prep_model.py": "e346f2d6373b3b642e36fa090ed03b31f0a2ae367297a7f297f182e96064039b",
+      "act_controller.py": "460b37c2ccb3334a9987ca7f7ffe4436ffe65b56d1598028fce7a4e512da2001",
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_prep.py": "edafc947236c1749803c64a29b805872519864716c09a1e4c4532147d90ba6eb"
+    }
+  },
+  "identity": "8c30a4ef4f5d501ab77ad5fcc4e4de24380ebf74c21dc98cede16581126fe4db",
+  "utc": "2026-12-29T08:21:29.385987+00:00"
+}

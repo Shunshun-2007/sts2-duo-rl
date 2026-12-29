@@ -1,0 +1,57 @@
+{
+  "design": {
+    "schema": "acts-ready/1",
+    "parent": "52cc16f17e6abb95321a8580b5b31e5ea23fd74423fcc8dd1247bb77882ebf24",
+    "rep": 9921,
+    "updates": 96,
+    "sets": 8,
+    "lanes": 4,
+    "start": 2234819,
+    "scopes": {
+      "ready-deck": [
+        "offer"
+      ],
+      "ready-camp": [
+        "resources"
+      ],
+      "ready-both": [
+        "offer",
+        "resources"
+      ]
+    },
+    "seeds": "3a40cfcf91ddcfa5ecfb4b48ac34bbf78f329bba29569727a6eb68e1d8c885fe",
+    "ranges": [
+      [
+        2752,
+        3007
+      ],
+      [
+        7680,
+        8191
+      ]
+    ],
+    "temperature": 1.18,
+    "cap": 6.0,
+    "width": 39,
+    "items": 5120,
+    "buckets": 13,
+    "purpose": "After a pilot showed no first-act clears and no upgrades in the E-9901 arm, explore late preparation on a separate set of training seeds. No development labels in PPO.",
+    "method": "Freeze long-E, including the shared combat, potion, reward and route policies. A zero-initialized extra scorer reranks Act 1 offer choices, camp and store options, and legal card choices at camp or store. Only rank inside the corresponding action family when selected by the parent. No change to other prompts, potion actions, or enemy turns. Each seed: one frozen reference and three sampled rollouts from RESET. Credit compares one sampled team's return against the mean of the other three. Clip-Higher PPO on all accepted sampled choices. Keep the last EMA only.",
+    "outcome": "Half of fractional progress to floor 16, one point at the first boss, 0.8 times the observed fraction of enemy HP removed (one for wins, otherwise last complete visible pre-action reading), 2.5 for entry to Act 2, 0.25 each for up to two Act 2 wins, one for Act 3 and two for a full win. A missing pair of HP readings gets no partial credit. No seed is dropped.",
+    "controls": "On the same locked panel use long-E alone, change offers only, change camp/store only, or apply both. Exploratory. Do not pool these results with the original study.",
+    "sources": {
+      "act_prep_spec.py": "4b061f852040d5af4da32a4aef2f9da895a8ce90e04fd901531237a07220ae76",
+      "act_prep_model.py": "e346f2d6373b3b642e36fa090ed03b31f0a2ae367297a7f297f182e96064039b",
+      "act_prep_train.py": "9483748bd755d618da8d3208cff0b95bd33543926d8c6e072edf38e39fb8291f",
+      "act_prep.py": "edafc947236c1749803c64a29b805872519864716c09a1e4c4532147d90ba6eb",
+      "act_ppo.py": "35f937963cb71be9621d2be698d22f71c64eeb6a79b5af453d493d6e4c529e68",
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_continue.py": "398e5331c17f4cdc1b1a349a794ca3912bb35b8e0a6562a6eb99e183c0a509a4",
+      "act_path_eval.py": "9fe656c1ca31d9c491caf91949821b1527c64413d5c8376ccbbd1a27d1207990",
+      "pick_model.py": "62d441c001433e12cdf529aea70eb172839edd334c60f6577c6582df1fb66ed2",
+      "visible.py": "8bdad1c190c7faee0bf566d530bc76e37af8e7ab9ff071bfc585d7f181df429a"
+    }
+  },
+  "identity": "e9b4a1fed1775acd3278a16c128bd8070f9e8fe8725db46315e635dbed08c89e",
+  "utc": "2026-12-29T08:21:23.298205+00:00"
+}
