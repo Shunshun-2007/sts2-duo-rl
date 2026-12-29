@@ -9,6 +9,7 @@ from act_path_eval import PATH_KEYS,DEV_KEYS
 from act_continue import ROUNDS,LONG,REP
 from act_prep_spec import SCOPES,N
 import act_rescue as rescue
+import act_mirror as mirror
 
 STAGE = {"climb":"沿途战斗","boss":"第一幕首领","early":"第二幕前两战"}
 DEST = ROOT/"docs/ACTS-TRAINING.md"
@@ -95,8 +96,15 @@ def progress(out,reps):
             n = marks[0]["sources"]
             done = min(n,len(marks)*rescue.WIDTH)
             print(f"自模仿 {STAGE[goal]}　已核对 {done}/{n} 个开场，重试 {done*len(rescue.TEMPS)} 次")
+    marks = [load(f) for f in sorted((out/"mirror/learn").glob("done-*.json"))]
+    if marks:
+        require(all(m["epoch"]==i and len(set(m["indices"]))==mirror.SEEDS and m["seconds"]>0
+                    for i,m in enumerate(marks)),"paired optimizer order")
+        sources = {x for m in marks for x in m["indices"]}
+        print(f"首领成对扰动　{len(marks)}/{mirror.EPOCHS} 轮，已使用 {len(sources)} 个来源，"
+              f"{len(marks)*mirror.SEEDS} 对，{sum(m['seconds'] for m in marks)/60:.1f} 分钟")
     for root,keys in ((out,KEYS),(out/"path",DEV_KEYS),(out/"continue",LONG),(out/"ready",SCOPES),
-                      (out/"rescue",rescue.ARMS)):
+                      (out/"rescue",rescue.ARMS),(out/"mirror",(mirror.KEY,))):
         for pat,label in (("dev-*","开发"),("test-*","留出")):
             for panel in sorted(root.glob(pat)):
                 keys_here = PATH_KEYS if pat=="test-*" and root==out/"path" else keys

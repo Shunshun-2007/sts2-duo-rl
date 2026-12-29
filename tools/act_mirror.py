@@ -83,6 +83,17 @@ def seal(lock,reg,study,write=False):
     return d
 
 
+def score_panel(out,study,base,weights,route):
+    class Policy(PathAgent):
+        def perceive(self,f,*args):
+            if not f.step_id:
+                headroom(out)
+            return super().perceive(f,*args)
+    headroom(out)
+    pi = Policy(controller(base,weights),route,3) if base else None
+    return result(out/"mirror",study,KEY,pi)
+
+
 def run(a):
     lock,bank = training()
     reg,route = continuation(lock,bank)
@@ -114,8 +125,7 @@ def run(a):
             d = spec(lock,study,weights,"dev",a.size or 128)
             study = dict(design=d,identity=digest(d))
         require(not a.size or a.size==study["design"]["teams"],"wrong evaluation length")
-        pi = PathAgent(controller(base,weights),route,3) if base else None
-        result(a.out,study,KEY,pi,auxiliary="mirror")
+        score_panel(a.out,study,base,weights,route)
     print("PASS",KEY,a.phase)
 
 

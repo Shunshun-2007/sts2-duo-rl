@@ -1,11 +1,10 @@
 """Synthetic optimizer checks and native QA on an isolated, naturally reached boss."""
 from argparse import ArgumentParser
-from copy import deepcopy
 from pathlib import Path
 from act_base import ROOT,require,batch,headroom,bind,digest
 from act_mirror_math import (RANGE,SEEDS,EPOCHS,WIDTH,initial_state,direction,group,shuffled,
                              objective,advance,perturbed,pack,verify,summary)
-from act_proof import signature,RELEASE
+from act_proof import signature
 from act_continue import original
 from act_plan import training
 from mode_probe import ZERO
@@ -74,6 +73,34 @@ def reconstruction():
     print("PASS full numeric training ledger and bad weight rejection")
 
 
+def panel():
+    # Exercise the real batch layout, resume path and STOP guard without touching a training directory.
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    from act_base import atomic,BATCH
+    from act_mirror import score_panel,KEY
+    from act_scores import clean
+    from test_act_scores import example
+    with TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        study = dict(identity=digest("fixture"),design=dict(split="qa",teams=BATCH,models={KEY:None}))
+        scores = [example(i) for i in range(BATCH)]
+        folder = out/"mirror"/f"qa-{BATCH}"/KEY
+        folder.mkdir(parents=True)
+        atomic(folder/"done-000.json",dict(id=study["identity"],key=KEY,offset=0,seconds=1.))
+        with patch("act_eval.read_block",return_value=(scores,clean(scores))),patch("act_eval.score",lambda r:r):
+            require(score_panel(out,study,None,None,None)==scores,"mirror panel")
+            require((folder.parent/"share"/(KEY+".json")).is_file(),"missing panel export")
+            (out/"STOP").touch()
+            try:
+                score_panel(out,study,None,None,None)
+            except RuntimeError as ex:
+                require("STOP" in str(ex),"different guard error")
+            else:
+                raise RuntimeError("STOP ignored")
+    print("PASS isolated evaluation resume and top-level STOP")
+
+
 def live(a):
     from act_merged import Fused
     from act_mirror_train import block_at,source,schedule,generate,checked
@@ -111,4 +138,5 @@ if __name__=="__main__":
     if a.live:
         live(a)
     else:
+        panel()
         reconstruction()
