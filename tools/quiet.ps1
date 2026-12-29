@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)]
-    [ValidateSet('duo','pair','stock','picks','rest','adjusted','transfer')][string]$Tool,
+    [ValidateSet('duo','pair','stock','picks','rest','adjusted','transfer','acts')][string]$Tool,
     [Parameter(Mandatory,Position=1)]
     [ValidateSet('Smoke','Train','Dev','Test','Run','Evaluate','Reproduce')][string]$Action,
     [hashtable]$Options=@{},
@@ -19,6 +19,7 @@ $Supported=@{
     rest=@('Run')
     adjusted=@('Run')
     transfer=@('Run')
+    acts=@('Run')
 }
 if ($Action -notin $Supported[$Tool]) { throw "Unsupported quiet task $Tool $Action" }
 $CommandPath=Join-Path $PSScriptRoot ($Tool.ToLowerInvariant()+'.ps1')
