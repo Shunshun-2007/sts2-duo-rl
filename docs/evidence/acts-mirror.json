@@ -1,0 +1,38 @@
+{
+  "design": {
+    "schema": "acts-mirror/1",
+    "base": "52cc16f17e6abb95321a8580b5b31e5ea23fd74423fcc8dd1247bb77882ebf24",
+    "reference": "long-E",
+    "key": "mirror-B",
+    "rep": 9941,
+    "rng": 8915759,
+    "groups": 16,
+    "epochs": 96,
+    "parameters": 102,
+    "limits": [
+      6144,
+      7680
+    ],
+    "rationale": "Does optimization of deterministic choices help on a boss with sparse positive outcomes?",
+    "method": "One run from long-E. Freeze all except the first-boss head's 102 visible feature weights. Use every natural first-boss opening from the 1536 climb runs of the continuation, including wins. Cycle a fixed shuffle of distinct training seeds, using each at most once per update. A Rademacher vector per team is added to and subtracted from the same weights. Replay the same verified prefix, act greedily on both trajectories and continue to natural termination. No policy selection. Adam ascent on the mean paired finite difference, EMA of all 96 steps.",
+    "objective": "Boss win: 2 + 0.2 times team health fraction remaining. Defeat: positive part of one minus the last visible enemy HP before the fatal action divided by opening enemy HP. If either starting or fatal readout is unavailable, use twice the win indicator on BOTH sides. Keep all pairs. No downstream return or imputation of hidden HP.",
+    "test": "One additional locked, matched test arm. Compare against long-E only. No checkpoint selection, no pooling with earlier training or with the self-imitation study.",
+    "sources": {
+      "mirror": "29092265a56cd99ada0e620e06b0b2e067f303fd1fcf125ae839678fc6fcf91e",
+      "mirror_math": "174e071552cf276c6d9475b5944e7b966f26780efcf0ec9f84fcbd8a0e9daaeb",
+      "mirror_train": "4d4eedf7891db948a0bd01b478aa6f3ad2d63baa661cede71a7bef2055227817",
+      "continue": "398e5331c17f4cdc1b1a349a794ca3912bb35b8e0a6562a6eb99e183c0a509a4",
+      "eval": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "model": "14fd37ef657759c353ab20c336a497cdf0b2a4a0077712700c3f89e5d2e81d46",
+      "roll": "f34feed644fcb16233af076d7cc16b25ee21e7da300ea3940b2bef6f617208ed",
+      "controller": "460b37c2ccb3334a9987ca7f7ffe4436ffe65b56d1598028fce7a4e512da2001",
+      "scores": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "rescue_train": "266547d20482f7dba9526b6e9e174cfd7a8979c093c624f3404e8fa00ead51b7",
+      "host": "43b14657c893ca5a082f5edbf4ff0d0e8466c583dcd4f5dc193a90cb5c7c44c3",
+      "proof": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "merged": "5f7123281f56d803ece848c1d66d6dd3686d925f364d6c69e67b01fa2269d358"
+    }
+  },
+  "identity": "ce711081fea3e80ea00582082e32f6ee6c8ba2c40169391064fd70df66cedb4f",
+  "utc": "2026-12-29T10:28:16.533836+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "identity": "761defa7db0dfc17f40d5e5affaa73f099aa16fea6f4c95a1c58706d3bd0ba96",
+  "design": {
+    "schema": "acts-visible/1",
+    "parent": "52cc16f17e6abb95321a8580b5b31e5ea23fd74423fcc8dd1247bb77882ebf24",
+    "reference": "long-E",
+    "key": "visible-B",
+    "rounds": 128,
+    "observation": "Some preterminal training observations of an Act 1 boss have HP equal to -1. Original credit clamps a negative total to zero, which can give excess damage credit. This sensitivity run changes training credit only. No assessment labels are changed.",
+    "method": "Repeat the long-B training schedule exactly. Reuse every training opening, all 3 lanes, RNG, off-target policies, initial weights and PPO settings. Only after the games finish, in the learner's event copies, carry the last complete enemy HP total forward when the public minimum or total is negative. If the opening is unreadable set the reward's enemy HP series to zero throughout that battle. Keep the visibility indicator and all actor inputs. Actual wins get normal victory credit. Retain every team. Last EMA only.",
+    "primary": "Exploratory. Replace long-E's boss head only. Evaluate on the same panel, matched at boss entry. No changes to any other registered run or best-checkpoint selection.",
+    "sources": {
+      "visible": "fa08d59229d38a317f3530a6b83562037e60a316054b98b4d2246b7449820f74",
+      "visible_train": "f6c2ac095c08103cc8694c273465451892a78ced8ab311fb02889edb916883c8",
+      "mirror": "29092265a56cd99ada0e620e06b0b2e067f303fd1fcf125ae839678fc6fcf91e",
+      "credit": "2a3be4e7302086b6e788e04ad2a5dc883eac817e4273748dcfb877f164db3039",
+      "ppo": "35f937963cb71be9621d2be698d22f71c64eeb6a79b5af453d493d6e4c529e68",
+      "continue": "398e5331c17f4cdc1b1a349a794ca3912bb35b8e0a6562a6eb99e183c0a509a4",
+      "continue_train": "2731c35d11d638e4d96486f4ae95106eb649587ac5a46116d7124a6140bd61b7",
+      "roll": "f34feed644fcb16233af076d7cc16b25ee21e7da300ea3940b2bef6f617208ed",
+      "model": "14fd37ef657759c353ab20c336a497cdf0b2a4a0077712700c3f89e5d2e81d46",
+      "exposure": "6e0f9e7517098adbece0f9645f2e7ff2a98238baf27526a8ad536d9d012d7edb",
+      "train": "666ffa3210b82e1b8b332ce8c00e565fae128ed0fdebe49e08c1d76dfb380ce1",
+      "proof": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "scores": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "eval": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "rescue_train": "266547d20482f7dba9526b6e9e174cfd7a8979c093c624f3404e8fa00ead51b7"
+    }
+  },
+  "utc": "2026-12-29T10:28:24.875302+00:00"
+}
