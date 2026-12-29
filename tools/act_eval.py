@@ -79,9 +79,11 @@ def controller(base,w):
     return CombatPolicy(base,mapping(g,b,e))
 
 
-def result(out,reg,key,pi):
+def result(out,reg,key,pi,*,auxiliary=None):
     split,n = reg["design"]["split"],reg["design"]["teams"]
-    folder = out/f"{split}-{n}"/key
+    require(auxiliary in (None,"path"),"unknown evaluation directory")
+    root = out/auxiliary if auxiliary else out
+    folder = root/f"{split}-{n}"/key
     folder.mkdir(parents=True,exist_ok=True)
     data = dict(id=reg["identity"],key=key,rows=[],native=[])
     elapsed = 0.

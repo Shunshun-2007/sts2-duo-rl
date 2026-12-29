@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
@@ -36,7 +36,12 @@ if ($Fast) {
     if (!(Test-Path -LiteralPath $Native)) {throw 'Build with .\tools\duo.ps1 Native or omit -Fast.'}
     $Extra+=@('--native',$Native)
 }
-if ($Phase -eq 'order') {
+if ($Phase -like 'path-*') {
+    if ($Published) {$Extra+='--published'}
+    if ($VerifyOnly) {$Extra+='--audit'}
+    if ($Models) {$Extra+='--keys'; $Extra+=$Models}
+    & $Machine.python -B -u "$PSScriptRoot\act_path_eval.py" $Phase.Substring(5) --parent $Parent --out $Out --size $Size @Extra
+} elseif ($Phase -eq 'order') {
     & $Machine.python -B -u "$PSScriptRoot\act_order.py" --out $Out @Extra
 } elseif ($Phase -eq 'twin') {
     if ($Reps.Count -ne 1) {throw 'Choose exactly one trained stream for the offline two-worker check.'}

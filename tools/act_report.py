@@ -143,7 +143,7 @@ def brief(report,n,streams):
 
 def table(runs):
     s = io.StringIO(newline="")
-    writer = csv.DictWriter(s,fieldnames=["policy",*runs["base"][0]],lineterminator="\n")
+    writer = csv.DictWriter(s,fieldnames=["policy",*next(iter(runs.values()))[0]],lineterminator="\n")
     writer.writeheader()
     for k,rows in runs.items():
         for r in rows:
