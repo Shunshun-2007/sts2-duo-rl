@@ -33,7 +33,8 @@ def reserve(reg,write=False):
                "No policy selection. Adam ascent on the mean paired finite difference, EMA of all 96 steps.",
         objective="Boss win: 2 + 0.2 times team health fraction remaining. Defeat: positive part of one "
                   "minus the last visible enemy HP before the fatal action divided by opening enemy HP. "
-                  "No downstream return, no imputation of missing observations.",
+                  "If either starting or fatal readout is unavailable, use twice the win indicator on "
+                  "BOTH sides. Keep all pairs. No downstream return or imputation of hidden HP.",
         test="One additional locked, matched test arm. Compare against long-E only. No checkpoint selection, "
              "no pooling with earlier training or with the self-imitation study.",
         sources={n:normalized(TOOL/("act_"+n+".py")) for n in names})

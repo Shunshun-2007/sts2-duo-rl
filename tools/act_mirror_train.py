@@ -46,9 +46,9 @@ class Mirrored(Sampler):
             entry = self.readings[keys(self.job)]
             if not entry["open"]:
                 h = q.view.nums[q.view.cats[:,0]==FOE,8]
-                require(len(h)>0 and np.all(h>=0),"unreadable starting HP")
-                entry["open"] = int(round(float(h.sum())*60))
-                require(entry["open"]>0,"no visible enemy")
+                require(np.isfinite(h).all(),"invalid projection")
+                value = int(round(float(h.sum())*60)) if len(h) and np.all(h>=0) else -1
+                entry["open"] = value if value>0 else -1
             if info is not None:
                 entry["seats"][q.seat] += 1
         if info is not None:
@@ -88,8 +88,8 @@ def outcome(r,s):
         end = r["final_action"]
         require(end["combat"] and r["reason"]=="DEATH" and f["end"]==r["steps"],"nonterminal defeat")
         foes = [u["hp"] for u in end["enemies"] if u["alive"]]
-        require(foes and min(foes)>=0,"unreadable final action")
-        left = sum(foes)
+        require(all(type(v) is int and v>=-1 for v in foes),"invalid final health")
+        left = sum(foes) if foes and min(foes)>=0 else -1
     require(sum(r["paired"]["seats"])<=f["end"]-s.step,"off-phase decisions")
     return dict(**r["paired"],won=int(won),left=left,hp=sum(f["end_hp"]),hmax=sum(f["max_hp"]),
                 steps=r["steps"],trace=r["trace"],prefix=s.step,start=digest(s.starts))

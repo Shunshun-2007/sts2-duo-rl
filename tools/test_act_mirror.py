@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from act_base import ROOT,require,batch,headroom,bind,digest
 from act_mirror_math import (RANGE,SEEDS,EPOCHS,WIDTH,initial_state,direction,group,shuffled,
-                             objective,advance,perturbed,pack,verify,summary)
+                             objective,advance,perturbed,pack,verify,summary,difference)
 from act_proof import signature
 from act_continue import original
 from act_plan import training
@@ -19,6 +19,10 @@ def offline():
     trial = dict(won=1,left=0,open=510,hp=15,hmax=135)
     loss = dict(trial,won=0,hp=0,left=200)
     require(objective(trial)>objective(loss)>objective(dict(loss,left=511))==0,"wrong objective")
+    hidden = dict(loss,left=-1)
+    require(difference(loss,hidden)==difference(hidden,loss)==0 and difference(trial,hidden)==2 and
+            difference(hidden,trial)==-2 and difference(dict(trial,open=-1),dict(loss,open=-1))==2,
+            "unreadable enemy HP must not confer a partial advantage")
     i = ids[0]
     new = advance(state,[(i,trial,loss)])
     neg = advance(state,[(i,loss,trial)])

@@ -60,10 +60,22 @@ def perturbed(initial,state,i,lane):
 def objective(s):
     """One measured outcome. The last visible enemy HP precedes the fatal operation."""
     won,left,hp,hmax = s["won"],s["left"],s["hp"],s["hmax"]
-    require(all(type(x) is int and 0<=x<100000 for x in (won,left,hp,hmax,s["open"])) and
-            won in (0,1) and 0<=hp<=hmax and hmax>0 and s["open"]>0 and
+    require(all(type(x) is int and 0<=x<100000 for x in (won,hp,hmax)) and
+            all(type(x) is int and -1<=x<100000 for x in (left,s["open"])) and
+            won in (0,1) and 0<=hp<=hmax and hmax>0 and s["open"]!=0 and
             (not won or left==0) and (won or hp==0),"invalid boss result")
+    if s["open"]<0 or left<0:
+        return 2.*won
     return (2.+.20*hp/hmax) if won else max(0.,1.-left/s["open"])
+
+
+def binary(a,b):
+    return min(a["open"],b["open"],a["left"],b["left"])<0
+
+
+def difference(a,b):
+    x,y = objective(a),objective(b)
+    return 2.*(a["won"]-b["won"]) if binary(a,b) else x-y
 
 
 def advance(state,pairs):
@@ -73,7 +85,7 @@ def advance(state,pairs):
     grad = [0.]*WIDTH
     for i,a,b in pairs:
         require(a["open"]==b["open"] and a["hmax"]==b["hmax"],"different openings")
-        diff = objective(a)-objective(b)
+        diff = difference(a,b)
         for k,u in enumerate(direction(t,i)):
             grad[k] += diff*u
     target = deepcopy(state)
@@ -104,7 +116,8 @@ def summary(pairs):
           wins=sum(x["won"] for x in result),both=sum(a["won"]*b["won"] for _,a,b in pairs),
           discordant=sum(a["won"]!=b["won"] for _,a,b in pairs),
           changed=sum(a["trace"]!=b["trace"] for _,a,b in pairs),
-          unequal=sum(objective(a)!=objective(b) for _,a,b in pairs),
+          unequal=sum(difference(a,b)!=0 for _,a,b in pairs),
+          binary=sum(binary(a,b) for _,a,b in pairs),
           seat0=sum(x["seats"][0] for x in result),seat1=sum(x["seats"][1] for x in result))
 
 
