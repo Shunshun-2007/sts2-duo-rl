@@ -10,7 +10,7 @@ from act_base import ROOT, BATCH, MODE, ARMS, atomic, load, require
 from act_plan import (STREAMS, GROUPS, LANES, BLOCK, EPOCHS, BANK, SCOUT, MAX_SCOUT, training)
 from mode_probe import ZERO
 
-RELEASE = ROOT/"models/acts"
+RELEASE = ROOT/"models/acts-v2"
 HEADS = ("G","B","E")
 PHASES = tuple(EPOCHS)
 KEYS = (*ARMS,*(f"{name}-{rep}" for rep in STREAMS for name in HEADS))

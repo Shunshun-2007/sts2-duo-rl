@@ -105,13 +105,13 @@ def report():
               "没有为此再开一局。更新前误差是重新计算的行为分数与采样时记录的分数最大绝对差。","",
               "| 训练流 | 范围 | 改选比例 | 每轮最大梯度范数的最小值 | 轮末最大 KL | 更新前误差 |",
               "|---|---|---:|---:|---:|---:|",*checks,"",
-              "[公开数值权重和曲线](../models/acts/) · [重新计算](../tools/act_progress.py)",""]
+              "[公开数值权重和曲线](../models/acts-v2/) · [重新计算](../tools/act_progress.py)",""]
     return "\n".join(lines)
 
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--out",type=Path,default=ROOT/".local/acts")
+    p.add_argument("--out",type=Path,default=ROOT/".local/acts-v2")
     p.add_argument("--reps",type=int,nargs="+",choices=STREAMS,default=STREAMS)
     p.add_argument("--report",action="store_true")
     p.add_argument("--verify",action="store_true")

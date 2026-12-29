@@ -199,7 +199,7 @@ for (const button of document.querySelectorAll('button')) button.onclick=()=>{
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--out",type=Path,default=ROOT/".local/acts")
+    p.add_argument("--out",type=Path,default=ROOT/".local/acts-v2")
     p.add_argument("--split",choices=("train","dev","test"),required=True)
     p.add_argument("--size",type=int,default=128)
     p.add_argument("--key",default="merged")

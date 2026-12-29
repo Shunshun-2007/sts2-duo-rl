@@ -13,7 +13,8 @@ from act_model import CombatDelta, fingerprint, np, torch
 from act_controller import CombatPolicy, mapping
 from act_roll import source, play, battles, inspect, keys
 from act_ppo import Learner
-from venue import Arenas, RunJob, reconcile
+from venue import RunJob, reconcile
+from act_host import Arenas
 from stock_cli import files
 from checks import checksum
 

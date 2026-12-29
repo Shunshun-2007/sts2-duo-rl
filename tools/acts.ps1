@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
@@ -14,7 +14,10 @@ $Root=Split-Path -Parent $PSScriptRoot
 $Local=Join-Path $Root '.local'
 $Machine=Get-Content -LiteralPath (Join-Path $Local 'machine.json') -Raw -Encoding utf8|ConvertFrom-Json
 if (!$Parent) {$Parent=Join-Path $Local 'published'}
-if (!$Out) {$Out=Join-Path $Local 'acts'}
+if (!$Out) {$Out=Join-Path $Local 'acts-v2'}
+if (!(Test-Path -LiteralPath (Join-Path $Local 'acts-host.json'))) {
+    throw 'Build the separate instance-sensitive host with tools\act_build.ps1 -Game $Game first.'
+}
 if (!(Test-Path -LiteralPath (Join-Path $Parent 'train\full-9101\final.json'))) {
     throw 'First run .\tools\duo.ps1 Published -Models full-9101 -Out .local\published'
 }
@@ -33,7 +36,9 @@ if ($Fast) {
     if (!(Test-Path -LiteralPath $Native)) {throw 'Build with .\tools\duo.ps1 Native or omit -Fast.'}
     $Extra+=@('--native',$Native)
 }
-if ($Phase -eq 'twin') {
+if ($Phase -eq 'order') {
+    & $Machine.python -B -u "$PSScriptRoot\act_order.py" --out $Out @Extra
+} elseif ($Phase -eq 'twin') {
     if ($Reps.Count -ne 1) {throw 'Choose exactly one trained stream for the offline two-worker check.'}
     & $Machine.python -B -u "$PSScriptRoot\act_twin.py" run --parent $Parent --out $Out --rep $Reps[0] @Extra
 } elseif ($Phase -in 'dev','test') {

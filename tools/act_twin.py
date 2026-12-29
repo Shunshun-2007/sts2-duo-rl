@@ -135,7 +135,8 @@ def replay(a,tag,packet,rows,bank):
     from stock_actor import own
     from shared_duo import S,T,LocalState,project,runtime,np
     from act_controller import Phase
-    from venue import Arenas,RunJob
+    from venue import RunJob
+    from act_host import Arenas
     from stock_scoring import verify_native
     from checks import checksum
     runtime()

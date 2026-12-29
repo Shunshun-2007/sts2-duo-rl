@@ -14,7 +14,7 @@ NAME = "a10-duo-acts-20261229-01"
 SIZES = {"train":8192, "dev":256, "test":640}
 BATCH = 32
 TOOL = Path(__file__).resolve().parent
-REG = ROOT/"docs/evidence/acts-panel.json"
+REG = ROOT/"docs/evidence/acts-panel-v2.json"
 STOCK = "convert-9701"
 PICK = "within-9801"
 CARDS = ROOT/"docs/results-pick-test/evidence.json"
@@ -52,11 +52,15 @@ def card_state():
 
 def design():
     d, _ = verify(check_scores=True)
-    return dict(schema="acts-bank/1", namespace=NAME, sizes=SIZES, batch=BATCH, seats=PLAN["seats"],
+    return dict(schema="acts-bank/2", namespace=NAME, sizes=SIZES, batch=BATCH, seats=PLAN["seats"],
+                supersedes=load(ROOT/"docs/evidence/acts-panel.json")["identity"],
+                repair="Keep all seeds and actions eligible. Recollect from RESET with instance-sensitive "
+                       "power tooltips. Preserve complete raw checks, including every variable and offset.",
                 ascension=10,mode=MODE,scheduler=PLAN["scheduler"],panel=seeds()["sha256"],
                 models={PARENT:d["parent"],STOCK:load(STOCK_FILE)["final"]["actor"]["model"],
                         PICK:card_state()["model"]}, stock_digest=digest(d),cards=sha(CARDS),stock=sha(STOCK_FILE),
                 sources={f.name:normalized(f) for f in (Path(__file__),TOOL/"act_merged.py",
+                         TOOL/"act_host.py",TOOL/"act_build.ps1",
                          TOOL/"mode_probe.py",TOOL/"stock_bundle.py",ROUTE/"pick_model.py",
                          ROUTE/"pick_plan.py",ROUTE/"venue.py",ROUTE/"shared_duo.py",ROUTE.parent/"full/episode.py")},
                 collection="Training indices only, in contiguous blocks from zero. Two first-index residuals, "
@@ -118,7 +122,8 @@ def validate(r,split,i):
 
 def run_block(block,pi,indices,split):
     from stock_train import Ledger
-    from venue import RunJob, Arenas
+    from venue import RunJob
+    from act_host import Arenas
     from stock_cli import files
     jobs = [RunJob(token(split,j),j,split,"greedy",0) for j in indices]
     ledger = Ledger()

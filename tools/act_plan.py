@@ -3,7 +3,7 @@ from act_base import (ROOT, TOOL, ROUTE, BATCH, REG, load, plan, normalized, req
                       digest, atomic, now, SIZES)
 import argparse
 
-TRAIN_FILE = ROOT/"docs/evidence/acts-training.json"
+TRAIN_FILE = ROOT/"docs/evidence/acts-training-v2.json"
 STREAMS = (9901,9902,9903)
 ROOT_RNG = 67192003
 BANK = 1024
@@ -30,7 +30,8 @@ def scout_ids(rep,j):
 
 
 def spec():
-    return dict(schema="acts-learning/1",streams=list(STREAMS),root=ROOT_RNG,bank=BANK,block=BLOCK,
+    return dict(schema="acts-learning/2",streams=list(STREAMS),root=ROOT_RNG,bank=BANK,block=BLOCK,
+                supersedes=load(ROOT/"docs/evidence/acts-training.json")["identity"],
                 scout=SCOUT,max_scout=MAX_SCOUT,epochs=EPOCHS,lanes=LANES,groups=GROUPS,
                 assignment="Disjoint 576 fresh training seeds per climb run starting at 1024. "
                     "Boss starts from the merged bank and this stream's climb games. "

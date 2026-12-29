@@ -1,0 +1,106 @@
+{
+  "schema": "acts-cache/1",
+  "source": "d51bbce0d7e6a7dace8a9f87bed6c9035e9f7db7257873d49a0df754cc7b5eb5",
+  "template": "9abb70dd2b6ecca6ca0291f42fe04706b9a5446ba76cd85190fc162c296e13ad",
+  "split": "train",
+  "target": 1195,
+  "prelude": [
+    1168,
+    1194
+  ],
+  "actions": 495,
+  "original": {
+    "cold": {
+      "trace": "6daa1cc38a36bae39e2a1c807d21eaa92b5cd29a66ad0b658875b0deef15b299",
+      "native": {
+        "mode": "Standard",
+        "teams": 1,
+        "wins": 0,
+        "deaths": 1,
+        "caps": 0,
+        "aborts": 0,
+        "abandoned": 0,
+        "decisions": 495,
+        "errors": 0,
+        "debug": 0,
+        "refused": 0,
+        "order": 0,
+        "choice_order": 0,
+        "unmapped": 0,
+        "overflows": 0,
+        "unknown": 0
+      }
+    },
+    "warm": {
+      "trace": "f098541239e94728ae6de803912a4cbf25194d8abd416a2f9768ebdc5cb207a6",
+      "native": {
+        "mode": "Standard",
+        "teams": 28,
+        "wins": 0,
+        "deaths": 28,
+        "caps": 0,
+        "aborts": 0,
+        "abandoned": 0,
+        "decisions": 10082,
+        "errors": 0,
+        "debug": 0,
+        "refused": 0,
+        "order": 0,
+        "choice_order": 0,
+        "unmapped": 0,
+        "overflows": 0,
+        "unknown": 0
+      }
+    },
+    "changed": 33,
+    "first": 188,
+    "last": 220
+  },
+  "corrected": {
+    "cold": {
+      "trace": "6daa1cc38a36bae39e2a1c807d21eaa92b5cd29a66ad0b658875b0deef15b299",
+      "native": {
+        "mode": "Standard",
+        "teams": 1,
+        "wins": 0,
+        "deaths": 1,
+        "caps": 0,
+        "aborts": 0,
+        "abandoned": 0,
+        "decisions": 495,
+        "errors": 0,
+        "debug": 0,
+        "refused": 0,
+        "order": 0,
+        "choice_order": 0,
+        "unmapped": 0,
+        "overflows": 0,
+        "unknown": 0
+      }
+    },
+    "warm": {
+      "trace": "6daa1cc38a36bae39e2a1c807d21eaa92b5cd29a66ad0b658875b0deef15b299",
+      "native": {
+        "mode": "Standard",
+        "teams": 28,
+        "wins": 0,
+        "deaths": 28,
+        "caps": 0,
+        "aborts": 0,
+        "abandoned": 0,
+        "decisions": 10082,
+        "errors": 0,
+        "debug": 0,
+        "refused": 0,
+        "order": 0,
+        "choice_order": 0,
+        "unmapped": 0,
+        "overflows": 0,
+        "unknown": 0
+      }
+    },
+    "changed": 0,
+    "first": null,
+    "last": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-29T05:44:19.307799+00:00",
+  "design": {
+    "schema": "acts-bank/2",
+    "namespace": "a10-duo-acts-20261229-01",
+    "sizes": {
+      "train": 8192,
+      "dev": 256,
+      "test": 640
+    },
+    "batch": 32,
+    "seats": [
+      "SILENT",
+      "SILENT"
+    ],
+    "supersedes": "b828c1ee358e84bc5033344ee3efa2ff83c759a70a417f425f47d48d4a7880d1",
+    "repair": "Keep all seeds and actions eligible. Recollect from RESET with instance-sensitive power tooltips. Preserve complete raw checks, including every variable and offset.",
+    "ascension": 10,
+    "mode": "Standard",
+    "scheduler": "alternate_on_joint_combat",
+    "panel": "8ed6171deab65c60eb8e7794b7a8b436598d50f4e7f21f250770ef8b1d0ca9a3",
+    "models": {
+      "full-9101": "13397ae13e57159b881a2ba410bbd4dfff893331c269b042f9cc6f53fc7cd495",
+      "convert-9701": "fa59ce95269727508fea50b0ad149f443fb840334cc93f27f981e832fc099a12",
+      "within-9801": "4bc06a9a68b806f4ea58578ad53ad642daf33b0f9fe297ea07ec9622e0d8a2bc"
+    },
+    "stock_digest": "dacdaf781bfa1c1785726e3d9289ecd73eaa81c20a0e784c6d032b8b459897ca",
+    "cards": "2afcedcc231adad50b228776366cdeb7930e08d0ae4fc4d7e3897f6096b60955",
+    "stock": "97aafd0b281987aa6ea1f6c02f7d0310c99906741e1f8ed8e8191b744a46aab6",
+    "sources": {
+      "act_base.py": "06ceb6b8aeab765aecb224b63321c5f78de76cdda804c9c86ce453807f3a43d9",
+      "act_merged.py": "5f7123281f56d803ece848c1d66d6dd3686d925f364d6c69e67b01fa2269d358",
+      "act_host.py": "43b14657c893ca5a082f5edbf4ff0d0e8466c583dcd4f5dc193a90cb5c7c44c3",
+      "act_build.ps1": "51a63d5b2f1219ba16bf15adc45378d6fe18ef17bba279788ee3f0af8e8a1c78",
+      "mode_probe.py": "f1b0203f5b3ad89295b442e10fc351c451109d5fec324582e89cc46db9ef13d9",
+      "stock_bundle.py": "3cd03b113033bcac58c3274229e4b94d670f3925e7dc90e63a8315433c2a05e4",
+      "pick_model.py": "62d441c001433e12cdf529aea70eb172839edd334c60f6577c6582df1fb66ed2",
+      "pick_plan.py": "3039706de2e0ea8e2efd65c0225ce00313a64cc0eb84e4c9f834ea4f1520b5f3",
+      "venue.py": "bb360eb1a3d5fa64d26bb0aeddc6765b4e399f51f90e016b9c67c5b707d53c1b",
+      "shared_duo.py": "20e545afd062489952dab8a36f97cc6c6ae2d6fa8191e23378b98ff08df9beef",
+      "episode.py": "1a3902f1743cc17b955a069079949d9b90d688cbbc6b1315db0008006b0a0817"
+    },
+    "collection": "Training indices only, in contiguous blocks from zero. Two first-index residuals, one parent forward, greedy@1. No state edits, search, rerolls or score selection.",
+    "evaluation": "Freeze ablation arms and test budget before opening the test panel. Primary: Act 2 entry from a fresh Standard A10 reset. Count one team per seed. Report boss exposure, conditional win and first two Act 2 wins separately."
+  },
+  "identity": "9abcbfbf42babead19fb0a76c993559f365f5ee401dd2e7b7e5d1e832a1a9667"
+}
