@@ -289,6 +289,24 @@ python -B -S tools\act_visible.py verify
 
 [修正组训练登记](evidence/acts-visible-v2.json)将该对照与原先的训练分开。原 `long-B` 的 1,536 次训练尝试中，74 次在落败前的最后一个动作看不到敌方血量。实际需要修正的中途读数由重跑时的学习器单独计数。
 
+### 补充消融　首领前只续训选牌
+
+整备开发集里，`long-E` 和 `ready-deck` 的 128 局有 127 局出现动作差异。逐局检查操作回执，110 局最先改为拿另一张牌，17 局从跳过改为拿牌。这两类分别多过了 14 局和 2 局。新的选牌会改变后面的选择，不能把整局胜负都归于第一张牌。
+
+例如开发索引 120，种子 `K76DK5EKLBXB`。原策略带着 71 和 49 点生命进入仪式兽战，第 11 回合败北。更换选牌后带着 68 和 45 点生命入场，第 15 回合打赢，剩 14 和 1 点生命。随后在第二幕连赢三场，在第 25 层落败。两份策略的首领战评分器相同。
+
+用 `ready-deck` 作固定参照，从其最终平均权重继续训练，另用 768 个训练开局。索引 3200 至 3967 位于第一条训练流未使用的补充采集区。程序核对该流实际只使用了 128 个补充开局。每轮 8 个新开局，各打 1 局贪心参照、3 局只采样卡牌奖励的对照。延用相同回报和同种子基线，重置 Adam。每轮检查休息处和商店参数未改变，96 轮后仅发布最终平均权重。两席独立看牌，共用更新后的权重。比较 `focus-deck` 与 `ready-deck` 的完整开局第一幕通过率。该项只续训一次，独立列出。
+
+以下命令在已发布整备权重的机器上运行。仅复核他人成果时只需对应的 `verify` 命令。`focus-qa` 用两个 QA 开局核对冻结策略和控制组轨迹，再丢弃该次更新。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='focus-qa';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='focus-train';Until=1;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='focus-train';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='focus-train';VerifyOnly=$true;Fast=$true}
+python -B -S tools\act_focus.py verify
+```
+
 ### 本机复盘两份策略的首个分歧
 
 `review` 根据公开的逐局成绩和冻结权重，从开局重打指定的一局，核对完整轨迹摘要后才在 `.local/acts-v2/stories` 生成网页。传入两种策略时，可以跳到首个不同选择并切换视角。分数仅表示当次动作排序。分开以后的战斗和菜单可能已完全不同。该复盘不再次计分。名称从本机合法游戏文件读取，网页留在本机。
@@ -297,9 +315,10 @@ python -B -S tools\act_visible.py verify
 .\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=67;Models=@('E-9901','P-9901');Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=17;Models=@('long-G','long-B');Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=79;Models=@('long-B','long-E');Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=120;Models=@('long-E','ready-deck');Fast=$true}
 ```
 
-三条命令分别对应选路、首领与第二幕战斗。后两条命令的例子来自[128 个开发开局](results-acts-dev/README.md)，挑选目的是展示具体差异。评估胜率需要保留其他对局。
+四条命令分别对应选路、首领、第二幕战斗与选牌。例子来自[续训](results-acts-dev/README.md)和[整备开发集](results-acts-dev/ready.md)中相同的 128 个开局，用来展示具体差异。评估胜率需要保留其他对局。
 
 - 第 17 号开局，两人带着 56 和 40 点生命、各 24 张牌进入第一幕首领战。原策略第 7 回合首次倒地，第 11 回合落败。换首领策略后，第 10 回合首次倒地，第 13 回合赢下战斗，结算时剩下 11 和 1 点生命。此后连赢第二幕前两场，最远到第 23 层。
 - 第 79 号开局，双方以 61 和 63 点生命开始第二幕的第一战。旧策略在第 18 层第 6 回合失败。新策略第 9 回合获胜，剩下 8 和 24 点生命。第 20 层再胜一场，两人剩下 1 和 8 点生命，第 21 层倒下。
@@ -319,19 +338,19 @@ python -B -S tools\act_encounters.py
 
 ### 低负载下需要多长时间
 
-`python -B -S tools\act_progress.py` 可以在另一个终端只读已完成的训练和评测批次。包括整备、自模仿、成对扰动和血量修正。设想给评测采样留出 600 分钟，下面的命令用于估计本机能为每份策略跑完多少个相同开局。它不会启动模拟器或读取测试结果。
+`python -B -S tools\act_progress.py` 可以在另一个终端只读已完成的训练和评测批次。包括整备、自模仿、成对扰动、血量修正和单练选牌。设想给评测采样留出 600 分钟，下面的命令用于估计本机能为每份策略跑完多少个相同开局。它不会启动模拟器或读取测试结果。
 
 ```powershell
 python -B -S tools\act_budget.py --minutes 600 --margin 0.12
 ```
 
-目前共有 29 份正式策略。估计只使用本机每份策略前 128 局开发对局的批次用时和受理步数。原模型和单项开关借用合并模型的计时。未单独跑开发集的 9902、9903 借用 9901 同阶段计时。其余未完成的阶段用已完成策略的中位数。按各阶段用时加总，再按最后两份补充策略的吞吐量重算，取较慢的估计。尚未测到这两份时，使用已完成列表的最后两份。上例留 12% 波动余量，按 32 个种子向下取整，上限 640。启动、复核、双进程重跑和发布的时间单独预留。
+目前共有 30 份正式策略。估计只使用本机每份策略前 128 局开发对局的批次用时和受理步数。原模型和单项开关借用合并模型的计时。未单独跑开发集的 9902、9903 借用 9901 同阶段计时。其余未完成的阶段用已完成策略的中位数。按各阶段用时加总，再按最后两份补充策略的吞吐量重算，取较慢的估计。尚未测到这两份时，使用已完成列表的最后两份。上例留 12% 波动余量，按 32 个种子向下取整，上限 640。启动、复核、双进程重跑和发布的时间单独预留。
 
 该命令只给出容量建议。正式测试前确定所有对照共用的规模，锁定后不得根据胜负、出现的首领种类或到达第二幕的局数增删样本。同伴只想复现某个已发布的模型时，无需重新估算或改登记。
 
 ### 发布与复核
 
-同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含七套双进程回执，需等回执发布后再去掉 `--through`。
+同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含九套双进程回执，需等回执发布后再去掉 `--through`。
 
 ```powershell
 python -B -S tools\act_release.py --through pilot
@@ -354,11 +373,14 @@ python -B -S tools\act_report.py
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Rescue=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Mirror=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Visible=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Deck=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Focus=$true;Fast=$true}
 python -B -S tools\act_continue_report.py
 python -B -S tools\act_prep_report.py
 python -B -S tools\act_rescue_report.py
 python -B -S tools\act_mirror_report.py
 python -B -S tools\act_visible_report.py
+python -B -S tools\act_focus_report.py
 ```
 
-`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`，`Rescue=$true` 复查 `ready-sil-E`，`Mirror=$true` 复查 `mirror-B`，`Visible=$true` 复查 `visible-B`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
+`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`，`Rescue=$true` 复查 `ready-sil-E`，`Mirror=$true` 复查 `mirror-B`，`Visible=$true` 复查 `visible-B`，`Deck=$true` 复查 `ready-deck`，`Focus=$true` 复查 `focus-deck`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。

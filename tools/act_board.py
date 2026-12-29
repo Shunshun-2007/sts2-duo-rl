@@ -21,6 +21,8 @@ import act_mirror as mirror
 from act_mirror_report import OUT as MIRROR
 import act_visible as visible
 from act_visible_report import OUT as VISIBLE
+import act_focus as focus
+from act_focus_report import OUT as FOCUS
 from act_scores import aligned,KINDS
 
 PAGE = TARGET/"index.html"
@@ -36,6 +38,7 @@ TITLES.update(dict(zip(SCOPES,("再练选牌","再练整备","选牌与整备"),
 TITLES.update(dict(zip(rescue.ARMS,("首领自模仿","两段自模仿","新整备与首领自模仿","新整备与两段自模仿"),strict=True)))
 TITLES[mirror.KEY] = "首领成对扰动"
 TITLES[visible.KEY] = "首领奖励修正"
+TITLES[focus.KEY] = "单独续训选牌"
 
 
 def encode(sets,metrics):
@@ -71,12 +74,13 @@ def gather():
     imitation = rescue.seal(lock,reg,prep,rescue.reserve(prep))
     paired = mirror.seal(lock,reg,mirror.reserve(reg))
     corrected = visible.seal(lock,reg,visible.reserve(reg))
+    deck = focus.seal(lock,reg,prep,focus.reserve(lock,reg,prep))
     runs = {}
     docs = []
     for folder,study,keys,group in ((TARGET,primary,KEYS,"groups"),(PATHS,paths,PATH_KEYS,"arms"),
                                     (EXT,extra,LONG,"groups"),(PREP,ready,SCOPES,"groups"),
                                     (SIL,imitation,rescue.ARMS,"groups"),(MIRROR,paired,(mirror.KEY,),"groups"),
-                                    (VISIBLE,corrected,(visible.KEY,),"groups")):
+                                    (VISIBLE,corrected,(visible.KEY,),"groups"),(FOCUS,deck,(focus.KEY,),"groups")):
         d = load(folder/"effects.json")
         docs.append(d)
         for k in keys:
@@ -100,7 +104,10 @@ def gather():
         ("相同选路下增加战斗训练",docs[1]["changes"]["P-M"]["enter"],p,["M"]),
         ("合并后只加通用战斗",docs[0]["effects"]["G-merged"]["enter"],[f"G-{r}" for r in STREAMS],["merged"]),
         ("在新路线上续训",docs[2]["effects"]["long-E_P-9901"]["enter"],["long-E"],["P-9901"]),
+        ("只换选牌",docs[3]["effects"]["只改选牌"]["enter"],["ready-deck"],["long-E"]),
+        ("只换休息处和商店",docs[3]["effects"]["只改休息处和商店"]["enter"],["ready-camp"],["long-E"]),
         ("再训练选牌和整备",docs[3]["effects"]["两项合计"]["enter"],["ready-both"],["long-E"]),
+        ("继续单练选牌",docs[7]["effects"]["enter"],[focus.KEY],[focus.REF]),
         ("续训后加首领自模仿",docs[4]["effects"]["sil-B_long-E"]["enter"],["sil-B"],["long-E"]),
         ("新整备后加首领自模仿",docs[4]["effects"]["ready-sil-B_ready-both"]["enter"],
          ["ready-sil-B"],["ready-both"]),

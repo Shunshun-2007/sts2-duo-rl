@@ -14,6 +14,7 @@ from act_prep import weights,specification as prep_spec,publish as prep_publish,
 import act_rescue as sil
 import act_mirror as mirror
 import act_visible as visible
+import act_focus as focus
 
 DEST = ROOT/"docs/results-acts-dev"
 FIRST = ("merged","G-9901","B-9901","E-9901")
@@ -35,6 +36,13 @@ def expected(lock,bank,k):
         x = experiment.reserve(reg)
         w = experiment.variant(mirror.parent(lock,reg),x)
         cfg = experiment.spec(lock,x,w,"dev",N)
+    elif k==focus.KEY:
+        reg,_ = reserve(lock,bank)
+        ready = prep_reserve(reg)
+        study = focus.reserve(lock,reg,ready)
+        w = weights(lock,reg)
+        actor = focus.publish(study,w,prep_publish(lock,reg,ready))
+        cfg = focus.spec(lock,study,w,actor,"dev",N)
     elif k in SCOPES:
         reg,_ = reserve(lock,bank)
         prep = prep_reserve(reg)
@@ -70,6 +78,7 @@ def report(runs):
              ("long-E","sil-B"),("sil-B","sil-E"),("ready-both","ready-sil-B"),("ready-sil-B","ready-sil-E")]
     pairs.append((mirror.REF,mirror.KEY))
     pairs.append((visible.REF,visible.KEY))
+    pairs.append((focus.REF,focus.KEY))
     for k,rows in runs.items():
         t = totals(rows)
         nums = [t[c] for c in ("four","elite","boss","boss_win","enter","fight2","first2","both2","act3","win")]
@@ -87,6 +96,8 @@ def report(runs):
         legend += "mirror-B 从 long-E 开始，只对首领战权重做正反成对扰动训练。"
     if visible.KEY in runs:
         legend += "visible-B 保留 long-E 的其余策略，只修正首领 PPO 训练中的不可见血量处理。"
+    if focus.KEY in runs:
+        legend += "focus-deck 以 ready-deck 为起点，仅继续训练第一幕首领前卡牌奖励。"
     lines += ["",legend,"",
               "## 哪些种子的结局变化了","",
               "前两列计第一幕通过情况，两列相减就是净新增的过幕局数。最后两列比较每个种子的最高楼层。","",
@@ -108,18 +119,20 @@ def report(runs):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--export",type=Path)
-    p.add_argument("--through",choices=("first","path","continue","ready","rescue","mirror","visible"),default="continue")
+    p.add_argument("--through",choices=("first","path","continue","ready","rescue","mirror","visible","focus"),default="continue")
     a = p.parse_args()
     lock,bank = training()
     keys = FIRST if a.through=="first" else FIRST+MAP if a.through=="path" else FIRST+MAP+LONG
-    if a.through in ("ready","rescue","mirror","visible"):
+    if a.through in ("ready","rescue","mirror","visible","focus"):
         keys += tuple(SCOPES)
-    if a.through in ("rescue","mirror","visible"):
+    if a.through in ("rescue","mirror","visible","focus"):
         keys += sil.ARMS
-    if a.through in ("mirror","visible"):
+    if a.through in ("mirror","visible","focus"):
         keys += (mirror.KEY,)
-    if a.through=="visible":
+    if a.through in ("visible","focus"):
         keys += (visible.KEY,)
+    if a.through=="focus":
+        keys += (focus.KEY,)
     runs,files = {},{}
     for k in keys:
         sub = "" if k in FIRST else "path" if k in MAP else "continue" if k in LONG else "ready" if k in SCOPES else "rescue"
@@ -127,6 +140,8 @@ def main():
             sub = "mirror"
         if k==visible.KEY:
             sub = "visible"
+        if k==focus.KEY:
+            sub = "focus"
         src = a.export/sub/f"dev-{N}/share" if a.export else DEST/"scores"
         obj = load(src/(k+".json"))
         runs[k] = validate(obj,expected(lock,bank,k),k)

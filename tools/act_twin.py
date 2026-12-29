@@ -14,7 +14,7 @@ from act_proof import RELEASE, state
 from act_eval import validate, lock_test
 from act_scores import score, clean
 
-WIRE = "act-seat/3"
+WIRE = "act-seat/4"
 FIELDS = ("seat","seq","local","counts","phase","wire")
 PHASES = (None,"climb","boss","early")
 MENUS = ("path","offer","camp","shop")
@@ -28,13 +28,14 @@ def code_id():
                     TOOL/"act_prep_model.py",TOOL/"act_prep_spec.py")})
 
 
-def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=False,visible=False):
+def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=False,visible=False,
+            deck=False,focus=False):
     lock,bank = training()
     weights = state(RELEASE,lock,f"E-{rep}")
     route = None
     prep = None
-    require(sum((path,continued,prepared,rescue,mirror,visible))<=1,"choose one evaluation")
-    if continued or prepared or rescue or mirror or visible:
+    require(sum((path,continued,prepared,rescue,mirror,visible,deck,focus))<=1,"choose one evaluation")
+    if continued or prepared or rescue or mirror or visible or deck or focus:
         from act_continue import BASE,reserve,seal,deploy,BUNDLE
         require(rep==BASE and not path,"continued replay has its own model and route")
         reg,route = reserve(lock,bank)
@@ -53,15 +54,22 @@ def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=Fa
             study = paired.seal(lock,reg,registered)
             weights = paired.variant(weights,registered)
             key = paired.KEY
-        if prepared or rescue:
+        if prepared or rescue or deck or focus:
             from act_prep import seal as prep_study,publish
             from act_prep_spec import reserve as prep_protocol
             ready = prep_protocol(reg)
             study = prep_study(lock,reg,ready)
-            key = "ready-both"
+            key = "ready-deck" if deck or focus else "ready-both"
             prep = publish(lock,reg,ready)
             folder = ROOT/"docs/results-acts-ready/scores"
-            if rescue:
+            if focus:
+                import act_focus as focused
+                registered = focused.reserve(lock,reg,ready)
+                study = focused.seal(lock,reg,ready,registered)
+                key = focused.KEY
+                prep = focused.publish(registered,weights,prep)
+                folder = ROOT/"docs/results-acts-focus/scores"
+            elif rescue:
                 import act_rescue as sil
                 registered = sil.reserve(ready)
                 study = sil.seal(lock,reg,ready,registered)
@@ -91,7 +99,8 @@ def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=Fa
     parent = bank["design"]["models"][PARENT]
     campaign = load(ROOT/"models/a10/index.json")["identity"]
     packet = dict(campaign=campaign,parent=parent,stock=load(STOCK_FILE)["final"]["actor"],
-                  cards=card_state(),heads=weights["heads"],route=route,prep=prep)
+                  cards=card_state(),heads=weights["heads"],route=route,prep=prep,
+                  menu_scope=("ready-deck" if deck or focus else "ready-both") if prep is not None else None)
     tag = dict(schema=WIRE,code=code_id(),model=key,weights=digest(packet),test=study["identity"],
                indices=sorted(selected),live=False,checks=list(CHECKS))
     return tag,packet,subset,bank
@@ -120,7 +129,9 @@ def worker(a):
     runtime()
     verified0(live=False)
     packet = load(a.packet)
-    require(set(packet)=={"campaign","parent","stock","cards","heads","route","prep"} and
+    require(set(packet)=={"campaign","parent","stock","cards","heads","route","prep","menu_scope"} and
+            ((packet["prep"] is None and packet["menu_scope"] is None) or
+             (packet["prep"] is not None and packet["menu_scope"] in ("ready-both","ready-deck"))) and
             set(packet["heads"])==set(PHASES[1:]),"numeric models only")
     campaign = packet["campaign"]
     require(verify_ema(a.parent/"train"/PARENT,PARENT,campaign)["model"]==packet["parent"],"wrong parent")
@@ -155,7 +166,7 @@ def worker(a):
                 allowed = {"camp":(Kind.REST,Kind.CARD_SELECT),"shop":(Kind.SHOP,Kind.CARD_SELECT),
                            "offer":(Kind.CARD_REWARD,)}
                 require(prep is not None and q.kind in allowed[d["phase"]],"invalid menu phase")
-                z = revise(z,menu_input(q,z,d["phase"],SCOPES["ready-both"]),prep)
+                z = revise(z,menu_input(q,z,d["phase"],SCOPES[packet["menu_scope"]]),prep)
             elif d["phase"] is not None:
                 info = inputs(q)
                 if info is not None:
@@ -293,6 +304,8 @@ if __name__=="__main__":
     p.add_argument("--rescue",action="store_true")
     p.add_argument("--mirror",action="store_true")
     p.add_argument("--visible",action="store_true")
+    p.add_argument("--deck",action="store_true")
+    p.add_argument("--focus",action="store_true")
     p.add_argument("--seat",type=int,choices=[0,1])
     for name in ("packet","parent","out","native","receipt"):
         p.add_argument("--"+name,type=Path)
@@ -300,7 +313,8 @@ if __name__=="__main__":
     if a.action=="worker":
         worker(a)
     else:
-        ref,weights,games,bank = binding(a.rep,a.route,a.continued,a.prepared,a.rescue,a.mirror,a.visible)
+        ref,weights,games,bank = binding(a.rep,a.route,a.continued,a.prepared,a.rescue,a.mirror,a.visible,
+                                        a.deck,a.focus)
         if a.action=="verify":
             check(load(a.receipt),ref,games)
         else:

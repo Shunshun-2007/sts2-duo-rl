@@ -55,7 +55,7 @@ def estimate(by,minutes,margin):
     all_secs = [s/N for s,n in by.values()]
     all_calls = [n/N for s,n in by.values()]
     # In the usual workflow, the final two one-arm studies are the latest timings.
-    latest = [q for q in ("mirror-B","visible-B") if q in by] or list(by)[-2:]
+    latest = [q for q in ("mirror-B","visible-B","focus-deck") if q in by][-2:] or list(by)[-2:]
     latest_sps = sum(by[q][1] for q in latest)/sum(by[q][0] for q in latest)
     observed = sum(c*(by[k][0]/N if k in by else median(all_secs)) for k,c in use.items())
     steps = sum(c*(by[k][1]/N if k in by else median(all_calls)) for k,c in use.items())

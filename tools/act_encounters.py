@@ -150,7 +150,8 @@ def panel(data,scores):
         a,b = (x[1,"loss"]+x[2,"loss"] for x in (f,d))
         lines.append(f"| {k} | {rates(d,1)} | {rates(d,2)} | {rates(f,1)} | {rates(f,2)} | "
                      + (f"{a} / {b}" if b else "—")+" |")
-        if k in ("P-9901","long-B","long-E","ready-both","ready-sil-E","mirror-B","visible-B"):
+        if k in ("P-9901","long-B","long-E","ready-deck","ready-both","ready-sil-E","mirror-B",
+                 "visible-B","focus-deck"):
             sections += breakdown(k,items)
     lines += ["","## 两次干预之间还有多少相同的第二战","",
               "换掉第二幕策略前，首战起点必须完全一样。第二战可能因首战行动而改变。"

@@ -109,8 +109,17 @@ def progress(out,reps):
                     for i,m in enumerate(marks)),"credit sensitivity order")
         frames = sum(x[2] for m in marks for v in m["curve"] for x in v["ppo"]["unreadable"])
         print(f"首领奖励修正　{len(marks)*BLOCK}/{ROUNDS['boss']} 轮，遇到不可见读数 {frames:,} 次")
+    focus = [load(f) for f in sorted((out/"focus/learn").glob("done-*.json"))]
+    if focus:
+        from act_focus import N as rounds,indices
+        require(all(m["epoch"]==i and m["line"]["indices"]==indices(i) and m["seconds"]>0
+                    for i,m in enumerate(focus)),"focus order")
+        games = count([m["line"] for m in focus])
+        print(f"单独续训第一幕选牌　{len(focus)}/{rounds} 轮，{games['control']} 个开局，"
+              f"{games['offer']} 次选牌，每秒 {games['steps']/sum(v['seconds'] for v in focus):.1f} 步")
     for root,keys in ((out,KEYS),(out/"path",DEV_KEYS),(out/"continue",LONG),(out/"ready",SCOPES),
-                      (out/"rescue",rescue.ARMS),(out/"mirror",(mirror.KEY,)),(out/"visible",("visible-B",))):
+                      (out/"rescue",rescue.ARMS),(out/"mirror",(mirror.KEY,)),(out/"visible",("visible-B",)),
+                      (out/"focus",("focus-deck",))):
         for pat,label in (("dev-*","开发"),("test-*","留出")):
             for panel in sorted(root.glob(pat)):
                 keys_here = PATH_KEYS if pat=="test-*" and root==out/"path" else keys
