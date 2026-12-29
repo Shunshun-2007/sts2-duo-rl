@@ -259,6 +259,22 @@ python -B -S tools\test_act_mirror.py
 python -B -S tools\act_mirror.py verify
 ```
 
+### 追加消融　血量暂时不可读时如何算伤害
+
+原训练里，敌方可见总生命为负时，计算伤害进度的函数把它截到零。核查三条基础训练流的第一幕首领原始记录，2,016 次尝试有 30 次在致死动作前记录到不可读的敌方血量，均出现在 `WATERFALL_GIANT`。这只是最后一步的计数，同一战中更早的动作也可能有该情况。这可能抬高局部伤害奖励，不会把实际失败改判成胜利。既有阶段仍保留原来的训练方法及完整记录。
+
+`visible-B` 重做 `long-B` 对应的首领训练，保留相同起点和全部训练开场。唯一区别在整局采样结束后。学习器处理事件副本时，若敌方最小生命或总生命为负，沿用此前最后一次完整可见的总生命。若开场就不可读，该战全程不计敌方血量进度。策略、采样器和胜负判定没有接到修正值。单独检验这一改动时，以 `long-E` 为参照，只替换首领策略。它与 `mirror-B` 分开计分。
+
+以下测试覆盖读数连续缺失、恢复、开场缺失和多目标部分缺失。训练依赖本机的完整续训数据和已公布的续训权重、分组记录。只重跑冻结模型的评测时无需训练数据。
+
+```powershell
+.\.local\venv\Scripts\python.exe -B tools\test_act_visible.py
+.\tools\quiet.ps1 acts Run -Options @{Phase='visible-train';Until=4;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='visible-train';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='visible-train';VerifyOnly=$true;Fast=$true}
+python -B -S tools\act_visible.py verify
+```
+
 ### 本机复盘两份策略的首个分歧
 
 `review` 根据公开的逐局成绩和冻结权重，从开局重打指定的一局，核对完整轨迹摘要后才在 `.local/acts-v2/stories` 生成网页。传入两种策略时，可以跳到首个不同选择并切换视角。分数仅表示当次动作排序。分开以后的战斗和菜单可能已完全不同。该复盘不再次计分。名称从本机合法游戏文件读取，网页留在本机。
@@ -269,7 +285,7 @@ python -B -S tools\act_mirror.py verify
 
 ### 发布与复核
 
-同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含六套双进程回执，需等回执发布后再去掉 `--through`。
+同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含七套双进程回执，需等回执发布后再去掉 `--through`。
 
 ```powershell
 python -B -S tools\act_release.py --through pilot
@@ -291,10 +307,12 @@ python -B -S tools\act_report.py
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Prepared=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Rescue=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Mirror=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Visible=$true;Fast=$true}
 python -B -S tools\act_continue_report.py
 python -B -S tools\act_prep_report.py
 python -B -S tools\act_rescue_report.py
 python -B -S tools\act_mirror_report.py
+python -B -S tools\act_visible_report.py
 ```
 
-`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`，`Rescue=$true` 复查 `ready-sil-E`，`Mirror=$true` 复查 `mirror-B`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
+`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`，`Rescue=$true` 复查 `ready-sil-E`，`Mirror=$true` 复查 `mirror-B`，`Visible=$true` 复查 `visible-B`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。

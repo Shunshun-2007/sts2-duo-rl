@@ -19,6 +19,8 @@ import act_rescue as rescue
 from act_rescue_report import OUT as SIL,TRIPLES
 import act_mirror as mirror
 from act_mirror_report import OUT as MIRROR
+import act_visible as visible
+from act_visible_report import OUT as VISIBLE
 from act_scores import aligned,KINDS
 
 PAGE = TARGET/"index.html"
@@ -33,6 +35,7 @@ TITLES.update(dict(zip(LONG,("加练沿途","加练首领","三段续训"),stric
 TITLES.update(dict(zip(SCOPES,("再练选牌","再练整备","选牌与整备"),strict=True)))
 TITLES.update(dict(zip(rescue.ARMS,("首领自模仿","两段自模仿","新整备与首领自模仿","新整备与两段自模仿"),strict=True)))
 TITLES[mirror.KEY] = "首领成对扰动"
+TITLES[visible.KEY] = "首领奖励修正"
 
 
 def encode(sets,metrics):
@@ -53,7 +56,7 @@ def encode(sets,metrics):
         require(source["n_seeds"]==n and abs(source["base"]-group[0])<1.e-12
                 and abs(source["treatment"]-group[1])<1.e-12 and
                 abs(source["change"]-group[1]+group[0])<1.e-12,"changed headline")
-        effects.append(dict(name=name,base=group[0],value=group[1],ci=source["ci95"]))
+        effects.append(dict(name=name,base=group[0],value=group[1],ci=source["ci95"],streams=max(len(y),len(x))))
     return dict(labels=TITLES,order=order,seeds=seeds,cols=(*COLS,"outcome"),rows=items,effects=effects)
 
 
@@ -67,11 +70,13 @@ def gather():
     ready = seal_prep(lock,reg,prep)
     imitation = rescue.seal(lock,reg,prep,rescue.reserve(prep))
     paired = mirror.seal(lock,reg,mirror.reserve(reg))
+    corrected = visible.seal(lock,reg,visible.reserve(reg))
     runs = {}
     docs = []
     for folder,study,keys,group in ((TARGET,primary,KEYS,"groups"),(PATHS,paths,PATH_KEYS,"arms"),
                                     (EXT,extra,LONG,"groups"),(PREP,ready,SCOPES,"groups"),
-                                    (SIL,imitation,rescue.ARMS,"groups"),(MIRROR,paired,(mirror.KEY,),"groups")):
+                                    (SIL,imitation,rescue.ARMS,"groups"),(MIRROR,paired,(mirror.KEY,),"groups"),
+                                    (VISIBLE,corrected,(visible.KEY,),"groups")):
         d = load(folder/"effects.json")
         docs.append(d)
         for k in keys:
@@ -82,6 +87,7 @@ def gather():
     aligned(runs[LONG[0]],runs[LONG[1]],"boss")
     aligned(runs[LONG[1]],runs[LONG[2]],"early")
     aligned(runs[mirror.REF],runs[mirror.KEY],"boss")
+    aligned(runs[visible.REF],runs[visible.KEY],"boss")
     for old,b,new in TRIPLES:
         aligned(runs[old],runs[b],"boss")
         aligned(runs[b],runs[new],"early")
@@ -91,12 +97,15 @@ def gather():
         ("增加选路训练",docs[1]["changes"]["P-E"]["enter"],p,e),
         ("原模型加药水和选牌",docs[0]["effects"]["merged-base"]["enter"],["merged"],["base"]),
         ("合并后只改选路",docs[1]["changes"]["M-merged"]["enter"],["M"],["merged"]),
+        ("相同选路下增加战斗训练",docs[1]["changes"]["P-M"]["enter"],p,["M"]),
+        ("合并后只加通用战斗",docs[0]["effects"]["G-merged"]["enter"],[f"G-{r}" for r in STREAMS],["merged"]),
         ("在新路线上续训",docs[2]["effects"]["long-E_P-9901"]["enter"],["long-E"],["P-9901"]),
         ("再训练选牌和整备",docs[3]["effects"]["两项合计"]["enter"],["ready-both"],["long-E"]),
         ("续训后加首领自模仿",docs[4]["effects"]["sil-B_long-E"]["enter"],["sil-B"],["long-E"]),
         ("新整备后加首领自模仿",docs[4]["effects"]["ready-sil-B_ready-both"]["enter"],
          ["ready-sil-B"],["ready-both"]),
-        ("续训后做成对扰动",docs[5]["effects"]["enter"],[mirror.KEY],[mirror.REF])])
+        ("续训后做成对扰动",docs[5]["effects"]["enter"],[mirror.KEY],[mirror.REF]),
+        ("修正不可见血量奖励",docs[6]["effects"]["enter"],[visible.KEY],[visible.REF])])
 
 
 def render(data):

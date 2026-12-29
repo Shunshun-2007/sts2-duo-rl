@@ -13,6 +13,7 @@ from act_prep_spec import SCOPES,reserve as prep_reserve
 from act_prep import weights,specification as prep_spec,publish as prep_publish,model as prep_model
 import act_rescue as sil
 import act_mirror as mirror
+import act_visible as visible
 
 DEST = ROOT/"docs/results-acts-dev"
 FIRST = ("merged","G-9901","B-9901","E-9901")
@@ -28,11 +29,12 @@ def expected(lock,bank,k):
         verify(d,bank,load(RELEASE/"bank.json"))
         sig,_ = deployment(d,RELEASE,lock,k)
         cfg = design(lock,"dev",N,{k:sig})
-    elif k==mirror.KEY:
+    elif k in (mirror.KEY,visible.KEY):
+        experiment = mirror if k==mirror.KEY else visible
         reg,_ = reserve(lock,bank)
-        x = mirror.reserve(reg)
-        w = mirror.variant(mirror.parent(lock,reg),x)
-        cfg = mirror.spec(lock,x,w,"dev",N)
+        x = experiment.reserve(reg)
+        w = experiment.variant(mirror.parent(lock,reg),x)
+        cfg = experiment.spec(lock,x,w,"dev",N)
     elif k in SCOPES:
         reg,_ = reserve(lock,bank)
         prep = prep_reserve(reg)
@@ -67,6 +69,7 @@ def report(runs):
              ("ready-camp","ready-both"),("ready-deck","ready-both"),
              ("long-E","sil-B"),("sil-B","sil-E"),("ready-both","ready-sil-B"),("ready-sil-B","ready-sil-E")]
     pairs.append((mirror.REF,mirror.KEY))
+    pairs.append((visible.REF,visible.KEY))
     for k,rows in runs.items():
         t = totals(rows)
         nums = [t[c] for c in ("four","elite","boss","boss_win","enter","fight2","first2","both2","act3","win")]
@@ -82,6 +85,8 @@ def report(runs):
         legend += "sil 与 ready-sil 分别在原续训与新整备策略上替换首领、第二幕前两战的自模仿权重。"
     if mirror.KEY in runs:
         legend += "mirror-B 从 long-E 开始，只对首领战权重做正反成对扰动训练。"
+    if visible.KEY in runs:
+        legend += "visible-B 保留 long-E 的其余策略，只修正首领 PPO 训练中的不可见血量处理。"
     lines += ["",legend,"",
               "## 哪些种子的结局变化了","",
               "前两列计第一幕通过情况，两列相减就是净新增的过幕局数。最后两列比较每个种子的最高楼层。","",
@@ -103,21 +108,25 @@ def report(runs):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--export",type=Path)
-    p.add_argument("--through",choices=("first","path","continue","ready","rescue","mirror"),default="continue")
+    p.add_argument("--through",choices=("first","path","continue","ready","rescue","mirror","visible"),default="continue")
     a = p.parse_args()
     lock,bank = training()
     keys = FIRST if a.through=="first" else FIRST+MAP if a.through=="path" else FIRST+MAP+LONG
-    if a.through in ("ready","rescue","mirror"):
+    if a.through in ("ready","rescue","mirror","visible"):
         keys += tuple(SCOPES)
-    if a.through in ("rescue","mirror"):
+    if a.through in ("rescue","mirror","visible"):
         keys += sil.ARMS
-    if a.through=="mirror":
+    if a.through in ("mirror","visible"):
         keys += (mirror.KEY,)
+    if a.through=="visible":
+        keys += (visible.KEY,)
     runs,files = {},{}
     for k in keys:
         sub = "" if k in FIRST else "path" if k in MAP else "continue" if k in LONG else "ready" if k in SCOPES else "rescue"
         if k==mirror.KEY:
             sub = "mirror"
+        if k==visible.KEY:
+            sub = "visible"
         src = a.export/sub/f"dev-{N}/share" if a.export else DEST/"scores"
         obj = load(src/(k+".json"))
         runs[k] = validate(obj,expected(lock,bank,k),k)
@@ -128,6 +137,8 @@ def main():
         aligned(runs["long-B"],runs["long-E"],"early")
     if mirror.KEY in runs:
         aligned(runs[mirror.REF],runs[mirror.KEY],"boss")
+    if visible.KEY in runs:
+        aligned(runs[visible.REF],runs[visible.KEY],"boss")
     if "sil-E" in runs:
         for x,b,e in (("long-E","sil-B","sil-E"),("ready-both","ready-sil-B","ready-sil-E")):
             aligned(runs[x],runs[b],"boss")

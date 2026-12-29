@@ -84,7 +84,7 @@ def seal(lock,reg,study,write=False):
     return d
 
 
-def score_panel(out,study,base,weights,route):
+def score_panel(out,study,base,weights,route,folder="mirror",key=KEY):
     class Policy(PathAgent):
         def perceive(self,f,*args):
             if not f.step_id:
@@ -92,7 +92,8 @@ def score_panel(out,study,base,weights,route):
             return super().perceive(f,*args)
     headroom(out)
     pi = Policy(controller(base,weights),route,3) if base else None
-    return result(out/"mirror",study,KEY,pi)
+    require((folder,key) in (("mirror",KEY),("visible","visible-B")),"unknown supplemental evaluation")
+    return result(out/folder,study,key,pi)
 
 
 def run(a):

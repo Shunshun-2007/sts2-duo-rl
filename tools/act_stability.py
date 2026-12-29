@@ -11,7 +11,7 @@ from act_rescue_report import TRIPLES
 
 COMPARE = [(f"G-{r}",f"B-{r}",f"E-{r}") for r in STREAMS]+[
            ("long-G","long-B","long-E"),*TRIPLES]
-REFERENCES = ("merged","E-9901","P-9901","long-E","ready-both","ready-sil-E","mirror-B")
+REFERENCES = ("merged","E-9901","P-9901","long-E","ready-both","ready-sil-E","mirror-B","visible-B")
 METRICS = {"boss":"走到第一幕首领","enter":"通过第一幕","both2":"赢下第二幕前两场"}
 
 
@@ -63,6 +63,7 @@ def summarize(runs):
         paired[b] = switches(runs[a],runs[b],"boss")
         paired[e] = switches(runs[b],runs[e],"early")
     paired["mirror-B"] = switches(runs["long-E"],runs["mirror-B"],"boss")
+    paired["visible-B"] = switches(runs["long-E"],runs["visible-B"],"boss")
     return dict(replicated=replicated,paired=paired,backgrounds={k:breakdown(runs[k]) for k in REFERENCES})
 
 
@@ -86,7 +87,7 @@ def text(d,n):
               "| 对照 → 替换 | 目标 | 同开场 | 轨迹改变 | 都成功 | 失败变成功 | 成功变失败 | 都失败 | 双侧 p |",
               "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     pairs = [pair for a,b,e in COMPARE for pair in ((a,b,"首领"),(b,e,"二幕"))]
-    for x,y,k in [*pairs,("long-E","mirror-B","首领")]:
+    for x,y,k in [*pairs,("long-E","mirror-B","首领"),("long-E","visible-B","首领")]:
         u = d["paired"][y]
         cells = [str(u[name]) for name in ("n","changed","kept","gained","lost","neither")]
         p = "—" if u["p"] is None else f"{u['p']:.4g}"

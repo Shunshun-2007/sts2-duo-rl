@@ -103,8 +103,14 @@ def progress(out,reps):
         sources = {x for m in marks for x in m["indices"]}
         print(f"首领成对扰动　{len(marks)}/{mirror.EPOCHS} 轮，已使用 {len(sources)} 个来源，"
               f"{len(marks)*mirror.SEEDS} 对，{sum(m['seconds'] for m in marks)/60:.1f} 分钟")
+    marks = [load(f) for f in sorted((out/"visible/learn").glob("done-*.json"))]
+    if marks:
+        require(all(m["first"]==i*BLOCK and m["goal"]=="boss" and m["rep"]==REP
+                    for i,m in enumerate(marks)),"credit sensitivity order")
+        frames = sum(x[2] for m in marks for v in m["curve"] for x in v["ppo"]["unreadable"])
+        print(f"首领奖励修正　{len(marks)*BLOCK}/{ROUNDS['boss']} 轮，遇到不可见读数 {frames:,} 次")
     for root,keys in ((out,KEYS),(out/"path",DEV_KEYS),(out/"continue",LONG),(out/"ready",SCOPES),
-                      (out/"rescue",rescue.ARMS),(out/"mirror",(mirror.KEY,))):
+                      (out/"rescue",rescue.ARMS),(out/"mirror",(mirror.KEY,)),(out/"visible",("visible-B",))):
         for pat,label in (("dev-*","开发"),("test-*","留出")):
             for panel in sorted(root.glob(pat)):
                 keys_here = PATH_KEYS if pat=="test-*" and root==out/"path" else keys

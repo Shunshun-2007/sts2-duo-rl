@@ -14,6 +14,7 @@ from act_board import TITLES
 from act_audit import ACTORS
 import act_rescue as sil
 import act_mirror as mirror
+import act_visible as visible
 from act_dev import expected,DEST as PILOT,FIRST,MAP
 
 
@@ -37,11 +38,12 @@ def model(lock,bank,key,split):
     else:
         depth = 3
         w = deploy(lock,reg,BUNDLE,key if key in LONG else "long-E")
-        if key==mirror.KEY:
-            registered = mirror.reserve(reg)
-            w = mirror.variant(w,registered)
+        if key in (mirror.KEY,visible.KEY):
+            exp = mirror if key==mirror.KEY else visible
+            registered = exp.reserve(reg)
+            w = exp.variant(w,registered)
             if test:
-                published = mirror.seal(lock,reg,registered)
+                published = exp.seal(lock,reg,registered)
         elif key in LONG:
             if test:
                 published = long_test(lock,reg)
@@ -119,7 +121,8 @@ def play(a):
     require(len(a.keys) in (1,2) and len(set(a.keys))==len(a.keys),"choose one or two distinct policies")
     require(a.split=="dev" or "L-9901" not in a.keys,"development-only route")
     if a.split=="dev":
-        require(all(k in (*FIRST,*MAP,*LONG,*SCOPES,*sil.ARMS,mirror.KEY) for k in a.keys),"no development record")
+        require(all(k in (*FIRST,*MAP,*LONG,*SCOPES,*sil.ARMS,mirror.KEY,visible.KEY) for k in a.keys),
+                "no development record")
     require(a.pck.is_file() and a.pck.name.lower()=="slaythespire2.pck","base game package required")
     lock,bank = training()
     bind(a.out,bank)

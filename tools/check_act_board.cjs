@@ -23,7 +23,10 @@ const fs=require("fs"), path=require("path"), assert=require("node:assert/strict
         const check=(x,s)=>{if(!x)throw new Error(s)};
         const testWidth=()=>check(document.documentElement.scrollWidth<=window.innerWidth+1,"horizontal overflow");
         testWidth();
-        check($("effects").children.length===9 && d.order.length===28,"panel sizes");
+        check($("effects").children.length===3 && $("extra-effects").children.length===9 &&
+              d.order.length===29,"panel sizes");
+        $("expand").click();testWidth();check($("expand").parentElement.open,"expand");
+        $("expand").click();check(!$("expand").parentElement.open,"collapse");
         check($("all").children.length===d.order.length,"table");
         let cases=0;
         for(const el of $("presets").children){

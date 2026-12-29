@@ -15,10 +15,12 @@ from act_continue_report import OUT as CONT,LONG
 from act_prep_report import OUT as READY,SCOPES
 from act_rescue_report import OUT as RESCUE,ARMS,TRIPLES
 from act_mirror_report import OUT as MIRROR
+from act_visible_report import OUT as VISIBLE
 from stock_scoring import verify_native
 
 FOLDERS = (("",KEYS,TARGET),("path",PATH_KEYS,ROUTE),("continue",LONG,CONT),
-           ("ready",tuple(SCOPES),READY),("rescue",ARMS,RESCUE),("mirror",("mirror-B",),MIRROR))
+           ("ready",tuple(SCOPES),READY),("rescue",ARMS,RESCUE),("mirror",("mirror-B",),MIRROR),
+           ("visible",("visible-B",),VISIBLE))
 ACTORS = {k:(folder,dest) for folder,keys,dest in FOLDERS for k in keys}
 ACTORS["L-9901"] = "path",PILOT
 NAMES = dict(potion="药水",offer="选牌",combat="战斗",boss="首领",early="第二幕前两战",
@@ -37,6 +39,7 @@ def comparisons(actors):
               ("long-E","ready-both","prep"),("ready-deck","ready-both","resources"),
               ("ready-camp","ready-both","offer")]
     pairs.append(("long-E","mirror-B","boss"))
+    pairs.append(("long-E","visible-B","boss"))
     for x,y,z in TRIPLES:
         pairs += [(x,y,"boss"),(y,z,"early")]
     return {(x,y):scope for x,y,scope in pairs if {x,y}<=set(actors)}

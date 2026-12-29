@@ -18,7 +18,7 @@ POSITION = ("甲","乙")
 
 
 def find(out,split,key,size,index):
-    require(re.fullmatch(r"(merged|base|potion|card|[GBEP]-990[1-3]|M|L-9901|long-[GBE]|ready-(deck|camp|both)|(ready-)?sil-[BE]|mirror-B)",key),"unknown key")
+    require(re.fullmatch(r"(merged|base|potion|card|[GBEP]-990[1-3]|M|L-9901|long-[GBE]|ready-(deck|camp|both)|(ready-)?sil-[BE]|mirror-B|visible-B)",key),"unknown key")
     if split=="train":
         require(key=="merged" and 0<=index<1024,"only baseline training games")
         folder = out/"bank"
@@ -33,6 +33,8 @@ def find(out,split,key,size,index):
             root = out/"rescue"
         if key=="mirror-B":
             root = out/"mirror"
+        if key=="visible-B":
+            root = out/"visible"
         folder = root/f"{split}-{size}"/key
     j = index//BATCH
     mark = load(folder/f"done-{j:03}.json")
