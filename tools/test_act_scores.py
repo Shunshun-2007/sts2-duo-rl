@@ -131,6 +131,16 @@ class Tests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             calculate(groups)
 
+    def test_repeatability(self):
+        from act_stability import exact,replicate,switches
+        self.assertEqual(exact(0,5),.0625)
+        self.assertEqual(exact(5,0),.0625)
+        self.assertEqual(exact(1,1),1.)
+        self.assertEqual(replicate({"a":self.a,"b":self.b,"c":self.e},("a","b","c"),"enter"),
+                         [BATCH-2,0,1,1])
+        self.assertEqual(switches(self.a,self.b,"boss")["gained"],1)
+        self.assertIsNone(switches(self.b,self.e,"early")["p"])
+
     def test_seats(self):
         from act_twin import header,WIRE
         msg = dict(wire=WIRE,seat=0,seq=7,counts=[1,3],local={"stage":0},phase="boss")

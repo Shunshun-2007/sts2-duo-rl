@@ -1,0 +1,57 @@
+"""Offline public verification from a clean checkout. No simulator, torch or credentials required."""
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+TOOLS = Path(__file__).resolve().parent
+ROOT = TOOLS.parent
+STAGES = ("pilot","training","dev","scores","all")
+REPLAYS = {"E-9901":None,"P-9901":"--route","long-E":"--continued","ready-both":"--prepared",
+           "ready-sil-E":"--rescue"}
+
+
+def verify(through="all"):
+    env = dict(os.environ,PYTHONUTF8="1")
+    for name in ("DUO_CHECKOUT","DUO_DIST","DUO_SKILL","PYTHONPATH"):
+        env.pop(name,None)
+    def check(script,*args):
+        print("Checking",script,*args,flush=True)
+        subprocess.run([sys.executable,"-B","-S",str(TOOLS/("act_"+script+".py")),*args],
+                       cwd=ROOT,check=True,env=env)
+    check("path_eval","verify")
+    check("dev","--through","first")
+    check("dev","--through","path")
+    check("audit","--pilot")
+    if through=="pilot":
+        check("proof","--reps","9901")
+        check("exposure","--reps","9901")
+        return
+    check("proof")
+    check("progress","--verify")
+    if through=="training":
+        return
+    check("continue","verify")
+    check("exposure")
+    check("prep","verify")
+    check("rescue","verify")
+    for stage in ("continue","ready","rescue"):
+        check("dev","--through",stage)
+    if through=="dev":
+        return
+    for phase in ("report","path_report","continue_report","prep_report","rescue_report",
+                  "audit","stability","board"):
+        check(phase)
+    if through=="scores":
+        return
+    for name,flag in REPLAYS.items():
+        check("twin","verify","--receipt","docs/evidence/acts-seats-"+name+".json",*([flag] if flag else []))
+
+
+if __name__=="__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--through",choices=STAGES,default="all")
+    a = p.parse_args()
+    verify(a.through)
+    print("PASS portable A10 evidence through",a.through)
