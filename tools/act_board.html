@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>双猎手 · 逐局对照</title>
+<style>
+:root{color-scheme:light;--ink:#18372f;--sub:#4c645e;--soft:#eff3ed;--paper:#fffefa;--rule:#d3e0d8;--a:#965020;--b:#007758;--r:13px}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f3f5ef;color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:min(1140px,94%);margin:0 auto;padding:34px 0 42px}header{background:#103d35;color:#fbfff9;padding:28px 30px 26px;border-radius:20px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,43px);font-weight:750;line-height:1.28;margin:10px 0 9px;letter-spacing:.018em}
+header p{color:#c7e1d8}.eyebrow{color:#cfebbb;font-size:12px;font-weight:700;letter-spacing:.16em}
+section{margin-top:18px;padding:23px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r)}
+h2{font-size:21px;line-height:1.4;margin-bottom:7px}h3{font-size:15px;margin-bottom:5px}p,.small,footer{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:15px 17px;min-width:0}
+.effect{font-size:25px;font-weight:700;line-height:1.3;margin:8px 0}.effect span{font-size:14px}
+.plus,.b{color:var(--b)}.minus,.a{color:var(--a)}#effects{margin:14px 0 9px}.shade{background:var(--soft)}
+select,input,button{font:inherit;color:inherit;border-radius:8px;border:1px solid #b5c9be;padding:8px 10px;background:#fff;min-width:0;max-width:100%}
+select,button{cursor:pointer}select:focus,button:focus-visible,input:focus{outline:3px solid #71bda8;outline-offset:2px}
+button:hover{background:var(--soft)}button.active{background:var(--ink);border-color:var(--ink);color:white}
+button{font-weight:600;font-size:13px}label{font-weight:700;display:flex;flex-direction:column;gap:5px;font-size:14px}
+#presets,.flex{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:13px 0}#picker{padding:12px 0 9px}
+.stat{font-size:24px;font-weight:700;margin-bottom:5px}.aside{font-size:15px;color:var(--sub);font-weight:500}
+#summary{margin:4px 0 14px}#difference{font-size:15px;font-weight:600;margin-bottom:8px}
+.line{display:grid;grid-template-columns:155px 1fr 1fr;gap:15px;padding:11px 0;align-items:center;border-top:1px solid var(--rule)}
+.meter{height:7px;border-radius:4px;margin-top:6px;background:#e6ece6;overflow:hidden}.meter i{display:block;height:100%;background:currentColor;min-width:0}
+.num{font-weight:750}.rate{margin-left:9px;font-size:13px;color:var(--sub)}#bars{margin:6px 0 14px}
+.tablebox{max-width:100%;overflow:auto;max-height:420px;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:13px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--rule)}th{position:sticky;top:0;background:#e5eee7;z-index:1}
+tr:last-child td{border:0}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:var(--soft)}
+td button{padding:3px 9px;border-radius:5px}.search{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0 14px}
+#games{margin:9px 0;display:grid;gap:10px}.game{padding:13px 15px;border:1px solid var(--rule);border-radius:10px}
+.gamehead{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap}
+.seed{font:700 14px/1.45 Consolas,monospace;letter-spacing:.07em;overflow-wrap:anywhere;user-select:all}
+.tag{display:inline-block;font-size:12px;line-height:1.6;background:var(--soft);border-radius:6px;padding:3px 8px}
+.in{font-weight:700;color:var(--b)}.out{font-weight:700;color:var(--a)}.cardline{border-left:3px solid currentColor;padding-left:10px}
+.cardline strong{font-size:15px}.notes{margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
+#more{display:block;margin:14px auto 0}#more[hidden]{display:none}
+footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700}details p{margin:6px 0}
+@media(max-width:820px){main{padding:18px 0}header{padding:22px}section{padding:17px}.grid{grid-template-columns:1fr}.search{grid-template-columns:1fr 1fr}.search label:first-child{grid-column:1/-1}.line{grid-template-columns:110px 1fr 1fr;gap:10px}.effect{margin:4px 0}.panel{padding:13px}}
+@media(max-width:550px){body{font-size:14px}header,section{padding:15px}h2{font-size:18px}.line{grid-template-columns:98px 1fr 1fr;gap:7px}.rate{display:block;margin:0;font-size:12px}.compare{gap:8px}#summary,.game .compare{grid-template-columns:1fr}.search{grid-template-columns:1fr}.panel{padding:11px}#presets button{font-size:12px;padding:6px 7px}.stat{font-size:20px}#picker{grid-template-columns:1fr}select{font-size:14px}.game{padding:11px}.small,p,footer{font-size:12px}}
+</style>
+<main>
+<header>
+<div class="eyebrow">双静默猎手　/　标准 A10　/　离线测试</div>
+<h1>两名猎手，能走多远？</h1>
+<p id="subtitle"></p>
+</header>
+<section>
+<h2>第一幕通过率变了多少</h2>
+<p>通过第一幕按进入第二幕计。下方变化均以全部开局为分母，不剔除中途失败的队伍。</p>
+<div id="effects" class="grid"></div>
+<p>首项是主实验。前两项分别取三条训练流的平均值，第三项只续训了第一条。95% 区间按相同开局配对重采样 5,000 次，未计入更换训练流的波动。区间跨过 0 时，目前还不能区分提高或下降。</p>
+</section>
+<section>
+<h2>同一批种子，两种策略</h2>
+<p>选择一项改动，或自己搭配两种策略。下面的对照一次只看各一份固定权重。</p>
+<div id="presets"></div>
+<div class="compare" id="picker">
+<label class="a">甲组策略<select id="left"></select></label>
+<label class="b">乙组策略<select id="right"></select></label>
+</div>
+<div class="compare" id="summary"></div>
+<div id="difference"></div>
+<div id="bars"></div>
+<div id="failures" class="compare"></div>
+<p class="notes">条形长度按全部开局中达到这一目标的比例绘制。第二幕连胜要求进入第二幕后前两场实际战斗都获胜。两组可能遇到不同首领，有条件的胜率只作描述。</p>
+</section>
+<section>
+<h2>找一局看看</h2>
+<p>下面每一行是一对同种子记录。楼层按实际到达算，胜场只计打赢的战斗。甲、乙指两套策略，每套都控制两名猎手。</p>
+<div class="search">
+<label>按种子或索引找<input id="lookup" maxlength="30" placeholder="种子片段或 #索引" spellcheck="false"></label>
+<label>筛选<select id="filter"><option value="all">全部开局</option><option value="added">只有乙组通过第一幕</option><option value="lost">只有甲组通过第一幕</option><option value="both">两组都通过第一幕</option><option value="boss">至少一组遇到首领</option><option value="early">至少一组赢第二幕首战</option><option value="pair">至少一组在第二幕连赢两场</option></select></label>
+<label>排序<select id="sort"><option value="far">最高楼层优先</option><option value="gain">乙组多走的层数</option><option value="loss">甲组多走的层数</option><option value="index">按测试索引</option></select></label>
+</div>
+<div class="small" id="found" aria-live="polite"></div>
+<div id="games"></div><button id="more">再看 8 组</button>
+</section>
+<section>
+<h2>所有策略的表现</h2>
+<p>点击策略名可把它设为乙组。表内各关口显示达标局数，横向滑动可看完整列。</p>
+<div class="tablebox" style="margin-top:12px"><table><thead><tr><th>策略</th><th>至少四胜</th><th>赢过精英</th><th>到首领</th><th>进第二幕</th><th>第二幕首胜</th><th>连赢两场</th><th>进第三幕</th><th>整局胜利</th><th>平均层</th><th>最远</th></tr></thead><tbody id="all"></tbody></table></div>
+<details class="notes"><summary>不同策略分别改了什么</summary>
+<p>原模型为 full-9101。药水和选牌分别加入独立训练的两份修正。两项同时启用得到合并策略。</p>
+<p>G 更新沿途战斗，并用于第一幕首领与第二幕头两战。B 只替换第一幕首领，E 再替换第二幕头两场。9901、9902、9903 从同一基础模型开始，用不同训练种子更新。</p>
+<p>M 在合并策略上单独改变第一幕选路。P 在 E 的基础上加入同样的选路策略。续训从 P-9901 开始，先更新首领前的战斗，再依次替换首领、第二幕头两战。</p>
+<p>在配对的首领与第二幕专训对照中，首个可干预动作之前的全部前缀已经核验。换路线和换构筑会改变后续状态，不能假定敌方和双方血量都一样。</p>
+</details>
+</section>
+<footer>游戏版本 0.115.0 · 每席只看本席可见状态 · 单步贪心 · 无搜索与重试 · 无头协议回环</footer>
+</main>
+<script>
+"use strict";
+const d=%PAYLOAD%;
+const $=id=>document.getElementById(id),n=d.seeds.length;
+const fmt=x=>(x*100).toFixed(2)+"%",delta=x=>(x>0?"+":"")+x.toFixed(2),color=x=>x<0?"minus":x>0?"plus":"";
+const rows={},summary={},labels=d.labels;
+const stages=[["four","至少赢四场"],["boss","打到首领"],["enter","进入第二幕"],["fight2","第二幕遇战"],["first2","第二幕首战胜"],["both2","连赢两场"],["act3","进入第三幕"],["win","整局通关"]];
+const kinds=["整局胜利","战斗外","普通战","精英战","首领战","其他战斗"];
+const presets=[["药水","base","potion"],["选牌","base","card"],["合并","base","merged"],["通用战斗","merged","G-9901"],["首领专训","G-9901","B-9901"],["第二幕专训","B-9901","E-9901"],["战斗合计","merged","E-9901"],["加入选路","E-9901","P-9901"],["续训合计","P-9901","long-E"]];
+const text=(id,s)=>$(id).textContent=s;
+for(const k of d.order){
+ const group=d.rows[k].map(r=>Object.fromEntries(d.cols.map((c,i)=>[c,r[i]])));
+ rows[k]=group;
+ const totals=Object.fromEntries(d.cols.map(c=>[c,group.reduce((a,r)=>a+r[c],0)]));
+ totals.far=Math.max(...group.map(r=>r.floor));
+ totals.fail=kinds.map((_,i)=>group.filter(r=>r.outcome===i).length);
+ summary[k]=totals;
+ for(const id of ["left","right"])$(id).add(new Option(k+"　"+labels[k],k));
+}
+text("subtitle","每种策略从同样的 "+n+" 个新开局各打一次。共 "+d.order.length+" 种策略，"+(d.order.length*n).toLocaleString("zh-CN")+" 局。训练重试、开发与双进程复查均已排除。");
+$("effects").innerHTML=d.effects.map((m,i)=>{
+ const x=(m.value-m.base)*100;
+ return '<div class="panel"><div class="small">'+(i?"补充实验":"主实验")+'</div><h3>'+m.name+'</h3>'+fmt(m.base)+' → '+fmt(m.value)+'<div class="effect '+color(x)+'">'+delta(x)+'<span> 个百分点</span></div><p>95% 区间 '+m.ci.map(c=>delta(100*c)).join(" 至 ")+'</p></div>';
+}).join("");
+$("presets").innerHTML=presets.map(([name],i)=>'<button data-i="'+i+'">'+name+'</button>').join("");
+function kpi(t,c,name){
+ const q=(a,b)=>b?a+"/"+b+"（"+fmt(a/b)+"）":"未遇到";
+ return '<div class="panel shade"><div class="'+c+'">'+name+' · 通过第一幕</div><div class="stat '+c+'">'+fmt(t.enter/n)+' <span class="aside">'+t.enter+' / '+n+' 局</span></div><p>遇首领后打赢 '+q(t.boss_win,t.boss)+'</p><p>第二幕遇战后首战胜 '+q(t.first2,t.fight2)+'</p><p>平均 '+(t.floor/n).toFixed(2)+' 层，最远 '+t.far+' 层</p></div>';
+}
+function meter(k,x,c){
+ const a=summary[x][k];
+ return '<div class="'+c+'"><span class="num">'+a+' 局</span><span class="rate">'+fmt(a/n)+'</span><div class="meter"><i style="display:block;width:'+100*a/n+'%"></i></div></div>';
+}
+function where(t,c,name){
+ return '<div class="panel"><h3 class="'+c+'">'+name+' · 最终结果</h3><p>'+t.fail.map((a,i)=>a?kinds[i]+" "+a+" 局":"").filter(Boolean).join("　")+'</p></div>';
+}
+function display(k){
+ const t=summary[k];
+ return '<tr><td><button data-code="'+k+'">'+k+' · '+labels[k]+'</button></td>'+["four","elite","boss","enter","first2","both2","act3","win"].map(q=>'<td>'+t[q]+'</td>').join("")+'<td>'+(t.floor/n).toFixed(2)+'</td><td>'+t.far+'</td></tr>';
+}
+$("all").innerHTML=d.order.map(display).join("");
+let limit=8;
+function one(r,c,key){
+ const end=r.win?"通关":"止于"+kinds[r.outcome],level=r.act3?"第三幕":r.enter?"第二幕":"第一幕";
+ const boss=r.boss?"首领战开场共 "+r.boss_hp+" 血，"+r.boss_turns+" 回合"+(r.boss_win?"获胜":"未胜"):"未打到首领";
+ const extra=r.both2?" · 第二幕连胜两场":r.first2?" · 赢第二幕首战":"";
+ return '<div class="cardline '+c+'"><strong>'+key+' · 第 '+r.floor+' 层 · '+r.battles+' 胜</strong><p>'+level+'，'+end+extra+'</p><p>'+boss+'</p><p>用药 '+r.uses+' 次，战后选牌 '+r.picks+' 次</p></div>';
+}
+function games(){
+ const a=rows[$("left").value],b=rows[$("right").value];
+ const query=$("lookup").value.toUpperCase().trim(),filter=$("filter").value,order=$("sort").value;
+ let ids=d.seeds.map((_,i)=>i).filter(i=>{
+  if(query.startsWith("#")?"#"+i!==query:!d.seeds[i].includes(query))return false;
+  let x=a[i],y=b[i];
+  return {all:true,added:y.enter&&!x.enter,lost:x.enter&&!y.enter,both:x.enter&&y.enter,boss:x.boss||y.boss,early:x.first2||y.first2,pair:x.both2||y.both2}[filter];
+ });
+ const rank=i=>order==="gain"?b[i].floor-a[i].floor:order==="loss"?a[i].floor-b[i].floor:order==="index"?-i:Math.max(a[i].floor,b[i].floor);
+ ids.sort((i,j)=>rank(j)-rank(i)||i-j);
+ text("found",ids.length?"找到 "+ids.length+" 对，正在显示 "+Math.min(limit,ids.length)+" 对":"没有匹配记录，可更换筛选条件。");
+ $("games").innerHTML=ids.slice(0,limit).map(i=>{
+  const diff=b[i].floor-a[i].floor,s=diff>0?"乙多走 "+diff+" 层":diff<0?"甲多走 "+(-diff)+" 层":"到达同一层";
+  return '<article class="game"><div class="gamehead"><div class="seed">#'+i+'　'+d.seeds[i]+'</div><span class="tag '+color(diff)+'">'+s+'</span></div><div class="compare">'+one(a[i],"a","甲")+one(b[i],"b","乙")+'</div></article>';
+ }).join("");
+ $("more").hidden=limit>=ids.length;
+}
+function compare(){
+ const l=$("left").value,r=$("right").value,a=summary[l],b=summary[r];
+ for(const button of $("presets").children){
+  const t=presets[Number(button.dataset.i)],on=t[1]===l&&t[2]===r;
+  button.classList.toggle("active",on);button.setAttribute("aria-pressed",String(on));
+ }
+ $("summary").innerHTML=kpi(a,"a","甲")+kpi(b,"b","乙");
+ const plus=rows[r].filter((x,i)=>x.enter&&!rows[l][i].enter).length,minus=rows[l].filter((x,i)=>x.enter&&!rows[r][i].enter).length;
+ text("difference","同一种子下，只有乙组过幕 "+plus+" 局，只有甲组过幕 "+minus+" 局。净变化 "+delta((plus-minus)*100/n)+" 个百分点。");
+ $("bars").innerHTML=stages.map(([k,name])=>'<div class="line"><strong>'+name+'</strong>'+meter(k,l,"a")+meter(k,r,"b")+'</div>').join("");
+ $("failures").innerHTML=where(a,"a","甲")+where(b,"b","乙");
+ limit=8;games();
+}
+function preset(i){const [,l,r]=presets[i];$("left").value=l;$("right").value=r;compare()}
+for(const id of ["left","right"])$(id).onchange=compare;
+for(const id of ["lookup","filter","sort"])$(id).oninput=()=>{limit=8;games()};
+for(const btn of $("presets").children)btn.onclick=()=>preset(Number(btn.dataset.i));
+for(const btn of $("all").querySelectorAll("button"))btn.onclick=()=>{$("right").value=btn.dataset.code;compare();$("picker").scrollIntoView()};
+$("more").onclick=()=>{limit+=8;games()};
+preset(6);
+</script>
+</html>

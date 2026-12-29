@@ -1,0 +1,90 @@
+"""Render a portable Chinese paired-game viewer from the verified, public score receipts."""
+import argparse
+import json
+from pathlib import Path
+from statistics import mean
+from act_base import ROOT,TOOL,load,require
+from act_eval import validate,lock_test,compare_prefixes
+from act_proof import KEYS
+from act_plan import STREAMS,training
+from act_report import TARGET,per_policy
+from act_path_eval import PATH_KEYS,FILE,path_test
+from act_path_report import OUT as PATHS
+from act_continue import seal,reserve,LONG
+from act_continue_report import OUT as EXT
+from act_scores import aligned,KINDS
+
+PAGE = TARGET/"index.html"
+TEMPLATE = TOOL/"act_board.html"
+COLS = ("floor","battles","four","elite","boss","boss_win","enter","fight2","first2","both2",
+        "act3","win","boss_hp","boss_turns","uses","picks")
+TITLES = dict(base="原模型",potion="仅药水",card="仅选牌",merged="药水＋选牌",M="合并＋选路")
+for r in STREAMS:
+    for h,name in zip("GBEP",("沿途战斗","加首领专训","加第二幕专训","再加选路"),strict=True):
+        TITLES[f"{h}-{r}"] = f"{name} · {r}"
+TITLES.update(dict(zip(LONG,("加练沿途","加练首领","三段续训"),strict=True)))
+
+
+def encode(sets,metrics):
+    order = list(sets)
+    ref = next(iter(sets.values()))
+    seeds = [x["seed"] for x in ref]
+    n = len(seeds)
+    require(len(set(seeds))==n and set(order)==set(TITLES),"expected all matched policies")
+    items = {}
+    for k,rows in sets.items():
+        require([x["seed"] for x in rows]==seeds,"seed drift")
+        items[k] = [[*(x[c] for c in COLS),KINDS.index(x["outcome"])] for x in rows]
+    effects = []
+    for name,source,y,x in metrics:
+        group = []
+        for keys in (x,y):
+            group.append(mean(sum(t["enter"] for t in sets[k])/n for k in keys))
+        require(source["n_seeds"]==n and abs(source["base"]-group[0])<1.e-12
+                and abs(source["treatment"]-group[1])<1.e-12 and
+                abs(source["change"]-group[1]+group[0])<1.e-12,"changed headline")
+        effects.append(dict(name=name,base=group[0],value=group[1],ci=source["ci95"]))
+    return dict(labels=TITLES,order=order,seeds=seeds,cols=(*COLS,"outcome"),rows=items,effects=effects)
+
+
+def gather():
+    lock,bank = training()
+    primary = lock_test(lock)
+    paths = path_test(lock,load(FILE))
+    extra = seal(lock,reserve(lock,bank)[0])
+    runs = {}
+    docs = []
+    for folder,study,keys,group in ((TARGET,primary,KEYS,"groups"),(PATHS,paths,PATH_KEYS,"arms"),
+                                    (EXT,extra,LONG,"groups")):
+        d = load(folder/"effects.json")
+        docs.append(d)
+        for k in keys:
+            raw = load(folder/"scores"/(k+".json"))
+            runs[k] = validate(raw,study,k)
+            require(per_policy(runs[k])==d[group][k],"totals drift")
+    compare_prefixes(runs)
+    aligned(runs[LONG[0]],runs[LONG[1]],"boss")
+    aligned(runs[LONG[1]],runs[LONG[2]],"early")
+    e,p = ([f"{name}-{r}" for r in STREAMS] for name in ("E","P"))
+    return encode(runs,[
+        ("战斗专训与合并策略",docs[0]["effects"]["E-merged"]["enter"],e,["merged"]),
+        ("增加选路训练",docs[1]["changes"]["P-E"]["enter"],p,e),
+        ("在新路线上续训",docs[2]["effects"]["long-E_P-9901"]["enter"],["long-E"],["P-9901"])])
+
+
+def render(data):
+    tpl = TEMPLATE.read_text(encoding="utf-8")
+    require(tpl.count("%PAYLOAD%")==1,"dashboard placeholder")
+    raw = json.dumps(data,separators=(",",":"),ensure_ascii=False,allow_nan=False).replace("<","\\u003c")
+    return tpl.replace("%PAYLOAD%",raw).encode("utf-8")
+
+
+if __name__=="__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--write",action="store_true")
+    a = p.parse_args()
+    doc = render(gather())
+    if a.write and not PAGE.exists():
+        PAGE.write_bytes(doc)
+    require(doc==PAGE.read_bytes(),"changed dashboard")
+    print("PASS dashboard",len(TITLES),"arms,",len(doc),"bytes")
