@@ -66,6 +66,20 @@ class Tests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 verify_delta(a)
 
+    def test_contrasts(self):
+        from act_report import calculate,brief,table
+        cases = dict(base=self.a,potion=self.a,card=self.a,merged=self.a)
+        for rep in STREAMS:
+            for k,seq in (("G",self.a),("B",self.b),("E",self.e)):
+                cases[f"{k}-{rep}"] = seq
+        report = calculate(cases,STREAMS)
+        self.assertEqual(report["effects"]["E-merged"]["enter"]["n_seeds"],BATCH)
+        self.assertEqual(report["effects"]["E-merged"]["enter"]["change"],1/BATCH)
+        self.assertEqual(report["effects"]["E-B"]["enter"]["change"],0)
+        self.assertEqual(report["effects"]["interaction"]["enter"]["change"],0)
+        self.assertEqual(len(table(cases).splitlines()),1+BATCH*len(cases))
+        self.assertIn("通过率",brief(report,BATCH,STREAMS))
+
     def test_partition(self):
         nums = list(range(BANK))
         for rep in STREAMS:
@@ -76,6 +90,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(set(nums)),len(nums))
         self.assertLess(max(nums),SIZES["train"])
         self.assertEqual(len(seeds()["partitions"]["dev"]),SIZES["dev"])
+
+    def test_seats(self):
+        from act_twin import header,WIRE
+        msg = dict(wire=WIRE,seat=0,seq=7,counts=[1,3],local={"stage":0},phase="boss")
+        header(msg,0,7)
+        for change in (dict(seat=1),dict(seq=8),dict(seed=5),dict(phase="future"),dict(counts=[1]),
+                       dict(local={"stage":1})):
+            with self.assertRaises(RuntimeError):
+                header(dict(msg,**change),0,7)
 
 
 if __name__=="__main__":
