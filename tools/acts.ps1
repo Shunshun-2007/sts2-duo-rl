@@ -2,9 +2,10 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
+    [int[]]$Reps=@(9901),[int]$Until=0,
     [string]$Parent, [string]$Out, [switch]$Fast
 )
 $ErrorActionPreference='Stop'
@@ -31,5 +32,9 @@ if ($Fast) {
     if (!(Test-Path -LiteralPath $Native)) {throw 'Build with .\tools\duo.ps1 Native or omit -Fast.'}
     $Extra+=@('--native',$Native)
 }
-& $Machine.python -B -u "$PSScriptRoot\act_base.py" $Phase --parent $Parent --out $Out --count $Count @Extra
+if ($Phase -in 'smoke','bank') {
+    & $Machine.python -B -u "$PSScriptRoot\act_base.py" $Phase --parent $Parent --out $Out --count $Count @Extra
+} else {
+    & $Machine.python -B -u "$PSScriptRoot\act_train.py" $Phase --parent $Parent --out $Out --until $Until --reps @Reps @Extra
+}
 if ($LASTEXITCODE) {throw "A10 acts failed ($LASTEXITCODE)"}

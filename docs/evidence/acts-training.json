@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-29T04:32:25.400206+00:00",
+  "identity": "c6a4d9660dbf996fcfb37501dae16d4df0ccb6f5b1a2ce741cfccbbca58616d3",
+  "design": {
+    "spec": {
+      "schema": "acts-learning/1",
+      "streams": [
+        9901,
+        9902,
+        9903
+      ],
+      "root": 67192003,
+      "bank": 1024,
+      "block": 4,
+      "scout": 128,
+      "max_scout": 1024,
+      "epochs": {
+        "climb": 48,
+        "boss": 56,
+        "early": 24
+      },
+      "lanes": {
+        "climb": 1,
+        "boss": 3,
+        "early": 4
+      },
+      "groups": {
+        "climb": 12,
+        "boss": 4,
+        "early": 3
+      },
+      "assignment": "Disjoint 576 fresh training seeds per climb run starting at 1024. Boss starts from the merged bank and this stream's climb games. Use the first 128 new greedy general+boss training games per stream starting at 3072+1024*stream_index. If there are no Act 2 encounters across all sources, extend in 128-game blocks, at most 1024 scouts. Stop without training if still empty.",
+      "targets": "Climb learns before the Act 1 boss. Both specialists start from its final EMA. Boss targets the Act 1 boss. Early targets the first two Act 2 combat encounters. Sample up to the fixed number of unique seeds uniformly per update and one prefix per seed, with replacement across updates. Independent seat and lane Gumbel streams. Re-enact accepted native actions from the original RESET up to the target. Match all observations/actions, scheduling and target legality. Keep every attempt.",
+      "credit": "Clipped PPO, public ridge critics for the current round and later payoff. Matched specialists additionally compare each attempt to the other lanes of its prefix. Credit is given once per accepted team decision. Greedy merged policy outside the target.",
+      "deployment": "Shared parent, potion and card adjustments frozen. The general correction applies to Act 1 and the first two encounters of Act 2. Specialists replace the corresponding general correction only. Later encounters revert to the merged policy.",
+      "selection": "Keep all final EMAs. Development may motivate a new registered study. No testing before a separate model, analysis and test-size lock."
+    },
+    "bank": "b828c1ee358e84bc5033344ee3efa2ff83c759a70a417f425f47d48d4a7880d1",
+    "sources": {
+      "act_model.py": "14fd37ef657759c353ab20c336a497cdf0b2a4a0077712700c3f89e5d2e81d46",
+      "act_controller.py": "460b37c2ccb3334a9987ca7f7ffe4436ffe65b56d1598028fce7a4e512da2001",
+      "act_roll.py": "f34feed644fcb16233af076d7cc16b25ee21e7da300ea3940b2bef6f617208ed",
+      "act_credit.py": "2a3be4e7302086b6e788e04ad2a5dc883eac817e4273748dcfb877f164db3039",
+      "act_ppo.py": "35f937963cb71be9621d2be698d22f71c64eeb6a79b5af453d493d6e4c529e68",
+      "act_plan.py": "81e8c7edfcfe71ee2819779ff34a29c06831a5d4c17ada9393d0d3c1c080effe",
+      "act_train.py": "80b3777c525eb98d1573ee7d81f97b952839336f4a651a8e90dd80109c4099ce",
+      "stock_train.py": "a371188472509c5548288576a99ac8c166d04a01ad7b9b331c51373484492fed",
+      "stock_scoring.py": "2c76243d0c644baba34e83388ba0903837f05bdfb8c3190a7cb5d20f8d99b253",
+      "shared_duo.py": "20e545afd062489952dab8a36f97cc6c6ae2d6fa8191e23378b98ff08df9beef",
+      "visible.py": "8bdad1c190c7faee0bf566d530bc76e37af8e7ab9ff071bfc585d7f181df429a",
+      "tokens.py": "4837e41dd644955d57c27cf94262e96f6cf783004245e008f8077527708a42cf",
+      "pool.py": "568b34e951bd7d60d87c01b107f9f832f5defa4b892ec735093dfaa92516c209",
+      "rollout.py": "31aca95c8f3cc49a464b80d2769ba334821387daa0cd05696b129f04983bec5c"
+    }
+  }
+}
