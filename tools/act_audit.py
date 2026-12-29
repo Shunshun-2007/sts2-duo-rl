@@ -17,6 +17,7 @@ from act_rescue_report import OUT as RESCUE,ARMS,TRIPLES
 from act_mirror_report import OUT as MIRROR
 from act_visible_report import OUT as VISIBLE
 import act_encounters as encounters
+import act_choices as choices
 from stock_scoring import verify_native
 
 FOLDERS = (("",KEYS,TARGET),("path",PATH_KEYS,ROUTE),("continue",LONG,CONT),
@@ -171,6 +172,7 @@ def gather(out,scores,n,split):
     pairs = comparisons(scores)
     groups = {k:Counter() for k in scores}
     marks = {k:Counter() for k in pairs}
+    changes = {a+"_"+b:{} for a,b in pairs}
     second = {k:[] for k in scores}
     elapsed = Counter()
     hist = {k:Counter() for k in scores}
@@ -190,8 +192,11 @@ def gather(out,scores,n,split):
             for u,v in zip(blocks[x],blocks[y],strict=True):
                 act = first(u,v,scope)
                 if act:
-                    _,seat,kind = act
+                    i,seat,kind = act
                     marks[x,y].update(["changed",kind,"seat"+str(seat)])
+                    if split=="test":
+                        a,b = (scores[k]["rows"][u["index"]] for k in (x,y))
+                        choices.update(changes[x+"_"+y],u,v,i,seat,a,b)
         print("checked",split,(j+1)*BATCH,"/",n,"seeds,",len(pairs),"pairings",flush=True)
     for k,g in groups.items():
         h = sorted(hist[k].items())
@@ -208,6 +213,7 @@ def gather(out,scores,n,split):
                 scope={x+"_"+y:dict(marks[x,y]) for x,y in pairs})
     if split=="test":
         data["encounters"] = second
+        data["choices"] = changes
     return data
 
 
@@ -278,6 +284,7 @@ def report(a):
           "[完整计数](counters.json) · [实验方法](../../ACTS.md)",""]
     if a["split"]=="test":
         lines += ["[第二幕两战的开场敌人、入场生命与失败分布](ENCOUNTERS.md)",""]
+        lines += ["[第一步分歧与新增、失去的过幕局数](CHOICES.md)",""]
     return "\n".join(lines).encode("utf-8")
 
 
@@ -289,6 +296,7 @@ def export(source=None,pilot=False):
     files = [("counters.json",data_file(obj)),("README.md",report(obj))]
     if not pilot:
         files.append(("ENCOUNTERS.md",encounters.panel(obj["encounters"],scores)))
+        files.append(("CHOICES.md",choices.report(obj,comparisons(scores),scores)))
     for filename,raw in files:
         f = dest/filename
         if source and not f.exists():
