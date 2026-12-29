@@ -16,6 +16,7 @@ from act_prep_report import OUT as READY,SCOPES
 from act_rescue_report import OUT as RESCUE,ARMS,TRIPLES
 from act_mirror_report import OUT as MIRROR
 from act_visible_report import OUT as VISIBLE
+import act_encounters as encounters
 from stock_scoring import verify_native
 
 FOLDERS = (("",KEYS,TARGET),("path",PATH_KEYS,ROUTE),("continue",LONG,CONT),
@@ -170,6 +171,7 @@ def gather(out,scores,n,split):
     pairs = comparisons(scores)
     groups = {k:Counter() for k in scores}
     marks = {k:Counter() for k in pairs}
+    second = {k:[] for k in scores}
     elapsed = Counter()
     hist = {k:Counter() for k in scores}
     for j in range(n//BATCH):
@@ -181,6 +183,8 @@ def gather(out,scores,n,split):
             elapsed[k] += secs
             for r in rows:
                 groups[k].update(describe(r))
+                if split=="test" and any(f["act"]==2 for f in r["fights"]):
+                    second[k].append(encounters.extract(r))
                 hist[k].update(r["latency_us"])
         for (x,y),scope in pairs.items():
             for u,v in zip(blocks[x],blocks[y],strict=True):
@@ -200,8 +204,11 @@ def gather(out,scores,n,split):
                 if limit<=0:
                     g[f"p{q}"] = i
                     break
-    return dict(split=split,n=n,sources={k:v["digest"] for k,v in scores.items()},groups=groups,
+    data = dict(split=split,n=n,sources={k:v["digest"] for k,v in scores.items()},groups=groups,
                 scope={x+"_"+y:dict(marks[x,y]) for x,y in pairs})
+    if split=="test":
+        data["encounters"] = second
+    return data
 
 
 def check(obj,scores,n,split):
@@ -269,6 +276,8 @@ def report(a):
     lines += ["","公开复核通过逐局成绩核对各组总数、轨迹变化次数和先手分组。"
           "首个动作位置、整备和延迟汇总来自本机记录，独立复测需要原始对局。","",
           "[完整计数](counters.json) · [实验方法](../../ACTS.md)",""]
+    if a["split"]=="test":
+        lines += ["[第二幕两战的开场敌人、入场生命与失败分布](ENCOUNTERS.md)",""]
     return "\n".join(lines).encode("utf-8")
 
 
@@ -277,7 +286,10 @@ def export(source=None,pilot=False):
     dest = (PILOT if pilot else TARGET)/"audit"
     obj = gather(source,scores,n,split) if source else load(dest/"counters.json")
     check(obj,scores,n,split)
-    for filename,raw in (("counters.json",data_file(obj)),("README.md",report(obj))):
+    files = [("counters.json",data_file(obj)),("README.md",report(obj))]
+    if not pilot:
+        files.append(("ENCOUNTERS.md",encounters.panel(obj["encounters"],scores)))
+    for filename,raw in files:
         f = dest/filename
         if source and not f.exists():
             f.parent.mkdir(parents=True,exist_ok=True)

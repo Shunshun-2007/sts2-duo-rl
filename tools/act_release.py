@@ -34,6 +34,7 @@ def verify(through="all"):
         return
     check("continue","verify")
     check("exposure")
+    check("encounters")
     check("prep","verify")
     check("rescue","verify")
     check("mirror","verify")

@@ -283,6 +283,17 @@ python -B -S tools\act_visible.py verify
 .\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=67;Models=@('E-9901','P-9901');Fast=$true}
 ```
 
+### 第二幕第一战和第二战分别遇到了谁
+
+查看[训练中的敌人分布](ACTS-EARLY.md)和[实际使用的开场数](ACTS-EXPOSURES.md)。训练时，同一开场的四次尝试可能全部失败，也可能全部成功。某种敌人总共打过多少次和在多少个不同种子中遇到它需要分开看。复核命令如下。
+
+```powershell
+python -B -S tools\act_exposure.py
+python -B -S tools\act_encounters.py
+```
+
+独立测试的报告按实际战斗次序分别计数。未到第二战时，不把它计入第二战的败场。比较两套第二幕策略前，核对到达第二幕首战的开局和完整前缀。由于首战打法可能改变第二战的队伍状态，同时报告第二战仍然有相同前缀的局数。只有本机原始轨迹能完整复核第二战的敌人和进场生命。
+
 ### 发布与复核
 
 同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含七套双进程回执，需等回执发布后再去掉 `--through`。
