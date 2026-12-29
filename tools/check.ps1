@@ -6,7 +6,7 @@ $env:PYTHONUTF8='1'
 foreach ($Script in @('skills\sts2-duo-rl\scripts\selftest.py','training\sts2-duo\a0\test0.py',
                       'training\sts2-duo\route\test_exchange.py','tools\test_twin.py','tools\test_adjusted.py',
                       'tools\test_transfer.py','tools\test_act_scores.py','tools\test_act_path.py','tools\test_review.py',
-                      'tools\test_progress.py','observer\test_observer.py')) {
+                      'tools\test_act_mirror.py','tools\test_progress.py','observer\test_observer.py')) {
   & $Python -B -S (Join-Path $Root $Script)
   if ($LASTEXITCODE -ne 0){ throw "Test failed for $Script" }
 }

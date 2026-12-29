@@ -17,6 +17,8 @@ from act_prep import seal as seal_prep
 from act_prep_report import OUT as PREP
 import act_rescue as rescue
 from act_rescue_report import OUT as SIL,TRIPLES
+import act_mirror as mirror
+from act_mirror_report import OUT as MIRROR
 from act_scores import aligned,KINDS
 
 PAGE = TARGET/"index.html"
@@ -30,6 +32,7 @@ for r in STREAMS:
 TITLES.update(dict(zip(LONG,("加练沿途","加练首领","三段续训"),strict=True)))
 TITLES.update(dict(zip(SCOPES,("再练选牌","再练整备","选牌与整备"),strict=True)))
 TITLES.update(dict(zip(rescue.ARMS,("首领自模仿","两段自模仿","新整备与首领自模仿","新整备与两段自模仿"),strict=True)))
+TITLES[mirror.KEY] = "首领成对扰动"
 
 
 def encode(sets,metrics):
@@ -63,11 +66,12 @@ def gather():
     prep = reserve_prep(reg)
     ready = seal_prep(lock,reg,prep)
     imitation = rescue.seal(lock,reg,prep,rescue.reserve(prep))
+    paired = mirror.seal(lock,reg,mirror.reserve(reg))
     runs = {}
     docs = []
     for folder,study,keys,group in ((TARGET,primary,KEYS,"groups"),(PATHS,paths,PATH_KEYS,"arms"),
                                     (EXT,extra,LONG,"groups"),(PREP,ready,SCOPES,"groups"),
-                                    (SIL,imitation,rescue.ARMS,"groups")):
+                                    (SIL,imitation,rescue.ARMS,"groups"),(MIRROR,paired,(mirror.KEY,),"groups")):
         d = load(folder/"effects.json")
         docs.append(d)
         for k in keys:
@@ -77,6 +81,7 @@ def gather():
     compare_prefixes(runs)
     aligned(runs[LONG[0]],runs[LONG[1]],"boss")
     aligned(runs[LONG[1]],runs[LONG[2]],"early")
+    aligned(runs[mirror.REF],runs[mirror.KEY],"boss")
     for old,b,new in TRIPLES:
         aligned(runs[old],runs[b],"boss")
         aligned(runs[b],runs[new],"early")
@@ -84,11 +89,14 @@ def gather():
     return encode(runs,[
         ("战斗专训与合并策略",docs[0]["effects"]["E-merged"]["enter"],e,["merged"]),
         ("增加选路训练",docs[1]["changes"]["P-E"]["enter"],p,e),
+        ("原模型加药水和选牌",docs[0]["effects"]["merged-base"]["enter"],["merged"],["base"]),
+        ("合并后只改选路",docs[1]["changes"]["M-merged"]["enter"],["M"],["merged"]),
         ("在新路线上续训",docs[2]["effects"]["long-E_P-9901"]["enter"],["long-E"],["P-9901"]),
         ("再训练选牌和整备",docs[3]["effects"]["两项合计"]["enter"],["ready-both"],["long-E"]),
         ("续训后加首领自模仿",docs[4]["effects"]["sil-B_long-E"]["enter"],["sil-B"],["long-E"]),
         ("新整备后加首领自模仿",docs[4]["effects"]["ready-sil-B_ready-both"]["enter"],
-         ["ready-sil-B"],["ready-both"])])
+         ["ready-sil-B"],["ready-both"]),
+        ("续训后做成对扰动",docs[5]["effects"]["enter"],[mirror.KEY],[mirror.REF])])
 
 
 def render(data):

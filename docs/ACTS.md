@@ -239,9 +239,37 @@ foreach ($Model in @('E-9901','M','P-9901')) {
 
 训练权重发布后才能用 `rescue-dev` 在开发集复查。独立评测登记后才能运行 `rescue-test`。训练中已有明确记录的死亡会被刻意重复，不能据此推断新局胜率。
 
+### 追加消融　训练时也只取最高分动作
+
+在最初三条训练流的首领战里，同一开场各试三次，672 组中只有 28 组的胜负不完全相同。把随机性放到参数上，能否直接改善正式使用时的贪心表现？另设一组 `mirror-B`，以 `long-E` 为固定参照，不与自模仿叠加。
+
+1. 从 1,536 次续训开局中提取到达首领的所有真实开场，胜局、败局都要。每轮用 16 个不同种子，从普通开局复放到首领。轮内每个种子只有一对尝试。遍历全部来源后，才能在新一轮使用同一个开场。
+2. 两位猎手共用 102 个首领战特征系数。从相同参数出发，一局加上扰动向量，另一局减去同一向量。两局都按当前最高分行动。每场仅用一份权重，没有游戏内重试或多模型投票。卡牌偏置、药水、选牌、选路和其他战斗不参与更新。
+3. 打赢得 2 分，另加全队剩余生命比例乘以 0.2。打输时，根据最后一个动作前仍可见的敌人总生命，计算相对开场时减少的比例，最低取零。训练只看这场首领战，双方仍继续到全局自然结束。每轮用 16 对分差估计更新方向，执行一次 Adam 更新。只保留第 96 轮的移动平均。
+4. 公开文件仅保留复核所需的数值。无需游戏即可重新构造全部扰动方向、重算每轮的两个动量和最终推理权重。原生轨迹和合法动作在本机逐组核对。
+
+`test_act_mirror.py` 使用合成输入检查方向、同分、断点、权重篡改拒绝和 96 轮数值重算。真实开场自检使用独立 QA 种子，依赖 `smoke`。正式训练要有本机的续训原始记录。需要按阶段等登记、模型和成绩发布后，再分别复现训练、推理和统计。
+
+```powershell
+python -B -S tools\test_act_mirror.py
+.\tools\quiet.ps1 acts Run -Options @{Phase='mirror-qa';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='mirror-train';Until=1;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='mirror-train';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='mirror-train';VerifyOnly=$true;Fast=$true}
+python -B -S tools\act_mirror.py verify
+```
+
+### 本机复盘两份策略的首个分歧
+
+`review` 根据公开的逐局成绩和冻结权重，从开局重打指定的一局，核对完整轨迹摘要后才在 `.local/acts-v2/stories` 生成网页。传入两种策略时，可以跳到首个不同选择并切换视角。分数仅表示当次动作排序。分开以后的战斗和菜单可能已完全不同。该复盘不再次计分。名称从本机合法游戏文件读取，网页留在本机。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=67;Models=@('E-9901','P-9901');Fast=$true}
+```
+
 ### 发布与复核
 
-同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含五套双进程回执，需等回执发布后再去掉 `--through`。
+同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含六套双进程回执，需等回执发布后再去掉 `--through`。
 
 ```powershell
 python -B -S tools\act_release.py --through pilot
@@ -262,9 +290,11 @@ python -B -S tools\act_report.py
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Continued=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Prepared=$true;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Rescue=$true;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Mirror=$true;Fast=$true}
 python -B -S tools\act_continue_report.py
 python -B -S tools\act_prep_report.py
 python -B -S tools\act_rescue_report.py
+python -B -S tools\act_mirror_report.py
 ```
 
-`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`，`Rescue=$true` 复查 `ready-sil-E`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
+`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`，`Rescue=$true` 复查 `ready-sil-E`，`Mirror=$true` 复查 `mirror-B`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。

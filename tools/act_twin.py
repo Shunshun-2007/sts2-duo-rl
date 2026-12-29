@@ -28,13 +28,13 @@ def code_id():
                     TOOL/"act_prep_model.py",TOOL/"act_prep_spec.py")})
 
 
-def binding(rep,path=False,continued=False,prepared=False,rescue=False):
+def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=False):
     lock,bank = training()
     weights = state(RELEASE,lock,f"E-{rep}")
     route = None
     prep = None
-    require(sum((path,continued,prepared,rescue))<=1,"choose one evaluation")
-    if continued or prepared or rescue:
+    require(sum((path,continued,prepared,rescue,mirror))<=1,"choose one evaluation")
+    if continued or prepared or rescue or mirror:
         from act_continue import BASE,reserve,seal,deploy,BUNDLE
         require(rep==BASE and not path,"continued replay has its own model and route")
         reg,route = reserve(lock,bank)
@@ -42,6 +42,13 @@ def binding(rep,path=False,continued=False,prepared=False,rescue=False):
         key = "long-E"
         weights = deploy(lock,reg,BUNDLE,key)
         folder = ROOT/"docs/results-acts-continue/scores"
+        if mirror:
+            import act_mirror as paired
+            registered = paired.reserve(reg)
+            study = paired.seal(lock,reg,registered)
+            weights = paired.variant(weights,registered)
+            key = paired.KEY
+            folder = ROOT/"docs/results-acts-mirror/scores"
         if prepared or rescue:
             from act_prep import seal as prep_study,publish
             from act_prep_spec import reserve as prep_protocol
@@ -280,6 +287,7 @@ if __name__=="__main__":
     p.add_argument("--continued",action="store_true")
     p.add_argument("--prepared",action="store_true")
     p.add_argument("--rescue",action="store_true")
+    p.add_argument("--mirror",action="store_true")
     p.add_argument("--seat",type=int,choices=[0,1])
     for name in ("packet","parent","out","native","receipt"):
         p.add_argument("--"+name,type=Path)
@@ -287,7 +295,7 @@ if __name__=="__main__":
     if a.action=="worker":
         worker(a)
     else:
-        ref,weights,games,bank = binding(a.rep,a.route,a.continued,a.prepared,a.rescue)
+        ref,weights,games,bank = binding(a.rep,a.route,a.continued,a.prepared,a.rescue,a.mirror)
         if a.action=="verify":
             check(load(a.receipt),ref,games)
         else:

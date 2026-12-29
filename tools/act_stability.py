@@ -11,7 +11,7 @@ from act_rescue_report import TRIPLES
 
 COMPARE = [(f"G-{r}",f"B-{r}",f"E-{r}") for r in STREAMS]+[
            ("long-G","long-B","long-E"),*TRIPLES]
-REFERENCES = ("merged","E-9901","P-9901","long-E","ready-both","ready-sil-E")
+REFERENCES = ("merged","E-9901","P-9901","long-E","ready-both","ready-sil-E","mirror-B")
 METRICS = {"boss":"走到第一幕首领","enter":"通过第一幕","both2":"赢下第二幕前两场"}
 
 
@@ -62,6 +62,7 @@ def summarize(runs):
     for a,b,e in COMPARE:
         paired[b] = switches(runs[a],runs[b],"boss")
         paired[e] = switches(runs[b],runs[e],"early")
+    paired["mirror-B"] = switches(runs["long-E"],runs["mirror-B"],"boss")
     return dict(replicated=replicated,paired=paired,backgrounds={k:breakdown(runs[k]) for k in REFERENCES})
 
 
@@ -78,18 +79,18 @@ def text(d,n):
         for p,values in d["replicated"][key].items():
             lines.append(f"| {name} | {p} | "+" | ".join(map(str,values))+" |")
     lines += ["","G 是通用战斗训练，B 替换首领，E 再替换第二幕前两场，P 在 E 上加选路。"
-              "续训、整备和自模仿都只从第一条训练流延伸，没有三份重复。","",
+              "续训、整备、自模仿和成对扰动都只从第一条训练流延伸，没有三份重复。","",
               "## 在相同起点，有多少败局真的变成胜局","",
               "首领比较看能否进第二幕，第二幕比较看能否连赢开头两战。每组只看实际遇到该战的开局。"
               "两份策略必须在进入目标战前的观察与操作完全一致。轨迹变化可能换了打法但没有改变胜负。","",
               "| 对照 → 替换 | 目标 | 同开场 | 轨迹改变 | 都成功 | 失败变成功 | 成功变失败 | 都失败 | 双侧 p |",
               "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for a,b,e in COMPARE:
-        for x,y,k in ((a,b,"首领"),(b,e,"二幕")):
-            u = d["paired"][y]
-            cells = [str(u[name]) for name in ("n","changed","kept","gained","lost","neither")]
-            p = "—" if u["p"] is None else f"{u['p']:.4g}"
-            lines.append(f"| {x} → {y} | {k} | "+" | ".join(cells)+f" | {p} |")
+    pairs = [pair for a,b,e in COMPARE for pair in ((a,b,"首领"),(b,e,"二幕"))]
+    for x,y,k in [*pairs,("long-E","mirror-B","首领")]:
+        u = d["paired"][y]
+        cells = [str(u[name]) for name in ("n","changed","kept","gained","lost","neither")]
+        p = "—" if u["p"] is None else f"{u['p']:.4g}"
+        lines.append(f"| {x} → {y} | {k} | "+" | ".join(cells)+f" | {p} |")
     lines += ["","p 值使用精确 McNemar 检验，只以两边胜负不同的开局为分母，未校正多重比较。"
               "没有胜负变化时用横线表示。即使经验重采样的区间缩到零，也不能据此判定两种策略等效。","",
               "## 全局走到哪一步","",

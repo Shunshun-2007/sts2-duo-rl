@@ -2,13 +2,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','review')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
     [string[]]$Models,[int]$Size=0,[switch]$Published,[switch]$VerifyOnly,
     [string]$Parent, [string]$Out, [switch]$Fast, [switch]$WithPath, [switch]$Continued, [switch]$Prepared,
-    [switch]$Rescue
+    [switch]$Rescue,[switch]$Mirror,[string]$Game,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -37,7 +37,17 @@ if ($Fast) {
     if (!(Test-Path -LiteralPath $Native)) {throw 'Build with .\tools\duo.ps1 Native or omit -Fast.'}
     $Extra+=@('--native',$Native)
 }
-if ($Phase -eq 'rescue-qa') {
+if ($Phase -eq 'review') {
+    if (!$Game -or !$Models -or $Index -lt 0) {throw 'Review requires Game, Models and Index.'}
+    $Extra+=@('--pck',(Join-Path $Game 'SlayTheSpire2.pck'),'--keys')
+    $Extra+=$Models
+    & $Machine.python -B -u "$PSScriptRoot\act_replay.py" --parent $Parent --out $Out --split $Split --index $Index @Extra
+} elseif ($Phase -eq 'mirror-qa') {
+    & $Machine.python -B -u "$PSScriptRoot\test_act_mirror.py" --live --parent $Parent --out $Out @Extra
+} elseif ($Phase -like 'mirror-*') {
+    if ($VerifyOnly) {$Extra+='--audit'}
+    & $Machine.python -B -u "$PSScriptRoot\act_mirror.py" $Phase.Substring(7) --parent $Parent --out $Out --until $Until --size $Size @Extra
+} elseif ($Phase -eq 'rescue-qa') {
     & $Machine.python -B -u "$PSScriptRoot\test_act_rescue.py" --live --parent $Parent --out $Out @Extra
 } elseif ($Phase -like 'rescue-*') {
     if ($VerifyOnly) {$Extra+='--audit'}
@@ -68,6 +78,7 @@ if ($Phase -eq 'rescue-qa') {
     if ($Continued) {$Extra+='--continued'}
     if ($Prepared) {$Extra+='--prepared'}
     if ($Rescue) {$Extra+='--rescue'}
+    if ($Mirror) {$Extra+='--mirror'}
     & $Machine.python -B -u "$PSScriptRoot\act_twin.py" run --parent $Parent --out $Out --rep $Reps[0] @Extra
 } elseif ($Phase -in 'dev','test') {
     if ($Published) {$Extra+='--published'}

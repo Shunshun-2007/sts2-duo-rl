@@ -9,7 +9,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 STAGES = ("pilot","training","dev","scores","all")
 REPLAYS = {"E-9901":None,"P-9901":"--route","long-E":"--continued","ready-both":"--prepared",
-           "ready-sil-E":"--rescue"}
+           "ready-sil-E":"--rescue","mirror-B":"--mirror"}
 
 
 def verify(through="all"):
@@ -36,11 +36,12 @@ def verify(through="all"):
     check("exposure")
     check("prep","verify")
     check("rescue","verify")
-    for stage in ("continue","ready","rescue"):
+    check("mirror","verify")
+    for stage in ("continue","ready","rescue","mirror"):
         check("dev","--through",stage)
     if through=="dev":
         return
-    for phase in ("report","path_report","continue_report","prep_report","rescue_report",
+    for phase in ("report","path_report","continue_report","prep_report","rescue_report","mirror_report",
                   "audit","stability","board"):
         check(phase)
     if through=="scores":
