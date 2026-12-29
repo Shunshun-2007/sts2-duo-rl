@@ -1,0 +1,43 @@
+{
+  "identity": "e81c8758b748809f4832dec4021bcd53202545f1ab932acf2bf6cd96314406d5",
+  "design": {
+    "schema": "acts-focus/1",
+    "study": "e9b4a1fed1775acd3278a16c128bd8070f9e8fe8725db46315e635dbed08c89e",
+    "initial": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+    "key": "focus-deck",
+    "reference": "ready-deck",
+    "allocation": {
+      "first": 3200,
+      "last": 3967,
+      "count": 768,
+      "scout": "82594ff3dd07e1ca173b2719a4472e19952cfc5de4c6bceb29c7ad0c7866306d",
+      "seeds": "02e76793b785d99a8b0a7735c876d0ec587c6c327798a50b193e637f990cf7fd"
+    },
+    "rounds": 96,
+    "rep": 9951,
+    "rng": 6095423,
+    "per": 8,
+    "lanes": 4,
+    "rationale": "On 128 development openings, changes to card rewards alone reached Act 2 on 23 seeds vs 7 under long-E. Does further training on these decisions improve the result?",
+    "update": "Start from the final menu EMA with reset Adam. For each new training seed, play one fixed ready-deck reference and three independent on-policy lanes. Sample only the seat's eligible Act 1 card offers before the boss. Freeze all other choices including the potion, route, camp, shop, boss and early Act 2 heads. Keep all seeds. Use the same team payoff, other-three baseline, PPO clipping and last EMA as the preparation study.",
+    "comparison": "One additional exploratory comparison against ready-deck for Act 2 entry from RESET. Use the entire shared test panel. No checkpoint or seed selection. No pooling.",
+    "sources": {
+      "focus": "d53356f0438509168983a67c1ca166c151b88d7815f466ef793ecf3acdd36d81",
+      "focus_train": "99b368bdc2e48c8288fef9b36346b45f217f54a74637c2551b6820e5a78733a8",
+      "prep_model": "e346f2d6373b3b642e36fa090ed03b31f0a2ae367297a7f297f182e96064039b",
+      "prep_train": "9483748bd755d618da8d3208cff0b95bd33543926d8c6e072edf38e39fb8291f",
+      "prep_spec": "4b061f852040d5af4da32a4aef2f9da895a8ce90e04fd901531237a07220ae76",
+      "prep": "edafc947236c1749803c64a29b805872519864716c09a1e4c4532147d90ba6eb",
+      "ppo": "35f937963cb71be9621d2be698d22f71c64eeb6a79b5af453d493d6e4c529e68",
+      "path_eval": "9fe656c1ca31d9c491caf91949821b1527c64413d5c8376ccbbd1a27d1207990",
+      "continue": "398e5331c17f4cdc1b1a349a794ca3912bb35b8e0a6562a6eb99e183c0a509a4",
+      "eval": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "batch": "89dda796e4a0f00b6262c3083334c2c0bc94ba9a222add6af7c6f44f10e40971",
+      "scores": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "controller": "460b37c2ccb3334a9987ca7f7ffe4436ffe65b56d1598028fce7a4e512da2001",
+      "host": "43b14657c893ca5a082f5edbf4ff0d0e8466c583dcd4f5dc193a90cb5c7c44c3",
+      "plan": "db14c9d9cbd902c38718f0ddafb64894a850efd443bde4ddde4f4852a86d1c76"
+    }
+  },
+  "utc": "2026-12-29T13:32:28.535381+00:00"
+}
