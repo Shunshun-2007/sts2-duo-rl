@@ -7,7 +7,7 @@ param(
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
     [string[]]$Models,[int]$Size=0,[switch]$Published,[switch]$VerifyOnly,
-    [string]$Parent, [string]$Out, [switch]$Fast
+    [string]$Parent, [string]$Out, [switch]$Fast, [switch]$WithPath
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -45,6 +45,7 @@ if ($Phase -like 'path-*') {
     & $Machine.python -B -u "$PSScriptRoot\act_order.py" --out $Out @Extra
 } elseif ($Phase -eq 'twin') {
     if ($Reps.Count -ne 1) {throw 'Choose exactly one trained stream for the offline two-worker check.'}
+    if ($WithPath) {$Extra+='--route'}
     & $Machine.python -B -u "$PSScriptRoot\act_twin.py" run --parent $Parent --out $Out --rep $Reps[0] @Extra
 } elseif ($Phase -in 'dev','test') {
     if ($Published) {$Extra+='--published'}

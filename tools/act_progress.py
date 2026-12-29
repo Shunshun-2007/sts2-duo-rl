@@ -4,7 +4,8 @@ import argparse
 from pathlib import Path
 from act_base import ROOT, require, load, BATCH
 from act_plan import training, STREAMS, EPOCHS, BLOCK, BANK
-from act_proof import RELEASE, publish
+from act_proof import RELEASE, publish, KEYS
+from act_path_eval import PATH_KEYS,DEV_KEYS
 
 STAGE = {"climb":"沿途战斗","boss":"第一幕首领","early":"第二幕前两战"}
 DEST = ROOT/"docs/ACTS-TRAINING.md"
@@ -34,10 +35,21 @@ def summarize(goal,lines,seconds):
                 err=max(r["ppo"]["max_error"] for r in lines),first=window(lines[:8],goal),last=window(lines[-8:],goal))
 
 
+def throughput(files):
+    marks = [load(f) for f in sorted(files)]
+    if not marks:
+        return 0,""
+    require(all(m["offset"]==i*BATCH and m["seconds"]>0 and m["calls"]>0
+                for i,m in enumerate(marks)),"missing batch or invalid timing")
+    secs = sum(m["seconds"] for m in marks)
+    steps = sum(m["calls"] for m in marks)
+    return len(marks)*BATCH,f"　{steps:,} 次决策，平均每秒 {steps/secs:.1f} 步"
+
+
 def progress(out,reps):
     print("只读已完成批次。训练中可重复同一开局，正式成绩另算。")
-    bank = list((out/"bank").glob("done-*.json"))
-    print(f"初始训练库 {len(bank)*BATCH}/{BANK} 局")
+    done,rate = throughput((out/"bank").glob("done-*.json"))
+    print(f"初始训练库 {done}/{BANK} 局{rate}")
     for rep in reps:
         for goal in EPOCHS:
             folder = out/"learn"/str(rep)/goal
@@ -56,6 +68,14 @@ def progress(out,reps):
         if (scout/"summary.json").is_file():
             g = load(scout/"summary.json")["games"]
             print(f"{rep} 额外训练开局 {g['teams']} 局，其中 {g['enter']} 局到第二幕，{g['early']} 局实际遇战。")
+    for root,keys in ((out,KEYS),(out/"path",DEV_KEYS)):
+        for pat,label in (("dev-*","开发"),("test-*","留出")):
+            for panel in sorted(root.glob(pat)):
+                keys_here = PATH_KEYS if pat=="test-*" and root!=out else keys
+                for k in keys_here:
+                    n,rate = throughput((panel/k).glob("done-*.json"))
+                    if n:
+                        print(f"{label} {k}　{n}/{panel.name.split('-')[-1]} 局{rate}")
     if (out/"STOP").exists():
         print("已检测到停止标记。")
 

@@ -1,5 +1,13 @@
 # 已实现的训练与合作流程
 
+## 标准 A10 第一幕和第二幕初期
+
+- 在独立的 `sts2-duo-rl` 仓库中按[第一幕实验手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS.md)操作。确认 `.local/acts-host.json` 与 `.local/acts-v2`，读取 `docs/evidence/acts-panel-v2.json` 和 `acts-training-v2.json`。旧版 `.local/acts` 仅供核对。升级宿主后从相同种子重建批次，不能把旧记录移入新目录。
+- 首次使用 `tools/act_build.ps1 -Game $Game` 构建单独的实验宿主。它防止状态的显示字段因上局缓存而漂移。保留旧宿主和原始游戏，任何重放分歧都应保留记录。用 `order` 复现训练索引 1195 的冷、热启动差异。
+- 先用 `python -B -S tools/act_progress.py` 看完整批次，再核对相应进程。用 `.\tools\quiet.ps1 acts Run -Options @{Phase='train';Reps=9901;Fast=$true}` 续跑。只用一个宿主。若要停止，在输出目录建 `STOP`，确认正常停在批次边界后保留断点。
+- 两个玩家共享选牌与药水策略，G 学沿途战斗，B 只替换第一幕首领，E 只替换第二幕前两场。P 是单独的路线实验，不能并入 E 的结果。对照组变化前的战斗前缀要完全一致。开发和留出从零开局，同一种子训练中多次重试只算多次训练成本。
+- 复核已发布权重时用 `act_proof.py`、`act_progress.py --verify`、`act_report.py` 和 `act_path_report.py`。正式报告列出所有开局的通过率、打到首领后的胜率和第二幕遇战后的分母。`twin` 复查 E 或 `WithPath=$true` 的 P。只有同机两个进程各自决策，不能写成在线验证。
+
 双静默猎手的公开仓库为 [Shunshun-2007/sts2-duo-rl](https://github.com/Shunshun-2007/sts2-duo-rl)。实际可执行配置见 [plan_duo.json](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/training/sts2-duo/route/plan_duo.json)，工作流见 [双机操作手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/COOP.md)。本技能的 `assets/duo-silent.json` 保留初始设计。复现实验时以目标 Git 提交内的脚本、锁定文件和参数为准。
 
 ## 识别工作目录

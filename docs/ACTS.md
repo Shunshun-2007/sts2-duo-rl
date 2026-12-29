@@ -134,6 +134,7 @@ python -B -S tools\act_proof.py
 python -B -S tools\act_report.py
 .\tools\quiet.ps1 acts Run -Options @{Phase='test';Models=@('merged','G-9901','B-9901','E-9901');Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='twin';Reps=9901;WithPath=$true;Fast=$true}
 ```
 
-`twin` 只做离线复现。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量、当前公开战斗阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
+`twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
