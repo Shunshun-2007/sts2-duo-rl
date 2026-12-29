@@ -1,0 +1,106 @@
+{
+  "study": "8888ae8cf6b8f639ef7f580f91910d8840bca35e719a41827c2bfdc5dd756f6d",
+  "rep": 9901,
+  "g": "be8f00d7d9d1fbaedf1e9bb9efa6e607f768bf76821a76404798a27cbfccf8be",
+  "b": "987811e70cc21a3a5df616f795dfe406e7b1f7c312f0945bb35dd81ca43362b5",
+  "games": {
+    "teams": 128,
+    "steps": 43120,
+    "four": 95,
+    "elite": 33,
+    "boss": 26,
+    "enter": 1,
+    "early": 1,
+    "clears": 0,
+    "floor": 1342,
+    "best": 20
+  },
+  "proof": [
+    [
+      "505622c547b9bbaaa22577cb74d4fc453d678ec40e7b0f619cf8536b788c0924",
+      {
+        "mode": "Standard",
+        "teams": 32,
+        "wins": 0,
+        "deaths": 32,
+        "caps": 0,
+        "aborts": 0,
+        "abandoned": 0,
+        "decisions": 10901,
+        "errors": 0,
+        "debug": 0,
+        "refused": 0,
+        "order": 0,
+        "choice_order": 0,
+        "unmapped": 0,
+        "overflows": 0,
+        "unknown": 0
+      }
+    ],
+    [
+      "28c20193361d7c755f973f2325ed0beeedf6490974059f0676744c93f07038e9",
+      {
+        "mode": "Standard",
+        "teams": 32,
+        "wins": 0,
+        "deaths": 32,
+        "caps": 0,
+        "aborts": 0,
+        "abandoned": 0,
+        "decisions": 9913,
+        "errors": 0,
+        "debug": 0,
+        "refused": 0,
+        "order": 0,
+        "choice_order": 0,
+        "unmapped": 0,
+        "overflows": 0,
+        "unknown": 0
+      }
+    ],
+    [
+      "f6f771dc1855e84f4459ad7bc904cee3eaf89fd0d1e83f526f67f7af532e3cde",
+      {
+        "mode": "Standard",
+        "teams": 32,
+        "wins": 0,
+        "deaths": 32,
+        "caps": 0,
+        "aborts": 0,
+        "abandoned": 0,
+        "decisions": 11371,
+        "errors": 0,
+        "debug": 0,
+        "refused": 0,
+        "order": 0,
+        "choice_order": 0,
+        "unmapped": 0,
+        "overflows": 0,
+        "unknown": 0
+      }
+    ],
+    [
+      "f7812bff80e98b0314ebb16a73d16401751f6ca6579d66781efaf2d7d52138df",
+      {
+        "mode": "Standard",
+        "teams": 32,
+        "wins": 0,
+        "deaths": 32,
+        "caps": 0,
+        "aborts": 0,
+        "abandoned": 0,
+        "decisions": 10935,
+        "errors": 0,
+        "debug": 0,
+        "refused": 0,
+        "order": 0,
+        "choice_order": 0,
+        "unmapped": 0,
+        "overflows": 0,
+        "unknown": 0
+      }
+    ]
+  ],
+  "seconds": 197.74492369999643,
+  "pool": "b982ea32c8707153bf425212c22c013ca4a4364c76605fe69d444511c4e93345"
+}

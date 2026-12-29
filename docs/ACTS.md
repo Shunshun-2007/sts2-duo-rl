@@ -98,6 +98,13 @@ B 和 E 都从 G 的最终指数移动平均权重开始。每个种子在同一
 
 用 `python -B -S tools\act_exposure.py --reps 9901 --goals boss` 可从[分组记录](../models/acts-v2/9901/boss/exposure.json)核对种子数、确切前缀数、每轮胜场和轨迹摘要。这些重试全部属于训练。
 
+9901 的[第二幕训练](../models/acts-v2/9901/early/final.json)有 12 个来源种子和 50 个可用开场。实际抽到全部 12 个种子、36 个开场。288 次首战均获胜，263 次继续打赢第二场。每组四次尝试的首战结果完全相同。与之前的战斗策略相比是否有提升，只看相同留出开场下的配对成绩。下载这条流的数值权重后，可以执行下方两条命令复核。
+
+```powershell
+python -B -S tools\act_proof.py --reps 9901
+python -B -S tools\act_exposure.py --reps 9901
+```
+
 ## 怎么看结果
 
 完整留出成绩发布后，下载 `docs/results-acts/index.html` 在本机打开。可以在 20 组策略中自选两组，筛出同种子下只有一组过幕的记录，按最高层或楼层差排序。检索框支持种子片段，也可输入 `#` 加测试索引。页面完全离线。报告与逐局成绩保留后运行 `python -B -S tools\act_board.py` 可核对文件。
