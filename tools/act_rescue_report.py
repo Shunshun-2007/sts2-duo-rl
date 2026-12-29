@@ -77,7 +77,7 @@ def brief(d,n):
          "重试数和救回的战斗只用于说明训练覆盖，均未计入正式胜率。","",
          f"使用两组已发布参照，另执行 {n*len(ARMS):,} 局离线正式对局。全部核对受理动作和自然终局。"
          "没有宿主错误、中断或映射故障。","",
-         "[训练登记](../evidence/acts-rescue-v2.json) · [测试登记](../evidence/acts-rescue-test.json) · "
+         "[示范来源与覆盖](../ACTS-DEMONSTRATIONS.md) · [训练登记](../evidence/acts-rescue-v2.json) · [测试登记](../evidence/acts-rescue-test.json) · "
          "[完整统计](effects.json) · [逐局 CSV](teams.csv) · [分组成绩](scores/) · [方法](../ACTS.md)",""]
     return "\n".join(lines).encode("utf-8")
 

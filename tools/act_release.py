@@ -38,6 +38,7 @@ def verify(through="all"):
     check("encounters")
     check("prep","verify")
     check("rescue","verify")
+    check("demonstrations")
     check("mirror","verify")
     check("visible","verify")
     check("focus","verify")
