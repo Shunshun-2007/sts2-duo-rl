@@ -1,0 +1,23 @@
+{
+  "design": {
+    "plan": "b69386d77fcb6a4d199311ea96bf10253deb2f874593ed46965ba46c65df4c62",
+    "training": "f713811e3d0282395ce01116375618629a25c213056c38c92071732d163d456e",
+    "model": "d8bab0514039d9dd3ffc2e8227af69187fbcd62abecc0e372209d928baa77218",
+    "settings": {
+      "deck-E": {},
+      "joined": {},
+      "new-route": {
+        "route": "f8dfb741877f8b6fa5965a77db525065a2e190f517a1fa357da731c59e9c1847"
+      },
+      "new-rest": {
+        "rest": "20c4ad5439ebd78266e22e31f14d3f503aa97d413dc94bfdecb712877313d24f"
+      },
+      "joint": {
+        "route": "f8dfb741877f8b6fa5965a77db525065a2e190f517a1fa357da731c59e9c1847",
+        "rest": "20c4ad5439ebd78266e22e31f14d3f503aa97d413dc94bfdecb712877313d24f"
+      }
+    }
+  },
+  "identity": "69ba5acf327e2c380ebf351bf6439cb6e78a3d9a2a9c1398caf296dd5042e344",
+  "utc": "2026-12-30T21:59:58.685797+00:00"
+}
