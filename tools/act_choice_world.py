@@ -86,6 +86,10 @@ class Choice:
                         (chosen,e["x"]) in opts and old!=chosen,"unmatched pre-intervention state")
             self.waiting.pop(0)
         elif k in self.weights:
+            # A rest room also emits a separate PROCEED prompt. It has no
+            # heal/smith comparison, just as a map may have no alternate vote.
+            if not opts:
+                return [z]
             chosen = pick(old,opts,self.weights[k])
         elif not self.capture or not opts:
             return [z]

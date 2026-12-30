@@ -49,6 +49,7 @@ class Grid:
 
 
 def visibility():
+    from act_choice_world import Choice
     left,right,hp,x = feature()
     view = Obj(n=3,public=hp,nums=Grid([[0.]*32,left,right,left]),cats=Grid([[0,6],[0,6],[0,4]]))
     q = Obj(view=view,extra=Grid([[0,0],[1,0],[0,1]]))
@@ -63,6 +64,17 @@ def visibility():
                 not project(q,score(0),"rest"),"orientation or non-heal action")
         q.extra = Grid([[0,0],[1,0],[0,0]])
         require(not project(q,score(1),"rest"),"unavailable smith")
+        class Frozen:
+            def __call__(self,qs):
+                return [result]
+        result = score(0)
+        q.view.n = 1
+        pi = Choice(Frozen(),weights={k:[0.]*n for k,n in WIDTH.items()})
+        pi.events.append([])
+        with patch.dict(sys.modules,act_roll=Obj(only=None)):
+            for k in SCOPES:
+                pi.stage = k
+                require(pi([q])==[result] and not pi.events[0],"logged an ineligible proceed prompt")
 
 
 def intervention():

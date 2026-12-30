@@ -1,0 +1,128 @@
+{
+  "design": {
+    "schema": "acts-paired-preparation/1",
+    "namespace": "a10-silent-paired-choices-20261230-v1",
+    "sizes": {
+      "train": 1536,
+      "dev": 32,
+      "test": 1024
+    },
+    "batch": 32,
+    "seeds": "d589df779b58b40730227b9bf20e703c635cb22895d0d91bd8d77d16bd008989",
+    "previous": "6b5177a5954e15d1b211c786f67cbccb6b158614f88527f506aaa52164974b9f",
+    "mode": "Standard",
+    "ascension": 10,
+    "seats": [
+      "SILENT",
+      "SILENT"
+    ],
+    "sources": {
+      "act_confirm.py": "5467f743d03538190b7affeca77d0693a6020b896d1584716c2577323874f6ac",
+      "metrics0.py": "0b0c37216eba7918b8f6f3b1bcabccac99f5b7396580f1a184daf4aa4e843d43",
+      "venue.py": "bb360eb1a3d5fa64d26bb0aeddc6765b4e399f51f90e016b9c67c5b707d53c1b",
+      "stock_scoring.py": "2c76243d0c644baba34e83388ba0903837f05bdfb8c3190a7cb5d20f8d99b253",
+      "act_adapt.py": "72d8a24961ce438c9b5b4d480b2e5f3ce45a1b0ffaa343e4ef2835b52182fa79",
+      "act_audit.py": "6c8825b4bc69c21b9bbc0b4e09db17776e42554d59c466ea0825ec25b2aeea99",
+      "act_base.py": "06ceb6b8aeab765aecb224b63321c5f78de76cdda804c9c86ce453807f3a43d9",
+      "act_controller.py": "460b37c2ccb3334a9987ca7f7ffe4436ffe65b56d1598028fce7a4e512da2001",
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_host.py": "43b14657c893ca5a082f5edbf4ff0d0e8466c583dcd4f5dc193a90cb5c7c44c3",
+      "act_merged.py": "5f7123281f56d803ece848c1d66d6dd3686d925f364d6c69e67b01fa2269d358",
+      "act_model.py": "14fd37ef657759c353ab20c336a497cdf0b2a4a0077712700c3f89e5d2e81d46",
+      "act_path.py": "4a699130dc23253a62527ab34036a7d1e04e4faeebf02a852716a015709bc25e",
+      "act_path_eval.py": "9fe656c1ca31d9c491caf91949821b1527c64413d5c8376ccbbd1a27d1207990",
+      "act_prep_model.py": "e346f2d6373b3b642e36fa090ed03b31f0a2ae367297a7f297f182e96064039b",
+      "act_report.py": "59b054662d72ccee15b41926ae244bee74d07b2392150f98f0c5f4f9486f61e0",
+      "act_robust.py": "a54d5a5f0c40b5a0e09f79a81bc785108860758886d6a6c9aa0561c258932045",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "act_stability.py": "449985d4eb3ea764629263a454cd88c2a496792912e5eaf145a31a6dc5260a74",
+      "act_choice.py": "7d3ddf18396d82b801b2d3f244a5463deb9ca78f0562482c9eabfb9a9d80fc44",
+      "act_choice_fit.py": "e8b10dbb10e83bb8925d1ec7f1f4150fab51a9c0663312b750a4fd8839ea5607",
+      "act_choice_world.py": "ef01997ea6bc32b073174166aa69df80e573dc8b8898adc804664ba143707002",
+      "menu.py": "009961758ac8010c39a650a78f39f30e32c5871b83be3f6cc339462699c58bc8",
+      "visible.py": "8bdad1c190c7faee0bf566d530bc76e37af8e7ab9ff071bfc585d7f181df429a"
+    },
+    "control": {
+      "parent": "97f9a93cc8508995bfa6ba41e03379e33e4f935ea322da29048e7cdd2d8ac7b9",
+      "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+      "enabled": [
+        "offer"
+      ]
+    },
+    "joined": {
+      "parent": "97f9a93cc8508995bfa6ba41e03379e33e4f935ea322da29048e7cdd2d8ac7b9",
+      "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+      "enabled": [
+        "offer",
+        "resources"
+      ]
+    },
+    "training": [
+      "joined",
+      "probe-route",
+      "probe-rest"
+    ],
+    "models": {
+      "deck-E": [],
+      "joined": [],
+      "new-route": [
+        "route"
+      ],
+      "new-rest": [
+        "rest"
+      ],
+      "joint": [
+        "route",
+        "rest"
+      ]
+    },
+    "dimensions": {
+      "route": 50,
+      "rest": 11
+    },
+    "penalty": {
+      "route": 18.0,
+      "rest": 9.0
+    },
+    "salt": 346757,
+    "change": "After reading the initial 640 cases, combine the trained resource menu with deck-E. Per fresh training seed, replay its frozen joined policy and change one agreed team route vote or one seat's heal versus smith action in separate runs. Sample from its observed opportunities without reading wins. Always keep the original outcome if no opportunity. No online search.",
+    "response": "entered + 0.16*reached_boss + 0.08*min(floor,16)/16 + 0.10*both_early. Ridge on paired intervention minus control, intercept penalty 1. No later choice of checkpoint.",
+    "endpoints": [
+      [
+        "deck-E",
+        "joined",
+        "resources"
+      ],
+      [
+        "joined",
+        "new-route",
+        "route"
+      ],
+      [
+        "joined",
+        "new-rest",
+        "rest"
+      ],
+      [
+        "joined",
+        "joint",
+        "either"
+      ]
+    ],
+    "checks": [
+      [
+        "new-rest",
+        "joint",
+        "route"
+      ],
+      [
+        "new-route",
+        "joint",
+        "rest"
+      ]
+    ],
+    "analysis": "Separate standard A10 team panel. All four primary comparisons measure entry to Act 2 from reset. Two-sided exact McNemar with Holm across four tests. Positive change and adjusted p<0.05 required for evidence of improvement. 5000 paired bootstrap resamples using 117923 for marginal 95% intervals. Wilson 95% per arm. Other diagnostics descriptive. No pooling with earlier studies."
+  },
+  "identity": "b69386d77fcb6a4d199311ea96bf10253deb2f874593ed46965ba46c65df4c62",
+  "utc": "2026-12-30T17:06:02.671651+00:00"
+}
