@@ -530,6 +530,7 @@ python -B -S tools\act_focus_report.py
 python -B -S tools\act_adapt_report.py
 python -B -S tools\act_journey.py
 python -B -S tools\act_robust.py
+python -B -S tools\act_camp.py
 python -B -S tools\act_timing.py
 ```
 

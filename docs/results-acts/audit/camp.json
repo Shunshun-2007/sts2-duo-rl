@@ -1,0 +1,2309 @@
+{
+  "source": "3f56a64fa8055f034cfb6a49d173e78b95773867cd34fafccfb0c83d4863a3ae",
+  "epochs": [
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 98,
+        "sampled": 98,
+        "heal": 70,
+        "smith": 15,
+        "mend": 13,
+        "other": 0,
+        "empty": 10,
+        "by0": 49,
+        "by1": 49
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 106,
+        "sampled": 106,
+        "heal": 89,
+        "smith": 9,
+        "mend": 8,
+        "other": 0,
+        "empty": 11,
+        "by0": 53,
+        "by1": 53
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 122,
+        "sampled": 122,
+        "heal": 106,
+        "smith": 7,
+        "mend": 9,
+        "other": 0,
+        "empty": 9,
+        "by0": 61,
+        "by1": 61
+      }
+    },
+    {
+      "control": {
+        "menus": 28,
+        "sampled": 0,
+        "heal": 28,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 14,
+        "by1": 14
+      },
+      "sample": {
+        "menus": 74,
+        "sampled": 74,
+        "heal": 65,
+        "smith": 3,
+        "mend": 6,
+        "other": 0,
+        "empty": 0,
+        "by0": 37,
+        "by1": 37
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 98,
+        "sampled": 98,
+        "heal": 89,
+        "smith": 5,
+        "mend": 4,
+        "other": 0,
+        "empty": 6,
+        "by0": 49,
+        "by1": 49
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 12,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 126,
+        "sampled": 126,
+        "heal": 113,
+        "smith": 6,
+        "mend": 7,
+        "other": 0,
+        "empty": 23,
+        "by0": 63,
+        "by1": 63
+      }
+    },
+    {
+      "control": {
+        "menus": 32,
+        "sampled": 0,
+        "heal": 32,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 16,
+        "by1": 16
+      },
+      "sample": {
+        "menus": 120,
+        "sampled": 120,
+        "heal": 105,
+        "smith": 9,
+        "mend": 6,
+        "other": 0,
+        "empty": 12,
+        "by0": 60,
+        "by1": 60
+      }
+    },
+    {
+      "control": {
+        "menus": 50,
+        "sampled": 0,
+        "heal": 50,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 25,
+        "by1": 25
+      },
+      "sample": {
+        "menus": 110,
+        "sampled": 110,
+        "heal": 106,
+        "smith": 4,
+        "mend": 0,
+        "other": 0,
+        "empty": 18,
+        "by0": 55,
+        "by1": 55
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 7,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 118,
+        "sampled": 118,
+        "heal": 111,
+        "smith": 5,
+        "mend": 2,
+        "other": 0,
+        "empty": 16,
+        "by0": 59,
+        "by1": 59
+      }
+    },
+    {
+      "control": {
+        "menus": 26,
+        "sampled": 0,
+        "heal": 26,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 13,
+        "by1": 13
+      },
+      "sample": {
+        "menus": 88,
+        "sampled": 88,
+        "heal": 83,
+        "smith": 3,
+        "mend": 2,
+        "other": 0,
+        "empty": 7,
+        "by0": 44,
+        "by1": 44
+      }
+    },
+    {
+      "control": {
+        "menus": 32,
+        "sampled": 0,
+        "heal": 32,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 16,
+        "by1": 16
+      },
+      "sample": {
+        "menus": 82,
+        "sampled": 82,
+        "heal": 81,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 41,
+        "by1": 41
+      }
+    },
+    {
+      "control": {
+        "menus": 42,
+        "sampled": 0,
+        "heal": 42,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 7,
+        "by0": 21,
+        "by1": 21
+      },
+      "sample": {
+        "menus": 124,
+        "sampled": 124,
+        "heal": 120,
+        "smith": 2,
+        "mend": 2,
+        "other": 0,
+        "empty": 9,
+        "by0": 62,
+        "by1": 62
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 114,
+        "sampled": 114,
+        "heal": 110,
+        "smith": 2,
+        "mend": 2,
+        "other": 0,
+        "empty": 12,
+        "by0": 57,
+        "by1": 57
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 96,
+        "sampled": 96,
+        "heal": 95,
+        "smith": 0,
+        "mend": 1,
+        "other": 0,
+        "empty": 8,
+        "by0": 48,
+        "by1": 48
+      }
+    },
+    {
+      "control": {
+        "menus": 30,
+        "sampled": 0,
+        "heal": 30,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 15,
+        "by1": 15
+      },
+      "sample": {
+        "menus": 88,
+        "sampled": 88,
+        "heal": 87,
+        "smith": 0,
+        "mend": 1,
+        "other": 0,
+        "empty": 5,
+        "by0": 44,
+        "by1": 44
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 118,
+        "sampled": 118,
+        "heal": 118,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 23,
+        "by0": 59,
+        "by1": 59
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 118,
+        "sampled": 118,
+        "heal": 118,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 59,
+        "by1": 59
+      }
+    },
+    {
+      "control": {
+        "menus": 32,
+        "sampled": 0,
+        "heal": 32,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 16,
+        "by1": 16
+      },
+      "sample": {
+        "menus": 88,
+        "sampled": 88,
+        "heal": 84,
+        "smith": 1,
+        "mend": 3,
+        "other": 0,
+        "empty": 7,
+        "by0": 44,
+        "by1": 44
+      }
+    },
+    {
+      "control": {
+        "menus": 52,
+        "sampled": 0,
+        "heal": 52,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 26,
+        "by1": 26
+      },
+      "sample": {
+        "menus": 158,
+        "sampled": 158,
+        "heal": 158,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 25,
+        "by0": 79,
+        "by1": 79
+      }
+    },
+    {
+      "control": {
+        "menus": 50,
+        "sampled": 0,
+        "heal": 50,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 25,
+        "by1": 25
+      },
+      "sample": {
+        "menus": 148,
+        "sampled": 148,
+        "heal": 146,
+        "smith": 1,
+        "mend": 1,
+        "other": 0,
+        "empty": 14,
+        "by0": 74,
+        "by1": 74
+      }
+    },
+    {
+      "control": {
+        "menus": 32,
+        "sampled": 0,
+        "heal": 32,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 16,
+        "by1": 16
+      },
+      "sample": {
+        "menus": 96,
+        "sampled": 96,
+        "heal": 96,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 48,
+        "by1": 48
+      }
+    },
+    {
+      "control": {
+        "menus": 42,
+        "sampled": 0,
+        "heal": 42,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 21,
+        "by1": 21
+      },
+      "sample": {
+        "menus": 118,
+        "sampled": 118,
+        "heal": 117,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 8,
+        "by0": 59,
+        "by1": 59
+      }
+    },
+    {
+      "control": {
+        "menus": 16,
+        "sampled": 0,
+        "heal": 16,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 8,
+        "by1": 8
+      },
+      "sample": {
+        "menus": 66,
+        "sampled": 66,
+        "heal": 63,
+        "smith": 2,
+        "mend": 1,
+        "other": 0,
+        "empty": 0,
+        "by0": 33,
+        "by1": 33
+      }
+    },
+    {
+      "control": {
+        "menus": 32,
+        "sampled": 0,
+        "heal": 32,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 16,
+        "by1": 16
+      },
+      "sample": {
+        "menus": 104,
+        "sampled": 104,
+        "heal": 104,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 12,
+        "by0": 52,
+        "by1": 52
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 110,
+        "sampled": 110,
+        "heal": 109,
+        "smith": 0,
+        "mend": 1,
+        "other": 0,
+        "empty": 0,
+        "by0": 55,
+        "by1": 55
+      }
+    },
+    {
+      "control": {
+        "menus": 44,
+        "sampled": 0,
+        "heal": 44,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 22,
+        "by1": 22
+      },
+      "sample": {
+        "menus": 112,
+        "sampled": 112,
+        "heal": 109,
+        "smith": 2,
+        "mend": 1,
+        "other": 0,
+        "empty": 4,
+        "by0": 56,
+        "by1": 56
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 112,
+        "sampled": 112,
+        "heal": 112,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 15,
+        "by0": 56,
+        "by1": 56
+      }
+    },
+    {
+      "control": {
+        "menus": 42,
+        "sampled": 0,
+        "heal": 42,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 7,
+        "by0": 21,
+        "by1": 21
+      },
+      "sample": {
+        "menus": 110,
+        "sampled": 110,
+        "heal": 107,
+        "smith": 2,
+        "mend": 1,
+        "other": 0,
+        "empty": 17,
+        "by0": 55,
+        "by1": 55
+      }
+    },
+    {
+      "control": {
+        "menus": 30,
+        "sampled": 0,
+        "heal": 30,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 15,
+        "by1": 15
+      },
+      "sample": {
+        "menus": 112,
+        "sampled": 112,
+        "heal": 110,
+        "smith": 1,
+        "mend": 1,
+        "other": 0,
+        "empty": 12,
+        "by0": 56,
+        "by1": 56
+      }
+    },
+    {
+      "control": {
+        "menus": 24,
+        "sampled": 0,
+        "heal": 24,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 12,
+        "by1": 12
+      },
+      "sample": {
+        "menus": 78,
+        "sampled": 78,
+        "heal": 76,
+        "smith": 1,
+        "mend": 1,
+        "other": 0,
+        "empty": 10,
+        "by0": 39,
+        "by1": 39
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 110,
+        "sampled": 110,
+        "heal": 110,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 55,
+        "by1": 55
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 128,
+        "sampled": 128,
+        "heal": 124,
+        "smith": 2,
+        "mend": 2,
+        "other": 0,
+        "empty": 0,
+        "by0": 64,
+        "by1": 64
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 102,
+        "sampled": 102,
+        "heal": 99,
+        "smith": 1,
+        "mend": 2,
+        "other": 0,
+        "empty": 23,
+        "by0": 51,
+        "by1": 51
+      }
+    },
+    {
+      "control": {
+        "menus": 44,
+        "sampled": 0,
+        "heal": 44,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 22,
+        "by1": 22
+      },
+      "sample": {
+        "menus": 128,
+        "sampled": 128,
+        "heal": 125,
+        "smith": 1,
+        "mend": 2,
+        "other": 0,
+        "empty": 10,
+        "by0": 64,
+        "by1": 64
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 8,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 116,
+        "sampled": 116,
+        "heal": 106,
+        "smith": 6,
+        "mend": 4,
+        "other": 0,
+        "empty": 12,
+        "by0": 58,
+        "by1": 58
+      }
+    },
+    {
+      "control": {
+        "menus": 26,
+        "sampled": 0,
+        "heal": 26,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 13,
+        "by1": 13
+      },
+      "sample": {
+        "menus": 84,
+        "sampled": 84,
+        "heal": 82,
+        "smith": 2,
+        "mend": 0,
+        "other": 0,
+        "empty": 12,
+        "by0": 42,
+        "by1": 42
+      }
+    },
+    {
+      "control": {
+        "menus": 34,
+        "sampled": 0,
+        "heal": 34,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 17,
+        "by1": 17
+      },
+      "sample": {
+        "menus": 100,
+        "sampled": 100,
+        "heal": 100,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 9,
+        "by0": 50,
+        "by1": 50
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 110,
+        "sampled": 110,
+        "heal": 107,
+        "smith": 2,
+        "mend": 1,
+        "other": 0,
+        "empty": 7,
+        "by0": 55,
+        "by1": 55
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 104,
+        "sampled": 104,
+        "heal": 102,
+        "smith": 2,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 52,
+        "by1": 52
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 98,
+        "sampled": 98,
+        "heal": 97,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 9,
+        "by0": 49,
+        "by1": 49
+      }
+    },
+    {
+      "control": {
+        "menus": 26,
+        "sampled": 0,
+        "heal": 26,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 13,
+        "by1": 13
+      },
+      "sample": {
+        "menus": 78,
+        "sampled": 78,
+        "heal": 77,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 39,
+        "by1": 39
+      }
+    },
+    {
+      "control": {
+        "menus": 34,
+        "sampled": 0,
+        "heal": 34,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 17,
+        "by1": 17
+      },
+      "sample": {
+        "menus": 94,
+        "sampled": 94,
+        "heal": 94,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 10,
+        "by0": 47,
+        "by1": 47
+      }
+    },
+    {
+      "control": {
+        "menus": 24,
+        "sampled": 0,
+        "heal": 24,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 12,
+        "by1": 12
+      },
+      "sample": {
+        "menus": 72,
+        "sampled": 72,
+        "heal": 72,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 9,
+        "by0": 36,
+        "by1": 36
+      }
+    },
+    {
+      "control": {
+        "menus": 48,
+        "sampled": 0,
+        "heal": 48,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 24,
+        "by1": 24
+      },
+      "sample": {
+        "menus": 142,
+        "sampled": 142,
+        "heal": 142,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 17,
+        "by0": 71,
+        "by1": 71
+      }
+    },
+    {
+      "control": {
+        "menus": 30,
+        "sampled": 0,
+        "heal": 30,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 15,
+        "by1": 15
+      },
+      "sample": {
+        "menus": 78,
+        "sampled": 78,
+        "heal": 76,
+        "smith": 1,
+        "mend": 1,
+        "other": 0,
+        "empty": 6,
+        "by0": 39,
+        "by1": 39
+      }
+    },
+    {
+      "control": {
+        "menus": 32,
+        "sampled": 0,
+        "heal": 32,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 16,
+        "by1": 16
+      },
+      "sample": {
+        "menus": 114,
+        "sampled": 114,
+        "heal": 113,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 10,
+        "by0": 57,
+        "by1": 57
+      }
+    },
+    {
+      "control": {
+        "menus": 34,
+        "sampled": 0,
+        "heal": 34,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 17,
+        "by1": 17
+      },
+      "sample": {
+        "menus": 120,
+        "sampled": 120,
+        "heal": 120,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 14,
+        "by0": 60,
+        "by1": 60
+      }
+    },
+    {
+      "control": {
+        "menus": 44,
+        "sampled": 0,
+        "heal": 44,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 22,
+        "by1": 22
+      },
+      "sample": {
+        "menus": 120,
+        "sampled": 120,
+        "heal": 120,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 19,
+        "by0": 60,
+        "by1": 60
+      }
+    },
+    {
+      "control": {
+        "menus": 44,
+        "sampled": 0,
+        "heal": 44,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 22,
+        "by1": 22
+      },
+      "sample": {
+        "menus": 110,
+        "sampled": 110,
+        "heal": 110,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 11,
+        "by0": 55,
+        "by1": 55
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 112,
+        "sampled": 112,
+        "heal": 111,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 7,
+        "by0": 56,
+        "by1": 56
+      }
+    },
+    {
+      "control": {
+        "menus": 42,
+        "sampled": 0,
+        "heal": 42,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 7,
+        "by0": 21,
+        "by1": 21
+      },
+      "sample": {
+        "menus": 130,
+        "sampled": 130,
+        "heal": 130,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 18,
+        "by0": 65,
+        "by1": 65
+      }
+    },
+    {
+      "control": {
+        "menus": 48,
+        "sampled": 0,
+        "heal": 48,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 8,
+        "by0": 24,
+        "by1": 24
+      },
+      "sample": {
+        "menus": 142,
+        "sampled": 142,
+        "heal": 142,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 21,
+        "by0": 71,
+        "by1": 71
+      }
+    },
+    {
+      "control": {
+        "menus": 30,
+        "sampled": 0,
+        "heal": 30,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 15,
+        "by1": 15
+      },
+      "sample": {
+        "menus": 90,
+        "sampled": 90,
+        "heal": 90,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 45,
+        "by1": 45
+      }
+    },
+    {
+      "control": {
+        "menus": 34,
+        "sampled": 0,
+        "heal": 34,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 17,
+        "by1": 17
+      },
+      "sample": {
+        "menus": 118,
+        "sampled": 118,
+        "heal": 118,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 14,
+        "by0": 59,
+        "by1": 59
+      }
+    },
+    {
+      "control": {
+        "menus": 42,
+        "sampled": 0,
+        "heal": 42,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 21,
+        "by1": 21
+      },
+      "sample": {
+        "menus": 104,
+        "sampled": 104,
+        "heal": 102,
+        "smith": 1,
+        "mend": 1,
+        "other": 0,
+        "empty": 0,
+        "by0": 52,
+        "by1": 52
+      }
+    },
+    {
+      "control": {
+        "menus": 44,
+        "sampled": 0,
+        "heal": 44,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 22,
+        "by1": 22
+      },
+      "sample": {
+        "menus": 138,
+        "sampled": 138,
+        "heal": 138,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 18,
+        "by0": 69,
+        "by1": 69
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 116,
+        "sampled": 116,
+        "heal": 115,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 58,
+        "by1": 58
+      }
+    },
+    {
+      "control": {
+        "menus": 50,
+        "sampled": 0,
+        "heal": 50,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 9,
+        "by0": 25,
+        "by1": 25
+      },
+      "sample": {
+        "menus": 144,
+        "sampled": 144,
+        "heal": 144,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 16,
+        "by0": 72,
+        "by1": 72
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 98,
+        "sampled": 98,
+        "heal": 98,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 15,
+        "by0": 49,
+        "by1": 49
+      }
+    },
+    {
+      "control": {
+        "menus": 34,
+        "sampled": 0,
+        "heal": 34,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 17,
+        "by1": 17
+      },
+      "sample": {
+        "menus": 112,
+        "sampled": 112,
+        "heal": 111,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 56,
+        "by1": 56
+      }
+    },
+    {
+      "control": {
+        "menus": 54,
+        "sampled": 0,
+        "heal": 54,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 27,
+        "by1": 27
+      },
+      "sample": {
+        "menus": 154,
+        "sampled": 154,
+        "heal": 152,
+        "smith": 1,
+        "mend": 1,
+        "other": 0,
+        "empty": 13,
+        "by0": 77,
+        "by1": 77
+      }
+    },
+    {
+      "control": {
+        "menus": 34,
+        "sampled": 0,
+        "heal": 34,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 17,
+        "by1": 17
+      },
+      "sample": {
+        "menus": 100,
+        "sampled": 100,
+        "heal": 99,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 11,
+        "by0": 50,
+        "by1": 50
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 112,
+        "sampled": 112,
+        "heal": 109,
+        "smith": 3,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 56,
+        "by1": 56
+      }
+    },
+    {
+      "control": {
+        "menus": 32,
+        "sampled": 0,
+        "heal": 32,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 16,
+        "by1": 16
+      },
+      "sample": {
+        "menus": 80,
+        "sampled": 80,
+        "heal": 78,
+        "smith": 1,
+        "mend": 1,
+        "other": 0,
+        "empty": 0,
+        "by0": 40,
+        "by1": 40
+      }
+    },
+    {
+      "control": {
+        "menus": 30,
+        "sampled": 0,
+        "heal": 30,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 15,
+        "by1": 15
+      },
+      "sample": {
+        "menus": 92,
+        "sampled": 92,
+        "heal": 92,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 46,
+        "by1": 46
+      }
+    },
+    {
+      "control": {
+        "menus": 44,
+        "sampled": 0,
+        "heal": 44,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 9,
+        "by0": 22,
+        "by1": 22
+      },
+      "sample": {
+        "menus": 120,
+        "sampled": 120,
+        "heal": 119,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 27,
+        "by0": 60,
+        "by1": 60
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 100,
+        "sampled": 100,
+        "heal": 100,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 18,
+        "by0": 50,
+        "by1": 50
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 112,
+        "sampled": 112,
+        "heal": 112,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 8,
+        "by0": 56,
+        "by1": 56
+      }
+    },
+    {
+      "control": {
+        "menus": 44,
+        "sampled": 0,
+        "heal": 44,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 22,
+        "by1": 22
+      },
+      "sample": {
+        "menus": 134,
+        "sampled": 134,
+        "heal": 133,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 13,
+        "by0": 67,
+        "by1": 67
+      }
+    },
+    {
+      "control": {
+        "menus": 46,
+        "sampled": 0,
+        "heal": 46,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 23,
+        "by1": 23
+      },
+      "sample": {
+        "menus": 138,
+        "sampled": 138,
+        "heal": 137,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 14,
+        "by0": 69,
+        "by1": 69
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 114,
+        "sampled": 114,
+        "heal": 113,
+        "smith": 0,
+        "mend": 1,
+        "other": 0,
+        "empty": 14,
+        "by0": 57,
+        "by1": 57
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 102,
+        "sampled": 102,
+        "heal": 100,
+        "smith": 2,
+        "mend": 0,
+        "other": 0,
+        "empty": 10,
+        "by0": 51,
+        "by1": 51
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 7,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 120,
+        "sampled": 120,
+        "heal": 120,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 15,
+        "by0": 60,
+        "by1": 60
+      }
+    },
+    {
+      "control": {
+        "menus": 34,
+        "sampled": 0,
+        "heal": 34,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 17,
+        "by1": 17
+      },
+      "sample": {
+        "menus": 120,
+        "sampled": 120,
+        "heal": 120,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 12,
+        "by0": 60,
+        "by1": 60
+      }
+    },
+    {
+      "control": {
+        "menus": 24,
+        "sampled": 0,
+        "heal": 24,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 12,
+        "by1": 12
+      },
+      "sample": {
+        "menus": 72,
+        "sampled": 72,
+        "heal": 72,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 36,
+        "by1": 36
+      }
+    },
+    {
+      "control": {
+        "menus": 46,
+        "sampled": 0,
+        "heal": 46,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 23,
+        "by1": 23
+      },
+      "sample": {
+        "menus": 126,
+        "sampled": 126,
+        "heal": 126,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 20,
+        "by0": 63,
+        "by1": 63
+      }
+    },
+    {
+      "control": {
+        "menus": 20,
+        "sampled": 0,
+        "heal": 20,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 10,
+        "by1": 10
+      },
+      "sample": {
+        "menus": 76,
+        "sampled": 76,
+        "heal": 75,
+        "smith": 1,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 38,
+        "by1": 38
+      }
+    },
+    {
+      "control": {
+        "menus": 30,
+        "sampled": 0,
+        "heal": 30,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 4,
+        "by0": 15,
+        "by1": 15
+      },
+      "sample": {
+        "menus": 76,
+        "sampled": 76,
+        "heal": 76,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 9,
+        "by0": 38,
+        "by1": 38
+      }
+    },
+    {
+      "control": {
+        "menus": 22,
+        "sampled": 0,
+        "heal": 22,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 11,
+        "by1": 11
+      },
+      "sample": {
+        "menus": 72,
+        "sampled": 72,
+        "heal": 72,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 9,
+        "by0": 36,
+        "by1": 36
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 10,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 112,
+        "sampled": 112,
+        "heal": 112,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 28,
+        "by0": 56,
+        "by1": 56
+      }
+    },
+    {
+      "control": {
+        "menus": 26,
+        "sampled": 0,
+        "heal": 26,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 13,
+        "by1": 13
+      },
+      "sample": {
+        "menus": 78,
+        "sampled": 78,
+        "heal": 78,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 39,
+        "by1": 39
+      }
+    },
+    {
+      "control": {
+        "menus": 42,
+        "sampled": 0,
+        "heal": 42,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 21,
+        "by1": 21
+      },
+      "sample": {
+        "menus": 130,
+        "sampled": 130,
+        "heal": 130,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 65,
+        "by1": 65
+      }
+    },
+    {
+      "control": {
+        "menus": 42,
+        "sampled": 0,
+        "heal": 42,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 10,
+        "by0": 21,
+        "by1": 21
+      },
+      "sample": {
+        "menus": 124,
+        "sampled": 124,
+        "heal": 124,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 28,
+        "by0": 62,
+        "by1": 62
+      }
+    },
+    {
+      "control": {
+        "menus": 36,
+        "sampled": 0,
+        "heal": 36,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 18,
+        "by1": 18
+      },
+      "sample": {
+        "menus": 100,
+        "sampled": 100,
+        "heal": 100,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 50,
+        "by1": 50
+      }
+    },
+    {
+      "control": {
+        "menus": 42,
+        "sampled": 0,
+        "heal": 42,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 21,
+        "by1": 21
+      },
+      "sample": {
+        "menus": 130,
+        "sampled": 130,
+        "heal": 130,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 65,
+        "by1": 65
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 10,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 110,
+        "sampled": 110,
+        "heal": 109,
+        "smith": 0,
+        "mend": 1,
+        "other": 0,
+        "empty": 27,
+        "by0": 55,
+        "by1": 55
+      }
+    },
+    {
+      "control": {
+        "menus": 38,
+        "sampled": 0,
+        "heal": 38,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 19,
+        "by1": 19
+      },
+      "sample": {
+        "menus": 124,
+        "sampled": 124,
+        "heal": 123,
+        "smith": 0,
+        "mend": 1,
+        "other": 0,
+        "empty": 16,
+        "by0": 62,
+        "by1": 62
+      }
+    },
+    {
+      "control": {
+        "menus": 26,
+        "sampled": 0,
+        "heal": 26,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 13,
+        "by1": 13
+      },
+      "sample": {
+        "menus": 78,
+        "sampled": 78,
+        "heal": 78,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 6,
+        "by0": 39,
+        "by1": 39
+      }
+    },
+    {
+      "control": {
+        "menus": 26,
+        "sampled": 0,
+        "heal": 26,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 13,
+        "by1": 13
+      },
+      "sample": {
+        "menus": 78,
+        "sampled": 78,
+        "heal": 78,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 1,
+        "by0": 39,
+        "by1": 39
+      }
+    },
+    {
+      "control": {
+        "menus": 28,
+        "sampled": 0,
+        "heal": 28,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 14,
+        "by1": 14
+      },
+      "sample": {
+        "menus": 68,
+        "sampled": 68,
+        "heal": 68,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 34,
+        "by1": 34
+      }
+    },
+    {
+      "control": {
+        "menus": 32,
+        "sampled": 0,
+        "heal": 32,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 16,
+        "by1": 16
+      },
+      "sample": {
+        "menus": 96,
+        "sampled": 96,
+        "heal": 96,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 0,
+        "by0": 48,
+        "by1": 48
+      }
+    },
+    {
+      "control": {
+        "menus": 46,
+        "sampled": 0,
+        "heal": 46,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 3,
+        "by0": 23,
+        "by1": 23
+      },
+      "sample": {
+        "menus": 144,
+        "sampled": 144,
+        "heal": 144,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 10,
+        "by0": 72,
+        "by1": 72
+      }
+    },
+    {
+      "control": {
+        "menus": 40,
+        "sampled": 0,
+        "heal": 40,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 20,
+        "by1": 20
+      },
+      "sample": {
+        "menus": 110,
+        "sampled": 110,
+        "heal": 110,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 8,
+        "by0": 55,
+        "by1": 55
+      }
+    },
+    {
+      "control": {
+        "menus": 30,
+        "sampled": 0,
+        "heal": 30,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 2,
+        "by0": 15,
+        "by1": 15
+      },
+      "sample": {
+        "menus": 98,
+        "sampled": 98,
+        "heal": 98,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 5,
+        "by0": 49,
+        "by1": 49
+      }
+    },
+    {
+      "control": {
+        "menus": 34,
+        "sampled": 0,
+        "heal": 34,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 8,
+        "by0": 17,
+        "by1": 17
+      },
+      "sample": {
+        "menus": 106,
+        "sampled": 106,
+        "heal": 106,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 25,
+        "by0": 53,
+        "by1": 53
+      }
+    },
+    {
+      "control": {
+        "menus": 22,
+        "sampled": 0,
+        "heal": 22,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 7,
+        "by0": 11,
+        "by1": 11
+      },
+      "sample": {
+        "menus": 90,
+        "sampled": 90,
+        "heal": 90,
+        "smith": 0,
+        "mend": 0,
+        "other": 0,
+        "empty": 25,
+        "by0": 45,
+        "by1": 45
+      }
+    }
+  ]
+}
