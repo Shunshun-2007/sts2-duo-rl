@@ -137,7 +137,7 @@ def brief(report,n,streams):
                      ("normal","elite","boss","other","event","victory"))+" |")
     steps = sum(g["totals"]["steps"] for g in groups.values())
     lines += ["",f"共 {len(groups)*n:,} 次完整队局、{steps:,} 次受理决策。原生错误、截断、中止、放弃、顺序冲突、映射缺失、溢出和未知词条均为 0。成绩来自本机离线协议回环。尚未验证双客户端联机。","",
-              "[方法与复现步骤](../ACTS.md) · [逐局 CSV](teams.csv) · [统计明细](effects.json) · [各模型原始分数](scores/) · [测试登记](../evidence/acts-test.json)",""]
+              "[药水与选牌四组消融](SWITCHES.md) · [方法与复现步骤](../ACTS.md) · [逐局 CSV](teams.csv) · [统计明细](effects.json) · [各模型原始分数](scores/) · [测试登记](../evidence/acts-test.json)",""]
     return "\n".join(lines)
 
 

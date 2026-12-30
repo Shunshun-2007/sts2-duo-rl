@@ -48,7 +48,7 @@ def verify(through="all"):
         check("dev","--through",stage)
     if through=="dev":
         return
-    for phase in ("report","path_report","continue_report","prep_report","rescue_report","mirror_report",
+    for phase in ("report","switches","path_report","continue_report","prep_report","rescue_report","mirror_report",
                   "visible_report","focus_report","adapt_report","audit","stability","journey","board"):
         check(phase)
     if through=="scores":
