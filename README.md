@@ -13,7 +13,7 @@
 | 第一幕首领 | 进入第二幕 | 229 → 302 | 100 / 27 | +3.56 [+2.54, +4.69] | 有正向证据 |
 | 第二幕前两战 | 从开局打到二幕并连赢两战 | 225 → 233 | 24 / 16 | +0.39 [−0.20, +1.03] | 差异尚不确定 |
 
-[两批开局的离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-acts/followup.html) · [独立复验报告](docs/results-acts-confirm/) · [复验登记及中文复盘](docs/ACTS-CONFIRM.md) · [下一项选路与休息处训练](docs/ACTS-CHOICE.md)
+[两批开局的离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-acts/followup.html) · [独立复验报告](docs/results-acts-confirm/) · [复验登记及中文复盘](docs/ACTS-CONFIRM.md) · [逐步看两局怎么打](docs/ACTS-STEPS.md) · [下一项选路与休息处训练](docs/ACTS-CHOICE.md)
 
 新加入[五种遭遇的专训和独立消融流程](docs/ACTS-ENCOUNTER.md)。目标来自上面这批复验中的高频败局。训练和测试分开发布。
 

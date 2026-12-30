@@ -1,4 +1,4 @@
-"""Create a private Chinese floor-by-floor reader from the two completed follow-up panels."""
+"""Create a private Chinese floor-by-floor reader from a completed follow-up panel."""
 import argparse
 from html import escape
 from pathlib import Path
@@ -6,17 +6,19 @@ import act_confirm as c
 import act_choice as m
 from act_base import ROOT,BATCH,load,require,digest,agreement,read_rows
 from act_story import (book_titles,render,confirmed_upgrades,POSITION,details,labels,pair)
-from act_followup import NAMES,OLD,NEW
+from act_followup import NAMES,OLD,NEW,ENCOUNTERS
 from act_audit import first
 from act_choice_world import check_fork
 
-LABEL = dict(confirm="战斗复验",choices="选路和休息处")
+LABEL = dict(confirm="战斗复验",choices="选路和休息处",encounters="五种遭遇专训")
 KIND = {"Unassigned":"未指定","Unknown":"问号","Shop":"商店","Treasure":"宝箱",
         "Monster":"普通战","Elite":"精英战","RestSite":"休息处","Boss":"首领","Ancient":"先古之民"}
 
 
 def cases(g,which):
     pairs = OLD[2:] if which=="confirm" else (NEW[0],NEW[2],NEW[3],NEW[1])
+    if which=="encounters":
+        pairs = ENCOUNTERS
     indices = range(len(next(iter(g.values()))))
     out = {}
     def add(i,a,b,tag):
@@ -34,6 +36,12 @@ def cases(g,which):
 
 
 def sources(which):
+    if which=="encounters":
+        import act_encounter as e
+        reg,_ = e.study()
+        identity,_,_ = e.deploy(reg)
+        groups = e.validate(load(e.TARGET/"test.json"),identity)
+        return identity,Path(e.ROOTDIR)/"test",groups
     if which=="confirm":
         identity,_ = c.study()
         groups = {k:c.validate(load(c.TARGET/"scores"/(k+".json")),identity,k) for k in c.KEYS3}
@@ -64,6 +72,14 @@ def get(root,identity,k,i,reference):
 def first_change(which,x,y,a,b,text):
     if which=="confirm":
         diff = first(a,b,"boss" if x=="ready-deck" else "early")
+    elif which=="encounters":
+        i = next((j for j,(u,v) in enumerate(zip(a["moves"],b["moves"])) if u!=v),None)
+        menu = next((u for u in a["menu"] if u["step"]==i),None)
+        if menu:
+            require(x=="deck-E","combat-only replacement changed a menu first")
+            diff = check_fork(a,b,"route" if menu["kind"]=="MAP" else "resources")
+        else:
+            diff = first(a,b,"combat")
     else:
         rule = next(k for l,r,k in m.PAIRS if (l,r)==(x,y))
         diff = check_fork(a,b,rule)
@@ -71,7 +87,7 @@ def first_change(which,x,y,a,b,text):
         return "两组整局的动作和轨迹相同。"
     j,seat,k = diff
     role = "猎手"+POSITION[seat]
-    if k in ("boss","early"):
+    if k in ("boss","early","climb"):
         f = next(f for f in a["fights"] if f["step"]<=j<f["end"])
         return (f"第 {j+1} 步，{role}在第 {f['floor']} 层对阵"+
                 labels(text("monsters",n) for n in f["enemies"])+"时首次选择了不同动作。")
@@ -125,6 +141,10 @@ nav a{border-radius:18px;padding:4px 13px;border:1px solid #b9cbc5;text-decorati
 """
 
 
+def detail_name(i,x,y):
+    return f"steps-{i}-{x}-{y}.html"
+
+
 def build(out,pck,which):
     identity,part,groups = sources(which)
     folder = out/"stories"/which
@@ -161,7 +181,11 @@ def build(out,pck,which):
         for name,k,r in (("原策略",x,a),("替换后",y,b)):
             start.append(f'<article><strong>{name} · {NAMES[k]}</strong>'+summary(r,text)+
                          f'<p><a href="{i}-{k}.html">查看 {k} 逐层记录 ↗</a></p></article>')
-        start.append('</div></section>')
+        start.append('</div>')
+        target = detail_name(i,x,y)
+        if (folder/target).is_file():
+            start.append(f'<p><a href="{target}">逐步对照两局，跳到第一次不同选择 ↗</a></p>')
+        start.append('</section>')
     start.append("<aside>所有成绩分别与公开记录核对。游戏中文名称只从本机读取，未上传游戏文件或原始轨迹。</aside></main></html>")
     (folder/"index.html").write_text("\n".join(start),encoding="utf8",newline="\n")
     print("PASS",which,len(chosen),"matched examples",len(rows),"local floor histories")

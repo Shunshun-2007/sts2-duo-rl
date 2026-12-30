@@ -165,11 +165,27 @@ def panel():
         reject(lambda:twin.verify(doc,tag,rows))
 
 
+def reviews():
+    from act_followup_steps import annotate,reader,Choice
+    pi = Choice(None,weights={"route":[1.]})
+    pi.events = [[dict(step=0,seat=1,scope="route",old=1,chosen=0,options=[dict(index=0,x=[.125])])]]
+    steps = [dict(selected=0,step=0,seat=1,combat=False,options=[{},{}])]
+    annotate(steps,pi)
+    require(steps[0]["menu_fit"]==dict(old=1,values=[.125,0.]),"decision margins")
+    steps[0]["selected"] = 1
+    reject(lambda:annotate(steps,pi))
+    marker = "</script><script>alert(1)</script>"
+    page = reader([dict(model="trial",title=marker)],{},"encounters",9)
+    require(marker not in page and "估计变化" in page and "专训出牌" in page and
+            "step-list.html" in page,"unsafe or incomplete local reader")
+
+
 if __name__=="__main__":
     routing()
     sampling()
     openings()
     optimization()
     panel()
+    reviews()
     require(len(set(study.fresh()))==study.N,"test size")
     print("PASS visible-only scope, training coverage, matched actions, natural panels and seat isolation")

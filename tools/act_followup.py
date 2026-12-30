@@ -1,4 +1,4 @@
-"""A compact offline comparison of three disjoint cohorts, one pair and one denominator at a time."""
+"""A compact offline comparison of disjoint cohorts, one pair and one denominator at a time."""
 import argparse
 import json
 from math import isclose
@@ -21,7 +21,12 @@ NEW = (("joined","joint","enter","同时学习选路和休息处"),
        ("joined","new-rest","enter","单独学习休息处"))
 NAMES = {"base":"原策略","merged":"药水＋选牌","long-E":"已续训战斗","ready-deck":"已改练选牌",
          "deck-B":"再练首领","deck-E":"再练二幕","joined":"战斗＋整备","new-route":"整备＋新选路",
-         "new-rest":"整备＋新休息处","joint":"两项都用"}
+         "new-rest":"整备＋新休息处","joint":"两项都用","vs-elite":"再练两种精英",
+         "vs-boss":"再练两种首领","vs-early":"再练二幕地道虫"}
+ENCOUNTERS = (("deck-E","vs-early","enter","菜单与五种遭遇合计"),
+              ("joint","vs-elite","enter","只换两种精英战"),
+              ("vs-elite","vs-boss","enter","再换两种首领战"),
+              ("vs-boss","vs-early","both2","再换二幕地道虫"))
 
 
 def compact(r):
@@ -67,7 +72,7 @@ def dataset(through):
                 f["digest"]==digest({s:v for s,v in f.items() if s!="digest"}),"source scores changed")
         rows[k] = f["rows"]
     data = [block("首轮评测","从 32 组策略中查看四项变化。读过这批结果后，才确定另外两批的问题。",rows,OLD,2,None)]
-    if through in ("confirm","choices"):
+    if through in ("confirm","choices","encounters"):
         import act_confirm as c
         reg,_ = c.study()
         rows = {k:c.validate(load(c.TARGET/"scores"/(k+".json")),reg,k) for k in c.KEYS3}
@@ -76,7 +81,7 @@ def dataset(through):
         tests = [stats["pairs"][k] for k in ("boss","early")]
         data.append(block("战斗复验","三组沿用相同选牌、选路和用药权重。比较时只换一种战斗，换之前的开场必须相同。",
                           rows,OLD[2:],0,tests))
-    if through=="choices":
+    if through in ("choices","encounters"):
         import act_choice as m
         ref,_ = m.study()
         identity,_ = m.deploy(ref)
@@ -87,6 +92,19 @@ def dataset(through):
         tests = [stats["pairs"][x+"_"+y] for x,y,_,_ in NEW]
         data.append(block("选路和休息处","战斗网络相同。首领前的路线和整备会改变血量、牌组和遇战情况。",
                           rows,NEW,0,tests))
+    if through=="encounters":
+        import act_encounter as e
+        reg,_ = e.study()
+        identity,_,_ = e.deploy(reg)
+        doc = load(e.TARGET/"test.json")
+        rows = e.validate(doc,identity)
+        stats = load(e.TARGET/"effects.json")
+        require(stats["source"]==doc["digest"] and stats["id"]==identity,"unrelated encounter panel")
+        tests = [stats["pairs"][k] for _,_,k,_ in e.PAIRS]
+        data[0]["text"] = "首轮从 32 组策略中查看四项变化。此后的实验各用一批新开局。"
+        data.append(block("五种遭遇专训","先看总变化，再逐项拆开。每种战斗替换只在对应阶段和敌人可见时起作用。",
+                          rows,ENCOUNTERS,0,tests))
+        data[-1]["groups"]["joint"]["name"] = "新选路和休息处"
     require(len({s for d in data for s in d["starts"]})==sum(len(d["starts"]) for d in data),
             "panels must remain disjoint")
     return data
@@ -95,13 +113,15 @@ def dataset(through):
 def render(data):
     src = (TOOL/"act_followup.html").read_text(encoding="utf8")
     require(src.count("@@COHORTS@@")==1,"template")
+    if len(data)>=3:
+        src = src.replace("const initial=data.length>1?1:0;","const initial=data.length-1;")
     blob = json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False).replace("<","\\u003c")
     return src.replace("@@COHORTS@@",blob).encode("utf8")
 
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--through",choices=("first","confirm","choices"),default="choices")
+    p.add_argument("--through",choices=("first","confirm","choices","encounters"),default="choices")
     p.add_argument("--write",action="store_true")
     a = p.parse_args()
     data = dataset(a.through)

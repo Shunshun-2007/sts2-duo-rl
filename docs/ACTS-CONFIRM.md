@@ -1,5 +1,7 @@
 # 固定三份权重，在另外 2,048 个开局上复验
 
+可直接用[逐步复盘命令](ACTS-STEPS.md)从已公开的种子及权重重打指定两组，检查当时的局面和行动，不需要原始日志。
+
 [完整成绩和两项检验](results-acts-confirm/)已发布。6,144 次自然终局共 2,496,099 次受理决策，原始日志复查通过。第一幕首领策略的增益在新开局上复现。第二幕开头连胜仍看不出明确变化。用 `python -B -S tools/act_confirm_report.py` 可复算。
 
 原来的 [640 个开局](results-acts/JOURNEY.md)已经看过。这项复验在读取新开局成绩前锁定[方案](evidence/acts-confirmation.json)与[全部种子](evidence/acts-confirmation-seeds.json)。保持 `ready-deck`、`deck-B`、`deck-E` 已发布的权重、调度、观察与评分规则。复验结果单列，不改变原来 32 份策略的成绩，不混入新旧分母。没有再训练或根据新成绩挑模型。
