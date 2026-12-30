@@ -477,6 +477,12 @@ python -B -S tools\act_budget.py --minutes 600 --margin 0.12
 
 有一局尤其值得复盘。留出索引 278，种子 `R2EA2X2E33DN`。两名猎手以 77 和 70 点生命、22 和 18 张牌进入第 16 层仪式兽战，两边各用 2 瓶药。原通用战斗模型用 12 回合打赢，最后止步第 29 层精英。首领专训模型在第 11 回合落败。计入这次退步后，首领专训在该训练流上净增 1 局过幕。
 
+#### 怎样判断许多对照中哪些提升值得复验
+
+在查看部分留出成绩后增加一项补充分析。把原始动作核对中的全部 37 对策略作为一组，只换第二幕权重时检验是否连赢开头两战，其余均检验是否通过第一幕。对每一对统计同种子上一胜一负的两种方向，用精确双侧 McNemar 检验，再做 Holm 校正。若一对没有翻转，保守地以 1 计入校正。这项事后检查只涉及指定的 37 对，无法涵盖重新训练、其他指标或三条训练流合并的主比较。
+
+例如只改休息处和商店，新增过幕 23 局，失去 11 局。按开局重抽得到的过幕率增量区间为 0.16 至 3.75 个百分点，同时精确检验未经校正的双侧 p 约为 0.058。两种算法在小样本的边界上可能给出不同印象，应结合实际翻转数谨慎解读。
+
 ### 发布与复核
 
 同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含十套双进程回执，需等回执发布后再去掉 `--through`。
@@ -513,6 +519,7 @@ python -B -S tools\act_visible_report.py
 python -B -S tools\act_focus_report.py
 python -B -S tools\act_adapt_report.py
 python -B -S tools\act_journey.py
+python -B -S tools\act_robust.py
 python -B -S tools\act_timing.py
 ```
 
