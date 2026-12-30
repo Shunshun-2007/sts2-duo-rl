@@ -38,11 +38,32 @@ const fs=require("fs"), path=require("path"), assert=require("node:assert/strict
         }
         $("clearCases").click();
         check($("games").children.length===Math.min(8,n) && $("caseNote").textContent==="","clear selected pair");
-        let cases=0;
+        let cases=0,bossChecks=0;
         for(const el of $("presets").children){
           el.click();check(el.getAttribute("aria-pressed")==="true","tab");
           const l=$("left").value,r=$("right").value;
           const a=rows[l],b=rows[r];
+          const t=$("bossStats");
+          check(t.rows.length===d.foes.length-1,"boss profiles");
+          for(let id=1;id<d.foes.length;id++){
+            const data=t.rows[id-1].cells;
+            check(data[0].innerText===d.foes[id],"encounter label");
+            for(const [j,group] of [a,b].entries()){
+              const seen=group.filter(g=>g.foe===id);
+              const label=seen.length?seen.filter(g=>g.boss_win).length+" / "+seen.length:"—";
+              check(data[j+1].textContent===label,"boss results");
+            }
+            data[0].querySelector("button").click();
+            const union=a.filter((x,i)=>x.foe===id||b[i].foe===id).length;
+            check(+$("foe").value===id&&$("games").children.length===Math.min(8,union),"boss filter");
+            const same=a.filter((x,i)=>x.foe===id&&x.opening===b[i].opening&&b[i].foe===id).length;
+            $("same").click();
+            check(+data[3].textContent===same&&$("games").children.length===Math.min(8,same)&&
+                  $("games").querySelectorAll(".same").length===Math.min(8,same),"same opening filter");
+            $("clearCases").click();
+            check($("foe").value==="0"&&!$("same").checked,"reset encounter");
+            bossChecks++;
+          }
           for(const [i,[k]] of stages.entries()){
             const spans=$("bars").children[i].querySelectorAll(".num");
             for(const [j,data] of [a,b].entries()){
@@ -76,7 +97,7 @@ const fs=require("fs"), path=require("path"), assert=require("node:assert/strict
         $("lookup").value="!";$("lookup").oninput();
         check(!$("games").children.length && $("more").hidden,"no such seed");
         check(!/undefined|NaN|Infinity/.test(document.body.innerText),"nonfinite result");
-        return {cases,n};
+        return {cases,n,bossChecks};
       });
       assert.deepEqual(errors,[]);
       console.log("PASS",width,ok);

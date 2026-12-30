@@ -35,6 +35,9 @@ td button{padding:3px 9px;border-radius:5px}.search{display:grid;grid-template-c
 .tag{display:inline-block;font-size:12px;line-height:1.6;background:var(--soft);border-radius:6px;padding:3px 8px}
 .in{font-weight:700;color:var(--b)}.out{font-weight:700;color:var(--a)}.cardline{border-left:3px solid currentColor;padding-left:10px}
 .cardline strong{font-size:15px}.notes{margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
+.foes{margin:12px 0}.foes table{white-space:normal}.foes th,.foes td{padding:9px 6px}.foes td button{text-align:left}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.filters label+label{flex-direction:row;align-items:center;font-size:13px;font-weight:500}
+.filters input{height:16px;width:16px;accent-color:var(--b)}.same{font-size:12px;color:var(--b);margin-bottom:6px}
 #more{display:block;margin:14px auto 0}#more[hidden]{display:none}
 footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700}details p{margin:6px 0}
 @media(max-width:820px){main{padding:18px 0}header{padding:22px}section{padding:17px}.grid{grid-template-columns:1fr}.search{grid-template-columns:1fr 1fr}.search label:first-child{grid-column:1/-1}.line{grid-template-columns:110px 1fr 1fr;gap:10px}.effect{margin:4px 0}.panel{padding:13px}}
@@ -69,12 +72,22 @@ footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700
 <p class="notes">条形长度按全部开局中达到这一目标的比例绘制。第二幕连胜要求进入第二幕后前两场实际战斗都获胜。两组可能遇到不同首领，有条件的胜率只作描述。</p>
 </section>
 <section>
+<h2>第一幕哪位首领最难打</h2>
+<p>每格为打赢次数 / 实际遇到次数。相同开局不一定带来相同阵容或状态。只有首领战前的操作和观察摘要一致，才计为同一开场。点击首领名可筛出对应对局。</p>
+<div class="tablebox foes"><table><thead><tr><th>首领</th><th class="a">甲组</th><th class="b">乙组</th><th>同一开场</th></tr></thead><tbody id="bossStats"></tbody></table></div>
+<p id="matched"></p>
+</section>
+<section>
 <h2>找一局看看</h2>
 <p>下面每一行是一对同种子记录。楼层按实际到达算，胜场只计打赢的战斗。甲、乙指两套策略，每套都控制两名猎手。</p>
 <p class="notes">以下案例特意选了远途和胜负翻转的对局。点击后会一并切换上方对照策略。点“查看全部开局”可清除筛选。</p>
 <div id="caseList" class="flex"></div>
 <p id="caseNote" class="notes" aria-live="polite"></p>
 <button id="clearCases">查看全部开局</button>
+<div class="filters" id="fightFilters">
+<label>第一幕首领<select id="foe"><option value="0">全部开局，不限首领</option></select></label>
+<label><input type="checkbox" id="same">只看两组首领开场相同的对局</label>
+</div>
 <div class="search">
 <label>按种子或索引找<input id="lookup" maxlength="30" placeholder="种子片段或 #索引" spellcheck="false"></label>
 <label>筛选<select id="filter"><option value="all">全部开局</option><option value="added">只有乙组通过第一幕</option><option value="lost">只有甲组通过第一幕</option><option value="both">两组都通过第一幕</option><option value="boss">至少一组遇到首领</option><option value="early">至少一组赢第二幕首战</option><option value="pair">至少一组在第二幕连赢两场</option></select></label>
@@ -106,6 +119,26 @@ const stages=[["four","至少赢四场"],["boss","打到首领"],["enter","进�
 const kinds=["整局胜利","战斗外","普通战","精英战","首领战","其他战斗"];
 const presets=[["药水","base","potion"],["选牌","base","card"],["合并","base","merged"],["通用战斗","merged","G-9901"],["首领专训","G-9901","B-9901"],["第二幕专训","B-9901","E-9901"],["战斗合计","merged","E-9901"],["加入选路","E-9901","P-9901"],["续训合计","P-9901","long-E"],["再练选牌","long-E","ready-deck"],["单独续训选牌","ready-deck","focus-deck"],["新牌组首领","ready-deck","deck-B"],["新牌组二幕","deck-B","deck-E"],["再练整备","long-E","ready-camp"],["选牌与整备","long-E","ready-both"],["首领自模仿","long-E","sil-B"],["二幕自模仿","sil-B","sil-E"],["新整备下的首领自模仿","ready-both","ready-sil-B"],["新整备下的二幕自模仿","ready-sil-B","ready-sil-E"],["成对扰动","long-E","mirror-B"],["首领奖励修正","long-E","visible-B"]];
 const text=(id,s)=>$(id).textContent=s;
+for(let id=1;id<d.foes.length;id++)$("foe").add(new Option(d.foes[id],String(id)));
+const matched=(x,y)=>Boolean(x.opening&&x.opening===y.opening&&x.foe===y.foe);
+function encounters(a,b){
+ const same=a.filter((x,i)=>matched(x,b[i])).length;
+ const gain=a.filter((x,i)=>matched(x,b[i])&&x.enter<b[i].enter).length;
+ const loss=a.filter((x,i)=>matched(x,b[i])&&x.enter>b[i].enter).length;
+ text("matched",same?"首领开场一致的 "+same+" 局里，乙组挽回 "+gain+" 局，失去 "+loss+" 局。":"两组没有完全相同的首领开场。");
+ $("bossStats").replaceChildren();
+ for(let id=1;id<d.foes.length;id++){
+  const count=group=>{
+   const part=group.filter(x=>x.foe===id);
+   return part.length?part.filter(x=>x.boss_win).length+" / "+part.length:"—";
+  };
+  const n=a.filter((x,i)=>x.foe===id&&matched(x,b[i])).length;
+  const tr=$("bossStats").insertRow(),btn=document.createElement("button");
+  tr.insertCell().append(btn);btn.textContent=d.foes[id];btn.dataset.id=id;
+  for(const value of [count(a),count(b),n])tr.insertCell().textContent=value;
+  btn.onclick=()=>{clearFilters();$("foe").value=String(id);games();$("fightFilters").scrollIntoView()};
+ }
+}
 for(const k of d.order){
  const group=d.rows[k].map(r=>Object.fromEntries(d.cols.map((c,i)=>[c,r[i]])));
  rows[k]=group;
@@ -142,14 +175,16 @@ $("all").innerHTML=d.order.map(display).join("");
 let limit=8;
 function one(r,c,key){
  const end=r.win?"通关":"止于"+kinds[r.outcome],level=r.act3?"第三幕":r.enter?"第二幕":"第一幕";
- const boss=r.boss?"首领战开场共 "+r.boss_hp+" 血，"+r.boss_turns+" 回合"+(r.boss_win?"获胜":"未胜"):"未打到首领";
+ const boss=r.boss?"第一幕 · "+d.foes[r.foe]+"，入场共 "+r.boss_hp+" 血，"+r.boss_turns+" 回合"+(r.boss_win?"获胜":"未胜"):"未打到首领";
  const extra=r.both2?" · 第二幕连胜两场":r.first2?" · 赢第二幕首战":"";
- return '<div class="cardline '+c+'"><strong>'+key+' · 第 '+r.floor+' 层 · '+r.battles+' 胜</strong><p>'+level+'，'+end+extra+'</p><p>'+boss+'</p><p>用药 '+r.uses+' 次，战后选牌 '+r.picks+' 次</p></div>';
+ const last=r.last?"（"+d.terminals[r.last]+"）":"";
+ return '<div class="cardline '+c+'"><strong>'+key+' · 第 '+r.floor+' 层 · '+r.battles+' 胜</strong><p>'+level+'，'+end+last+extra+'</p><p>'+boss+'</p><p>用药 '+r.uses+' 次，战后选牌 '+r.picks+' 次</p></div>';
 }
 function games(){
  const a=rows[$("left").value],b=rows[$("right").value];
  const query=$("lookup").value.toUpperCase().trim(),filter=$("filter").value,order=$("sort").value;
- const selected=d.cases.findIndex(t=>query==="#"+t.index && t.a===$("left").value && t.b===$("right").value && filter==="all");
+ const who=Number($("foe").value),same=$("same").checked;
+ const selected=d.cases.findIndex(t=>query==="#"+t.index && t.a===$("left").value && t.b===$("right").value && filter==="all"&&!who&&!same);
  [...$("caseList").children].forEach((btn,j)=>{
   btn.setAttribute("aria-pressed",String(j===selected));btn.classList.toggle("active",j===selected);
  });
@@ -157,6 +192,8 @@ function games(){
  let ids=d.seeds.map((_,i)=>i).filter(i=>{
   if(query.startsWith("#")?"#"+i!==query:!d.seeds[i].includes(query))return false;
   let x=a[i],y=b[i];
+  if(who&&x.foe!==who&&y.foe!==who)return false;
+  if(same&&!matched(x,y))return false;
   return {all:true,added:y.enter&&!x.enter,lost:x.enter&&!y.enter,both:x.enter&&y.enter,boss:x.boss||y.boss,early:x.first2||y.first2,pair:x.both2||y.both2}[filter];
  });
  const rank=i=>order==="gain"?b[i].floor-a[i].floor:order==="loss"?a[i].floor-b[i].floor:order==="index"?-i:Math.max(a[i].floor,b[i].floor);
@@ -164,7 +201,8 @@ function games(){
  text("found",ids.length?"找到 "+ids.length+" 对，正在显示 "+Math.min(limit,ids.length)+" 对":"没有匹配记录，可更换筛选条件。");
  $("games").innerHTML=ids.slice(0,limit).map(i=>{
   const diff=b[i].floor-a[i].floor,s=diff>0?"乙多走 "+diff+" 层":diff<0?"甲多走 "+(-diff)+" 层":"到达同一层";
-  return '<article class="game"><div class="gamehead"><div class="seed">#'+i+'　'+d.seeds[i]+'</div><span class="tag '+color(diff)+'">'+s+'</span></div><div class="compare">'+one(a[i],"a","甲")+one(b[i],"b","乙")+'</div></article>';
+  const badge=matched(a[i],b[i])?'<div class="same">两组首领开场相同</div>':'';
+  return '<article class="game"><div class="gamehead"><div class="seed">#'+i+'　'+d.seeds[i]+'</div><span class="tag '+color(diff)+'">'+s+'</span></div>'+badge+'<div class="compare">'+one(a[i],"a","甲")+one(b[i],"b","乙")+'</div></article>';
  }).join("");
  $("more").hidden=limit>=ids.length;
 }
@@ -179,9 +217,10 @@ function compare(){
  text("difference","同一种子下，只有乙组过幕 "+plus+" 局，只有甲组过幕 "+minus+" 局。净变化 "+delta((plus-minus)*100/n)+" 个百分点。");
  $("bars").innerHTML=stages.map(([k,name])=>'<div class="line"><strong>'+name+'</strong>'+meter(k,l,"a")+meter(k,r,"b")+'</div>').join("");
  $("failures").innerHTML=where(a,"a","甲")+where(b,"b","乙");
+ encounters(rows[l],rows[r]);
  limit=8;games();
 }
-function clearFilters(){$("lookup").value="";$("filter").value="all";$("sort").value="far";limit=8}
+function clearFilters(){$("lookup").value="";$("filter").value="all";$("sort").value="far";$("foe").value="0";$("same").checked=false;limit=8}
 function preset(i){const [,l,r]=presets[i];$("left").value=l;$("right").value=r;clearFilters();compare()}
 for(const item of d.cases){
  const btn=document.createElement("button");btn.textContent=item.title;
@@ -192,7 +231,7 @@ for(const item of d.cases){
 }
 $("clearCases").onclick=()=>{clearFilters();games()};
 for(const id of ["left","right"])$(id).onchange=compare;
-for(const id of ["lookup","filter","sort"])$(id).oninput=()=>{limit=8;games()};
+for(const id of ["lookup","filter","sort","foe","same"])$(id).oninput=()=>{limit=8;games()};
 for(const btn of $("presets").children)btn.onclick=()=>preset(Number(btn.dataset.i));
 for(const btn of $("all").querySelectorAll("button"))btn.onclick=()=>{$("right").value=btn.dataset.code;compare();$("picker").scrollIntoView()};
 $("more").onclick=()=>{limit+=8;games()};

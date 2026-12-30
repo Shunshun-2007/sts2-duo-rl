@@ -27,6 +27,7 @@ import act_adapt as adapt
 from act_adapt_report import OUT as ADAPT
 from act_scores import aligned,KINDS
 from act_cases import select
+from act_robust import BOSSES
 
 PAGE = TARGET/"index.html"
 TEMPLATE = TOOL/"act_board.html"
@@ -51,10 +52,22 @@ def encode(sets,metrics):
     seeds = [x["seed"] for x in ref]
     n = len(seeds)
     require(len(set(seeds))==n and set(order)==set(TITLES),"expected all matched policies")
+    # Compact per-seed prefix classes. A nonzero class can be compared only within that row.
+    openings = [{} for _ in seeds]
+    foes = [""]+sorted({r["boss_enemy"] for rows in sets.values() for r in rows if r["boss"]})
+    endpoints = {"TUNNELER":"地道虫","THE_INSATIABLE":"无厌沙虫","KNOWLEDGE_DEMON":"知识恶魔"}
+    terminal = ["",*endpoints]
     items = {}
     for k,rows in sets.items():
         require([x["seed"] for x in rows]==seeds,"seed drift")
-        items[k] = [[*(x[c] for c in COLS),KINDS.index(x["outcome"])] for x in rows]
+        items[k] = []
+        for table,r in zip(openings,rows,strict=True):
+            foe = foes.index(r["boss_enemy"])
+            require(bool(r["boss"])==bool(foe)==bool(r["boss_prefix"]),"boss identity")
+            identity = r["boss_prefix"],foe,r["boss_hp"]
+            common = table.setdefault(identity,len(table)+1) if foe else 0
+            end = terminal.index(r["last_enemy"]) if r["last_enemy"] in endpoints else 0
+            items[k].append([*(r[c] for c in COLS),KINDS.index(r["outcome"]),foe,common,end])
     effects = []
     for name,source,y,x in metrics:
         group = []
@@ -64,7 +77,8 @@ def encode(sets,metrics):
                 and abs(source["treatment"]-group[1])<1.e-12 and
                 abs(source["change"]-group[1]+group[0])<1.e-12,"changed headline")
         effects.append(dict(name=name,base=group[0],value=group[1],ci=source["ci95"],streams=max(len(y),len(x))))
-    return dict(labels=TITLES,order=order,seeds=seeds,cols=(*COLS,"outcome"),rows=items,
+    return dict(labels=TITLES,order=order,seeds=seeds,cols=(*COLS,"outcome","foe","opening","last"),rows=items,
+                foes=[""]+[BOSSES.get(k,k) for k in foes[1:]],terminals=["",*endpoints.values()],
                 effects=effects,cases=select(sets))
 
 
