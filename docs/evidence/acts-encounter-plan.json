@@ -1,0 +1,122 @@
+{
+  "design": {
+    "schema": "public-encounter-study/1",
+    "source": "b69386d77fcb6a4d199311ea96bf10253deb2f874593ed46965ba46c65df4c62",
+    "feedback": "bc0a9f3c3283283d731b3979ec565c7ecc57bda736af92f97ac883e8b728856e",
+    "train_arm": "joined",
+    "training_seeds": "a35c60ae43835e01599a4ffd73f3eba6cac3db46b9d48d2d34cebc7c9dddb26f",
+    "namespace": "a10-silent-public-encounters-20261230-01",
+    "batch": 32,
+    "n": 1536,
+    "seeds": "8bd4e21393d3a88a4880fe325a8b8d90270fbe2325f4d0ee2aed441c9e0ccc6d",
+    "stages": {
+      "deck-E": [],
+      "joint": [],
+      "vs-elite": [
+        "PHROG_PARASITE",
+        "PHANTASMAL_GARDENER"
+      ],
+      "vs-boss": [
+        "PHROG_PARASITE",
+        "PHANTASMAL_GARDENER",
+        "KIN_PRIEST",
+        "LAGAVULIN_MATRIARCH"
+      ],
+      "vs-early": [
+        "PHROG_PARASITE",
+        "PHANTASMAL_GARDENER",
+        "KIN_PRIEST",
+        "LAGAVULIN_MATRIARCH",
+        "TUNNELER"
+      ]
+    },
+    "triggers": {
+      "PHROG_PARASITE": [
+        "climb",
+        77
+      ],
+      "PHANTASMAL_GARDENER": [
+        "climb",
+        76
+      ],
+      "KIN_PRIEST": [
+        "boss",
+        54
+      ],
+      "LAGAVULIN_MATRIARCH": [
+        "boss",
+        56
+      ],
+      "TUNNELER": [
+        "early",
+        113
+      ]
+    },
+    "epochs": 128,
+    "block": 4,
+    "groups": 4,
+    "lanes": 3,
+    "salt": 38094413,
+    "replica": 12501,
+    "credit": {
+      "short": 0.46,
+      "fight": 0.21,
+      "onward": 0.05,
+      "leave_one_out": 0.28
+    },
+    "seats": [
+      "SILENT",
+      "SILENT"
+    ],
+    "ascension": 10,
+    "mode": "Standard",
+    "code": {
+      "act_encounter.py": "6015cf8579783ba0acd92c6740c05d1bfdc34fe9d385e28fcf9781cc2e2b74d5",
+      "act_encounter_train.py": "c01739adeb97ab6554175c4ab423265d24f02ecfa574905cbe77c32b66877904",
+      "act_encounter_actor.py": "24ac0943148d08e5565558bbc55f3eaab77f2c284ede7fecd6efe0f5c63e3e51",
+      "act_ppo.py": "35f937963cb71be9621d2be698d22f71c64eeb6a79b5af453d493d6e4c529e68",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_credit.py": "2a3be4e7302086b6e788e04ad2a5dc883eac817e4273748dcfb877f164db3039",
+      "act_roll.py": "f34feed644fcb16233af076d7cc16b25ee21e7da300ea3940b2bef6f617208ed",
+      "act_train.py": "666ffa3210b82e1b8b332ce8c00e565fae128ed0fdebe49e08c1d76dfb380ce1"
+    },
+    "initialization": {
+      "PHROG_PARASITE": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+      "PHANTASMAL_GARDENER": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+      "KIN_PRIEST": "000b253e67b8b9c10103a9379ef4d9c9ac9393f6b701e5feb3c5928eabb5f083",
+      "LAGAVULIN_MATRIARCH": "000b253e67b8b9c10103a9379ef4d9c9ac9393f6b701e5feb3c5928eabb5f083",
+      "TUNNELER": "0683ac41443059abe292b7216b5640ec0801692e947a8fec91d55639ed401428"
+    },
+    "endpoints": [
+      [
+        "deck-E",
+        "vs-early",
+        "total",
+        "enter"
+      ],
+      [
+        "joint",
+        "vs-elite",
+        "climb",
+        "enter"
+      ],
+      [
+        "vs-elite",
+        "vs-boss",
+        "boss",
+        "enter"
+      ],
+      [
+        "vs-boss",
+        "vs-early",
+        "early",
+        "both2"
+      ]
+    ],
+    "selection": "After inspecting the separate 2048-seed combat replication, target its two most common pre-boss elite losses, two weakest first bosses by conditional win rate and most common early loss. No training on those trajectories. Use the joined reference in the new training split, never its test data.",
+    "fit": "Separate shared PPO per public cue. Replay actual accepted prefix to its first eligible opening. Four starts per update and three sampled lanes per start. Only sample during this fight when the cue is visible. Keep all resets to terminal outcome. No selection of checkpoints. Use final EMA only.",
+    "analysis": "New 1536 starts per arm. Lock joint before examining menu test outcomes. Holm across four exact two-sided McNemar tests. Positive paired effect and adjusted p below .05 required. Wilson 95% rates and 5000 paired-bootstrap marginal 95% intervals, RNG 117923. The total comparison includes preparation and combat. Stage comparisons change one deployment slice. For each added slice report its first eligible encounter and aligned battle outcomes descriptively."
+  },
+  "identity": "291ddbb2c908ffc1955b968b9b983ac38305150db6d28af107419f46bb4c2168",
+  "utc": "2026-12-30T22:04:43.127334+00:00"
+}
