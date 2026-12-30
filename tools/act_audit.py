@@ -172,8 +172,23 @@ def read_scores(pilot):
     return scores,n,split
 
 
+def pair_batches(keys,pairs):
+    """Compare each pair when both policies are present, discard each after its last use."""
+    position = {k:j for j,k in enumerate(keys)}
+    require(len(position)==len(keys),"duplicate audit key")
+    jobs = [[] for _ in keys]
+    last = dict(position)
+    for x,y in pairs:
+        require(x!=y and x in position and y in position,"bad audit comparison")
+        when = max(position[x],position[y])
+        jobs[when].append((x,y))
+        last[x],last[y] = max(last[x],when),max(last[y],when)
+    return [(k,jobs[j],[u for u,later in last.items() if later==j]) for j,k in enumerate(keys)]
+
+
 def gather(out,scores,n,split):
     pairs = comparisons(scores)
+    plan = pair_batches(scores,pairs)
     groups = {k:Counter() for k in scores}
     marks = {k:Counter() for k in pairs}
     changes = {a+"_"+b:{} for a,b in pairs}
@@ -183,8 +198,8 @@ def gather(out,scores,n,split):
     for j in range(n//BATCH):
         headroom(out)
         blocks = {}
-        for k,d in scores.items():
-            rows,secs = batch(out,ACTORS[k][0],split,k,d,j)
+        for k,ready,retire in plan:
+            rows,secs = batch(out,ACTORS[k][0],split,k,scores[k],j)
             blocks[k] = rows
             elapsed[k] += secs
             for r in rows:
@@ -192,15 +207,19 @@ def gather(out,scores,n,split):
                 if split=="test" and any(f["act"]==2 for f in r["fights"]):
                     second[k].append(encounters.extract(r))
                 hist[k].update(r["latency_us"])
-        for (x,y),scope in pairs.items():
-            for u,v in zip(blocks[x],blocks[y],strict=True):
-                act = first(u,v,scope)
-                if act:
-                    i,seat,kind = act
-                    marks[x,y].update(["changed",kind,"seat"+str(seat)])
-                    if split=="test":
-                        a,b = (scores[k]["rows"][u["index"]] for k in (x,y))
-                        choices.update(changes[x+"_"+y],u,v,i,seat,a,b)
+            del rows
+            for x,y in ready:
+                for u,v in zip(blocks[x],blocks[y],strict=True):
+                    act = first(u,v,pairs[x,y])
+                    if act:
+                        i,seat,kind = act
+                        marks[x,y].update(["changed",kind,"seat"+str(seat)])
+                        if split=="test":
+                            a,b = (scores[p]["rows"][u["index"]] for p in (x,y))
+                            choices.update(changes[x+"_"+y],u,v,i,seat,a,b)
+            for name in retire:
+                del blocks[name]
+        require(not blocks,"unconsumed audit inputs")
         print("checked",split,(j+1)*BATCH,"/",n,"seeds,",len(pairs),"pairings",flush=True)
     for k,g in groups.items():
         h = sorted(hist[k].items())

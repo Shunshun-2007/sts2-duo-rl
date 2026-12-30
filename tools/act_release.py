@@ -42,13 +42,14 @@ def verify(through="all"):
     check("mirror","verify")
     check("visible","verify")
     check("focus","verify")
+    check("timing")
     check("adapt","verify")
     for stage in ("continue","ready","rescue","mirror","visible","focus","adapt"):
         check("dev","--through",stage)
     if through=="dev":
         return
     for phase in ("report","path_report","continue_report","prep_report","rescue_report","mirror_report",
-                  "visible_report","focus_report","adapt_report","audit","stability","board"):
+                  "visible_report","focus_report","adapt_report","audit","stability","journey","board"):
         check(phase)
     if through=="scores":
         return

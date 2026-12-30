@@ -4,7 +4,8 @@ from act_base import digest,require,MODE,BATCH
 from act_proof import ZERO,signature
 from act_adapt import (training,continued,prep,weights,menu,preparation,FIRST,COUNT,KEYS,REF,GOALS,
                        allocation,variant,summarize,matched,check_bank)
-from act_audit import ACTORS,comparisons
+from act_audit import ACTORS,comparisons,pair_batches
+from act_journey import change
 
 
 def reject(f):
@@ -33,6 +34,28 @@ def bank(study,w,x,goal):
 
 
 def test():
+    def trials(states):
+        return [dict(index=i,seed=str(i),priority=i%2,boss=int(v>=1),enter=int(v==2))
+                for i,v in enumerate(states)]
+    left,right = trials([0,1,2,2,2,1]),trials([2,2,1,0,2,0])
+    flips = change(left,right,"enter")
+    require(len(flips)==6 and all(x==1 for x in flips.values()),"incomplete transition accounting")
+    right[0]["seed"] = "changed"
+    reject(lambda:change(left,right,"enter"))
+    keys = [k for k in ACTORS if k!="L-9901"]
+    for order in (keys,keys[::-1],keys[1::2]+keys[::2],["merged"]):
+        pairs = comparisons(order)
+        live,seen = set(),set()
+        for k,jobs,retire in pair_batches(order,pairs):
+            live.add(k)
+            if order==keys:
+                require(len(live)<=5,"too many simultaneous raw blocks")
+            for p in jobs:
+                require(set(p)<=live and p not in seen,"missing or duplicate comparison")
+                seen.add(p)
+            for v in retire:
+                live.remove(v)
+        require(not live and seen==set(pairs),"lost audit comparisons")
     lock,bank0 = training()
     reg,_ = continued(lock,bank0)
     ready = prep(reg)

@@ -383,6 +383,12 @@ python -B -S tools\act_budget.py --minutes 600 --margin 0.12
 
 该命令只给出容量建议。正式测试前确定所有对照共用的规模，锁定后不得根据胜负、出现的首领种类或到达第二幕的局数增删样本。同伴只想复现某个已发布的模型时，无需重新估算或改登记。
 
+### 怎样解释多步训练的净效果
+
+主实验始终比较三条训练流平均的 `E` 与 `merged`。另在查看正式测试前固定一条便于复盘的路径，沿 `full-9101`、`merged`、`G/B/E-9901`、`P-9901`、`long-G/B/E`、`ready-deck`、`deck-B`、`deck-E` 依次看每次改变前后的同一开局。选择 `ready-deck` 是因为开发集只换选牌已有效，加入整备没有进一步提高过幕数。保留 `deck-E` 作为这条路径的终点，无论它最后是否得分最高。
+
+`tools/act_journey.py` 把新增和失去的过幕对局分别按失败方是否走到首领拆分，另列出第二幕连胜的变化。每项以完整开局为分母，按种子配对。跨越多个阶段时只描述累计变化。正式对照需要检查某个新战斗模块时，仍逐局核对同一目标开场和未触发目标的完整轨迹。
+
 ### 发布与复核
 
 同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含十套双进程回执，需等回执发布后再去掉 `--through`。
@@ -418,6 +424,8 @@ python -B -S tools\act_mirror_report.py
 python -B -S tools\act_visible_report.py
 python -B -S tools\act_focus_report.py
 python -B -S tools\act_adapt_report.py
+python -B -S tools\act_journey.py
+python -B -S tools\act_timing.py
 ```
 
 `twin` 只做离线复现。默认复查 E，`WithPath=$true` 复查 P，`Continued=$true` 复查 `long-E`，`Prepared=$true` 复查 `ready-both`，`Rescue=$true` 复查 `ready-sil-E`，`Mirror=$true` 复查 `mirror-B`，`Visible=$true` 复查 `visible-B`，`Deck=$true` 复查 `ready-deck`，`Focus=$true` 复查 `focus-deck`，`Adapt=$true` 复查 `deck-E`。两份独立的策略进程分别接收本席可见投影、自己的药水数量和容量，以及当前公开阶段，返回本席动作下标。协调器负责合法动作映射和原生回执。固定选测试索引 0、1，并取最早到首领、进入第二幕战斗和赢下第二幕首战的种子，去重后逐局比较完整摘要。不把这几次重跑加进胜率。
