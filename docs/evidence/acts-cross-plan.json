@@ -1,0 +1,121 @@
+{
+  "design": {
+    "schema": "menu-by-encounters/1",
+    "encounters": "291ddbb2c908ffc1955b968b9b983ac38305150db6d28af107419f46bb4c2168",
+    "menus": "69ba5acf327e2c380ebf351bf6439cb6e78a3d9a2a9c1398caf296dd5042e344",
+    "decision_input": "220d2a3ad051a4f01bbdbdba07b59d048d8d23b9c3a6b1f487d7b1d1c0db6bdc",
+    "test_start_digest": "8bd4e21393d3a88a4880fe325a8b8d90270fbe2325f4d0ee2aed441c9e0ccc6d",
+    "n": 1536,
+    "batch": 32,
+    "additional": {
+      "joined": [
+        false,
+        false
+      ],
+      "new-rest": [
+        true,
+        false
+      ],
+      "joined-combat": [
+        false,
+        true
+      ],
+      "rest-combat": [
+        true,
+        true
+      ]
+    },
+    "columns": [
+      "learned_rest",
+      "all_five_heads"
+    ],
+    "fixed": "All four additional arms use joined preparation, the original route and frozen weights only. Reuse the deck-E, joint and vs-early results from the encounter test. No new independent seeds.",
+    "reason": "After checking the 32-seed menu development split, before inspecting its 1024-seed results or running the 1536-seed encounter evaluation, add a separate supplementary comparison. Check whether training under the joined menu transfers when route or camp changes.",
+    "grid": [
+      [
+        "joined",
+        "joined-combat"
+      ],
+      [
+        "new-rest",
+        "rest-combat"
+      ],
+      [
+        "joint",
+        "vs-early"
+      ]
+    ],
+    "checks": [
+      [
+        "joined",
+        "joined-combat",
+        "combat"
+      ],
+      [
+        "new-rest",
+        "rest-combat",
+        "combat"
+      ],
+      [
+        "joint",
+        "vs-early",
+        "combat"
+      ],
+      [
+        "joined",
+        "new-rest",
+        "rest"
+      ],
+      [
+        "joined-combat",
+        "rest-combat",
+        "rest"
+      ],
+      [
+        "new-rest",
+        "joint",
+        "route"
+      ],
+      [
+        "rest-combat",
+        "vs-early",
+        "route"
+      ]
+    ],
+    "primary": [
+      [
+        "deck-E",
+        "rest-combat",
+        "combined"
+      ],
+      [
+        "joined",
+        "joined-combat",
+        "trained-menu"
+      ],
+      [
+        "new-rest",
+        "rest-combat",
+        "rest-menu"
+      ],
+      [
+        "joined-combat",
+        "rest-combat",
+        "camp"
+      ],
+      [
+        "rest-combat",
+        "vs-early",
+        "route"
+      ]
+    ],
+    "endpoint": "enter",
+    "statistics": "Exact two-sided McNemar tests. Separate Holm family of five, positive effect and adjusted p < .05 required for supplementary evidence. Also report a conservative sensitivity adjustment over the original four and these five without changing their registrations. All estimates paired by start. 5000 paired bootstrap draws with salt 117923. Wilson 95% intervals for proportions. Differences of differences, progression, second-act outcomes and opponent counts are descriptive.",
+    "replay": "rest-combat",
+    "sources": {
+      "act_cross.py": "8e2962047a3eb5c7b2b541f64df7b9527a4d957a4bceab556f6324b3cb47b842"
+    }
+  },
+  "identity": "f95dec4065ed2d2f171a22171e4cc8c228ac33ed891a52545b10b34e434c334d",
+  "utc": "2026-12-30T22:13:59.589380+00:00"
+}
