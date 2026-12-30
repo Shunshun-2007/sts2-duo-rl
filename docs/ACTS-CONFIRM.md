@@ -34,3 +34,5 @@ python -B -S tools\act_confirm.py verify
 ```
 
 需要在批次间停止时，在 `.local\acts-v2` 中创建 `STOP` 文件。中断时保留现场，恢复仍按原索引完整重做未提交批次。原生拒绝、截断或回执不符不会折算成失败，更不能用其他种子补位。
+
+三份成绩全部完成后，负责首次生成报告的机器可用 `python -B -S tools/act_confirm_report.py --export .local\acts-v2`。报告里的采样计时属于该机器。公开报告就位后，用 `python -B -S tools/act_confirm_report.py` 核对公开数字即可。其他电脑重跑时请另保留其本机计时。
