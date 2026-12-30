@@ -8,6 +8,13 @@
 main{width:min(1140px,94%);margin:0 auto;padding:34px 0 42px}header{background:#103d35;color:#fbfff9;padding:28px 30px 26px;border-radius:20px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,43px);font-weight:750;line-height:1.28;margin:10px 0 9px;letter-spacing:.018em}
 header p{color:#c7e1d8}.eyebrow{color:#cfebbb;font-size:12px;font-weight:700;letter-spacing:.16em}
+#endpoints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0 10px}
+#endpoints>div{padding:12px 14px;background:#204c43;border-radius:11px}
+#endpoints b{display:block;font-size:clamp(22px,2.7vw,30px);line-height:1.35;letter-spacing:.02em;color:#e3f6c4}
+#endpoints span,#endpoints small{color:#d9eae3;font-size:13px}#endpoints small{display:block}
+header a{display:inline-block;margin:9px 16px 0 0;text-underline-offset:4px;color:white;font-size:14px}
+header a:focus-visible{outline:2px solid #cceda0}
+@media(max-width:640px){#endpoints{grid-template-columns:1fr;gap:5px}#endpoints>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 12px}#endpoints b{grid-row:1/span 2;grid-column:2}#endpoints small{font-size:12px}}
 section{margin-top:18px;padding:23px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r)}
 h2{font-size:21px;line-height:1.4;margin-bottom:7px}h3{font-size:15px;margin-bottom:5px}p,.small,footer{color:var(--sub);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -48,6 +55,9 @@ footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700
 <div class="eyebrow">双静默猎手　/　标准 A10　/　离线测试</div>
 <h1>两名猎手，能走多远？</h1>
 <p id="subtitle"></p>
+<div id="endpoints"></div>
+<p id="lineage"></p>
+<a href="#compare-title">比较两套策略 ↓</a><a href="#examples">看同种子复盘 ↓</a>
 </header>
 <section>
 <h2>第一幕通过率变了多少</h2>
@@ -58,7 +68,7 @@ footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700
 <p>95% 区间按开局配对重采样 5,000 次，未计入更换训练流的波动。区间包含 0 时，目前还不能区分提高或下降。多次试验后挑出的最高分可能偏高。</p>
 </section>
 <section>
-<h2>同一批种子，两种策略</h2>
+<h2 id="compare-title">同一批种子，两种策略</h2>
 <p>选择一项改动，或自己搭配两种策略。下面的对照一次只看各一份固定权重。</p>
 <div id="presets"></div>
 <div class="compare" id="picker">
@@ -78,7 +88,7 @@ footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700
 <p id="matched"></p>
 </section>
 <section>
-<h2>找一局看看</h2>
+<h2 id="examples">找一局看看</h2>
 <p>下面每一行是一对同种子记录。楼层按实际到达算，胜场只计打赢的战斗。甲、乙指两套策略，每套都控制两名猎手。</p>
 <p class="notes">以下案例特意选了远途和胜负翻转的对局。点击后会一并切换上方对照策略。点“查看全部开局”可清除筛选。</p>
 <div id="caseList" class="flex"></div>
@@ -149,9 +159,16 @@ for(const k of d.order){
  for(const id of ["left","right"])$(id).add(new Option(k+"　"+labels[k],k));
 }
 text("subtitle","每种策略从同样的 "+n+" 个新开局各打一次。共 "+d.order.length+" 种策略，"+(d.order.length*n).toLocaleString("zh-CN")+" 局。训练重试、开发与双进程复查均已排除。");
+const final=summary["deck-E"];
+$("endpoints").innerHTML=[
+ ["通过第一幕",final.enter,n,"全部开局"],
+ ["第二幕首战获胜",final.first2,final.fight2,"二幕遇战"],
+ ["第二幕开头连赢两战",final.both2,final.fight2,"二幕遇战"]
+].map(([name,count,denom,scope])=>'<div><span>'+name+'</span><b>'+(denom?fmt(count/denom):"—")+'</b><small>'+scope+" "+count+" / "+denom+" 局</small></div>").join("");
+text("lineage","上方为事先选定的后续路线 deck-E，换过选牌策略后重练首领和第二幕开头两战。该模型最高第 "+final.far+" 层，所有模型中最远第 "+Math.max(...d.order.map(k=>summary[k].far))+" 层。");
 const effectPanels=d.effects.map((m,i)=>{
  const x=(m.value-m.base)*100;
- return '<div class="panel"><div class="small">'+(i?"补充实验":"主实验")+(m.streams===3?' · 三条训练流均值':' · 固定一组权重')+'</div><h3>'+m.name+'</h3>'+fmt(m.base)+' → '+fmt(m.value)+'<div class="effect '+color(x)+'">'+delta(x)+'<span> 个百分点</span></div><p>95% 区间 '+m.ci.map(c=>delta(100*c)).join(" 至 ")+'</p></div>';
+ return '<div class="panel"><div class="small">'+(i?"补充实验":"主实验")+(m.streams===3?' · 三条训练流均值':' · 固定一组权重')+'</div><h3>'+m.name+'</h3>'+fmt(m.base)+' → '+fmt(m.value)+'<div class="effect '+color(x)+'">'+m.display+'<span> 个百分点</span></div><p>95% 区间 '+m.interval.join(" 至 ")+'</p></div>';
 });
 $("effects").innerHTML=effectPanels.slice(0,3).join("");
 $("extra-effects").innerHTML=effectPanels.slice(3).join("");
@@ -235,6 +252,6 @@ for(const id of ["lookup","filter","sort","foe","same"])$(id).oninput=()=>{limit
 for(const btn of $("presets").children)btn.onclick=()=>preset(Number(btn.dataset.i));
 for(const btn of $("all").querySelectorAll("button"))btn.onclick=()=>{$("right").value=btn.dataset.code;compare();$("picker").scrollIntoView()};
 $("more").onclick=()=>{limit+=8;games()};
-preset(6);
+preset(11);
 </script>
 </html>

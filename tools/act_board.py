@@ -7,7 +7,7 @@ from act_base import ROOT,TOOL,load,require
 from act_eval import validate,lock_test,compare_prefixes
 from act_proof import KEYS
 from act_plan import STREAMS,training
-from act_report import TARGET,per_policy
+from act_report import TARGET,per_policy,pm
 from act_path_eval import PATH_KEYS,FILE,path_test
 from act_path_report import OUT as PATHS
 from act_continue import seal,reserve,LONG
@@ -76,7 +76,8 @@ def encode(sets,metrics):
         require(source["n_seeds"]==n and abs(source["base"]-group[0])<1.e-12
                 and abs(source["treatment"]-group[1])<1.e-12 and
                 abs(source["change"]-group[1]+group[0])<1.e-12,"changed headline")
-        effects.append(dict(name=name,base=group[0],value=group[1],ci=source["ci95"],streams=max(len(y),len(x))))
+        effects.append(dict(name=name,base=group[0],value=group[1],ci=source["ci95"],streams=max(len(y),len(x)),
+                            display=pm(source["change"]),interval=[pm(q) for q in source["ci95"]]))
     return dict(labels=TITLES,order=order,seeds=seeds,cols=(*COLS,"outcome","foe","opening","last"),rows=items,
                 foes=[""]+[BOSSES.get(k,k) for k in foes[1:]],terminals=["",*endpoints.values()],
                 effects=effects,cases=select(sets))

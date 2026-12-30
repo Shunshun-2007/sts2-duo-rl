@@ -1,0 +1,1303 @@
+{
+  "n": 640,
+  "levels": {
+    "base": {
+      "boss": 55,
+      "enter": {
+        "n": 0,
+        "total": 640,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.005966467005294152
+        ]
+      },
+      "fight2": 0,
+      "both2": {
+        "n": 0,
+        "total": 640,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.005966467005294152
+        ]
+      },
+      "floor": 9.1578125,
+      "best": 16
+    },
+    "merged": {
+      "boss": 78,
+      "enter": {
+        "n": 3,
+        "total": 640,
+        "rate": 0.0046875,
+        "ci95": [
+          0.0015954265837335186,
+          0.013690104793385999
+        ]
+      },
+      "fight2": 3,
+      "both2": {
+        "n": 3,
+        "total": 640,
+        "rate": 0.0046875,
+        "ci95": [
+          0.0015954265837335186,
+          0.013690104793385999
+        ]
+      },
+      "floor": 9.6796875,
+      "best": 22
+    },
+    "G-9901": {
+      "boss": 143,
+      "enter": {
+        "n": 10,
+        "total": 640,
+        "rate": 0.015625,
+        "ci95": [
+          0.008508932647456764,
+          0.028521082263921936
+        ]
+      },
+      "fight2": 10,
+      "both2": {
+        "n": 9,
+        "total": 640,
+        "rate": 0.0140625,
+        "ci95": [
+          0.007415644177835324,
+          0.026508015942934934
+        ]
+      },
+      "floor": 10.8265625,
+      "best": 29
+    },
+    "B-9901": {
+      "boss": 143,
+      "enter": {
+        "n": 11,
+        "total": 640,
+        "rate": 0.0171875,
+        "ci95": [
+          0.00962383509076711,
+          0.03051253461122005
+        ]
+      },
+      "fight2": 11,
+      "both2": {
+        "n": 9,
+        "total": 640,
+        "rate": 0.0140625,
+        "ci95": [
+          0.007415644177835324,
+          0.026508015942934934
+        ]
+      },
+      "floor": 10.8203125,
+      "best": 22
+    },
+    "E-9901": {
+      "boss": 143,
+      "enter": {
+        "n": 11,
+        "total": 640,
+        "rate": 0.0171875,
+        "ci95": [
+          0.00962383509076711,
+          0.03051253461122005
+        ]
+      },
+      "fight2": 11,
+      "both2": {
+        "n": 9,
+        "total": 640,
+        "rate": 0.0140625,
+        "ci95": [
+          0.007415644177835324,
+          0.026508015942934934
+        ]
+      },
+      "floor": 10.821875,
+      "best": 22
+    },
+    "P-9901": {
+      "boss": 341,
+      "enter": {
+        "n": 22,
+        "total": 640,
+        "rate": 0.034375,
+        "ci95": [
+          0.02280862072310693,
+          0.05149765167557325
+        ]
+      },
+      "fight2": 22,
+      "both2": {
+        "n": 18,
+        "total": 640,
+        "rate": 0.028125,
+        "ci95": [
+          0.01786319667678239,
+          0.044017656559463963
+        ]
+      },
+      "floor": 13.6125,
+      "best": 25
+    },
+    "long-G": {
+      "boss": 352,
+      "enter": {
+        "n": 21,
+        "total": 640,
+        "rate": 0.0328125,
+        "ci95": [
+          0.021559988437356632,
+          0.04963992917071509
+        ]
+      },
+      "fight2": 21,
+      "both2": {
+        "n": 13,
+        "total": 640,
+        "rate": 0.0203125,
+        "ci95": [
+          0.011908511874342555,
+          0.03444056740886152
+        ]
+      },
+      "floor": 13.6875,
+      "best": 25
+    },
+    "long-B": {
+      "boss": 352,
+      "enter": {
+        "n": 28,
+        "total": 640,
+        "rate": 0.04375,
+        "ci95": [
+          0.030440260056088932,
+          0.06250414108624196
+        ]
+      },
+      "fight2": 28,
+      "both2": {
+        "n": 16,
+        "total": 640,
+        "rate": 0.025,
+        "ci95": [
+          0.015445988990466947,
+          0.04022215466456249
+        ]
+      },
+      "floor": 13.7578125,
+      "best": 29
+    },
+    "long-E": {
+      "boss": 352,
+      "enter": {
+        "n": 28,
+        "total": 640,
+        "rate": 0.04375,
+        "ci95": [
+          0.030440260056088932,
+          0.06250414108624196
+        ]
+      },
+      "fight2": 28,
+      "both2": {
+        "n": 21,
+        "total": 640,
+        "rate": 0.0328125,
+        "ci95": [
+          0.021559988437356632,
+          0.04963992917071509
+        ]
+      },
+      "floor": 13.8265625,
+      "best": 29
+    },
+    "ready-deck": {
+      "boss": 357,
+      "enter": {
+        "n": 75,
+        "total": 640,
+        "rate": 0.1171875,
+        "ci95": [
+          0.09452208470711695,
+          0.14442099159381136
+        ]
+      },
+      "fight2": 75,
+      "both2": {
+        "n": 55,
+        "total": 640,
+        "rate": 0.0859375,
+        "ci95": [
+          0.06661848115037566,
+          0.11019749933838355
+        ]
+      },
+      "floor": 14.4515625,
+      "best": 33
+    },
+    "deck-B": {
+      "boss": 357,
+      "enter": {
+        "n": 104,
+        "total": 640,
+        "rate": 0.1625,
+        "ci95": [
+          0.13594702746054443,
+          0.19308033776802908
+        ]
+      },
+      "fight2": 104,
+      "both2": {
+        "n": 73,
+        "total": 640,
+        "rate": 0.1140625,
+        "ci95": [
+          0.09170291982252035,
+          0.14102744689719104
+        ]
+      },
+      "floor": 14.7125,
+      "best": 33
+    },
+    "deck-E": {
+      "boss": 357,
+      "enter": {
+        "n": 104,
+        "total": 640,
+        "rate": 0.1625,
+        "ci95": [
+          0.13594702746054443,
+          0.19308033776802908
+        ]
+      },
+      "fight2": 104,
+      "both2": {
+        "n": 76,
+        "total": 640,
+        "rate": 0.11875,
+        "ci95": [
+          0.0959337653781582,
+          0.14611566571337856
+        ]
+      },
+      "floor": 14.715625,
+      "best": 31
+    }
+  },
+  "comparisons": [
+    {
+      "a": "base",
+      "b": "merged",
+      "outcomes": {
+        "enter": {
+          "gain_before": 2,
+          "gain_reached": 1,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 637
+        },
+        "both2": {
+          "gain_before": 3,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 637
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0.0046875,
+          "change": 0.0046875,
+          "ci95": [
+            0.0,
+            0.0109375
+          ],
+          "per_replica": [
+            0.0046875
+          ],
+          "improved": 3,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0.0046875,
+          "change": 0.0046875,
+          "ci95": [
+            0.0,
+            0.0109375
+          ],
+          "per_replica": [
+            0.0046875
+          ],
+          "improved": 3,
+          "regressed": 0
+        }
+      }
+    },
+    {
+      "a": "merged",
+      "b": "G-9901",
+      "outcomes": {
+        "enter": {
+          "gain_before": 4,
+          "gain_reached": 5,
+          "loss_before": 1,
+          "loss_reached": 1,
+          "kept": 1,
+          "neither": 628
+        },
+        "both2": {
+          "gain_before": 8,
+          "gain_reached": 0,
+          "loss_before": 2,
+          "loss_reached": 0,
+          "kept": 1,
+          "neither": 629
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0046875,
+          "treatment": 0.015625,
+          "change": 0.0109375,
+          "ci95": [
+            0.0015625,
+            0.021875
+          ],
+          "per_replica": [
+            0.0109375
+          ],
+          "improved": 9,
+          "regressed": 2
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0046875,
+          "treatment": 0.0140625,
+          "change": 0.009375,
+          "ci95": [
+            0.0,
+            0.01875
+          ],
+          "per_replica": [
+            0.009375
+          ],
+          "improved": 8,
+          "regressed": 2
+        }
+      }
+    },
+    {
+      "a": "G-9901",
+      "b": "B-9901",
+      "outcomes": {
+        "enter": {
+          "gain_before": 0,
+          "gain_reached": 2,
+          "loss_before": 0,
+          "loss_reached": 1,
+          "kept": 9,
+          "neither": 628
+        },
+        "both2": {
+          "gain_before": 1,
+          "gain_reached": 0,
+          "loss_before": 1,
+          "loss_reached": 0,
+          "kept": 8,
+          "neither": 630
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.015625,
+          "treatment": 0.0171875,
+          "change": 0.0015625,
+          "ci95": [
+            -0.003125,
+            0.00625
+          ],
+          "per_replica": [
+            0.0015625
+          ],
+          "improved": 2,
+          "regressed": 1
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0140625,
+          "treatment": 0.0140625,
+          "change": 0.0,
+          "ci95": [
+            -0.0046875,
+            0.0046875
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 1,
+          "regressed": 1
+        }
+      }
+    },
+    {
+      "a": "B-9901",
+      "b": "E-9901",
+      "outcomes": {
+        "enter": {
+          "gain_before": 0,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 11,
+          "neither": 629
+        },
+        "both2": {
+          "gain_before": 0,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 9,
+          "neither": 631
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0171875,
+          "treatment": 0.0171875,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 0,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0140625,
+          "treatment": 0.0140625,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 0,
+          "regressed": 0
+        }
+      }
+    },
+    {
+      "a": "E-9901",
+      "b": "P-9901",
+      "outcomes": {
+        "enter": {
+          "gain_before": 8,
+          "gain_reached": 7,
+          "loss_before": 1,
+          "loss_reached": 3,
+          "kept": 7,
+          "neither": 614
+        },
+        "both2": {
+          "gain_before": 12,
+          "gain_reached": 0,
+          "loss_before": 3,
+          "loss_reached": 0,
+          "kept": 6,
+          "neither": 619
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0171875,
+          "treatment": 0.034375,
+          "change": 0.0171875,
+          "ci95": [
+            0.0046875,
+            0.03125
+          ],
+          "per_replica": [
+            0.0171875
+          ],
+          "improved": 15,
+          "regressed": 4
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0140625,
+          "treatment": 0.028125,
+          "change": 0.0140625,
+          "ci95": [
+            0.003125,
+            0.0265625
+          ],
+          "per_replica": [
+            0.0140625
+          ],
+          "improved": 12,
+          "regressed": 3
+        }
+      }
+    },
+    {
+      "a": "P-9901",
+      "b": "long-G",
+      "outcomes": {
+        "enter": {
+          "gain_before": 1,
+          "gain_reached": 11,
+          "loss_before": 1,
+          "loss_reached": 12,
+          "kept": 9,
+          "neither": 606
+        },
+        "both2": {
+          "gain_before": 5,
+          "gain_reached": 0,
+          "loss_before": 10,
+          "loss_reached": 0,
+          "kept": 8,
+          "neither": 617
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.034375,
+          "treatment": 0.0328125,
+          "change": -0.0015625,
+          "ci95": [
+            -0.0171875,
+            0.0140625
+          ],
+          "per_replica": [
+            -0.0015625
+          ],
+          "improved": 12,
+          "regressed": 13
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.028125,
+          "treatment": 0.0203125,
+          "change": -0.0078125,
+          "ci95": [
+            -0.0203125,
+            0.003125
+          ],
+          "per_replica": [
+            -0.0078125
+          ],
+          "improved": 5,
+          "regressed": 10
+        }
+      }
+    },
+    {
+      "a": "long-G",
+      "b": "long-B",
+      "outcomes": {
+        "enter": {
+          "gain_before": 0,
+          "gain_reached": 12,
+          "loss_before": 0,
+          "loss_reached": 5,
+          "kept": 16,
+          "neither": 607
+        },
+        "both2": {
+          "gain_before": 5,
+          "gain_reached": 1,
+          "loss_before": 2,
+          "loss_reached": 1,
+          "kept": 10,
+          "neither": 621
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0328125,
+          "treatment": 0.04375,
+          "change": 0.0109375,
+          "ci95": [
+            -0.0015625,
+            0.0234375
+          ],
+          "per_replica": [
+            0.0109375
+          ],
+          "improved": 12,
+          "regressed": 5
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0203125,
+          "treatment": 0.025,
+          "change": 0.0046875,
+          "ci95": [
+            -0.0046875,
+            0.0140625
+          ],
+          "per_replica": [
+            0.0046875
+          ],
+          "improved": 6,
+          "regressed": 3
+        }
+      }
+    },
+    {
+      "a": "long-B",
+      "b": "long-E",
+      "outcomes": {
+        "enter": {
+          "gain_before": 0,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 28,
+          "neither": 612
+        },
+        "both2": {
+          "gain_before": 0,
+          "gain_reached": 6,
+          "loss_before": 0,
+          "loss_reached": 1,
+          "kept": 15,
+          "neither": 618
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.04375,
+          "treatment": 0.04375,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 0,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.025,
+          "treatment": 0.0328125,
+          "change": 0.0078125,
+          "ci95": [
+            0.0,
+            0.015625
+          ],
+          "per_replica": [
+            0.0078125
+          ],
+          "improved": 6,
+          "regressed": 1
+        }
+      }
+    },
+    {
+      "a": "long-E",
+      "b": "ready-deck",
+      "outcomes": {
+        "enter": {
+          "gain_before": 10,
+          "gain_reached": 51,
+          "loss_before": 2,
+          "loss_reached": 12,
+          "kept": 14,
+          "neither": 551
+        },
+        "both2": {
+          "gain_before": 44,
+          "gain_reached": 0,
+          "loss_before": 9,
+          "loss_reached": 1,
+          "kept": 11,
+          "neither": 575
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.04375,
+          "treatment": 0.1171875,
+          "change": 0.0734375,
+          "ci95": [
+            0.046875,
+            0.1
+          ],
+          "per_replica": [
+            0.0734375
+          ],
+          "improved": 61,
+          "regressed": 14
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0328125,
+          "treatment": 0.0859375,
+          "change": 0.053125,
+          "ci95": [
+            0.03125,
+            0.075
+          ],
+          "per_replica": [
+            0.053125
+          ],
+          "improved": 44,
+          "regressed": 10
+        }
+      }
+    },
+    {
+      "a": "ready-deck",
+      "b": "deck-B",
+      "outcomes": {
+        "enter": {
+          "gain_before": 0,
+          "gain_reached": 39,
+          "loss_before": 0,
+          "loss_reached": 10,
+          "kept": 65,
+          "neither": 526
+        },
+        "both2": {
+          "gain_before": 23,
+          "gain_reached": 2,
+          "loss_before": 6,
+          "loss_reached": 1,
+          "kept": 48,
+          "neither": 560
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.1171875,
+          "treatment": 0.1625,
+          "change": 0.0453125,
+          "ci95": [
+            0.0234375,
+            0.0671875
+          ],
+          "per_replica": [
+            0.0453125
+          ],
+          "improved": 39,
+          "regressed": 10
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0859375,
+          "treatment": 0.1140625,
+          "change": 0.028125,
+          "ci95": [
+            0.0109375,
+            0.046875
+          ],
+          "per_replica": [
+            0.028125
+          ],
+          "improved": 25,
+          "regressed": 7
+        }
+      }
+    },
+    {
+      "a": "deck-B",
+      "b": "deck-E",
+      "outcomes": {
+        "enter": {
+          "gain_before": 0,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 104,
+          "neither": 536
+        },
+        "both2": {
+          "gain_before": 0,
+          "gain_reached": 9,
+          "loss_before": 0,
+          "loss_reached": 6,
+          "kept": 67,
+          "neither": 558
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.1625,
+          "treatment": 0.1625,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 0,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.1140625,
+          "treatment": 0.11875,
+          "change": 0.0046875,
+          "ci95": [
+            -0.0078125,
+            0.0171875
+          ],
+          "per_replica": [
+            0.0046875
+          ],
+          "improved": 9,
+          "regressed": 6
+        }
+      }
+    },
+    {
+      "a": "base",
+      "b": "potion",
+      "outcomes": {
+        "enter": {
+          "gain_before": 0,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 640
+        },
+        "both2": {
+          "gain_before": 0,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 640
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 0,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 0,
+          "regressed": 0
+        }
+      }
+    },
+    {
+      "a": "base",
+      "b": "card",
+      "outcomes": {
+        "enter": {
+          "gain_before": 0,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 640
+        },
+        "both2": {
+          "gain_before": 0,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 640
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 0,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_replica": [
+            0
+          ],
+          "improved": 0,
+          "regressed": 0
+        }
+      }
+    },
+    {
+      "a": "potion",
+      "b": "merged",
+      "outcomes": {
+        "enter": {
+          "gain_before": 1,
+          "gain_reached": 2,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 637
+        },
+        "both2": {
+          "gain_before": 3,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 637
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0.0046875,
+          "change": 0.0046875,
+          "ci95": [
+            0.0,
+            0.0109375
+          ],
+          "per_replica": [
+            0.0046875
+          ],
+          "improved": 3,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0.0046875,
+          "change": 0.0046875,
+          "ci95": [
+            0.0,
+            0.0109375
+          ],
+          "per_replica": [
+            0.0046875
+          ],
+          "improved": 3,
+          "regressed": 0
+        }
+      }
+    },
+    {
+      "a": "card",
+      "b": "merged",
+      "outcomes": {
+        "enter": {
+          "gain_before": 1,
+          "gain_reached": 2,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 637
+        },
+        "both2": {
+          "gain_before": 3,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 637
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0.0046875,
+          "change": 0.0046875,
+          "ci95": [
+            0.0,
+            0.0109375
+          ],
+          "per_replica": [
+            0.0046875
+          ],
+          "improved": 3,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0.0046875,
+          "change": 0.0046875,
+          "ci95": [
+            0.0,
+            0.0109375
+          ],
+          "per_replica": [
+            0.0046875
+          ],
+          "improved": 3,
+          "regressed": 0
+        }
+      }
+    },
+    {
+      "a": "ready-deck",
+      "b": "focus-deck",
+      "outcomes": {
+        "enter": {
+          "gain_before": 7,
+          "gain_reached": 28,
+          "loss_before": 6,
+          "loss_reached": 19,
+          "kept": 50,
+          "neither": 530
+        },
+        "both2": {
+          "gain_before": 25,
+          "gain_reached": 5,
+          "loss_before": 19,
+          "loss_reached": 2,
+          "kept": 34,
+          "neither": 555
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.1171875,
+          "treatment": 0.1328125,
+          "change": 0.015625,
+          "ci95": [
+            -0.0078125,
+            0.0390625
+          ],
+          "per_replica": [
+            0.015625
+          ],
+          "improved": 35,
+          "regressed": 25
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0859375,
+          "treatment": 0.1,
+          "change": 0.0140625,
+          "ci95": [
+            -0.0078125,
+            0.0359375
+          ],
+          "per_replica": [
+            0.0140625
+          ],
+          "improved": 30,
+          "regressed": 21
+        }
+      }
+    },
+    {
+      "a": "merged",
+      "b": "deck-E",
+      "outcomes": {
+        "enter": {
+          "gain_before": 84,
+          "gain_reached": 18,
+          "loss_before": 0,
+          "loss_reached": 1,
+          "kept": 2,
+          "neither": 535
+        },
+        "both2": {
+          "gain_before": 74,
+          "gain_reached": 0,
+          "loss_before": 1,
+          "loss_reached": 0,
+          "kept": 2,
+          "neither": 563
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0046875,
+          "treatment": 0.1625,
+          "change": 0.1578125,
+          "ci95": [
+            0.1296875,
+            0.1859375
+          ],
+          "per_replica": [
+            0.1578125
+          ],
+          "improved": 102,
+          "regressed": 1
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0.0046875,
+          "treatment": 0.11875,
+          "change": 0.1140625,
+          "ci95": [
+            0.0890625,
+            0.1390625
+          ],
+          "per_replica": [
+            0.1140625
+          ],
+          "improved": 74,
+          "regressed": 1
+        }
+      }
+    },
+    {
+      "a": "base",
+      "b": "deck-E",
+      "outcomes": {
+        "enter": {
+          "gain_before": 89,
+          "gain_reached": 15,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 536
+        },
+        "both2": {
+          "gain_before": 76,
+          "gain_reached": 0,
+          "loss_before": 0,
+          "loss_reached": 0,
+          "kept": 0,
+          "neither": 564
+        }
+      },
+      "effects": {
+        "enter": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0.1625,
+          "change": 0.1625,
+          "ci95": [
+            0.134375,
+            0.190625
+          ],
+          "per_replica": [
+            0.1625
+          ],
+          "improved": 104,
+          "regressed": 0
+        },
+        "both2": {
+          "n_seeds": 640,
+          "replicas": 1,
+          "base": 0,
+          "treatment": 0.11875,
+          "change": 0.11875,
+          "ci95": [
+            0.09375,
+            0.14375
+          ],
+          "per_replica": [
+            0.11875
+          ],
+          "improved": 76,
+          "regressed": 0
+        }
+      }
+    }
+  ]
+}

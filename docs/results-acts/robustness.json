@@ -1,0 +1,1142 @@
+{
+  "comparisons": [
+    {
+      "a": "base",
+      "b": "potion",
+      "scope": "potion",
+      "metric": "enter",
+      "n": 640,
+      "kept": 0,
+      "gain": 0,
+      "loss": 0,
+      "neither": 640,
+      "points": 0.0,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "base",
+      "b": "card",
+      "scope": "offer",
+      "metric": "enter",
+      "n": 640,
+      "kept": 0,
+      "gain": 0,
+      "loss": 0,
+      "neither": 640,
+      "points": 0.0,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "potion",
+      "b": "merged",
+      "scope": "offer",
+      "metric": "enter",
+      "n": 640,
+      "kept": 0,
+      "gain": 3,
+      "loss": 0,
+      "neither": 637,
+      "points": 0.46875,
+      "p": 0.25,
+      "adjusted": 1.0
+    },
+    {
+      "a": "card",
+      "b": "merged",
+      "scope": "potion",
+      "metric": "enter",
+      "n": 640,
+      "kept": 0,
+      "gain": 3,
+      "loss": 0,
+      "neither": 637,
+      "points": 0.46875,
+      "p": 0.25,
+      "adjusted": 1.0
+    },
+    {
+      "a": "merged",
+      "b": "M",
+      "scope": "route",
+      "metric": "enter",
+      "n": 640,
+      "kept": 1,
+      "gain": 0,
+      "loss": 2,
+      "neither": 637,
+      "points": -0.3125,
+      "p": 0.5,
+      "adjusted": 1.0
+    },
+    {
+      "a": "merged",
+      "b": "G-9901",
+      "scope": "combat",
+      "metric": "enter",
+      "n": 640,
+      "kept": 1,
+      "gain": 9,
+      "loss": 2,
+      "neither": 628,
+      "points": 1.09375,
+      "p": 0.0654296875,
+      "adjusted": 1.0
+    },
+    {
+      "a": "G-9901",
+      "b": "B-9901",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 9,
+      "gain": 2,
+      "loss": 1,
+      "neither": 628,
+      "points": 0.15625,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "B-9901",
+      "b": "E-9901",
+      "scope": "early",
+      "metric": "both2",
+      "n": 640,
+      "kept": 9,
+      "gain": 0,
+      "loss": 0,
+      "neither": 631,
+      "points": 0.0,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "E-9901",
+      "b": "P-9901",
+      "scope": "route",
+      "metric": "enter",
+      "n": 640,
+      "kept": 7,
+      "gain": 15,
+      "loss": 4,
+      "neither": 614,
+      "points": 1.71875,
+      "p": 0.0192108154296875,
+      "adjusted": 0.576324462890625
+    },
+    {
+      "a": "M",
+      "b": "P-9901",
+      "scope": "combat",
+      "metric": "enter",
+      "n": 640,
+      "kept": 1,
+      "gain": 21,
+      "loss": 0,
+      "neither": 618,
+      "points": 3.28125,
+      "p": 9.5367431640625e-07,
+      "adjusted": 3.147125244140625e-05
+    },
+    {
+      "a": "merged",
+      "b": "G-9902",
+      "scope": "combat",
+      "metric": "enter",
+      "n": 640,
+      "kept": 0,
+      "gain": 6,
+      "loss": 3,
+      "neither": 631,
+      "points": 0.46875,
+      "p": 0.5078125,
+      "adjusted": 1.0
+    },
+    {
+      "a": "G-9902",
+      "b": "B-9902",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 5,
+      "gain": 8,
+      "loss": 1,
+      "neither": 626,
+      "points": 1.09375,
+      "p": 0.0390625,
+      "adjusted": 1.0
+    },
+    {
+      "a": "B-9902",
+      "b": "E-9902",
+      "scope": "early",
+      "metric": "both2",
+      "n": 640,
+      "kept": 7,
+      "gain": 1,
+      "loss": 0,
+      "neither": 632,
+      "points": 0.15625,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "E-9902",
+      "b": "P-9902",
+      "scope": "route",
+      "metric": "enter",
+      "n": 640,
+      "kept": 7,
+      "gain": 22,
+      "loss": 6,
+      "neither": 605,
+      "points": 2.5,
+      "p": 0.0037191659212112427,
+      "adjusted": 0.11529414355754852
+    },
+    {
+      "a": "M",
+      "b": "P-9902",
+      "scope": "combat",
+      "metric": "enter",
+      "n": 640,
+      "kept": 1,
+      "gain": 28,
+      "loss": 0,
+      "neither": 611,
+      "points": 4.375,
+      "p": 7.450580596923828e-09,
+      "adjusted": 2.60770320892334e-07
+    },
+    {
+      "a": "merged",
+      "b": "G-9903",
+      "scope": "combat",
+      "metric": "enter",
+      "n": 640,
+      "kept": 0,
+      "gain": 5,
+      "loss": 3,
+      "neither": 632,
+      "points": 0.3125,
+      "p": 0.7265625,
+      "adjusted": 1.0
+    },
+    {
+      "a": "G-9903",
+      "b": "B-9903",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 4,
+      "gain": 2,
+      "loss": 1,
+      "neither": 633,
+      "points": 0.15625,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "B-9903",
+      "b": "E-9903",
+      "scope": "early",
+      "metric": "both2",
+      "n": 640,
+      "kept": 4,
+      "gain": 1,
+      "loss": 0,
+      "neither": 635,
+      "points": 0.15625,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "E-9903",
+      "b": "P-9903",
+      "scope": "route",
+      "metric": "enter",
+      "n": 640,
+      "kept": 2,
+      "gain": 6,
+      "loss": 4,
+      "neither": 628,
+      "points": 0.3125,
+      "p": 0.75390625,
+      "adjusted": 1.0
+    },
+    {
+      "a": "M",
+      "b": "P-9903",
+      "scope": "combat",
+      "metric": "enter",
+      "n": 640,
+      "kept": 0,
+      "gain": 8,
+      "loss": 1,
+      "neither": 631,
+      "points": 1.09375,
+      "p": 0.0390625,
+      "adjusted": 1.0
+    },
+    {
+      "a": "P-9901",
+      "b": "long-G",
+      "scope": "climb",
+      "metric": "enter",
+      "n": 640,
+      "kept": 9,
+      "gain": 12,
+      "loss": 13,
+      "neither": 606,
+      "points": -0.15625,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "long-G",
+      "b": "long-B",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 16,
+      "gain": 12,
+      "loss": 5,
+      "neither": 607,
+      "points": 1.09375,
+      "p": 0.143463134765625,
+      "adjusted": 1.0
+    },
+    {
+      "a": "long-B",
+      "b": "long-E",
+      "scope": "early",
+      "metric": "both2",
+      "n": 640,
+      "kept": 15,
+      "gain": 6,
+      "loss": 1,
+      "neither": 618,
+      "points": 0.78125,
+      "p": 0.125,
+      "adjusted": 1.0
+    },
+    {
+      "a": "long-E",
+      "b": "ready-deck",
+      "scope": "offer",
+      "metric": "enter",
+      "n": 640,
+      "kept": 14,
+      "gain": 61,
+      "loss": 14,
+      "neither": 551,
+      "points": 7.34375,
+      "p": 3.807704084089984e-08,
+      "adjusted": 1.2946193885905944e-06
+    },
+    {
+      "a": "long-E",
+      "b": "ready-camp",
+      "scope": "resources",
+      "metric": "enter",
+      "n": 640,
+      "kept": 17,
+      "gain": 23,
+      "loss": 11,
+      "neither": 589,
+      "points": 1.875,
+      "p": 0.05761267291381955,
+      "adjusted": 1.0
+    },
+    {
+      "a": "long-E",
+      "b": "ready-both",
+      "scope": "prep",
+      "metric": "enter",
+      "n": 640,
+      "kept": 17,
+      "gain": 77,
+      "loss": 11,
+      "neither": 535,
+      "points": 10.3125,
+      "p": 2.401553173434181e-13,
+      "adjusted": 8.88574674170647e-12
+    },
+    {
+      "a": "ready-deck",
+      "b": "ready-both",
+      "scope": "resources",
+      "metric": "enter",
+      "n": 640,
+      "kept": 47,
+      "gain": 47,
+      "loss": 28,
+      "neither": 518,
+      "points": 2.96875,
+      "p": 0.03695490402736831,
+      "adjusted": 1.0
+    },
+    {
+      "a": "ready-camp",
+      "b": "ready-both",
+      "scope": "offer",
+      "metric": "enter",
+      "n": 640,
+      "kept": 30,
+      "gain": 64,
+      "loss": 10,
+      "neither": 536,
+      "points": 8.4375,
+      "p": 8.957423581215868e-11,
+      "adjusted": 3.2246724892377124e-09
+    },
+    {
+      "a": "long-E",
+      "b": "mirror-B",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 24,
+      "gain": 7,
+      "loss": 4,
+      "neither": 605,
+      "points": 0.46875,
+      "p": 0.548828125,
+      "adjusted": 1.0
+    },
+    {
+      "a": "long-E",
+      "b": "visible-B",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 19,
+      "gain": 16,
+      "loss": 9,
+      "neither": 596,
+      "points": 1.09375,
+      "p": 0.2295229434967041,
+      "adjusted": 1.0
+    },
+    {
+      "a": "ready-deck",
+      "b": "focus-deck",
+      "scope": "offer",
+      "metric": "enter",
+      "n": 640,
+      "kept": 50,
+      "gain": 35,
+      "loss": 25,
+      "neither": 530,
+      "points": 1.5625,
+      "p": 0.2450608330229457,
+      "adjusted": 1.0
+    },
+    {
+      "a": "ready-deck",
+      "b": "deck-B",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 65,
+      "gain": 39,
+      "loss": 10,
+      "neither": 526,
+      "points": 4.53125,
+      "p": 3.845911694355664e-05,
+      "adjusted": 0.0012306917421938124
+    },
+    {
+      "a": "deck-B",
+      "b": "deck-E",
+      "scope": "early",
+      "metric": "both2",
+      "n": 640,
+      "kept": 67,
+      "gain": 9,
+      "loss": 6,
+      "neither": 558,
+      "points": 0.46875,
+      "p": 0.60723876953125,
+      "adjusted": 1.0
+    },
+    {
+      "a": "long-E",
+      "b": "sil-B",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 27,
+      "gain": 1,
+      "loss": 1,
+      "neither": 611,
+      "points": 0.0,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "sil-B",
+      "b": "sil-E",
+      "scope": "early",
+      "metric": "both2",
+      "n": 640,
+      "kept": 21,
+      "gain": 0,
+      "loss": 0,
+      "neither": 619,
+      "points": 0.0,
+      "p": 1.0,
+      "adjusted": 1.0
+    },
+    {
+      "a": "ready-both",
+      "b": "ready-sil-B",
+      "scope": "boss",
+      "metric": "enter",
+      "n": 640,
+      "kept": 86,
+      "gain": 4,
+      "loss": 8,
+      "neither": 542,
+      "points": -0.625,
+      "p": 0.3876953125,
+      "adjusted": 1.0
+    },
+    {
+      "a": "ready-sil-B",
+      "b": "ready-sil-E",
+      "scope": "early",
+      "metric": "both2",
+      "n": 640,
+      "kept": 67,
+      "gain": 2,
+      "loss": 2,
+      "neither": 569,
+      "points": 0.0,
+      "p": 1.0,
+      "adjusted": 1.0
+    }
+  ],
+  "exits": {
+    "long-E": {
+      "n": 640,
+      "before": {
+        "elite": 202,
+        "normal": 86
+      },
+      "reached": 352,
+      "lost": 324,
+      "other": 0,
+      "passed": 28,
+      "foes": {
+        "CEREMONIAL_BEAST": {
+          "appear": 67,
+          "lost": 60,
+          "won": 7,
+          "entry_hp": 98,
+          "rounds": 10.0
+        },
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+          "appear": 56,
+          "lost": 54,
+          "won": 2,
+          "entry_hp": 119.0,
+          "rounds": 9.0
+        },
+        "LAGAVULIN_MATRIARCH": {
+          "appear": 48,
+          "lost": 45,
+          "won": 3,
+          "entry_hp": 120.5,
+          "rounds": 11
+        },
+        "SOUL_FYSH": {
+          "appear": 58,
+          "lost": 55,
+          "won": 3,
+          "entry_hp": 111.5,
+          "rounds": 12
+        },
+        "VANTOM": {
+          "appear": 71,
+          "lost": 62,
+          "won": 9,
+          "entry_hp": 106,
+          "rounds": 11.0
+        },
+        "WATERFALL_GIANT": {
+          "appear": 52,
+          "lost": 48,
+          "won": 4,
+          "entry_hp": 108.0,
+          "rounds": 16.5
+        }
+      }
+    },
+    "ready-deck": {
+      "n": 640,
+      "before": {
+        "elite": 206,
+        "normal": 77
+      },
+      "reached": 357,
+      "lost": 282,
+      "other": 0,
+      "passed": 75,
+      "foes": {
+        "CEREMONIAL_BEAST": {
+          "appear": 69,
+          "lost": 51,
+          "won": 18,
+          "entry_hp": 109,
+          "rounds": 10
+        },
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+          "appear": 56,
+          "lost": 54,
+          "won": 2,
+          "entry_hp": 108.0,
+          "rounds": 9.0
+        },
+        "LAGAVULIN_MATRIARCH": {
+          "appear": 51,
+          "lost": 42,
+          "won": 9,
+          "entry_hp": 124,
+          "rounds": 11.0
+        },
+        "SOUL_FYSH": {
+          "appear": 61,
+          "lost": 48,
+          "won": 13,
+          "entry_hp": 121,
+          "rounds": 12.0
+        },
+        "VANTOM": {
+          "appear": 67,
+          "lost": 50,
+          "won": 17,
+          "entry_hp": 101,
+          "rounds": 11.0
+        },
+        "WATERFALL_GIANT": {
+          "appear": 53,
+          "lost": 37,
+          "won": 16,
+          "entry_hp": 117,
+          "rounds": 15
+        }
+      }
+    },
+    "ready-both": {
+      "n": 640,
+      "before": {
+        "elite": 180,
+        "normal": 74
+      },
+      "reached": 386,
+      "lost": 292,
+      "other": 0,
+      "passed": 94,
+      "foes": {
+        "CEREMONIAL_BEAST": {
+          "appear": 75,
+          "lost": 61,
+          "won": 14,
+          "entry_hp": 101,
+          "rounds": 10
+        },
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+          "appear": 61,
+          "lost": 60,
+          "won": 1,
+          "entry_hp": 107,
+          "rounds": 9.0
+        },
+        "LAGAVULIN_MATRIARCH": {
+          "appear": 55,
+          "lost": 47,
+          "won": 8,
+          "entry_hp": 125,
+          "rounds": 11
+        },
+        "SOUL_FYSH": {
+          "appear": 65,
+          "lost": 42,
+          "won": 23,
+          "entry_hp": 123,
+          "rounds": 12.0
+        },
+        "VANTOM": {
+          "appear": 75,
+          "lost": 43,
+          "won": 32,
+          "entry_hp": 103,
+          "rounds": 11
+        },
+        "WATERFALL_GIANT": {
+          "appear": 55,
+          "lost": 39,
+          "won": 16,
+          "entry_hp": 118,
+          "rounds": 15
+        }
+      }
+    },
+    "deck-E": {
+      "n": 640,
+      "before": {
+        "elite": 206,
+        "normal": 77
+      },
+      "reached": 357,
+      "lost": 253,
+      "other": 0,
+      "passed": 104,
+      "foes": {
+        "CEREMONIAL_BEAST": {
+          "appear": 69,
+          "lost": 48,
+          "won": 21,
+          "entry_hp": 109,
+          "rounds": 11.0
+        },
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+          "appear": 56,
+          "lost": 50,
+          "won": 6,
+          "entry_hp": 108.0,
+          "rounds": 9.0
+        },
+        "LAGAVULIN_MATRIARCH": {
+          "appear": 51,
+          "lost": 39,
+          "won": 12,
+          "entry_hp": 124,
+          "rounds": 11
+        },
+        "SOUL_FYSH": {
+          "appear": 61,
+          "lost": 39,
+          "won": 22,
+          "entry_hp": 121,
+          "rounds": 13
+        },
+        "VANTOM": {
+          "appear": 67,
+          "lost": 43,
+          "won": 24,
+          "entry_hp": 101,
+          "rounds": 11
+        },
+        "WATERFALL_GIANT": {
+          "appear": 53,
+          "lost": 34,
+          "won": 19,
+          "entry_hp": 117,
+          "rounds": 15.0
+        }
+      }
+    }
+  },
+  "same_openings": {
+    "B-9901": {
+      "CEREMONIAL_BEAST": {
+        "n": 30,
+        "kept": 2,
+        "gain": 1,
+        "loss": 1,
+        "neither": 26
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 24,
+        "kept": 1,
+        "gain": 0,
+        "loss": 0,
+        "neither": 23
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 22,
+        "kept": 2,
+        "gain": 0,
+        "loss": 0,
+        "neither": 20
+      },
+      "SOUL_FYSH": {
+        "n": 25,
+        "kept": 1,
+        "gain": 1,
+        "loss": 0,
+        "neither": 23
+      },
+      "VANTOM": {
+        "n": 31,
+        "kept": 2,
+        "gain": 0,
+        "loss": 0,
+        "neither": 29
+      },
+      "WATERFALL_GIANT": {
+        "n": 11,
+        "kept": 1,
+        "gain": 0,
+        "loss": 0,
+        "neither": 10
+      }
+    },
+    "B-9902": {
+      "CEREMONIAL_BEAST": {
+        "n": 29,
+        "kept": 0,
+        "gain": 2,
+        "loss": 1,
+        "neither": 26
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 25,
+        "kept": 0,
+        "gain": 2,
+        "loss": 0,
+        "neither": 23
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 19,
+        "kept": 1,
+        "gain": 1,
+        "loss": 0,
+        "neither": 17
+      },
+      "SOUL_FYSH": {
+        "n": 24,
+        "kept": 1,
+        "gain": 2,
+        "loss": 0,
+        "neither": 21
+      },
+      "VANTOM": {
+        "n": 37,
+        "kept": 3,
+        "gain": 0,
+        "loss": 0,
+        "neither": 34
+      },
+      "WATERFALL_GIANT": {
+        "n": 12,
+        "kept": 0,
+        "gain": 1,
+        "loss": 0,
+        "neither": 11
+      }
+    },
+    "B-9903": {
+      "CEREMONIAL_BEAST": {
+        "n": 30,
+        "kept": 2,
+        "gain": 1,
+        "loss": 0,
+        "neither": 27
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 20,
+        "kept": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 20
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 22,
+        "kept": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 22
+      },
+      "SOUL_FYSH": {
+        "n": 23,
+        "kept": 1,
+        "gain": 0,
+        "loss": 0,
+        "neither": 22
+      },
+      "VANTOM": {
+        "n": 31,
+        "kept": 1,
+        "gain": 1,
+        "loss": 0,
+        "neither": 29
+      },
+      "WATERFALL_GIANT": {
+        "n": 13,
+        "kept": 0,
+        "gain": 0,
+        "loss": 1,
+        "neither": 12
+      }
+    },
+    "long-B": {
+      "CEREMONIAL_BEAST": {
+        "n": 67,
+        "kept": 4,
+        "gain": 3,
+        "loss": 1,
+        "neither": 59
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 56,
+        "kept": 2,
+        "gain": 0,
+        "loss": 1,
+        "neither": 53
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 48,
+        "kept": 2,
+        "gain": 1,
+        "loss": 1,
+        "neither": 44
+      },
+      "SOUL_FYSH": {
+        "n": 58,
+        "kept": 1,
+        "gain": 2,
+        "loss": 0,
+        "neither": 55
+      },
+      "VANTOM": {
+        "n": 71,
+        "kept": 6,
+        "gain": 3,
+        "loss": 2,
+        "neither": 60
+      },
+      "WATERFALL_GIANT": {
+        "n": 52,
+        "kept": 1,
+        "gain": 3,
+        "loss": 0,
+        "neither": 48
+      }
+    },
+    "mirror-B": {
+      "CEREMONIAL_BEAST": {
+        "n": 67,
+        "kept": 7,
+        "gain": 1,
+        "loss": 0,
+        "neither": 59
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 56,
+        "kept": 1,
+        "gain": 1,
+        "loss": 1,
+        "neither": 53
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 48,
+        "kept": 3,
+        "gain": 0,
+        "loss": 0,
+        "neither": 45
+      },
+      "SOUL_FYSH": {
+        "n": 58,
+        "kept": 1,
+        "gain": 0,
+        "loss": 2,
+        "neither": 55
+      },
+      "VANTOM": {
+        "n": 71,
+        "kept": 9,
+        "gain": 3,
+        "loss": 0,
+        "neither": 59
+      },
+      "WATERFALL_GIANT": {
+        "n": 52,
+        "kept": 3,
+        "gain": 2,
+        "loss": 1,
+        "neither": 46
+      }
+    },
+    "visible-B": {
+      "CEREMONIAL_BEAST": {
+        "n": 67,
+        "kept": 5,
+        "gain": 0,
+        "loss": 2,
+        "neither": 60
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 56,
+        "kept": 1,
+        "gain": 1,
+        "loss": 1,
+        "neither": 53
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 48,
+        "kept": 2,
+        "gain": 3,
+        "loss": 1,
+        "neither": 42
+      },
+      "SOUL_FYSH": {
+        "n": 58,
+        "kept": 1,
+        "gain": 2,
+        "loss": 2,
+        "neither": 53
+      },
+      "VANTOM": {
+        "n": 71,
+        "kept": 7,
+        "gain": 5,
+        "loss": 2,
+        "neither": 57
+      },
+      "WATERFALL_GIANT": {
+        "n": 52,
+        "kept": 3,
+        "gain": 5,
+        "loss": 1,
+        "neither": 43
+      }
+    },
+    "deck-B": {
+      "CEREMONIAL_BEAST": {
+        "n": 69,
+        "kept": 14,
+        "gain": 7,
+        "loss": 4,
+        "neither": 44
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 56,
+        "kept": 2,
+        "gain": 4,
+        "loss": 0,
+        "neither": 50
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 51,
+        "kept": 9,
+        "gain": 3,
+        "loss": 0,
+        "neither": 39
+      },
+      "SOUL_FYSH": {
+        "n": 61,
+        "kept": 12,
+        "gain": 10,
+        "loss": 1,
+        "neither": 38
+      },
+      "VANTOM": {
+        "n": 67,
+        "kept": 15,
+        "gain": 9,
+        "loss": 2,
+        "neither": 41
+      },
+      "WATERFALL_GIANT": {
+        "n": 53,
+        "kept": 13,
+        "gain": 6,
+        "loss": 3,
+        "neither": 31
+      }
+    },
+    "sil-B": {
+      "CEREMONIAL_BEAST": {
+        "n": 67,
+        "kept": 7,
+        "gain": 0,
+        "loss": 0,
+        "neither": 60
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 56,
+        "kept": 1,
+        "gain": 0,
+        "loss": 1,
+        "neither": 54
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 48,
+        "kept": 3,
+        "gain": 0,
+        "loss": 0,
+        "neither": 45
+      },
+      "SOUL_FYSH": {
+        "n": 58,
+        "kept": 3,
+        "gain": 0,
+        "loss": 0,
+        "neither": 55
+      },
+      "VANTOM": {
+        "n": 71,
+        "kept": 9,
+        "gain": 1,
+        "loss": 0,
+        "neither": 61
+      },
+      "WATERFALL_GIANT": {
+        "n": 52,
+        "kept": 4,
+        "gain": 0,
+        "loss": 0,
+        "neither": 48
+      }
+    },
+    "ready-sil-B": {
+      "CEREMONIAL_BEAST": {
+        "n": 75,
+        "kept": 13,
+        "gain": 2,
+        "loss": 1,
+        "neither": 59
+      },
+      "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+        "n": 61,
+        "kept": 1,
+        "gain": 1,
+        "loss": 0,
+        "neither": 59
+      },
+      "LAGAVULIN_MATRIARCH": {
+        "n": 55,
+        "kept": 8,
+        "gain": 0,
+        "loss": 0,
+        "neither": 47
+      },
+      "SOUL_FYSH": {
+        "n": 65,
+        "kept": 20,
+        "gain": 1,
+        "loss": 3,
+        "neither": 41
+      },
+      "VANTOM": {
+        "n": 75,
+        "kept": 31,
+        "gain": 0,
+        "loss": 1,
+        "neither": 43
+      },
+      "WATERFALL_GIANT": {
+        "n": 55,
+        "kept": 13,
+        "gain": 0,
+        "loss": 3,
+        "neither": 39
+      }
+    }
+  }
+}

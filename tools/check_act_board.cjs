@@ -28,6 +28,12 @@ const fs=require("fs"), path=require("path"), assert=require("node:assert/strict
         $("expand").click();testWidth();check($("expand").parentElement.open,"expand");
         $("expand").click();check(!$("expand").parentElement.open,"collapse");
         check($("all").children.length===d.order.length,"table");
+        const final=summary["deck-E"],top=$("endpoints").children;
+        for(const [j,key] of ["enter","first2","both2"].entries()){
+          const denominator=j===0?n:final.fight2;
+          check(top[j].querySelector("b").innerText===(denominator?fmt(final[key]/denominator):"—")&&
+                top[j].innerText.includes(final[key]+" / "+denominator+" 局"),"headline "+key);
+        }
         check(d.cases.length>0 && $("caseList").children.length===d.cases.length,"selected pairs");
         for(const [i,t] of d.cases.entries()){
           const btn=$("caseList").children[i];btn.click();

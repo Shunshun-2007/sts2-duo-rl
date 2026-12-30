@@ -1,0 +1,614 @@
+{
+  "replicated": {
+    "boss": {
+      "G": [
+        445,
+        57,
+        43,
+        95
+      ],
+      "B": [
+        445,
+        57,
+        43,
+        95
+      ],
+      "E": [
+        445,
+        57,
+        43,
+        95
+      ],
+      "P": [
+        249,
+        57,
+        66,
+        268
+      ]
+    },
+    "enter": {
+      "G": [
+        626,
+        8,
+        5,
+        1
+      ],
+      "B": [
+        618,
+        16,
+        4,
+        2
+      ],
+      "E": [
+        618,
+        16,
+        4,
+        2
+      ],
+      "P": [
+        596,
+        32,
+        9,
+        3
+      ]
+    },
+    "both2": {
+      "G": [
+        629,
+        6,
+        5,
+        0
+      ],
+      "B": [
+        626,
+        9,
+        4,
+        1
+      ],
+      "E": [
+        624,
+        11,
+        4,
+        1
+      ],
+      "P": [
+        608,
+        23,
+        7,
+        2
+      ]
+    }
+  },
+  "paired": {
+    "B-9901": {
+      "n": 143,
+      "kept": 9,
+      "gained": 2,
+      "lost": 1,
+      "neither": 131,
+      "changed": 143,
+      "p": 1.0
+    },
+    "E-9901": {
+      "n": 11,
+      "kept": 9,
+      "gained": 0,
+      "lost": 0,
+      "neither": 2,
+      "changed": 11,
+      "p": null
+    },
+    "B-9902": {
+      "n": 146,
+      "kept": 5,
+      "gained": 8,
+      "lost": 1,
+      "neither": 132,
+      "changed": 146,
+      "p": 0.0390625
+    },
+    "E-9902": {
+      "n": 13,
+      "kept": 7,
+      "gained": 1,
+      "lost": 0,
+      "neither": 5,
+      "changed": 13,
+      "p": 1.0
+    },
+    "B-9903": {
+      "n": 139,
+      "kept": 4,
+      "gained": 2,
+      "lost": 1,
+      "neither": 132,
+      "changed": 139,
+      "p": 1.0
+    },
+    "E-9903": {
+      "n": 6,
+      "kept": 4,
+      "gained": 1,
+      "lost": 0,
+      "neither": 1,
+      "changed": 6,
+      "p": 1.0
+    },
+    "long-B": {
+      "n": 352,
+      "kept": 16,
+      "gained": 12,
+      "lost": 5,
+      "neither": 319,
+      "changed": 352,
+      "p": 0.143463134765625
+    },
+    "long-E": {
+      "n": 28,
+      "kept": 15,
+      "gained": 6,
+      "lost": 1,
+      "neither": 6,
+      "changed": 28,
+      "p": 0.125
+    },
+    "sil-B": {
+      "n": 352,
+      "kept": 27,
+      "gained": 1,
+      "lost": 1,
+      "neither": 323,
+      "changed": 220,
+      "p": 1.0
+    },
+    "sil-E": {
+      "n": 28,
+      "kept": 21,
+      "gained": 0,
+      "lost": 0,
+      "neither": 7,
+      "changed": 21,
+      "p": null
+    },
+    "ready-sil-B": {
+      "n": 386,
+      "kept": 86,
+      "gained": 4,
+      "lost": 8,
+      "neither": 288,
+      "changed": 254,
+      "p": 0.3876953125
+    },
+    "ready-sil-E": {
+      "n": 90,
+      "kept": 67,
+      "gained": 2,
+      "lost": 2,
+      "neither": 19,
+      "changed": 73,
+      "p": 1.0
+    },
+    "deck-B": {
+      "n": 357,
+      "kept": 65,
+      "gained": 39,
+      "lost": 10,
+      "neither": 243,
+      "changed": 357,
+      "p": 3.845911694355664e-05
+    },
+    "deck-E": {
+      "n": 104,
+      "kept": 67,
+      "gained": 9,
+      "lost": 6,
+      "neither": 22,
+      "changed": 104,
+      "p": 0.60723876953125
+    },
+    "mirror-B": {
+      "n": 352,
+      "kept": 24,
+      "gained": 7,
+      "lost": 4,
+      "neither": 317,
+      "changed": 341,
+      "p": 0.548828125
+    },
+    "visible-B": {
+      "n": 352,
+      "kept": 19,
+      "gained": 16,
+      "lost": 9,
+      "neither": 308,
+      "changed": 352,
+      "p": 0.2295229434967041
+    }
+  },
+  "backgrounds": {
+    "merged": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          0,
+          13
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          1,
+          14
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          0,
+          11
+        ],
+        "SOUL_FYSH": [
+          1,
+          15
+        ],
+        "VANTOM": [
+          1,
+          21
+        ],
+        "WATERFALL_GIANT": [
+          0,
+          4
+        ]
+      },
+      "stages": {
+        "normal": 328,
+        "elite": 234,
+        "boss": 75,
+        "later": 3
+      }
+    },
+    "E-9901": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          3,
+          30
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          1,
+          24
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          2,
+          22
+        ],
+        "SOUL_FYSH": [
+          2,
+          25
+        ],
+        "VANTOM": [
+          2,
+          31
+        ],
+        "WATERFALL_GIANT": [
+          1,
+          11
+        ]
+      },
+      "stages": {
+        "normal": 258,
+        "elite": 239,
+        "boss": 132,
+        "later": 9,
+        "opening": 2
+      }
+    },
+    "P-9901": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          4,
+          63
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          3,
+          55
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          5,
+          46
+        ],
+        "SOUL_FYSH": [
+          3,
+          60
+        ],
+        "VANTOM": [
+          5,
+          71
+        ],
+        "WATERFALL_GIANT": [
+          2,
+          46
+        ]
+      },
+      "stages": {
+        "boss": 319,
+        "normal": 87,
+        "elite": 212,
+        "later": 18,
+        "opening": 4
+      }
+    },
+    "long-E": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          7,
+          67
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          2,
+          56
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          3,
+          48
+        ],
+        "SOUL_FYSH": [
+          3,
+          58
+        ],
+        "VANTOM": [
+          9,
+          71
+        ],
+        "WATERFALL_GIANT": [
+          4,
+          52
+        ]
+      },
+      "stages": {
+        "boss": 324,
+        "elite": 202,
+        "normal": 86,
+        "opening": 7,
+        "later": 21
+      }
+    },
+    "ready-deck": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          18,
+          69
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          2,
+          56
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          9,
+          51
+        ],
+        "SOUL_FYSH": [
+          13,
+          61
+        ],
+        "VANTOM": [
+          17,
+          67
+        ],
+        "WATERFALL_GIANT": [
+          16,
+          53
+        ]
+      },
+      "stages": {
+        "boss": 282,
+        "elite": 206,
+        "normal": 77,
+        "opening": 20,
+        "later": 55
+      }
+    },
+    "ready-both": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          14,
+          75
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          1,
+          61
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          8,
+          55
+        ],
+        "SOUL_FYSH": [
+          23,
+          65
+        ],
+        "VANTOM": [
+          32,
+          75
+        ],
+        "WATERFALL_GIANT": [
+          16,
+          55
+        ]
+      },
+      "stages": {
+        "boss": 292,
+        "elite": 180,
+        "later": 73,
+        "opening": 21,
+        "normal": 74
+      }
+    },
+    "ready-sil-E": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          15,
+          75
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          2,
+          61
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          8,
+          55
+        ],
+        "SOUL_FYSH": [
+          21,
+          65
+        ],
+        "VANTOM": [
+          31,
+          75
+        ],
+        "WATERFALL_GIANT": [
+          13,
+          55
+        ]
+      },
+      "stages": {
+        "boss": 296,
+        "elite": 180,
+        "later": 69,
+        "opening": 21,
+        "normal": 74
+      }
+    },
+    "mirror-B": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          8,
+          67
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          2,
+          56
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          3,
+          48
+        ],
+        "SOUL_FYSH": [
+          1,
+          58
+        ],
+        "VANTOM": [
+          12,
+          71
+        ],
+        "WATERFALL_GIANT": [
+          5,
+          52
+        ]
+      },
+      "stages": {
+        "boss": 321,
+        "elite": 202,
+        "normal": 86,
+        "later": 23,
+        "opening": 8
+      }
+    },
+    "visible-B": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          5,
+          67
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          2,
+          56
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          5,
+          48
+        ],
+        "SOUL_FYSH": [
+          3,
+          58
+        ],
+        "VANTOM": [
+          12,
+          71
+        ],
+        "WATERFALL_GIANT": [
+          8,
+          52
+        ]
+      },
+      "stages": {
+        "boss": 317,
+        "elite": 202,
+        "normal": 86,
+        "later": 26,
+        "opening": 9
+      }
+    },
+    "focus-deck": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          23,
+          71
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          1,
+          57
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          7,
+          52
+        ],
+        "SOUL_FYSH": [
+          14,
+          54
+        ],
+        "VANTOM": [
+          22,
+          70
+        ],
+        "WATERFALL_GIANT": [
+          18,
+          49
+        ]
+      },
+      "stages": {
+        "boss": 268,
+        "elite": 193,
+        "normal": 94,
+        "later": 64,
+        "opening": 21
+      }
+    },
+    "deck-E": {
+      "foes": {
+        "CEREMONIAL_BEAST": [
+          21,
+          69
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          6,
+          56
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          12,
+          51
+        ],
+        "SOUL_FYSH": [
+          22,
+          61
+        ],
+        "VANTOM": [
+          24,
+          67
+        ],
+        "WATERFALL_GIANT": [
+          19,
+          53
+        ]
+      },
+      "stages": {
+        "boss": 253,
+        "elite": 206,
+        "later": 76,
+        "normal": 77,
+        "opening": 28
+      }
+    }
+  }
+}

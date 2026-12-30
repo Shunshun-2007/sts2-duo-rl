@@ -2,6 +2,11 @@
 
 ## 标准 A10 第一幕和第二幕初期
 
+- 这轮 32 份策略共享的 640 个正式种子已经公开，后续只用作回归检查。另开训练线时，登记与此前实验隔离的新训练、开发、测试种子，并在留出测试前锁定候选、训练重复和指标。保留原测试的策略与批次文件。
+- 现有结果可通过 `python -B -S tools/act_release.py --through scores` 离线复算，见[逐步配对比较](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/results-acts/JOURNEY.md)。区分三次训练的主比较、单次额外训练、第二幕遇战后的条件胜率和全开局胜率。给出新增及损失，不跨权重累加同一种子的胜场。
+- 核对休息处或商店学习时，先看首次改变发生在哪类提示、是否真的选到升级、自疗前后生命和该席是否倒下。第一幕的 `ready-both` 与 `deck-E` 在正式组没有升级动作，不能用这批商店变化来断言升级效果。
+- 用 `tools/quiet.ps1 acts Run` 的 `seat-panel` 阶段复跑公开的 `ready-both` 或 `deck-E`，先设 `Until=32`，按完整批次续接。[分席复验](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/TWIN.md)只检验本机不同推理进程的一致性。不要计成新胜率或真实联机证据。
+
 - 在双人 A10 任务开始时先核对 [ACTS.md](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS.md)、当前登记和本地 `.local/acts-v2`。恢复时从已核验的完成标记继续。第 50 轮选牌续训曾中断，因此只统计成功重做的一份回执，耗时用逐轮中位数和含停顿的合计值分别说明。
 - 后续消融还包括 `mirror-B` 成对参数扰动、`visible-B` 血量不可读时修正首领训练回报、`focus-deck` 固定整备续训选牌、`deck-B` 与 `deck-E` 按原版 `ready-deck` 的牌组依次重练首领和第二幕前两战。最后两项与 `focus-deck` 平行。只用训练来源收集开场。第一幕首领前缀要求相同，第二幕比较核对实际第一场战斗，未遇到目标战的完整轨迹必须相同。
 - 训练期间使用 `tools/quiet.ps1 acts Run`，默认一个低优先级宿主。两机分工按[合作手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/COOP.md)分策略。正式留出组锁定后，`tools/act_compare.py` 只读检查同一登记的整组 JSON。重复项比对一致后只计一次，矛盾时先核实报告中的首个分歧索引。不要把权重、原始动作或优化器记录混进成绩目录。
