@@ -32,6 +32,8 @@
 
 ### 如何复核
 
+[双进程重放](docs/results-acts/seats/)中，`ready-both` 和 `deck-E` 各 640 局与参照完全一致，共核对 535,124 次决策。两名猎手各自在自己的进程加载共享权重。重放只验证本机部署，不增加独立样本。使用 `python -B -S tools/act_release.py` 可连同全部公开回执一起核对。
+
 从仓库根目录运行 `python -B -S tools/act_release.py --through scores`，只用 Python 标准库即可核对完整结果和各份报告。查看本地 `docs/results-acts/index.html` 可筛选六种首领、对照同一开场下的进退，也能直接选择七组典型记录。
 
 独立复跑需要本机游戏与单独构建的本轮宿主。请按[环境准备](docs/ACTS.md#先跑两局自检)创建，旧版宿主存在跨局显示字段缓存差异。[两台电脑可各负责 16 份策略](docs/COOP.md#两台电脑各复现-16-份策略)，或先用[双进程复放](docs/TWIN.md#分席重跑全部-640-局)跑第一批 32 局。原始轨迹、游戏文件和账号信息只留在各自电脑。
