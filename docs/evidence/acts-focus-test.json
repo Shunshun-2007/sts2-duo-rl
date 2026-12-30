@@ -1,0 +1,32 @@
+{
+  "design": {
+    "schema": "acts-focus-eval/1",
+    "training": "e81c8758b748809f4832dec4021bcd53202545f1ab932acf2bf6cd96314406d5",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "focus-deck": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "actor": "f11641e167cc99f35a103aca862b317a77ac0f56f2bb988898e02354e6ceada6",
+        "enabled": [
+          "offer"
+        ]
+      }
+    },
+    "primary": "Exploratory. Change in Act 2 entry probability from ready-deck to focus-deck.",
+    "controls": "Only replace Act 1 card offer weights. Compare one deterministic run per seed.",
+    "analysis": "Fixed paired team panel. Wilson intervals by arm and 5000 paired seed bootstrap replicates for effects. One training run, no multiplicity adjustment.",
+    "sources": {
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65"
+    },
+    "main": "8c00dd60e79d25cab9d85976ca6b5fe9367d0e29cb9f04321f55280521c5f579"
+  },
+  "identity": "4ffc275cf18da3ee9377536587ba8a278142a0a8a5a23cabd4c225ed5a08bb66",
+  "utc": "2026-12-30T05:20:16.547661+00:00"
+}

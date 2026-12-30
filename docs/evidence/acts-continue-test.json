@@ -1,0 +1,61 @@
+{
+  "identity": "a4135460f600b74ff4e3a993dbdc1c08ec364a1de3108acc5da183f1a08bd262",
+  "design": {
+    "schema": "acts-continue-eval/1",
+    "training": "52cc16f17e6abb95321a8580b5b31e5ea23fd74423fcc8dd1247bb77882ebf24",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "long-G": {
+        "base": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "987811e70cc21a3a5df616f795dfe406e7b1f7c312f0945bb35dd81ca43362b5",
+            "early": "4af1775dddef9fe12143bced6c27142f5df6fff86a1a952a87b242b94b38296d"
+          }
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      },
+      "long-B": {
+        "base": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "1e98e2a0d64d794ed30916f3b1e797dfb14d60f10439038f1b1cd767eabef347",
+            "early": "4af1775dddef9fe12143bced6c27142f5df6fff86a1a952a87b242b94b38296d"
+          }
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      },
+      "long-E": {
+        "base": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "1e98e2a0d64d794ed30916f3b1e797dfb14d60f10439038f1b1cd767eabef347",
+            "early": "63a4c7d2370a2405d45192214f80ec4299f4fbeff30ce3ea328561a3f34d8729"
+          }
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      }
+    },
+    "primary": "Supplement: long-E minus P-9901 probability of entering Act 2. One continuing training stream.",
+    "controls": "long-G replaces the pre-boss head of P-9901, then long-B replaces the first boss head, then long-E replaces the early Act 2 head. Report every arm on exactly the main panel.",
+    "analysis": "5000 paired bootstrap resamples by seed. Wilson by arm. Verify exact pre-intervention prefixes for each specialist. Secondary, not adjusted for multiplicity or training variation.",
+    "sources": {
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65"
+    },
+    "main": "59796f536d76acd140e06030e7e62497b5be0e96a1cd743e4add137c0a5cb095"
+  },
+  "utc": "2026-12-30T05:19:46.608444+00:00"
+}

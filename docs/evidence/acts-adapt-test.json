@@ -1,0 +1,39 @@
+{
+  "design": {
+    "schema": "acts-adapt-eval/1",
+    "training": "7d1281f6bdd149a424b6f1009a42f8bce9e6128421b08a148834a0cf518fde1a",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "deck-B": {
+        "parent": "416d47ab0598c684658125bc011c61bdcc729522844b34a71a15b9a1041bf330",
+        "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+        "enabled": [
+          "offer"
+        ]
+      },
+      "deck-E": {
+        "parent": "97f9a93cc8508995bfa6ba41e03379e33e4f935ea322da29048e7cdd2d8ac7b9",
+        "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+        "enabled": [
+          "offer"
+        ]
+      }
+    },
+    "primary": "Exploratory paired change in Act 2 entry from ready-deck to deck-B, and winning both early battles from deck-B to deck-E. No checkpoint selection.",
+    "controls": "Hold deck, route, general combat, potions, shop and rest fixed. Verify equal target prefixes and identical trajectories if unexposed. No search.",
+    "analysis": "Full common panel of distinct team seeds. Also report matched conditional comparisons. Wilson intervals and 5000 seed bootstrap replicates. No multiple-test correction.",
+    "sources": {
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65"
+    },
+    "main": "8c00dd60e79d25cab9d85976ca6b5fe9367d0e29cb9f04321f55280521c5f579"
+  },
+  "identity": "7e6b7052876245bfebfd58125132bbeeda6204cd024d72fe326b868d665a743b",
+  "utc": "2026-12-30T05:20:22.492616+00:00"
+}

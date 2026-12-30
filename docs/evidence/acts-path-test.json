@@ -1,0 +1,72 @@
+{
+  "design": {
+    "schema": "acts-path-eval/1",
+    "training": "8888ae8cf6b8f639ef7f580f91910d8840bca35e719a41827c2bfdc5dd756f6d",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "M": {
+        "base": {
+          "arm": "merged",
+          "heads": {}
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      },
+      "P-9901": {
+        "base": {
+          "arm": "merged",
+          "heads": {
+            "climb": "be8f00d7d9d1fbaedf1e9bb9efa6e607f768bf76821a76404798a27cbfccf8be",
+            "boss": "987811e70cc21a3a5df616f795dfe406e7b1f7c312f0945bb35dd81ca43362b5",
+            "early": "4af1775dddef9fe12143bced6c27142f5df6fff86a1a952a87b242b94b38296d"
+          }
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      },
+      "P-9902": {
+        "base": {
+          "arm": "merged",
+          "heads": {
+            "climb": "8ee0f4df3ce714944a41a491d96016e020667147389d90dd00a3379ca9deb305",
+            "boss": "ac2f4baa8f63ce67958e0f50e8c5490ba1cf60f1119c6501a90472195e7eb260",
+            "early": "29ad38f7911d7f2ea16560cb54f3b36d2484c94194524d772f7a088aeefeda1a"
+          }
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      },
+      "P-9903": {
+        "base": {
+          "arm": "merged",
+          "heads": {
+            "climb": "891eb79e8ce6fc3cda5824aa36ea4c844a3dbc5daa84501a291b051c5d8a5b7e",
+            "boss": "d08faa6039afad51bb53affe3c7a3f02523351144cb58616b78064cb6bd6d950",
+            "early": "f120a8f2e9941ba3d3858d9fd97d6ecae7e9a75509f0c847b5a348aa9a3cc363"
+          }
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      }
+    },
+    "main": "c593b122334a27e55885284b2a5690b6a7ccb56f6fc33a3621f314d02a132e16",
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "intervention": "Rank only Act 1 travel candidates. Preserve top travel logit and item scores. M adds the path scorer to merged. P adds it to each final E. L uses only immediate nodes and is strictly a development diagnostic.",
+    "comparison": "Secondary study. P minus E, with each seed shared by the three streams. M minus merged isolates routing before specialist training. P minus M measures the combat package under the new route policy. P minus merged is the total effect. No additional draws, substitutions or pooling with primary estimates.",
+    "metrics": "Entry to Act 2, exposure to the first boss, first two Act 2 wins and survival. Team-level paired bootstrap by seed with 5000 samples. Report all streams. No multiplicity or training-stream correction. Conditional boss rates are descriptive.",
+    "sources": {
+      "act_path_eval.py": "9fe656c1ca31d9c491caf91949821b1527c64413d5c8376ccbbd1a27d1207990",
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_path.py": "4a699130dc23253a62527ab34036a7d1e04e4faeebf02a852716a015709bc25e",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "menu.py": "009961758ac8010c39a650a78f39f30e32c5871b83be3f6cc339462699c58bc8"
+    }
+  },
+  "identity": "59796f536d76acd140e06030e7e62497b5be0e96a1cd743e4add137c0a5cb095",
+  "utc": "2026-12-30T05:19:41.030541+00:00"
+}

@@ -1,0 +1,73 @@
+{
+  "design": {
+    "schema": "acts-rescue-eval/1",
+    "training": "ae5734f3d742b76d3c4050c4796d1327d8d5f00eb8e1c32120951e399488d304",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "sil-B": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "heads": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "13140a96b9b13a16c77b6e1e49961dd1f98906b4db7ad3cd0fa3366c35c36e25",
+            "early": "63a4c7d2370a2405d45192214f80ec4299f4fbeff30ce3ea328561a3f34d8729"
+          }
+        },
+        "menus": null
+      },
+      "sil-E": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "heads": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "13140a96b9b13a16c77b6e1e49961dd1f98906b4db7ad3cd0fa3366c35c36e25",
+            "early": "7a54e8fe78a37706355d1186061321bc5c2374f64e17bfc9fbb356fa9ce90da8"
+          }
+        },
+        "menus": null
+      },
+      "ready-sil-B": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "heads": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "13140a96b9b13a16c77b6e1e49961dd1f98906b4db7ad3cd0fa3366c35c36e25",
+            "early": "63a4c7d2370a2405d45192214f80ec4299f4fbeff30ce3ea328561a3f34d8729"
+          }
+        },
+        "menus": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91"
+      },
+      "ready-sil-E": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "heads": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "13140a96b9b13a16c77b6e1e49961dd1f98906b4db7ad3cd0fa3366c35c36e25",
+            "early": "7a54e8fe78a37706355d1186061321bc5c2374f64e17bfc9fbb356fa9ce90da8"
+          }
+        },
+        "menus": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91"
+      }
+    },
+    "primary": "Exploratory. New boss head vs long-E on Act 2 entry and vs ready-both with preparation. New early head vs the corresponding boss-only arm on both first two Act 2 victories.",
+    "controls": "Check exact prefixes before the boss and Act 2 respectively. Require unchanged trajectories when no target is encountered. Never pool the two backgrounds or count a duplicate seed.",
+    "analysis": "Report all games, matched exposure denominators, paired changes and 5000 seed bootstrap intervals. One training stream, no correction for secondary endpoints or model variance.",
+    "sources": {
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65"
+    },
+    "main": "8c00dd60e79d25cab9d85976ca6b5fe9367d0e29cb9f04321f55280521c5f579"
+  },
+  "identity": "070601382b2d4ff76307201d44efd790ace09a7a653431731d7019d189afc706",
+  "utc": "2026-12-30T05:19:58.147195+00:00"
+}

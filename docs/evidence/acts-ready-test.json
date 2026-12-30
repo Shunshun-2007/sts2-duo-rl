@@ -1,0 +1,47 @@
+{
+  "design": {
+    "schema": "acts-ready-eval/1",
+    "training": "e9b4a1fed1775acd3278a16c128bd8070f9e8fe8725db46315e635dbed08c89e",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "ready-deck": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+        "enabled": [
+          "offer"
+        ]
+      },
+      "ready-camp": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+        "enabled": [
+          "resources"
+        ]
+      },
+      "ready-both": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+        "enabled": [
+          "offer",
+          "resources"
+        ]
+      }
+    },
+    "primary": "Exploratory: ready-both minus long-E for entry to Act 2 from reset.",
+    "controls": "Same parent and trained menu parameters. ready-deck changes offers only. ready-camp changes camp and store choices only. ready-both combines them. Keep long-E unchanged. Report four simple effects plus the difference of effects.",
+    "analysis": "Original fixed panel, one team per seed per arm. Wilson 95% for proportions and 5000 seed-paired bootstrap replicates. One training stream, no adjustment for multiple comparisons. Do not use selected survivors as the denominator for the primary effect.",
+    "sources": {
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65"
+    },
+    "main": "a4135460f600b74ff4e3a993dbdc1c08ec364a1de3108acc5da183f1a08bd262"
+  },
+  "identity": "8c00dd60e79d25cab9d85976ca6b5fe9367d0e29cb9f04321f55280521c5f579",
+  "utc": "2026-12-30T05:19:52.320372+00:00"
+}

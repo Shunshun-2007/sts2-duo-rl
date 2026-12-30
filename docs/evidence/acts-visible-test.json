@@ -1,0 +1,37 @@
+{
+  "identity": "f62e85b27531e7df5187a9d9019b77464921ff760f3dcf9de400dc2d9ceedb87",
+  "design": {
+    "schema": "acts-visible-eval/1",
+    "training": "5a6283c8e9300f9d168d5401c06e026e722eaead9808865cffa72e70a0d7b425",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "visible-B": {
+        "base": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "a6bc56d7579f72e2ca645c79d37b01534990702b413ee4180399ca8a389c3fc5",
+            "early": "63a4c7d2370a2405d45192214f80ec4299f4fbeff30ce3ea328561a3f34d8729"
+          }
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      }
+    },
+    "primary": "Exploratory sensitivity to negative HP observations. Compare Act 2 entry to long-E only.",
+    "controls": "Matched test starts and exact first-boss opening. All other policies are unchanged. Require identical trajectories on every seed without boss exposure.",
+    "analysis": "One retraining with the same schedule. Wilson intervals and paired bootstrap with 5000 replicates by team seed. Secondary, no correction for multiplicity or training variation.",
+    "sources": {
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65"
+    },
+    "main": "a4135460f600b74ff4e3a993dbdc1c08ec364a1de3108acc5da183f1a08bd262"
+  },
+  "utc": "2026-12-30T05:20:10.687164+00:00"
+}

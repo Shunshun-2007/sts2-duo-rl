@@ -1,0 +1,37 @@
+{
+  "design": {
+    "schema": "acts-mirror-eval/1",
+    "training": "e9f9da17f4f5318fba3f76670a11008373fc3077d154bdddc486f9a55b6fe20a",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "mirror-B": {
+        "base": {
+          "arm": "merged",
+          "heads": {
+            "climb": "7fc830806cec3a147e75b4993f2bb50d1b2b23b8301a5af8ba76902a1df745eb",
+            "boss": "7ca64c61c9a00a77d2007a1b493940f99ef118493c61a270977781b4de6fb4a3",
+            "early": "63a4c7d2370a2405d45192214f80ec4299f4fbeff30ce3ea328561a3f34d8729"
+          }
+        },
+        "depth": 3,
+        "path": "a5d6d9cd81958617fabf7f67a634e9dd269e162b117818d689815673b9f08dc9"
+      }
+    },
+    "primary": "Secondary effect on Act 2 entry vs long-E. One training stream, greedy execution.",
+    "controls": "Only the Act 1 boss head changes. Verify matched boss exposures, pre-encounter hashes and complete trace identity when there is no boss. No test resampling or adaptation.",
+    "analysis": "Wilson by arm, paired bootstrap with 5000 team resamples, conditional comparison on the exact same boss openings. Exploratory, no multiplicity adjustment.",
+    "sources": {
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65"
+    },
+    "main": "a4135460f600b74ff4e3a993dbdc1c08ec364a1de3108acc5da183f1a08bd262"
+  },
+  "identity": "569378388198cca9459adffdb651b7d7cbe677ad271190063d7c6ad194be2bf6",
+  "utc": "2026-12-30T05:20:04.885609+00:00"
+}

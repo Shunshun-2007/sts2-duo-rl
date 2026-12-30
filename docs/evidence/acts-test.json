@@ -1,0 +1,103 @@
+{
+  "design": {
+    "schema": "acts-eval/1",
+    "training": "8888ae8cf6b8f639ef7f580f91910d8840bca35e719a41827c2bfdc5dd756f6d",
+    "split": "test",
+    "teams": 640,
+    "batch": 32,
+    "seeds": "8e011e901153fc2e63e3621b29cd87a171d590fff8d4d079de270a1a8fabbdf0",
+    "mode": "Standard",
+    "ascension": 10,
+    "models": {
+      "base": {
+        "arm": "base",
+        "heads": {}
+      },
+      "potion": {
+        "arm": "potion",
+        "heads": {}
+      },
+      "card": {
+        "arm": "card",
+        "heads": {}
+      },
+      "merged": {
+        "arm": "merged",
+        "heads": {}
+      },
+      "G-9901": {
+        "arm": "merged",
+        "heads": {
+          "climb": "be8f00d7d9d1fbaedf1e9bb9efa6e607f768bf76821a76404798a27cbfccf8be"
+        }
+      },
+      "B-9901": {
+        "arm": "merged",
+        "heads": {
+          "climb": "be8f00d7d9d1fbaedf1e9bb9efa6e607f768bf76821a76404798a27cbfccf8be",
+          "boss": "987811e70cc21a3a5df616f795dfe406e7b1f7c312f0945bb35dd81ca43362b5"
+        }
+      },
+      "E-9901": {
+        "arm": "merged",
+        "heads": {
+          "climb": "be8f00d7d9d1fbaedf1e9bb9efa6e607f768bf76821a76404798a27cbfccf8be",
+          "boss": "987811e70cc21a3a5df616f795dfe406e7b1f7c312f0945bb35dd81ca43362b5",
+          "early": "4af1775dddef9fe12143bced6c27142f5df6fff86a1a952a87b242b94b38296d"
+        }
+      },
+      "G-9902": {
+        "arm": "merged",
+        "heads": {
+          "climb": "8ee0f4df3ce714944a41a491d96016e020667147389d90dd00a3379ca9deb305"
+        }
+      },
+      "B-9902": {
+        "arm": "merged",
+        "heads": {
+          "climb": "8ee0f4df3ce714944a41a491d96016e020667147389d90dd00a3379ca9deb305",
+          "boss": "ac2f4baa8f63ce67958e0f50e8c5490ba1cf60f1119c6501a90472195e7eb260"
+        }
+      },
+      "E-9902": {
+        "arm": "merged",
+        "heads": {
+          "climb": "8ee0f4df3ce714944a41a491d96016e020667147389d90dd00a3379ca9deb305",
+          "boss": "ac2f4baa8f63ce67958e0f50e8c5490ba1cf60f1119c6501a90472195e7eb260",
+          "early": "29ad38f7911d7f2ea16560cb54f3b36d2484c94194524d772f7a088aeefeda1a"
+        }
+      },
+      "G-9903": {
+        "arm": "merged",
+        "heads": {
+          "climb": "891eb79e8ce6fc3cda5824aa36ea4c844a3dbc5daa84501a291b051c5d8a5b7e"
+        }
+      },
+      "B-9903": {
+        "arm": "merged",
+        "heads": {
+          "climb": "891eb79e8ce6fc3cda5824aa36ea4c844a3dbc5daa84501a291b051c5d8a5b7e",
+          "boss": "d08faa6039afad51bb53affe3c7a3f02523351144cb58616b78064cb6bd6d950"
+        }
+      },
+      "E-9903": {
+        "arm": "merged",
+        "heads": {
+          "climb": "891eb79e8ce6fc3cda5824aa36ea4c844a3dbc5daa84501a291b051c5d8a5b7e",
+          "boss": "d08faa6039afad51bb53affe3c7a3f02523351144cb58616b78064cb6bd6d950",
+          "early": "f120a8f2e9941ba3d3858d9fd97d6ecae7e9a75509f0c847b5a348aa9a3cc363"
+        }
+      }
+    },
+    "primary": "Change in probability of entering Act 2: E minus merged. Each of three final EMAs separately and averaged over streams. Count one natural team per seed per policy.",
+    "controls": "Potion minus base, card minus base, merged vs both, interaction, G minus merged, B minus G at first boss, E minus B at first two Act 2 encounters. Each specialist replaces the same general activation only inside its public scope.",
+    "analysis": "Paired by game seed and initial priority. 5000 seed bootstrap replicates for effects. Wilson 95% by arm for proportions. Specialist comparisons verify exact opening prefixes. Report boss and early Act 2 denominators separately. No corrections for secondary metrics. Training retries and development games excluded from the test.",
+    "sources": {
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_proof.py": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65"
+    }
+  },
+  "identity": "c593b122334a27e55885284b2a5690b6a7ccb56f6fc33a3621f314d02a132e16",
+  "utc": "2026-12-30T05:19:35.298742+00:00"
+}
