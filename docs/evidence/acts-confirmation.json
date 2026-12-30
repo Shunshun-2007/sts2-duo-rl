@@ -1,0 +1,84 @@
+{
+  "design": {
+    "schema": "offline-a10-confirmation/1",
+    "namespace": "a10-duo-acts-confirmation-20261230-01",
+    "split": "test",
+    "n": 2048,
+    "batch": 32,
+    "seeds": "b008a082a61e47e93a4de6d5cebbcd3daa4351a3846363410ceb962dc08c286d",
+    "mode": "Standard",
+    "ascension": 10,
+    "seats": [
+      "SILENT",
+      "SILENT"
+    ],
+    "models": {
+      "ready-deck": {
+        "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+        "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+        "enabled": [
+          "offer"
+        ]
+      },
+      "deck-B": {
+        "parent": "416d47ab0598c684658125bc011c61bdcc729522844b34a71a15b9a1041bf330",
+        "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+        "enabled": [
+          "offer"
+        ]
+      },
+      "deck-E": {
+        "parent": "97f9a93cc8508995bfa6ba41e03379e33e4f935ea322da29048e7cdd2d8ac7b9",
+        "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+        "enabled": [
+          "offer"
+        ]
+      }
+    },
+    "prior": "7e6b7052876245bfebfd58125132bbeeda6204cd024d72fe326b868d665a743b",
+    "source_scores": {
+      "ready-deck": "4c80a310760cead69c2092c216eccdbaeb609804f3ea2e9e646019a1b4ffab4d",
+      "deck-B": "b4d4a0baaf69e6ff80a254dfc6066276c0f127444c1fe062c7aba001e134bf23",
+      "deck-E": "892f25ea87f791a655dbdf13e16c84dce57d45697bbf21e4cf6ec2cb7b6f02f1"
+    },
+    "sources": {
+      "act_confirm.py": "5467f743d03538190b7affeca77d0693a6020b896d1584716c2577323874f6ac",
+      "metrics0.py": "0b0c37216eba7918b8f6f3b1bcabccac99f5b7396580f1a184daf4aa4e843d43",
+      "venue.py": "bb360eb1a3d5fa64d26bb0aeddc6765b4e399f51f90e016b9c67c5b707d53c1b",
+      "stock_scoring.py": "2c76243d0c644baba34e83388ba0903837f05bdfb8c3190a7cb5d20f8d99b253",
+      "act_adapt.py": "72d8a24961ce438c9b5b4d480b2e5f3ce45a1b0ffaa343e4ef2835b52182fa79",
+      "act_audit.py": "6c8825b4bc69c21b9bbc0b4e09db17776e42554d59c466ea0825ec25b2aeea99",
+      "act_base.py": "06ceb6b8aeab765aecb224b63321c5f78de76cdda804c9c86ce453807f3a43d9",
+      "act_controller.py": "460b37c2ccb3334a9987ca7f7ffe4436ffe65b56d1598028fce7a4e512da2001",
+      "act_eval.py": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "act_host.py": "43b14657c893ca5a082f5edbf4ff0d0e8466c583dcd4f5dc193a90cb5c7c44c3",
+      "act_merged.py": "5f7123281f56d803ece848c1d66d6dd3686d925f364d6c69e67b01fa2269d358",
+      "act_model.py": "14fd37ef657759c353ab20c336a497cdf0b2a4a0077712700c3f89e5d2e81d46",
+      "act_path.py": "4a699130dc23253a62527ab34036a7d1e04e4faeebf02a852716a015709bc25e",
+      "act_path_eval.py": "9fe656c1ca31d9c491caf91949821b1527c64413d5c8376ccbbd1a27d1207990",
+      "act_prep_model.py": "e346f2d6373b3b642e36fa090ed03b31f0a2ae367297a7f297f182e96064039b",
+      "act_report.py": "59b054662d72ccee15b41926ae244bee74d07b2392150f98f0c5f4f9486f61e0",
+      "act_robust.py": "a54d5a5f0c40b5a0e09f79a81bc785108860758886d6a6c9aa0561c258932045",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "act_stability.py": "449985d4eb3ea764629263a454cd88c2a496792912e5eaf145a31a6dc5260a74"
+    },
+    "design": "Independent, fixed-model confirmation after examining the original 640 matched starts. No training and no pooling. All three original policies, one greedy full game per start. Native RESET and alternating initial priority by index. No search, edited state, retry or cap. Interrupted batches are retained and re-run with exactly the same indices.",
+    "endpoints": [
+      {
+        "a": "ready-deck",
+        "b": "deck-B",
+        "scope": "boss",
+        "metric": "enter"
+      },
+      {
+        "a": "deck-B",
+        "b": "deck-E",
+        "scope": "early",
+        "metric": "both2"
+      }
+    ],
+    "analysis": "Two paired, two-sided exact McNemar tests with Holm adjustment at 0.05 on 2048 distinct team starts. Positive paired difference and adjusted p below .05 required for evidence of improvement. Each change also gets a marginal 95% paired percentile interval, 5000 resamples, seed 117923. Wilson 95% for single rates. Report exposed denominators, first-victory and consecutive-victory counts separately. Same opening required up to the specified battle. All other stats are descriptive. Never compare selected winners."
+  },
+  "identity": "6b5177a5954e15d1b211c786f67cbccb6b158614f88527f506aaa52164974b9f",
+  "utc": "2026-12-30T15:37:08.202203+00:00"
+}

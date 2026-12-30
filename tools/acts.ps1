@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
@@ -37,7 +37,10 @@ if ($Fast) {
     if (!(Test-Path -LiteralPath $Native)) {throw 'Build with .\tools\duo.ps1 Native or omit -Fast.'}
     $Extra+=@('--native',$Native)
 }
-if ($Phase -eq 'seat-panel') {
+if ($Phase -like 'confirm-*') {
+    if ($Models -or $Size -or $VerifyOnly) {throw 'All three fixed policies are required. Use confirm-audit for raw checks.'}
+    & $Machine.python -B -u "$PSScriptRoot\act_confirm.py" $Phase.Substring(8) --parent $Parent --out $Out --until $Until @Extra
+} elseif ($Phase -eq 'seat-panel') {
     if ($Models.Count -ne 1 -or $Models[0] -notin @('ready-both','deck-E')) {
         throw 'Choose exactly one published panel, ready-both or deck-E.'
     }

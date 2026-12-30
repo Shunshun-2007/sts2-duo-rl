@@ -8,7 +8,8 @@ foreach ($Script in @('skills\sts2-duo-rl\scripts\selftest.py','training\sts2-du
                       'tools\test_transfer.py','tools\test_act_scores.py','tools\test_act_path.py','tools\test_review.py',
                       'tools\test_act_mirror.py','tools\test_act_encounters.py','tools\test_progress.py',
                       'tools\test_act_choices.py','tools\test_act_batch.py','tools\test_act_adapt.py','tools\test_act_compare.py',
-                      'tools\test_act_demonstrations.py','tools\test_act_cases.py','tools\test_act_seat_panel.py','tools\test_act_robust.py','observer\test_observer.py')) {
+                      'tools\test_act_demonstrations.py','tools\test_act_cases.py','tools\test_act_seat_panel.py','tools\test_act_robust.py',
+                      'tools\test_act_confirm.py','observer\test_observer.py')) {
   & $Python -B -S (Join-Path $Root $Script)
   if ($LASTEXITCODE -ne 0){ throw "Test failed for $Script" }
 }
