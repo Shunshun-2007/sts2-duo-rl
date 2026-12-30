@@ -49,7 +49,7 @@ def verify(through="all"):
     if through=="dev":
         return
     for phase in ("report","switches","path_report","continue_report","prep_report","rescue_report","mirror_report",
-                  "visible_report","focus_report","adapt_report","audit","stability","journey","robust","cases","board"):
+                  "visible_report","focus_report","adapt_report","audit","cost","stability","journey","robust","cases","board"):
         check(phase)
     if through=="scores":
         return
