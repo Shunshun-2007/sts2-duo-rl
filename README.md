@@ -15,6 +15,8 @@
 
 [两批开局的离线看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-acts/followup.html) · [独立复验报告](docs/results-acts-confirm/) · [复验登记及中文复盘](docs/ACTS-CONFIRM.md) · [下一项选路与休息处训练](docs/ACTS-CHOICE.md)
 
+新加入[五种遭遇的专训和独立消融流程](docs/ACTS-ENCOUNTER.md)。目标来自上面这批复验中的高频败局。训练和测试分开发布。
+
 ### 首轮 640 个开局
 
 **每 640 个开局有 104 局通过第一幕，过幕率 16.25%，尚未稳定过幕。** 第一条训练流按事先选定的路线换选牌、重练首领，再重练第二幕开头两战，得到 `deck-E`。该模型的过幕率 95% Wilson 区间为 13.59% 至 19.31%。104 局进入第二幕后，100 局赢首战、76 局连赢两战。连胜率按进入第二幕的队伍算是 73.08%，从第一层算是 11.88%。

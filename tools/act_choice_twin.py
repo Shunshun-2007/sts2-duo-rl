@@ -21,9 +21,12 @@ OUTPUT = TARGET/"seats.json"
 N = SIZES["test"]
 
 
-def source():
-    return digest(dict(previous=twin.code_id(),runner=normalized(Path(__file__)),
-                       fit=normalized(TOOL/"act_choice_fit.py"),panel=normalized(TOOL/"act_seat_panel.py")))
+def source(specialized=False):
+    d = dict(previous=twin.code_id(),runner=normalized(Path(__file__)),
+             fit=normalized(TOOL/"act_choice_fit.py"),panel=normalized(TOOL/"act_seat_panel.py"))
+    if specialized:
+        d.update(cues=normalized(TOOL/"act_encounter.py"),tests=normalized(TOOL/"act_encounter_twin.py"))
+    return digest(d)
 
 
 def binding():
@@ -53,7 +56,8 @@ def worker(a):
     runtime()
     verified0(live=False)
     p = load(a.packet)
-    require(set(p)=={"campaign","parent","stock","cards","heads","route","prep","coeff"} and
+    required = {"campaign","parent","stock","cards","heads","route","prep","coeff"}
+    require(set(p) in (required,required|{"experts"}) and
             set(p["heads"])==set(twin.PHASES[1:]) and {k:len(w) for k,w in p["coeff"].items()}==WIDTH and
             all(np.isfinite(w).all() for w in p["coeff"].values()),"joint policy packet")
     require(verify_ema(a.parent/"train"/PARENT,PARENT,p["campaign"])["model"]==p["parent"],"parent weights")
@@ -62,7 +66,13 @@ def worker(a):
     cards = Delta.load(p["cards"]).requires_grad_(False)
     prep = Update.unpack(p["prep"])
     heads = {k:CombatDelta.unpack(m) for k,m in p["heads"].items()}
-    send(dict(wire=twin.WIRE,seat=a.seat,code=source(),weights=digest(p)))
+    experts = {}
+    if "experts" in p:
+        from act_encounter import visible,CUES
+        from tokens import FOE
+        require(set(p["experts"])==set(CUES),"incomplete specialist deployment")
+        experts = {k:CombatDelta.unpack(v) for k,v in p["experts"].items()}
+    send(dict(wire=twin.WIRE,seat=a.seat,code=source(bool(experts)),weights=digest(p)))
     seq = 0
     with torch.no_grad():
         while True:
@@ -97,7 +107,11 @@ def worker(a):
             elif slot is not None:
                 info = inputs(q)
                 if info is not None:
-                    z = heads[slot].scores(z,info)
+                    head = heads[slot]
+                    if experts:
+                        ids = q.view.cats
+                        head = experts.get(visible(slot,ids[ids[:,0]==FOE,3]),head)
+                    z = head.scores(z,info)
             require(z.shape==(q.view.n,) and np.isfinite(z).all() and pi.calls==seq+1,"one seat forward")
             j = int(z.argmax())
             if change:
