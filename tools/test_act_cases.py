@@ -1,6 +1,8 @@
 """Case selection is separate from outcome analysis. No game installation is required."""
 from act_base import require
 from act_cases import select,markdown
+from unittest.mock import patch
+from act_story import segment_titles
 
 
 def test():
@@ -25,6 +27,14 @@ def test():
             "duplicate or missing case")
     obj["deck-E"][6]["both2"] = 0
     require(len(select(obj))==6,"missing example should be omitted")
+    segment = "DECIMILLIPEDE_SEGMENT"
+    table = dict(names={"monsters":{segment+"_FRONT":"existing"}},
+                 unknown={"monsters":[segment+"_BACK","OTHER"]})
+    with patch("act_story.localized",return_value={"names":{"monsters":{segment:"test"}}}) as source:
+        segment_titles(None,table)
+        source.assert_called_once_with(None,{"monsters":{segment}})
+    require(table["names"]["monsters"]=={segment+"_FRONT":"existing",segment+"_BACK":"test（后段）"}
+            and table["unknown"]["monsters"]==["OTHER"],"fallback for a shared monster title")
     print("PASS longest run, positive and negative switches, no duplicate seed, missing case")
 
 

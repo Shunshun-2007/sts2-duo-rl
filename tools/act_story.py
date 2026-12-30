@@ -61,6 +61,22 @@ def find(out,split,key,size,index):
     return r
 
 
+def segment_titles(pck,table):
+    # These three observed instances share a single name in the game's label table.
+    missing = table["unknown"].get("monsters",[])
+    parts = {"DECIMILLIPEDE_SEGMENT_"+s:t for s,t in
+             (("FRONT","前段"),("MIDDLE","中段"),("BACK","后段"))}
+    need = sorted(set(missing)&parts.keys())
+    if need:
+        base = "DECIMILLIPEDE_SEGMENT"
+        text = localized(pck,{"monsters":{base}})["names"]["monsters"].get(base)
+        if text:
+            for key in need:
+                table["names"]["monsters"][key] = f"{text}（{parts[key]}）"
+                missing.remove(key)
+    return table
+
+
 def titles(r,pck):
     seen = defaultdict(set)
     for f in r["fights"]:
@@ -73,7 +89,7 @@ def titles(r,pck):
     for m in r["menu"]:
         if m["move"].startswith("PICK_OFFER_CARD/"):
             seen["cards"].add(m["move"].split("/")[1].split("+")[0])
-    names = localized(pck,dict(seen))["names"]
+    names = segment_titles(pck,localized(pck,dict(seen)))["names"]
     def get(k,key):
         return escape(names.get(k,{}).get(key,key))
     return get
@@ -117,11 +133,12 @@ button{font:inherit;padding:7px 14px;border-radius:18px;border:1px solid #ced9d3
 button[aria-pressed="true"]{background:#23634a;color:#fff;border-color:#23634a}
 ol{list-style:none;margin:0;padding:0}li{padding:14px 18px;margin-bottom:7px;border-radius:11px;background:white;break-inside:avoid}
 li.boss{border-left:4px solid #bd8227;background:#fff9ed}li.loss{border-left:4px solid #ba543a;background:#fff3ed}
-.line{display:grid;grid-template-columns:78px 1fr auto;align-items:start;gap:10px}
+.line{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:start;gap:10px}
+strong,.meta,.panel{overflow-wrap:anywhere}
 .num{font-weight:600;color:#557665}.hp{font-variant-numeric:tabular-nums;white-space:nowrap}
 strong{color:#15563c}.loss strong{color:#992d1c}.meta{padding-left:88px;color:#5b695f;font-size:14px}
 footer{overflow-wrap:anywhere;margin-top:20px}code{font-family:monospace}
-@media(max-width:640px){main{padding:12px}header{padding:20px}.line{grid-template-columns:56px 1fr}.meta{padding-left:0}.hp{grid-column:2}}
+@media(max-width:640px){main{padding:12px}header{padding:20px}.line{grid-template-columns:56px minmax(0,1fr)}.meta{padding-left:0}.hp{grid-column:2;white-space:normal}}
 @media print{nav{display:none}body{background:white}li[hidden]{display:block!important}header,header small,header p{color:#16221c}}
 """
 

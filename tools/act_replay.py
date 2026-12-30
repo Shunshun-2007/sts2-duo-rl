@@ -193,7 +193,8 @@ def play(a):
                      game=episode(r),steps=states))
             receipts.append(dict(key=k,study=identity,trace=r["trace"],steps=r["steps"],native=env.summaries))
             print("Exact",k,r["steps"],"steps",r["trace"],flush=True)
-    names = build_names(a.pck,items,[],games)
+    from act_story import segment_titles
+    names = segment_titles(a.pck,build_names(a.pck,items,[],games))
     content = ui(items,names["names"],a.split)
     target = a.out/"stories"/("choices-"+a.split+"-"+str(a.index)+"-"+"-".join(a.keys)+".html")
     target.parent.mkdir(parents=True,exist_ok=True)
