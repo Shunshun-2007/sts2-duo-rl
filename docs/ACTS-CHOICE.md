@@ -69,3 +69,14 @@ python -B -S tools\act_choice.py model
 ```
 
 发布者用 `--export dev`、`--export test` 各导出一次，最后用 `python -B -S tools\act_choice_report.py --write` 写报告。公开成绩就位后，只看公共数据可运行 `python -B -S tools\act_choice_report.py`。单次训练的结果不能估计重新训练的波动。离线宿主也无法验证真实网络时延和联机状态一致性。
+
+## 两个独立进程复跑同一批开局
+
+预先指定组合 `joint`。测试分数发布后，按原优先席、原编号逐局核对全部 1,024 局。每个进程自己计算药水、选牌、地图、休息处和战斗的分数。请求只含本席的当前可见投影、药水数量与容量、公开阶段和顺序号。回复只含席位、顺序号与一个动作下标。不提供开局编号、干预计划或训练得分。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='choice-twin';Until=32;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='choice-twin';Fast=$true}
+```
+
+首次发布者用 `python -B -S tools\act_choice_twin.py export` 导出核对记录。回执就位后，其他电脑可运行 `python -B -S tools\act_choice_twin.py verify`。这次重放只验证动作和成绩能否复现，不增加独立样本。

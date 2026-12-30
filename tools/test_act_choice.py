@@ -129,6 +129,22 @@ def fixture(split):
     return d
 
 
+def seat_receipts():
+    import act_choice_twin as t
+    rows = fixture("test")["groups"]["joint"]["rows"]
+    tag = dict(model="joint",live=False)
+    proof = dict(binding=dict(tag,indices=list(range(run.BATCH))),
+                 clients=[dict(calls=4*run.BATCH,seat=i,projection_bytes=200,latency_ms_p50_p95_p99=[1,2,3])
+                          for i in (0,1)],native=[clean(rows)],
+                 games=[dict(index=x["index"],trace=x["trace"],seats=[4,4]) for x in rows])
+    doc = dict(schema="choices-seats/1",panels=[proof])
+    with patch.object(t,"N",run.BATCH):
+        require(t.verify(doc,tag,rows)==[4*run.BATCH]*2,"missing joint decisions")
+        reject(lambda:t.verify(doc,dict(tag,model="new-rest"),rows))
+        proof["clients"][0]["extra_field"] = 0
+        reject(lambda:t.verify(doc,tag,rows))
+
+
 def receipts():
     sizes = {k:run.BATCH for k in SIZES}
     panel = {k:list(map(str,range(n))) for k,n in sizes.items()}
@@ -169,6 +185,7 @@ if __name__=="__main__":
     intervention()
     regression()
     receipts()
+    seat_receipts()
     groups = partitions()
     require(len({s for g in groups.values() for s in g})==sum(SIZES.values()),"overlap")
     print("PASS paired interventions, dimensions, legality, zero control, vote matching, receipts and panels",digest(groups))
