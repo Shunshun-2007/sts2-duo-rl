@@ -2,13 +2,31 @@
 import argparse
 from pathlib import Path
 from act_base import ROOT,require,load
-from act_adapt import (training,continued,prep,reserve,seal,menu_test,REF,KEYS,GOALS,PUBLIC,COUNT)
+from act_adapt import (training,continued,prep,reserve,seal,menu_test,REF,KEYS,GOALS,PUBLIC,COUNT,matched)
 from act_eval import validate
 from act_scores import contrast,conditioned
 from act_prep_report import OUT as READY
 from act_report import data_file,table,per_policy,show,FULL,confidence
 
 OUT = ROOT/"docs/results-acts-adapt"
+
+
+def training_pairs(before,after,seen):
+    """Two greedy bank passes around the boss update. No sampled lane is a greedy win."""
+    matched(after,before)
+    ids = {x[0] for x in before if x[3]}
+    require(seen<=ids and len(before)==len({x[0] for x in before}),"sampled nonexistent or duplicate seed")
+    def summary(part):
+        return dict(n=len(part),old=sum(a[5] for a,b in part),new=sum(b[5] for a,b in part),
+                    gain=sum(b[5]>a[5] for a,b in part),loss=sum(b[5]<a[5] for a,b in part))
+    groups = list(zip(before,after,strict=True))
+    unseen = ids-seen
+    result = {"all":summary(groups),
+              "trained":summary([(a,b) for a,b in groups if a[0] in seen]),
+              "other":summary([(a,b) for a,b in groups if a[0] in unseen])}
+    require(all(result["all"][k]==result["trained"][k]+result["other"][k]
+                for k in ("old","new","gain","loss")),"changed outside the first boss")
+    return result
 
 
 def calculate(runs):
@@ -62,6 +80,15 @@ def brief(d,n):
         both = s["both"] if goal=="early" else "—"
         lines.append(f"| {title} | {s['pool']} | {s['starts']} | {s['teams']} | {s['successful']} | "
                      f"{s['first']} | {both} | {s['mixed']} / {s['groups']} | {t['totals']['eligible']:,} |")
+    lines += ["","### 在训练库中重打相同的开局","",
+              "下表是两遍从头贪心打到自然胜负的训练数据。第一遍产生首领开场，第二遍只替换了首领权重。"
+              "后两行按第一幕首领开场有没有被抽到更新中拆分，合计只覆盖见过首领的队伍。"
+              "未抽中的开场仍来自训练库，不能加入上面的独立评测。","",
+              "| 训练来源 | 开局 | 原来过幕 | 重练后过幕 | 新增 | 失去 |",
+              "|---|---:|---:|---:|---:|---:|"]
+    for k,title in (("all","全部训练开局"),("trained","抽到过的首领开场"),("other","未抽到的首领开场")):
+        u = d["training"][k]
+        lines.append(f"| {title} | {u['n']} | {u['old']} | {u['new']} | {u['gain']} | {u['loss']} |")
     lines += ["","[训练记录](../../models/acts-v2/adapt/) · [训练登记](../evidence/acts-adapt.json) · "
               "[测试登记](../evidence/acts-adapt-test.json) · [逐局对照](teams.csv) · [全部统计](effects.json) · "
               "[选牌与整备](../results-acts-ready/README.md)",""]
@@ -80,6 +107,9 @@ def export(src=None):
     data = {k:load(folder/(k+".json")) for k in KEYS}
     runs.update({k:validate(v,reg,k) for k,v in data.items()})
     report = calculate(runs)
+    seen = {g[0] for g in load(PUBLIC/"boss/exposure.json")["groups"]}
+    report["training"] = training_pairs(load(PUBLIC/"bank-boss.json")["rows"],
+                                         load(PUBLIC/"bank-early.json")["rows"],seen)
     files = {"effects.json":data_file(report),"teams.csv":table(runs),"README.md":brief(report,n)}
     files.update({"scores/"+k+".json":data_file(v) for k,v in data.items()})
     for name,raw in files.items():

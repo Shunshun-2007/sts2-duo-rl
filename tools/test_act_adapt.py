@@ -6,6 +6,7 @@ from act_adapt import (training,continued,prep,weights,menu,preparation,FIRST,CO
                        allocation,variant,summarize,matched,check_bank)
 from act_audit import ACTORS,comparisons,pair_batches
 from act_journey import change
+from act_adapt_report import training_pairs
 
 
 def reject(f):
@@ -81,6 +82,10 @@ def test():
     require(c[0][3:5]==[[],[]] and c[1][4]==[] and c[3][4][1]==4,"first encounter selection")
     c[1] = example(FIRST+1,3)
     matched(c,a)   # The same boss opening can lead to a different outcome.
+    counts = training_pairs(a,c,{FIRST+1})
+    require(counts["trained"]==dict(n=1,old=0,new=1,gain=1,loss=0) and
+            counts["other"]["n"]==COUNT*3//4-1 and counts["all"]["gain"]==1,"unmatched training shift")
+    reject(lambda:training_pairs(a,c,{FIRST}))
     c[1][3][2] = digest("changed state")
     reject(lambda:matched(c,a))
     c[1] = a[1]
