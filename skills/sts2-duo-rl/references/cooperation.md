@@ -2,6 +2,11 @@
 
 ## 标准 A10 第一幕和第二幕初期
 
+- 在双人 A10 任务开始时先核对 [ACTS.md](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS.md)、当前登记和本地 `.local/acts-v2`。恢复时从已核验的完成标记继续。第 50 轮选牌续训曾中断，因此只统计成功重做的一份回执，耗时用逐轮中位数和含停顿的合计值分别说明。
+- 后续消融还包括 `mirror-B` 成对参数扰动、`visible-B` 血量不可读时修正首领训练回报、`focus-deck` 固定整备续训选牌、`deck-B` 与 `deck-E` 按原版 `ready-deck` 的牌组依次重练首领和第二幕前两战。最后两项与 `focus-deck` 平行。只用训练来源收集开场。第一幕首领前缀要求相同，第二幕比较核对实际第一场战斗，未遇到目标战的完整轨迹必须相同。
+- 训练期间使用 `tools/quiet.ps1 acts Run`，默认一个低优先级宿主。两机分工按[合作手册](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/COOP.md)分策略。正式留出组锁定后，`tools/act_compare.py` 只读检查同一登记的整组 JSON。重复项比对一致后只计一次，矛盾时先核实报告中的首个分歧索引。不要把权重、原始动作或优化器记录混进成绩目录。
+- 用 `tools/act_release.py` 复核已发布的模型、成绩、报表和十套离线双进程回执。未完成的阶段按发布进度选 `--through training`、`--through dev` 或 `--through scores`。主结果是三条训练流 E 相对合并策略的过幕率差。补充结果看 `JOURNEY.md` 的累计变化和 `STABILITY.md` 的同开场差异。所有区间和分母要随结论一起解释。
+
 - 追加实验按 `long` 续训、`ready` 选牌与整备、`rescue` 致死战自模仿的顺序核对。每项对应独立的训练登记、权重和测试登记。不要把同一个种子的重试、不同策略或不同训练流当成独立开局。遇到 `long-E` 之后的模型要查具体启用了哪些菜单和战斗权重。
 - 只从完整训练记录中选择死亡开场。若死于第二幕第二场，第一场也必须按原操作复现。完整重放前缀核对通过后，只有指定战斗的胜局可以做自模仿示范。没有示范时记录零次更新，核对部署模型与父模型相同。报告中保留所有失败尝试及总步数。
 - `tools/act_dev.py --through rescue` 是开发对照。`tools/act_board.py` 展示冻结留出结果。逐项核对 `act_continue_report.py`、`act_prep_report.py`、`act_rescue_report.py` 的样本量和配对效应。把新种子第一幕通过率、同开场首领胜率以及第二幕实际遇战后连胜两场的比例分开表述。

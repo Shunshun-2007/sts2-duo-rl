@@ -66,7 +66,8 @@ def encode(sets,metrics):
     return dict(labels=TITLES,order=order,seeds=seeds,cols=(*COLS,"outcome"),rows=items,effects=effects)
 
 
-def gather():
+def registry():
+    """Load all held-out panel declarations and recompute each model binding without reading scores."""
     lock,bank = training()
     primary = lock_test(lock)
     paths = path_test(lock,load(FILE))
@@ -79,13 +80,17 @@ def gather():
     corrected = visible.seal(lock,reg,visible.reserve(reg))
     deck = focus.seal(lock,reg,prep,focus.reserve(lock,reg,prep))
     fitted = adapt.seal(lock,reg,prep,adapt.reserve(lock,reg,prep))
+    return ((TARGET,primary,KEYS,"groups"),(PATHS,paths,PATH_KEYS,"arms"),
+            (EXT,extra,LONG,"groups"),(PREP,ready,SCOPES,"groups"),
+            (SIL,imitation,rescue.ARMS,"groups"),(MIRROR,paired,(mirror.KEY,),"groups"),
+            (VISIBLE,corrected,(visible.KEY,),"groups"),(FOCUS,deck,(focus.KEY,),"groups"),
+            (ADAPT,fitted,adapt.KEYS,"groups"))
+
+
+def gather():
     runs = {}
     docs = []
-    for folder,study,keys,group in ((TARGET,primary,KEYS,"groups"),(PATHS,paths,PATH_KEYS,"arms"),
-                                    (EXT,extra,LONG,"groups"),(PREP,ready,SCOPES,"groups"),
-                                    (SIL,imitation,rescue.ARMS,"groups"),(MIRROR,paired,(mirror.KEY,),"groups"),
-                                    (VISIBLE,corrected,(visible.KEY,),"groups"),(FOCUS,deck,(focus.KEY,),"groups"),
-                                    (ADAPT,fitted,adapt.KEYS,"groups")):
+    for folder,study,keys,group in registry():
         d = load(folder/"effects.json")
         docs.append(d)
         for k in keys:
