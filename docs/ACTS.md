@@ -357,6 +357,23 @@ python -B -S tools\act_dev.py --through adapt
 
 单列训练库只能帮助检查学习过程。没抽到的开场来自同一批训练种子，也不并入正式留出集。训练中每组 3 次采样，[512 组](../models/acts-v2/adapt/boss/exposure.json)里有 73 组同时出现胜负。1,536 次尝试赢下 386 次，其中 106 个不同开场至少打赢一次。共有 115,688 步参与更新，甲 58,076 步，乙 57,612 步。重练首领后自然进入第二幕并遇战的 124 局用于下一段训练。
 
+#### 第二幕开场的实际覆盖
+
+在 124 个可用开场中抽到 102 个。共 [192 组](../models/acts-v2/adapt/early/exposure.json)，每组从同一前缀出发尝试 4 次。768 次尝试中，29 次输在首战，139 次赢首战但输掉第二战，600 次连胜。共有 90 个开场至少出现一次连胜。只按首战胜负区分，有 9 组同时出现胜负。按是否连胜区分，有 43 组出现这种差异。这些数字包含重复采样，不能直接解释成从第一层出发的通过率。
+
+| 专训目标 | 轮数 | 受理操作 | 其中重放前缀 | 参与更新 | 每秒受理操作 | 每秒参与更新 |
+|---|---:|---:|---:|---:|---:|---:|
+| 首领 | 128 | 769,620 | 536,175 | 115,688 | 468.0 | 70.4 |
+| 第二幕开头两战 | 64 | 498,163 | 351,964 | 59,334 | 300.5 | 35.8 |
+
+上表使用采样与更新累计秒数。前缀只还原战斗，未当作学习动作。第二幕甲乙席分别更新 29,371 和 29,963 次。另有两次完整训练库采集，共 635,725 步。两遍采集和两段训练合计 1,903,508 步，其中 175,022 步参与更新。[首领证据](../models/acts-v2/adapt/boss/) · [第二幕证据](../models/acts-v2/adapt/early/)
+
+#### 开发集的配对结果
+
+[完整的 22 组开发对照](results-acts-dev/adapt.md)各打 128 局。原选牌 `ready-deck` 有 74 局见首领、23 局过幕。重练首领后 `deck-B` 有 25 局过幕，4 局由败转胜，2 局由胜转败。再换第二幕专训权重 `deck-E` 后，相同的 25 个第二幕开场中，首战获胜从 21 到 22，连胜从 18 到 20，新增 3 次、失去 1 次。前两段专训各有小幅净增，仍需要独立开局验证。
+
+开发索引 52，种子 `JTE5NBPWYHNH`。两组都在第 16 层遇到瀑布巨兽，第一席各用了 2 瓶药，第二席各用了 1 瓶。原选牌和原战斗策略打到第 21 回合落败。只更换首领权重后，第 16 回合获胜，随后第二幕连胜两场，在第 25 层普通战落败。此例用于展示分歧，不能代替上表全部种子的统计。
+
 ### 本机复盘两份策略的首个分歧
 
 `review` 根据公开的逐局成绩和冻结权重，从开局重打指定的一局，核对完整轨迹摘要后才在 `.local/acts-v2/stories` 生成网页。传入两种策略时，可以跳到首个不同选择并切换视角。分数仅表示当次动作排序。分开以后的战斗和菜单可能已完全不同。该复盘不再次计分。名称从本机合法游戏文件读取，网页留在本机。
@@ -366,6 +383,8 @@ python -B -S tools\act_dev.py --through adapt
 .\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=17;Models=@('long-G','long-B');Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=79;Models=@('long-B','long-E');Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=120;Models=@('long-E','ready-deck');Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=52;Models=@('ready-deck','deck-B');Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='review';Game=$Game;Split='dev';Index=87;Models=@('deck-B','deck-E');Fast=$true}
 ```
 
 四条命令分别对应选路、首领、第二幕战斗与选牌。例子来自[续训](results-acts-dev/README.md)和[整备开发集](results-acts-dev/ready.md)中相同的 128 个开局，用来展示具体差异。评估胜率需要保留其他对局。
