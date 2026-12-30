@@ -80,3 +80,13 @@ python -B -S tools\act_choice.py model
 ```
 
 首次发布者用 `python -B -S tools\act_choice_twin.py export` 导出核对记录。回执就位后，其他电脑可运行 `python -B -S tools\act_choice_twin.py verify`。这次重放只验证动作和成绩能否复现，不增加独立样本。
+
+## 挑几局看逐层记录
+
+有本机完整测试目录时可生成中文复盘。只读取已经结束的对局，不会启动宿主。每份记录先和公开分数表、动作摘要及宿主计数核对。网页里会写明首次分歧、两人首领战的入场血量、哪一回合倒下、用药次数和战后选牌。休息处升级必须能匹配到同一席、同一层的单张选卡和确认动作才显示牌名。
+
+```powershell
+python -B -S tools\act_followup_book.py choices --pck "$Game\SlayTheSpire2.pck"
+```
+
+打开 `.local\acts-v2\stories\choices\index.html`。页面先列本批走得最远的一局，然后分别列各项比较中挽回和失去过幕、楼层差距最大的对局。分歧后的地图和战斗都可能不同。不要把当中的任何一次选择单独解释为胜负原因。

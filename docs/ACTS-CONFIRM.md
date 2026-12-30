@@ -36,3 +36,15 @@ python -B -S tools\act_confirm.py verify
 需要在批次间停止时，在 `.local\acts-v2` 中创建 `STOP` 文件。中断时保留现场，恢复仍按原索引完整重做未提交批次。原生拒绝、截断或回执不符不会折算成失败，更不能用其他种子补位。
 
 三份成绩全部完成后，负责首次生成报告的机器可用 `python -B -S tools/act_confirm_report.py --export .local\acts-v2`。报告里的采样计时属于该机器。公开报告就位后，用 `python -B -S tools/act_confirm_report.py` 核对公开数字即可。其他电脑重跑时请另保留其本机计时。
+
+## 浏览独立开局
+
+公开成绩就位后，可用 `python -B -S tools/act_followup.py --through confirm --write` 生成首轮与战斗复验两张分开的表。两种菜单评分器的[另一批结果](ACTS-CHOICE.md)也就位后，省略 `--through confirm` 即可同时生成三张表。浏览器直接打开 `docs/results-acts/followup.html`，切换比较项，可按新增达标、失去达标、最远楼层和开局编号查找。
+
+有本机复验数据和游戏中文资源时，可运行以下命令生成最远的一局以及首领和二幕专训的正反例。
+
+```powershell
+python -B -S tools\act_followup_book.py confirm --pck "$Game\SlayTheSpire2.pck"
+```
+
+打开 `.local\acts-v2\stories\confirm\index.html`。同一种子下，两组会各有一份按楼层排列的战斗和菜单记录。最早不同的动作按第 1 步开始编号。

@@ -77,8 +77,7 @@ def segment_titles(pck,table):
     return table
 
 
-def titles(r,pck):
-    seen = defaultdict(set)
+def collect_titles(r,seen):
     for f in r["fights"]:
         seen["monsters"].update(f["enemies"])
         if f["last_action"].startswith("PLAY_CARD/"):
@@ -87,12 +86,22 @@ def titles(r,pck):
         seen["events"].update(floor["events"])
         seen["acts"].add(floor["region"])
     for m in r["menu"]:
-        if m["move"].startswith("PICK_OFFER_CARD/"):
+        if m["move"].startswith(("PICK_OFFER_CARD/","SELECT_CARD/")):
             seen["cards"].add(m["move"].split("/")[1].split("+")[0])
+
+
+def book_titles(rows,pck):
+    seen = defaultdict(set)
+    for r in rows:
+        collect_titles(r,seen)
     names = segment_titles(pck,localized(pck,dict(seen)))["names"]
     def get(k,key):
         return escape(names.get(k,{}).get(key,key))
     return get
+
+
+def titles(r,pck):
+    return book_titles([r],pck)
 
 
 def pair(values):
@@ -101,6 +110,25 @@ def pair(values):
 
 def labels(lines):
     return "、".join(k+(f" ×{v}" if v>1 else "") for k,v in Counter(lines).items())
+
+
+def confirmed_upgrades(row):
+    """Match only unambiguous, confirmed one-card selections on the same seat and floor."""
+    pending,result = {},{}
+    for m in row["menu"]:
+        key = m["act"],m["floor"],m["seat"]
+        move = m["move"]
+        if move=="CHOOSE_OPTION/REST_OPTION/SMITH":
+            pending[key] = [m["step"],[]]
+        elif key in pending:
+            step,picks = pending[key]
+            if m["kind"]=="CARD_SELECT" and move.startswith("SELECT_CARD/"):
+                picks.append(move.split("/")[1].split("+")[0])
+            else:
+                if m["kind"]=="CARD_SELECT" and move=="CONFIRM_SELECTION" and len(picks)==1:
+                    result[step] = picks[0]
+                pending.pop(key)
+    return result
 
 
 def details(m,text):
@@ -143,8 +171,9 @@ footer{overflow-wrap:anywhere;margin-top:20px}code{font-family:monospace}
 """
 
 
-def render(r,pck,key):
-    text = titles(r,pck)
+def render(r,pck,key,text=None):
+    if text is None:
+        text = titles(r,pck)
     title = f"第 {r['highest_floor']} 层 · "+("整局胜利" if r["result"]=="win" else
         "止步第"+("一二三"[r["highest_act"]-1])+"幕"+ROOM.get(r["final_action"]["room"],""))
     split = {"train":"训练库样本","dev":"开发集样本","test":"留出测试样本"}[r["split"]]
@@ -169,8 +198,11 @@ def render(r,pck,key):
                   '<button data-filter="boss" aria-pressed="false">只看首领</button>'
                   '<button data-filter="choice" aria-pressed="false">选牌、商店与休息处</button></nav>'])
     menus,fights = defaultdict(list),defaultdict(list)
+    confirmed = confirmed_upgrades(r)
     for m in r["menu"]:
         item = details(m,text)
+        if m["step"] in confirmed:
+            item = "确认升级「"+text("cards",confirmed[m["step"]])+"」"
         if item:
             menus[m["act"],m["floor"],m["seat"]].append(item)
     for f in r["fights"]:

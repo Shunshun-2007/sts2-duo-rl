@@ -66,6 +66,15 @@ def visibility():
 
 
 def intervention():
+    from act_story import confirmed_upgrades
+    def decision(t,seat,option,kind="CARD_SELECT",floor=7):
+        return dict(step=t,seat=seat,move=option,kind=kind,act=1,floor=floor)
+    sequence = [decision(1,0,SMITH,"REST"),decision(2,1,HEAL,"REST"),decision(3,0,"SELECT_CARD/CARD_A+0")]
+    require(not confirmed_upgrades(dict(menu=sequence)),"unconfirmed upgrade")
+    for seat,option,place in [(0,"CANCEL_SELECTION",7),(1,"CONFIRM_SELECTION",7),(0,"CONFIRM_SELECTION",11)]:
+        require(not confirmed_upgrades(dict(menu=sequence+[decision(4,seat,option,floor=place)])),"wrong confirmation")
+    require(confirmed_upgrades(dict(menu=sequence+[decision(4,0,"CONFIRM_SELECTION")]))=={1:"CARD_A"},
+            "missing confirmed upgrade")
     x = feature()[-1]
     def menu(step,seat):
         return dict(step=step,seat=seat,act=1,floor=1,kind="MAP",n=2,selected=0,

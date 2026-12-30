@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一个开局，换策略会改变结局吗？ · 双静默猎手</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f4ee;--ink:#142f2a;--line:#d7ded6;--jade:#076453;--mint:#c3ee99;--red:#953d26;--soft:#52655e}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:32px clamp(15px,4vw,46px) 64px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{text-wrap:balance;font-size:clamp(26px,4vw,43px);line-height:1.35;margin:10px 0}
+h2{font-size:clamp(19px,2.3vw,25px);line-height:1.4}
+.top,nav,.controls,.rowline,.hgroup,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.top,small,footer,.muted{font-size:13px;color:var(--soft)}
+.top{font-weight:700;letter-spacing:.055em;border-bottom:1px solid var(--line);padding-bottom:13px}
+nav,.controls{justify-content:flex-start;gap:7px}
+nav{margin:21px 0 12px}
+button,select,input{font:inherit;color:inherit;border-radius:9px;border:1px solid #b9c8bf;background:#fff;padding:9px 13px;cursor:pointer;max-width:100%;min-width:0}
+button{font-weight:600}
+button:hover,select:hover{border-color:var(--jade)}
+:focus-visible{outline:3px solid #bd7a17;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#note{max-width:80ch}
+#panel{background:var(--ink);color:white;border-radius:19px;padding:clamp(17px,3.5vw,33px);margin-top:18px;box-shadow:0 5px 14px #17352a0b}
+#panel select{border-color:#60827b;color:#fff;background:#22473e;padding:9px 12px}
+#panel label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#panel h2{color:#e7f5e4;margin:16px 0 5px}
+#panel .rowline{gap:5px 20px;justify-content:flex-start}
+#change{color:var(--mint);font-size:clamp(33px,5.5vw,58px);font-weight:700;line-height:1.38;letter-spacing:-.015em}
+#change.neg{color:#ffbb9c}
+#interval,#verdict{font-size:14px;color:#d9e7d9}
+#verdict{border-top:1px solid #45645e;margin-top:15px;padding-top:13px}
+#metric{color:#d6e9de}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0 28px}
+article{border-radius:14px;background:#fff;border:1px solid var(--line);padding:21px}
+article strong{font-size:20px}
+code{font:13px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+article .score{font-size:27px;font-weight:700;line-height:1.3;color:var(--jade);margin:10px 0}
+.bar{display:flex;border-radius:6px;overflow:hidden;height:11px;background:#e7eae5;margin:14px 0}
+.bar span{background:#b6bfb9}
+.bar span:nth-child(2){background:#d5a471}
+.bar span:nth-child(3){background:var(--jade)}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:12px 0 0}
+dd{margin:0;text-align:right;font-weight:600}
+dt{color:var(--soft)}
+.dot{display:inline-block;width:.7em;height:.7em;border-radius:3px;margin-right:5px;background:#b6bfb9}
+.dt2{background:#d5a471}.dt3{background:var(--jade)}
+input{cursor:text;flex:1;min-width:min(190px,100%)}
+.controls{margin:14px 0}
+.controls button{font-size:14px}
+#meta{margin-bottom:11px}
+#lines{display:grid;gap:9px}
+.case{background:white;border-radius:12px;padding:13px 18px;display:grid;grid-template-columns:1.16fr 1fr 1fr;gap:12px;border:1px solid var(--line);align-items:center;break-inside:avoid}
+.case p{font-size:14px}
+.case .label{font-size:13px;font-weight:700;border-radius:5px;background:#f2f3f1;padding:3px 7px;margin-left:5px}
+.case .plus{color:var(--jade);background:#dff6e5}.case .minus{color:var(--red);background:#ffead9}
+.case code{display:block;color:var(--soft);margin-top:5px}
+.fine{color:var(--soft);font-size:13px;margin:14px 0 0}
+#pages{margin:13px 0}
+footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+@media(max-width:720px){main{padding-top:16px}.top{gap:2px}.case{grid-template-columns:1fr 1fr;gap:6px;padding:12px}.case div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;align-items:baseline;justify-content:space-between}.case code{display:inline-block;margin:0}.case div:not(:first-child){border-top:1px solid var(--line);padding-top:7px}article{padding:16px}.boxes{grid-template-columns:1fr}nav button{padding:8px 11px;font-size:14px}#panel select,#sort{width:100%}.hgroup{align-items:start}.controls{gap:6px}.controls button{padding:8px 11px}footer{gap:2px}#pages button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media print{button,input,.controls,#pages,nav{display:none}#panel{background:white;color:var(--ink);border:1px solid var(--line)}#panel *{color:var(--ink)!important}article{break-inside:avoid}}
+</style>
+<main>
+<header class="top"><span>标准 A10　/　双静默猎手</span><span>0.115.0　·　离线整局　·　单步贪心</span></header>
+<h1>同一个开局，换策略会改变结局吗？</h1>
+<p>每个开局由两名猎手共同完成。不同批次使用不同开局，成绩分开计算。</p>
+<nav id="tabs" aria-label="选择开局批次"></nav>
+<p id="note" class="muted"></p>
+<section id="panel">
+<div class="hgroup"><label>比较<select id="pair"></select></label><span id="metric"></span></div>
+<div aria-live="polite"><h2 id="result"></h2>
+<div class="rowline"><span id="change"></span><span id="unit">个百分点</span><span id="interval"></span></div>
+<p id="flip"></p><p id="verdict"></p></div></section>
+<div class="boxes" id="boxes"></div>
+<section aria-labelledby="lookup">
+<div class="hgroup" id="finder"><h2 id="lookup">按开局看两组走到了哪</h2><span class="muted" id="compared"></span></div>
+<div class="controls" id="filters"></div>
+<div class="controls"><input id="find" type="search" placeholder="输入编号或种子" aria-label="按编号或种子查询" spellcheck="false" autocomplete="off">
+<select id="sort" aria-label="排序方式"><option value="far">乙组走得最远</option><option value="best">两组最高楼层</option><option value="gain">乙组多走最多层</option><option value="drop">乙组少走最多层</option><option value="order">按开局编号</option></select></div>
+<p id="meta" class="muted" aria-live="polite"></p>
+<div id="lines"></div>
+<div class="rowline" id="pages"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+<p class="fine">筛选只影响下方列表。达标指本次比较里指定的结果。同一结果可能来自不同打法。相同编号只在同一批次内代表同一个开局。</p>
+</section>
+<footer><span>通过第一幕按实际进入第二幕计算。二幕连胜要求打赢该幕最先遇到的两场战斗。</span><span>本页不加载外部资源。</span></footer>
+</main>
+<script id="data" type="application/json">@@COHORTS@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const pct=x=>(100*x).toFixed(2)+'%',signed=x=>(x>0?'+':'')+(100*x).toFixed(2),fmt=x=>x.toLocaleString('zh-CN');
+const sample=8, outcome={normal:'普通战',elite:'精英战',boss:'首领',event:'战斗外',other:'其他',victory:'全局胜利'};
+let study,current,rows,which,filter,page,items;
+function selectButtons(root,names,active,fn) {
+  root.replaceChildren();
+  names.forEach((name,j)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=name;
+    b.setAttribute('aria-pressed',String(j===active));
+    b.onclick=()=>{for(const p of root.children)p.setAttribute('aria-pressed',String(b===p));fn(j)};
+    root.append(b)
+  });
+}
+function load(i){
+  study=data[i];
+  $('note').textContent=study.text;
+  $('pair').replaceChildren();
+  study.pairs.forEach((p,j)=>$('pair').add(new Option(p.label,j)));
+  $('pair').value=study.base;compare()
+}
+function card(key,who) {
+  const g=study.groups[key], r=g.rows, n=r.length;
+  const count=fn=>r.reduce((t,a)=>t+Number(fn(a)),0);
+  const enter=count(x=>x[3]),met=count(x=>!!x[2]),early=count(x=>x[5]);
+  const elite=count(x=>!x[2]&&x[8]==='elite');
+  const cut=(a,b)=>'<dt>'+a+'</dt><dd>'+b+'</dd>';
+  const first='<i class="dot"></i>首领前出局',second='<i class="dot dt2"></i>遇首领未过幕',third='<i class="dot dt3"></i>通过第一幕';
+  return '<article><div class="rowline"><strong>'+who+' · '+g.name+'</strong><code>'+key+'</code></div>'+
+   '<p class="score">'+pct(enter/n)+' <small>通过第一幕</small></p><p class="muted">95% 区间　'+g.interval.map(pct).join(' 至 ')+'</p>'+
+   '<div class="bar" aria-hidden="true">'+[n-met,met-enter,enter].map(x=>'<span style="width:'+x*100/n+'%"></span>').join('')+'</div>'+
+   '<dl>'+cut(first,(n-met)+' 局')+cut(second,(met-enter)+' 局')+cut(third,enter+' 局')+'</dl><hr style="border:0;border-top:1px solid var(--line);margin:14px 0">'+
+   '<dl>'+cut('首领前败给精英',elite+' 局')+cut('见到第一幕首领',met+' 局')+cut('二幕首战胜',count(x=>x[4])+' 局')+
+   cut('二幕连胜 / 全部开局',early+' / '+fmt(n))+cut('二幕连胜 / 已进二幕',enter?early+' / '+enter:'—')+
+   cut('进第三幕 / 通关',count(x=>x[6])+' / '+count(x=>x[7])+' 局')+cut('最远',Math.max(...r.map(x=>x[0]))+' 层')+'</dl></article>';
+}
+function compare(){
+  current=study.pairs[Number($('pair').value)];
+  const l=study.groups[current.a],r=study.groups[current.b],n=study.starts.length;
+  which=current.metric==='enter'?3:5;
+  rows=study.starts.map((seed,i)=>({i,seed,a:l.rows[i],b:r.rows[i],change:r.rows[i][which]-l.rows[i][which]}));
+  const before=rows.filter(x=>x.a[which]).length,after=rows.filter(x=>x.b[which]).length;
+  const metric=which===3?'第一幕通过率':'二幕开头两战连胜率';
+  $('metric').textContent=metric+' · 全部 '+fmt(n)+' 个开局';
+  $('result').textContent='甲组 '+pct(before/n)+' → 乙组 '+pct(after/n);
+  $('change').textContent=signed((after-before)/n);
+  $('change').className=after<before?'neg':'';
+  $('interval').textContent='差值 95% 区间　'+current.ci.map(signed).join(' 至 ');
+  $('flip').textContent='换成乙组，新增 '+current.wins+' 局达标，失去 '+current.loss+' 局。其余 '+fmt(n-current.wins-current.loss)+' 局的达标情况不变。';
+  const q=current.adjusted;
+  $('verdict').textContent=q===undefined?'首轮用来发现问题。相同权重换一批开局后的结果见战斗复验。':
+    (q<.05?(after>before?'检验支持提升。':'检验支持下降。'):'还不能确定有提升或下降。')+
+    '校正后 p '+(q<.0001?'小于 0.0001':'= '+Number(q.toPrecision(4)))+'。差值为配对重抽的单项区间，检验按本批 '+study.pairs.length+' 项比较做 Holm 校正。';
+  $('boxes').innerHTML=card(current.a,'甲')+card(current.b,'乙');
+  $('compared').textContent='本次达标为'+(which===3?'进入第二幕':'二幕开头连胜两战');
+  filter=0;$('find').value='';
+  const names=['全部','新增达标','失去达标','两组都达标','两组都未达标'];
+  selectButtons($('filters'),names.map((s,j)=>s+' '+fmt(rows.filter(x=>ok(x,j)).length)),0,j=>{filter=j;list()});
+  list();
+}
+function ok(r,j){
+  return [true,r.change===1,r.change===-1,r.a[which]&&r.b[which],!r.a[which]&&!r.b[which]][j];
+}
+function list(){
+  const text=$('find').value.trim().replace(/^#/,'').toUpperCase();
+  const key=$('sort').value;
+  const score=r=>({far:r.b[0],best:Math.max(r.a[0],r.b[0]),gain:r.b[0]-r.a[0],drop:r.a[0]-r.b[0],order:-r.i})[key];
+  items=rows.filter(r=>ok(r,filter)&&(!text||(/^\d{1,4}$/.test(text)?String(r.i)===text:r.seed.includes(text))));
+  items.sort((x,y)=>score(y)-score(x)||x.i-y.i);
+  page=0;show()
+}
+function line(x,who){
+  const end=x[7]?'全局胜利':x[6]?'进第三幕':x[5]?'二幕连胜':x[3]?'进第二幕':x[2]?'见首领':'未见首领';
+  const act=x[6]?'第三幕':x[3]?'第二幕':'第一幕';
+  const last=x[7]?'通关':(x[8]==='event'?act+'战斗外出局':'败于'+act+outcome[x[8]]);
+  return '<div><b>'+who+' · '+x[0]+' 层</b><p>'+end+' · '+x[1]+' 胜</p><p class="muted">'+
+      (x[2]?'首幕对手　'+x[2]+'<br>':'')+last+'<br><span style="display:inline-block">用药 '+x[9]+' 次</span>　<span style="display:inline-block">拿牌 '+x[10]+' 次</span></p></div>';
+}
+function show() {
+  const n=items.length,pages=Math.max(1,Math.ceil(n/sample));
+  $('meta').textContent=fmt(n)+' 个匹配开局'+(n?'　·　显示第 '+(page*sample+1)+' 至 '+Math.min(n,(page+1)*sample)+' 个':'');
+  $('lines').innerHTML=items.slice(page*sample,(page+1)*sample).map(r=>{
+    const tag=r.change>0?'新增达标':r.change<0?'失去达标':r.b[which]?'都达标':'都未达标';
+    return '<div class="case"><div><div><b>#'+r.i+'</b><span class="label '+(r.change>0?'plus':r.change<0?'minus':'')+'">'+tag+'</span></div><code>'+r.seed+
+      '</code></div>'+line(r.a,'甲')+line(r.b,'乙')+'</div>'}).join('')||'<p>没有符合条件的开局。可清空查询或改用“全部”。</p>';
+  $('prev').disabled=!page;$('next').disabled=page+1>=pages;$('page').textContent=(page+1)+' / '+pages
+}
+$('pair').onchange=compare;$('find').oninput=list;$('sort').onchange=list;
+for(const id of ['prev','next']) $(id).onclick=()=>{page+=id==='prev'?-1:1;show();$('finder').scrollIntoView()};
+const initial=data.length>1?1:0;
+selectButtons($('tabs'),data.map(x=>x.title+' · '+fmt(x.starts.length)),initial,load);load(initial);
+</script>
+</html>
