@@ -104,6 +104,25 @@ $dir = Get-ChildItem .local\adjusted -Directory -Filter 'seats-within-9803-*' | 
 python -B -S tools\twin_extras.py check (Join-Path $dir.FullName 'proof.json')
 ```
 
+## 本轮十份权重的抽查
+
+下面各行从正式成绩中取索引 0 和 1，以及最早见首领、最早在第二幕遇战、最早赢第二幕首战的记录，去重后复跑。共涉及 9 个不同开局、31 条策略轨迹。第一席独立作出 7,160 个决定，第二席作出 6,905 个。各局的完整轨迹和最终分数与各自原始记录一致。不能把 31 条轨迹当作 31 个独立开局。
+
+| 策略与回执 | 索引 | 第一席 | 第二席 |
+|---|---|---:|---:|
+| [E-9901](evidence/acts-seats-E-9901.json) | 0、1、6、11 | 898 | 901 |
+| [P-9901](evidence/acts-seats-P-9901.json) | 0、1、35 | 691 | 695 |
+| [long-E](evidence/acts-seats-long-E.json) | 0、1、43 | 670 | 677 |
+| [ready-both](evidence/acts-seats-ready-both.json) | 0、1、6 | 692 | 621 |
+| [ready-sil-E](evidence/acts-seats-ready-sil-E.json) | 0、1、6 | 692 | 621 |
+| [mirror-B](evidence/acts-seats-mirror-B.json) | 0、1、28 | 750 | 731 |
+| [visible-B](evidence/acts-seats-visible-B.json) | 0、1、28 | 699 | 737 |
+| [ready-deck](evidence/acts-seats-ready-deck.json) | 0、1、28 | 695 | 632 |
+| [focus-deck](evidence/acts-seats-focus-deck.json) | 0、1、17 | 608 | 620 |
+| [deck-E](evidence/acts-seats-deck-E.json) | 0、1、8 | 765 | 670 |
+
+可用 `python -B -S tools/act_release.py` 核对公开记录。要在本机重新推理，用[对应命令](ACTS.md#发布与复核)。
+
 ## 分席重跑全部 640 局
 
 同一批标准 A10 种子在每个模型上只有一份成绩。分席复跑用来发现单进程与双进程决策的分歧。对照选择两条已有路线，一条同时改战后选牌、休息处和商店，另一条只改选牌并重新训练第一幕首领和第二幕前两战。该检查不训练新模型，也不增加评测样本。须先有对应模型发布的完整成绩。

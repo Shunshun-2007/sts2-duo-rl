@@ -1,0 +1,91 @@
+{
+  "binding": {
+    "schema": "act-seat/4",
+    "code": "f135839b1a5f317745f711d359e70c621c4f1309dca86957aba29986e345baa7",
+    "model": "mirror-B",
+    "weights": "ee8fe12e62eddb46b81fd8ef450bbc26d7f502310245b6e76a7e3cc834d7bb73",
+    "test": "569378388198cca9459adffdb651b7d7cbe677ad271190063d7c6ad194be2bf6",
+    "indices": [
+      0,
+      1,
+      28
+    ],
+    "live": false,
+    "checks": [
+      "seat",
+      "sequence",
+      "seed",
+      "inventory",
+      "hidden",
+      "phase"
+    ]
+  },
+  "games": [
+    {
+      "index": 0,
+      "trace": "be249bb88ef2b2eada374e2752ed37ca71a348f6fcd9c5a89c25d1f923e45c37",
+      "seats": [
+        216,
+        259
+      ]
+    },
+    {
+      "index": 1,
+      "trace": "f386dd3f878b8533877f9a493379deffc7c88d7760435b6c5cc1b4c87a669c33",
+      "seats": [
+        174,
+        148
+      ]
+    },
+    {
+      "index": 28,
+      "trace": "eac3c0b397d4e4e76c564e6218e061dee6cb10e9cee0d2aaddc10006e8b81122",
+      "seats": [
+        360,
+        324
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "seat": 0,
+      "calls": 750,
+      "projection_bytes": 5304637,
+      "latency_ms_p50_p95_p99": [
+        4.00695,
+        9.984979999999998,
+        17.408841
+      ]
+    },
+    {
+      "seat": 1,
+      "calls": 731,
+      "projection_bytes": 5038890,
+      "latency_ms_p50_p95_p99": [
+        3.8812,
+        7.66475,
+        12.890430000000011
+      ]
+    }
+  ],
+  "native": [
+    {
+      "mode": "Standard",
+      "teams": 3,
+      "wins": 0,
+      "deaths": 3,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 1481,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    }
+  ]
+}

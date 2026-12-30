@@ -495,10 +495,10 @@ python -B -S tools\act_budget.py --minutes 600 --margin 0.12
 
 ### 发布与复核
 
-同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。按发布进度选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。完整核对还包含十套双进程回执，需等回执发布后再去掉 `--through`。
+同伴拿到公开仓库后，可以使用标准库一次核对已发布的记录。可按需要选择 `--through pilot`、`--through training`、`--through dev` 或 `--through scores`。去掉 `--through` 还会核对十套[双进程抽查](TWIN.md#本轮十份权重的抽查)。
 
 ```powershell
-python -B -S tools\act_release.py --through pilot
+python -B -S tools\act_release.py
 ```
 
 判断过幕是否稳定时，除了看新开局有多大比例进入第二幕，再看相同开局换用 9901、9902、9903 重新训练的权重时，有几份能继续通过。三份权重共用基础策略及部分失败记录。续训和自模仿各只有一次，不能据此估计重训波动。在胜负发生变化的配对很少时，另列双侧精确 McNemar 检验和实际救回、损失的局数。这些补充检查不取代原始主比较。

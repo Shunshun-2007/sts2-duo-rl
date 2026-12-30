@@ -1,0 +1,100 @@
+{
+  "binding": {
+    "schema": "act-seat/4",
+    "code": "f135839b1a5f317745f711d359e70c621c4f1309dca86957aba29986e345baa7",
+    "model": "E-9901",
+    "weights": "239f41107dcd16461ee641d5bbb19083441494842f921cb1b2fbfc597af2f8bb",
+    "test": "c593b122334a27e55885284b2a5690b6a7ccb56f6fc33a3621f314d02a132e16",
+    "indices": [
+      0,
+      1,
+      6,
+      11
+    ],
+    "live": false,
+    "checks": [
+      "seat",
+      "sequence",
+      "seed",
+      "inventory",
+      "hidden",
+      "phase"
+    ]
+  },
+  "games": [
+    {
+      "index": 0,
+      "trace": "e01568af5439abef9c9ecb91dbae53e119abffe8c8c461cbd29d265f1806cf93",
+      "seats": [
+        157,
+        171
+      ]
+    },
+    {
+      "index": 1,
+      "trace": "7214983b416c630565370e00902eb7630ef16eedd232a83c3740f8072501587c",
+      "seats": [
+        258,
+        222
+      ]
+    },
+    {
+      "index": 6,
+      "trace": "140e2b1cc768c75fccb57e53437277d391ac5e90622dc2d123b9ded39a5c0ad0",
+      "seats": [
+        210,
+        246
+      ]
+    },
+    {
+      "index": 11,
+      "trace": "dc681669f292150a0a11dd9c4ef59b7bc989d8ba8474bd39c06b30ca5374a0c5",
+      "seats": [
+        273,
+        262
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "seat": 0,
+      "calls": 898,
+      "projection_bytes": 6085800,
+      "latency_ms_p50_p95_p99": [
+        4.1113,
+        7.9604349999999995,
+        14.032275999999987
+      ]
+    },
+    {
+      "seat": 1,
+      "calls": 901,
+      "projection_bytes": 6190889,
+      "latency_ms_p50_p95_p99": [
+        4.1304,
+        7.8479,
+        13.9357
+      ]
+    }
+  ],
+  "native": [
+    {
+      "mode": "Standard",
+      "teams": 4,
+      "wins": 0,
+      "deaths": 4,
+      "caps": 0,
+      "aborts": 0,
+      "abandoned": 0,
+      "decisions": 1799,
+      "errors": 0,
+      "debug": 0,
+      "refused": 0,
+      "order": 0,
+      "choice_order": 0,
+      "unmapped": 0,
+      "overflows": 0,
+      "unknown": 0
+    }
+  ]
+}
