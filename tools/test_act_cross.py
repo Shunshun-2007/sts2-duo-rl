@@ -42,9 +42,37 @@ def check():
         bad["edges"]["rest-combat_vs-early"][0][-1] = "route"
         bad["edges"]["new-rest_rest-combat"][0][-1] = "TUNNELER"
         reject(lambda:validate(bad))
-    return rows,doc
+    return rows,dict(doc,digest=digest(doc))
 
 
 if __name__=="__main__":
-    check()
+    from act_cross_twin import coefficients
+    from act_choice_fit import WIDTH,pick
+    from act_cross_report import analyze,report,interaction
+    from act_encounter_twin import verify
+    from act_cross_twin import SCHEMA,MODEL
+    rows,doc = check()
+    from act_followup_book import cases
+    from act_followup import render,CROSS,block
+    rows["joint"] = deepcopy(rows["joint"])
+    rows["joint"][3] = dict(rows["joint"][3],floor=3)
+    require(next(iter(cases(rows,"cross")))==(3,"new-rest","joint"),"lost shared-arm review")
+    rows["joint"][3] = dict(rows["joint"][3],floor=2)
+    prev = {k:rows["deck-E"] for k in x.e.TIERS}
+    summary = analyze(doc,rows,prev)
+    board = block("supplement","",rows,CROSS,0,list(summary["pairs"].values()))
+    board["pairs"][0].update(nine=1.,family=5)
+    require("九项一起校正" in render([board]).decode(),"missing combined caption")
+    require(len(summary["pairs"])==5 and all(r["adjusted"]==r["nine"]==1.
+            for r in summary["pairs"].values()) and "差异尚不确定" in report(summary).decode(),"false uplift")
+    for v in rows["rest-combat"]:
+        v["enter"] = 1
+    q = interaction(rows,x.GRID[0],x.GRID[1])
+    require(q["change"]==1 and q["ci95"]==[1.,1.],"pairwise interaction sign")
+    rows["rest-combat"][0]["priority"] = 1
+    reject(lambda:interaction(rows,x.GRID[0],x.GRID[1]))
+    weights = coefficients(dict(route=[1.]*WIDTH["route"],rest=[2.]*WIDTH["rest"]))
+    require(pick(2,[(0,[8.]*WIDTH["route"]),(1,[-3.]*WIDTH["route"])],weights["route"])==2 and
+            weights["rest"]==[2.]*WIDTH["rest"],"route override in isolated worker")
+    reject(lambda:verify(dict(schema=SCHEMA,panels=[]),dict(model=MODEL,live=False),[],SCHEMA,MODEL))
     print("PASS four added deployments, shared denominator and seven isolated changes")

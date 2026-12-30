@@ -27,6 +27,12 @@ ENCOUNTERS = (("deck-E","vs-early","enter","菜单与五种遭遇合计"),
               ("joint","vs-elite","enter","只换两种精英战"),
               ("vs-elite","vs-boss","enter","再换两种首领战"),
               ("vs-boss","vs-early","both2","再换二幕地道虫"))
+NAMES.update({"joined-combat":"旧路线与休息处＋专训","rest-combat":"新休息处＋专训"})
+CROSS = (("deck-E","rest-combat","enter","补充 · 原路线加休息处与专训"),
+         ("joined","joined-combat","enter","补充 · 原菜单下加专训"),
+         ("new-rest","rest-combat","enter","补充 · 新休息处下加专训"),
+         ("joined-combat","rest-combat","enter","补充 · 开专训后换休息处"),
+         ("rest-combat","vs-early","enter","补充 · 开专训后换路线"))
 
 
 def compact(r):
@@ -72,7 +78,7 @@ def dataset(through):
                 f["digest"]==digest({s:v for s,v in f.items() if s!="digest"}),"source scores changed")
         rows[k] = f["rows"]
     data = [block("首轮评测","从 32 组策略中查看四项变化。读过这批结果后，才确定另外两批的问题。",rows,OLD,2,None)]
-    if through in ("confirm","choices","encounters"):
+    if through in ("confirm","choices","encounters","cross"):
         import act_confirm as c
         reg,_ = c.study()
         rows = {k:c.validate(load(c.TARGET/"scores"/(k+".json")),reg,k) for k in c.KEYS3}
@@ -81,7 +87,7 @@ def dataset(through):
         tests = [stats["pairs"][k] for k in ("boss","early")]
         data.append(block("战斗复验","三组沿用相同选牌、选路和用药权重。比较时只换一种战斗，换之前的开场必须相同。",
                           rows,OLD[2:],0,tests))
-    if through in ("choices","encounters"):
+    if through in ("choices","encounters","cross"):
         import act_choice as m
         ref,_ = m.study()
         identity,_ = m.deploy(ref)
@@ -92,7 +98,7 @@ def dataset(through):
         tests = [stats["pairs"][x+"_"+y] for x,y,_,_ in NEW]
         data.append(block("选路和休息处","战斗网络相同。首领前的路线和整备会改变血量、牌组和遇战情况。",
                           rows,NEW,0,tests))
-    if through=="encounters":
+    if through in ("encounters","cross"):
         import act_encounter as e
         reg,_ = e.study()
         identity,_,_ = e.deploy(reg)
@@ -105,6 +111,25 @@ def dataset(through):
         data.append(block("五种遭遇专训","先看总变化，再逐项拆开。每种战斗替换只在对应阶段和敌人可见时起作用。",
                           rows,ENCOUNTERS,0,tests))
         data[-1]["groups"]["joint"]["name"] = "新选路和休息处"
+    if through=="cross":
+        import act_cross as x
+        identity,prior,_,_,_ = x.binding()
+        d = load(x.TARGET/"test.json")
+        rows = x.validate(d,identity,prior)
+        extra = load(x.TARGET/"effects.json")
+        require(extra["source"]==d["digest"] and extra["id"]==identity,"unrelated menu combinations")
+        tests = [extra["pairs"][key] for _,_,key in x.PRIMARY]
+        add = block("补充","",rows,CROSS,0,tests)
+        target = data[-1]
+        require(target["starts"]==add["starts"],"different encounter starts")
+        target["text"] = "前四项是原实验，后五项是保留原路线的补充比较。九项共用同一批开局，不能累加分母。"
+        target["groups"].update({k:add["groups"][k] for k in x.ARMS})
+        target["groups"]["vs-early"]["name"] = "新路线和休息处＋专训"
+        for p,q in zip(target["pairs"],extra["original"],strict=True):
+            require((p["a"],p["b"])==(q["a"],q["b"]),"mismatched sensitivity analysis")
+            p.update(family=4,nine=q["nine"])
+        for p,q in zip(add["pairs"],tests,strict=True):
+            target["pairs"].append(dict(p,family=5,nine=q["nine"]))
     require(len({s for d in data for s in d["starts"]})==sum(len(d["starts"]) for d in data),
             "panels must remain disjoint")
     return data
@@ -115,13 +140,19 @@ def render(data):
     require(src.count("@@COHORTS@@")==1,"template")
     if len(data)>=3:
         src = src.replace("const initial=data.length>1?1:0;","const initial=data.length-1;")
+    if "nine" in data[-1]["pairs"][0]:
+        marker = "本批 '+study.pairs.length+' 项比较做 Holm 校正。';"
+        require(src.count(marker)==1,"unrecognized significance caption")
+        src = src.replace(marker,"本组 '+(current.family||study.pairs.length)+' 项比较做 Holm 校正。';"
+                "\n  if(current.nine!==undefined)$('verdict').textContent+=' 九项一起校正时 p '+"
+                "(current.nine<.0001?'小于 0.0001':'= '+Number(current.nine.toPrecision(4)))+'。';")
     blob = json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False).replace("<","\\u003c")
     return src.replace("@@COHORTS@@",blob).encode("utf8")
 
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--through",choices=("first","confirm","choices","encounters"),default="choices")
+    p.add_argument("--through",choices=("first","confirm","choices","encounters","cross"),default="choices")
     p.add_argument("--write",action="store_true")
     a = p.parse_args()
     data = dataset(a.through)

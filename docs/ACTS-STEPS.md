@@ -8,13 +8,14 @@
 .\tools\quiet.ps1 acts Run -Options @{Phase='confirm-steps';Game=$Game;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='choices-steps';Game=$Game;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='encounters-steps';Game=$Game;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='cross-steps';Game=$Game;Fast=$true}
 ```
 
-结果在 `.local/acts-v2/stories/批次/step-list.html`。批次目录依次为 `confirm`、`choices` 和 `encounters`。每批先展示走到最远楼层的对照，随后按各项比较列出新增与失去达标的代表局，优先展示楼层差距大的一组。如果有本机原始对局，还可以用 `act_followup_book.py` 生成相同编号的逐层总览。
+结果在 `.local/acts-v2/stories/批次/step-list.html`。批次目录依次为 `confirm`、`choices`、`encounters` 和 `cross`。每批先展示走到最远楼层的对照，随后按各项比较列出新增与失去达标的代表局，优先展示楼层差距大的一组。如果有本机原始对局，还可以用 `act_followup_book.py` 生成相同编号的逐层总览。
 
 ## 自己挑一局
 
-看板和成绩表都从 0 编号。同一编号在不同批次里对应不同的开局。以下示例重放战斗复验第 0 号开局、比较首领专训前后。即使双方在遇到首领前已经战败，也会保留这个结果。
+看板和成绩表都从 0 编号。`cross` 复用 `encounters` 的编号和开局。其余各批即使编号相同，开局也不同。以下示例重放战斗复验第 0 号开局、比较首领专训前后。即使双方在遇到首领前已经战败，也会保留这个结果。
 
 ```powershell
 .\tools\quiet.ps1 acts Run -Options @{
@@ -33,6 +34,7 @@
 | `confirm` | 0 至 2047 | `ready-deck`、`deck-B`、`deck-E` |
 | `choices` | 0 至 1023 | `deck-E`、`joined`、`new-route`、`new-rest`、`joint` |
 | `encounters` | 0 至 1535 | `deck-E`、`joint`、`vs-elite`、`vs-boss`、`vs-early` |
+| `cross` | 同遭遇专训 | `deck-E`、`joined`、`new-rest`、`joint`、`joined-combat`、`rest-combat`、`vs-early` |
 
 ## 怎么读
 

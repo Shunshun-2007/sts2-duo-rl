@@ -6,11 +6,11 @@ import act_confirm as c
 import act_choice as m
 from act_base import ROOT,BATCH,load,require,digest,agreement,read_rows
 from act_story import (book_titles,render,confirmed_upgrades,POSITION,details,labels,pair)
-from act_followup import NAMES,OLD,NEW,ENCOUNTERS
+from act_followup import NAMES,OLD,NEW,ENCOUNTERS,CROSS
 from act_audit import first
 from act_choice_world import check_fork
 
-LABEL = dict(confirm="战斗复验",choices="选路和休息处",encounters="五种遭遇专训")
+LABEL = dict(confirm="战斗复验",choices="选路和休息处",encounters="五种遭遇专训",cross="原路线的补充消融")
 KIND = {"Unassigned":"未指定","Unknown":"问号","Shop":"商店","Treasure":"宝箱",
         "Monster":"普通战","Elite":"精英战","RestSite":"休息处","Boss":"首领","Ancient":"先古之民"}
 
@@ -19,12 +19,15 @@ def cases(g,which):
     pairs = OLD[2:] if which=="confirm" else (NEW[0],NEW[2],NEW[3],NEW[1])
     if which=="encounters":
         pairs = ENCOUNTERS
+    if which=="cross":
+        pairs = CROSS
     indices = range(len(next(iter(g.values()))))
     out = {}
     def add(i,a,b,tag):
         out.setdefault((i,a,b),[]).append(tag)
     _,i,k = max((r["floor"],-j,k) for k,rows in g.items() for j,r in enumerate(rows))
-    a,b,_,_ = next(v for v in pairs if k in v[:2])
+    a,b,_,_ = next(v for v in (*pairs,("new-rest","joint","enter","选路对照"))
+                   if k in v[:2] and all(name in g for name in v[:2]))
     add(-i,a,b,"这批走得最远的开局")
     for x,y,metric,title in pairs:
         for gain,name in ((1,"挽回"),(-1,"失去")):
@@ -36,6 +39,11 @@ def cases(g,which):
 
 
 def sources(which):
+    if which=="cross":
+        import act_cross as x
+        identity,previous,_,_,_ = x.binding()
+        groups = x.validate(load(x.TARGET/"test.json"),identity,previous)
+        return identity,Path(x.LOCAL),groups
     if which=="encounters":
         import act_encounter as e
         reg,_ = e.study()
@@ -72,11 +80,11 @@ def get(root,identity,k,i,reference):
 def first_change(which,x,y,a,b,text):
     if which=="confirm":
         diff = first(a,b,"boss" if x=="ready-deck" else "early")
-    elif which=="encounters":
+    elif which in ("encounters","cross"):
         i = next((j for j,(u,v) in enumerate(zip(a["moves"],b["moves"])) if u!=v),None)
         menu = next((u for u in a["menu"] if u["step"]==i),None)
         if menu:
-            require(x=="deck-E","combat-only replacement changed a menu first")
+            require(x=="deck-E" or which=="cross","combat-only replacement changed a menu first")
             diff = check_fork(a,b,"route" if menu["kind"]=="MAP" else "resources")
         else:
             diff = first(a,b,"combat")
@@ -155,7 +163,11 @@ def build(out,pck,which):
         for k in (x,y):
             if (i,k) not in rows:
                 c.headroom(out)
-                rows[i,k] = get(out/part,identity,k,i,groups[k])
+                if which=="cross" and k in ("deck-E","joint","vs-early"):
+                    import act_encounter as e
+                    rows[i,k] = get(out/e.ROOTDIR/"test",load(e.TEST)["identity"],k,i,groups[k])
+                else:
+                    rows[i,k] = get(out/part,identity,k,i,groups[k])
     text = book_titles(rows.values(),pck)
     for (i,k),r in rows.items():
         page = render(r,pck,k+" · "+LABEL[which],text)

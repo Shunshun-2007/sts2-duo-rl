@@ -40,3 +40,13 @@ python -B -S tools\act_cross.py verify
 ```
 
 发布者用 `python -B -S tools\act_cross.py export` 导出核对后的成绩，随后用 `python -B -S tools\act_cross_report.py --write` 生成报告。发布后可直接运行 `python -B -S tools\act_cross_report.py` 复算。独立进程复跑固定选择 `rest-combat`，仍然只核对动作和观察，不另计成绩。
+
+## 两席和本机复盘
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='cross-twin';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='cross-steps';Game=$Game;Fast=$true}
+python -B -S tools\act_followup_book.py cross --pck "$Game\SlayTheSpire2.pck"
+```
+
+固定宽度的两席进程把新路线的系数全设为零。此时所有新路线分数都与原首选打平，保留原选项，与关闭新路线等价。两个进程只拿自己的投影，仍然按当前可见敌人分配战斗模块。发布者核对后用 `python -B -S tools\act_cross_twin.py export` 导出，其他人用 `python -B -S tools\act_cross_twin.py verify` 复核。逐层总览需要本机原始记录，只有公开模型时可用[逐步复盘](ACTS-STEPS.md)。

@@ -85,6 +85,10 @@ def backend(a):
     elif a.part=="choices":
         identity,assets = m.study()
         _,coeff = m.deploy(identity)
+    elif a.part=="cross":
+        import act_cross as xcmp
+        from act_encounter_actor import policy
+        _,_,assets,coeff,nets = xcmp.binding()
     else:
         import act_encounter as e
         from act_encounter_actor import policy
@@ -98,6 +102,8 @@ def backend(a):
             return Prepared(c.PathAgent(c.controller(base,policies[key]),route,3),x,c.REF,a.out)
         if a.part=="choices":
             return m.agent(base,assets,key,a.out,coeff,None,False)
+        if a.part=="cross" and key in xcmp.ARMS:
+            return xcmp.agent(base,assets,a.out,key,coeff,nets)
         return policy(base,assets,a.out,key,coeff,nets)
     return make
 
@@ -113,7 +119,7 @@ def exact(root,agent,part,k,i,reference):
     def observer(*args):
         ledger(*args)
         trace(*args)
-        if part=="encounters":
+        if part in ("encounters","cross"):
             model = agent.core.core.core
             if model.part is not None:
                 trace.data[i][-1]["special"] = CUE_NAMES[model.used]
