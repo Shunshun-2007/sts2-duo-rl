@@ -5,7 +5,15 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from act_base import require,atomic
 from act_scores import clean
-from act_seat_panel import N,BATCH,SCHEMA,blocks,read_block,local,verify,report
+from act_seat_panel import N,BATCH,SCHEMA,blocks,read_block,local,verify,report,in_fresh_process
+
+
+def once(path):
+    global initialized
+    require("initialized" not in globals(),"process initialization repeated")
+    initialized = True
+    with path.open("a") as file:
+        file.write("one\n")
 
 
 def reject(fn):
@@ -48,6 +56,11 @@ def test():
     tamper("clients","latency_ms_p50_p95_p99",[1,2,float("inf")])
     tamper("native","teams",0)
     with TemporaryDirectory() as tmp:
+        path = Path(tmp)/"started.txt"
+        for _ in range(2):
+            in_fresh_process(once,path)
+        require(path.read_text().splitlines()==["one","one"] and "initialized" not in globals(),
+                "reused parent interpreter")
         a = SimpleNamespace(out=Path(tmp),until=BATCH,action="run")
         base = a.out/"seat-panel"/tag["model"]/"block-000"
         for code in ("a","b"):

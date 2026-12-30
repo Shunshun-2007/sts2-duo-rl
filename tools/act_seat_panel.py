@@ -80,6 +80,20 @@ def read_block(folder,ref,rows):
     return checked(load(found[0]),ref,rows)
 
 
+def in_fresh_process(task,*args):
+    # The frozen twin runner sets PyTorch inter-op threads once at startup. Reusing
+    # that interpreter for the next batch would invoke the one-shot setup twice.
+    from multiprocessing import get_context
+    child = get_context("spawn").Process(target=task,args=args)
+    child.start()
+    try:
+        child.join()
+        require(child.exitcode==0,f"offline replay exited with {child.exitcode}")
+    finally:
+        if not child.is_alive():
+            child.close()
+
+
 def local(a,tag,packet,rows,bank):
     out = a.out/"seat-panel"/tag["model"]
     proofs = []
@@ -88,7 +102,7 @@ def local(a,tag,packet,rows,bank):
         if a.action=="run" and not any(folder.glob("twin-*/proof.json")):
             welcome(a.out)
             args = SimpleNamespace(parent=a.parent,native=a.native,out=folder)
-            replay(args,ref,packet,g,bank)
+            in_fresh_process(replay,args,ref,packet,g,bank)
         proof = read_block(folder,ref,g)
         proofs.append(proof)
         print("Verified offline",tag["model"],(j+1)*BATCH,"/",N,
