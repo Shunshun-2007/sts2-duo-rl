@@ -50,7 +50,7 @@ footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700
 <h2>第一幕通过率变了多少</h2>
 <p>通过第一幕按进入第二幕计。下方变化均以全部开局为分母，不剔除中途失败的队伍。</p>
 <div id="effects" class="grid"></div>
-<details class="notes"><summary id="expand">展开另外九项对照，包括续训、整备、自模仿和首领奖励修正</summary>
+<details class="notes"><summary id="expand">展开其余对照，包括更换选牌策略后重练战斗的效果</summary>
 <div class="grid" id="extra-effects" style="margin:14px 0 9px"></div></details>
 <p>95% 区间按开局配对重采样 5,000 次，未计入更换训练流的波动。区间包含 0 时，目前还不能区分提高或下降。多次试验后挑出的最高分可能偏高。</p>
 </section>
@@ -86,7 +86,7 @@ footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700
 <details class="notes"><summary>不同策略分别改了什么</summary>
 <p>原模型为 full-9101。药水和选牌分别加入独立训练的两份修正。两项同时启用得到合并策略。</p>
 <p>G 更新沿途战斗，并用于第一幕首领与第二幕头两战。B 只替换第一幕首领，E 再替换第二幕头两场。9901、9902、9903 从同一基础模型开始，用不同训练种子更新。</p>
-<p>M 在合并策略上单独改变第一幕选路。P 在 E 的基础上加入同样的选路策略。续训从 P-9901 开始，先更新首领前的战斗，再依次替换首领、第二幕头两战。ready 三组在这之后分别改变首领前的选牌、休息处和商店整备，或两项一起改变。sil 表示从训练中真实败局的成功重试学习。mirror-B 对首领战权重做正反成对扰动训练。visible-B 单独改进敌人血量不可见时的训练奖励。两者均与 long-E 比较。focus-deck 是在 ready-deck 上只练第一幕选牌得到的结果。</p>
+<p>M 在合并策略上单独改变第一幕选路。P 在 E 的基础上加入同样的选路策略。续训从 P-9901 开始，先更新首领前的战斗，再依次替换首领、第二幕头两战。ready 三组在这之后分别改变首领前的选牌、休息处和商店整备，或两项一起改变。sil 表示从训练中真实败局的成功重试学习。mirror-B 对首领战权重做正反成对扰动训练。visible-B 单独改进敌人血量不可见时的训练奖励。两者均与 long-E 比较。focus-deck 是在 ready-deck 上只练第一幕选牌得到的结果。deck-B 用 ready-deck 的牌组重练首领。deck-E 在 deck-B 上重练第二幕开头两战。</p>
 <p>在配对的首领与第二幕专训对照中，首个可干预动作之前的全部前缀已经核验。换路线和换构筑会改变后续状态，不能假定敌方和双方血量都一样。</p>
 </details>
 </section>
@@ -100,7 +100,7 @@ const fmt=x=>(x*100).toFixed(2)+"%",delta=x=>(x>0?"+":"")+x.toFixed(2),color=x=>
 const rows={},summary={},labels=d.labels;
 const stages=[["four","至少赢四场"],["boss","打到首领"],["enter","进入第二幕"],["fight2","第二幕遇战"],["first2","第二幕首战胜"],["both2","连赢两场"],["act3","进入第三幕"],["win","整局通关"]];
 const kinds=["整局胜利","战斗外","普通战","精英战","首领战","其他战斗"];
-const presets=[["药水","base","potion"],["选牌","base","card"],["合并","base","merged"],["通用战斗","merged","G-9901"],["首领专训","G-9901","B-9901"],["第二幕专训","B-9901","E-9901"],["战斗合计","merged","E-9901"],["加入选路","E-9901","P-9901"],["续训合计","P-9901","long-E"],["再练选牌","long-E","ready-deck"],["单独续训选牌","ready-deck","focus-deck"],["再练整备","long-E","ready-camp"],["选牌与整备","long-E","ready-both"],["首领自模仿","long-E","sil-B"],["二幕自模仿","sil-B","sil-E"],["新整备下的首领自模仿","ready-both","ready-sil-B"],["新整备下的二幕自模仿","ready-sil-B","ready-sil-E"],["成对扰动","long-E","mirror-B"],["首领奖励修正","long-E","visible-B"]];
+const presets=[["药水","base","potion"],["选牌","base","card"],["合并","base","merged"],["通用战斗","merged","G-9901"],["首领专训","G-9901","B-9901"],["第二幕专训","B-9901","E-9901"],["战斗合计","merged","E-9901"],["加入选路","E-9901","P-9901"],["续训合计","P-9901","long-E"],["再练选牌","long-E","ready-deck"],["单独续训选牌","ready-deck","focus-deck"],["新牌组首领","ready-deck","deck-B"],["新牌组二幕","deck-B","deck-E"],["再练整备","long-E","ready-camp"],["选牌与整备","long-E","ready-both"],["首领自模仿","long-E","sil-B"],["二幕自模仿","sil-B","sil-E"],["新整备下的首领自模仿","ready-both","ready-sil-B"],["新整备下的二幕自模仿","ready-sil-B","ready-sil-E"],["成对扰动","long-E","mirror-B"],["首领奖励修正","long-E","visible-B"]];
 const text=(id,s)=>$(id).textContent=s;
 for(const k of d.order){
  const group=d.rows[k].map(r=>Object.fromEntries(d.cols.map((c,i)=>[c,r[i]])));

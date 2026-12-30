@@ -16,6 +16,7 @@ import act_rescue as sil
 import act_mirror as mirror
 import act_visible as visible
 import act_focus as focus
+import act_adapt as adapt
 from act_dev import expected,DEST as PILOT,FIRST,MAP
 
 
@@ -53,7 +54,14 @@ def model(lock,bank,key,split):
             if key in SCOPES or key.startswith("ready-sil-"):
                 actor = prep_weights(lock,reg,ready)
                 menus = key if key in SCOPES else "ready-both"
-            if key==focus.KEY:
+            if key in adapt.KEYS:
+                r = adapt.reserve(lock,reg,ready)
+                actor = prep_weights(lock,reg,ready)
+                w = adapt.variant(w,adapt.publish(r,w,actor),key)
+                menus = adapt.REF
+                if test:
+                    published = adapt.seal(lock,reg,ready,r)
+            elif key==focus.KEY:
                 r = focus.reserve(lock,reg,ready)
                 actor = focus.publish(r,w,prep_weights(lock,reg,ready))
                 menus = focus.REF
@@ -128,7 +136,7 @@ def play(a):
     require(len(a.keys) in (1,2) and len(set(a.keys))==len(a.keys),"choose one or two distinct policies")
     require(a.split=="dev" or "L-9901" not in a.keys,"development-only route")
     if a.split=="dev":
-        require(all(k in (*FIRST,*MAP,*LONG,*SCOPES,*sil.ARMS,mirror.KEY,visible.KEY,focus.KEY) for k in a.keys),
+        require(all(k in (*FIRST,*MAP,*LONG,*SCOPES,*sil.ARMS,mirror.KEY,visible.KEY,focus.KEY,*adapt.KEYS) for k in a.keys),
                 "no development record")
     require(a.pck.is_file() and a.pck.name.lower()=="slaythespire2.pck","base game package required")
     lock,bank = training()

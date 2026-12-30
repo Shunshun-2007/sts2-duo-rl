@@ -29,13 +29,13 @@ def code_id():
 
 
 def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=False,visible=False,
-            deck=False,focus=False):
+            deck=False,focus=False,adapt=False):
     lock,bank = training()
     weights = state(RELEASE,lock,f"E-{rep}")
     route = None
     prep = None
-    require(sum((path,continued,prepared,rescue,mirror,visible,deck,focus))<=1,"choose one evaluation")
-    if continued or prepared or rescue or mirror or visible or deck or focus:
+    require(sum((path,continued,prepared,rescue,mirror,visible,deck,focus,adapt))<=1,"choose one evaluation")
+    if continued or prepared or rescue or mirror or visible or deck or focus or adapt:
         from act_continue import BASE,reserve,seal,deploy,BUNDLE
         require(rep==BASE and not path,"continued replay has its own model and route")
         reg,route = reserve(lock,bank)
@@ -54,7 +54,7 @@ def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=Fa
             study = paired.seal(lock,reg,registered)
             weights = paired.variant(weights,registered)
             key = paired.KEY
-        if prepared or rescue or deck or focus:
+        if prepared or rescue or deck or focus or adapt:
             from act_prep import seal as prep_study,publish
             from act_prep_spec import reserve as prep_protocol
             ready = prep_protocol(reg)
@@ -62,7 +62,14 @@ def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=Fa
             key = "ready-deck" if deck or focus else "ready-both"
             prep = publish(lock,reg,ready)
             folder = ROOT/"docs/results-acts-ready/scores"
-            if focus:
+            if adapt:
+                import act_adapt as fitted
+                registered = fitted.reserve(lock,reg,ready)
+                study = fitted.seal(lock,reg,ready,registered)
+                key = fitted.KEYS[1]
+                weights = fitted.variant(weights,fitted.publish(registered,weights,prep),key)
+                folder = ROOT/"docs/results-acts-adapt/scores"
+            elif focus:
                 import act_focus as focused
                 registered = focused.reserve(lock,reg,ready)
                 study = focused.seal(lock,reg,ready,registered)
@@ -100,7 +107,7 @@ def binding(rep,path=False,continued=False,prepared=False,rescue=False,mirror=Fa
     campaign = load(ROOT/"models/a10/index.json")["identity"]
     packet = dict(campaign=campaign,parent=parent,stock=load(STOCK_FILE)["final"]["actor"],
                   cards=card_state(),heads=weights["heads"],route=route,prep=prep,
-                  menu_scope=("ready-deck" if deck or focus else "ready-both") if prep is not None else None)
+                  menu_scope=("ready-deck" if deck or focus or adapt else "ready-both") if prep is not None else None)
     tag = dict(schema=WIRE,code=code_id(),model=key,weights=digest(packet),test=study["identity"],
                indices=sorted(selected),live=False,checks=list(CHECKS))
     return tag,packet,subset,bank
@@ -306,6 +313,7 @@ if __name__=="__main__":
     p.add_argument("--visible",action="store_true")
     p.add_argument("--deck",action="store_true")
     p.add_argument("--focus",action="store_true")
+    p.add_argument("--adapt",action="store_true")
     p.add_argument("--seat",type=int,choices=[0,1])
     for name in ("packet","parent","out","native","receipt"):
         p.add_argument("--"+name,type=Path)
@@ -314,7 +322,7 @@ if __name__=="__main__":
         worker(a)
     else:
         ref,weights,games,bank = binding(a.rep,a.route,a.continued,a.prepared,a.rescue,a.mirror,a.visible,
-                                        a.deck,a.focus)
+                                        a.deck,a.focus,a.adapt)
         if a.action=="verify":
             check(load(a.receipt),ref,games)
         else:

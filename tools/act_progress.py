@@ -117,9 +117,18 @@ def progress(out,reps):
         games = count([m["line"] for m in focus])
         print(f"单独续训第一幕选牌　{len(focus)}/{rounds} 轮，{games['control']} 个开局，"
               f"{games['offer']} 次选牌，每秒 {games['steps']/sum(v['seconds'] for v in focus):.1f} 步")
+    from act_adapt import KEYS as adapted,GOALS,COUNT
+    for goal in GOALS:
+        path = out/"adapt/learn"
+        past = list((path/("runs-"+goal)).glob("done-*.json"))
+        marks = [load(f) for f in sorted((path/goal).glob("done-*.json"))]
+        if past:
+            require(len(past)*BATCH<=COUNT and all(m["goal"]==goal and m["first"]==j*BLOCK
+                    for j,m in enumerate(marks)),"bad adaptation sequence")
+            print(f"新牌组 {STAGE[goal]}　已采集 {len(past)*BATCH}/{COUNT} 局，已训练 {len(marks)*BLOCK}/{ROUNDS[goal]} 轮")
     for root,keys in ((out,KEYS),(out/"path",DEV_KEYS),(out/"continue",LONG),(out/"ready",SCOPES),
                       (out/"rescue",rescue.ARMS),(out/"mirror",(mirror.KEY,)),(out/"visible",("visible-B",)),
-                      (out/"focus",("focus-deck",))):
+                      (out/"focus",("focus-deck",)),(out/"adapt",adapted)):
         for pat,label in (("dev-*","开发"),("test-*","留出")):
             for panel in sorted(root.glob(pat)):
                 keys_here = PATH_KEYS if pat=="test-*" and root==out/"path" else keys

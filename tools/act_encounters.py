@@ -151,7 +151,7 @@ def panel(data,scores):
         lines.append(f"| {k} | {rates(d,1)} | {rates(d,2)} | {rates(f,1)} | {rates(f,2)} | "
                      + (f"{a} / {b}" if b else "—")+" |")
         if k in ("P-9901","long-B","long-E","ready-deck","ready-both","ready-sil-E","mirror-B",
-                 "visible-B","focus-deck"):
+                 "visible-B","focus-deck","deck-B","deck-E"):
             sections += breakdown(k,items)
     lines += ["","## 两次干预之间还有多少相同的第二战","",
               "换掉第二幕策略前，首战起点必须完全一样。第二战可能因首战行动而改变。"
@@ -160,7 +160,7 @@ def panel(data,scores):
               "| 对照 → 处理 | 同首战 | 都赢首战 | 都见第二战 | 第二战前缀相同 | 仅处理连胜 | 仅对照连胜 |",
               "|---|---:|---:|---:|---:|---:|---:|"]
     pairs = [(f"B-{r}",f"E-{r}") for r in STREAMS]+[("long-B","long-E"),("sil-B","sil-E"),
-                                                          ("ready-sil-B","ready-sil-E")]
+                                                          ("ready-sil-B","ready-sil-E"),("deck-B","deck-E")]
     for a,b in pairs:
         if a not in data or b not in data:
             continue

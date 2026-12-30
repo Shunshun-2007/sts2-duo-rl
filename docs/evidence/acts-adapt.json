@@ -1,0 +1,61 @@
+{
+  "design": {
+    "schema": "acts-adapt/1",
+    "parent": "e9b4a1fed1775acd3278a16c128bd8070f9e8fe8725db46315e635dbed08c89e",
+    "reference": {
+      "parent": "1070becec406924f21f278c0b78e27085ec201221c025942b7c49d1ed07ac07c",
+      "actor": "cae7ed9d50678df880a41af6f006e4778f4ded355be43b1dc5784b69645f1c91",
+      "enabled": [
+        "offer"
+      ]
+    },
+    "arms": [
+      "deck-B",
+      "deck-E"
+    ],
+    "source": {
+      "offset": 4224,
+      "count": 768,
+      "scout": "c24002a50d263f945aef5bc6a75e362d424b108d69576973eaf4d9bc5af35c9b",
+      "seeds": "406536499b0df629e9dbaede819138617d229a84e773a986c7d50a91f4c24414"
+    },
+    "rounds": {
+      "boss": 128,
+      "early": 64
+    },
+    "replica": 9911,
+    "rng": 3304561,
+    "rationale": "The development deck swap improved Act 2 entry. Do combat specialists trained on actual openings produced by that fixed reward policy improve it further?",
+    "bank": "Use only the 768 new training seeds. First run ready-deck greedily from RESET. Use all natural first boss openings, wins and defeats, one per seed. Train the boss head starting from long-E's boss EMA. Replay the same full training seeds with only the new boss head. Verify exact prefixes, including the boss opening, and equality outside exposure. Use only the resulting first Act 2 openings to retrain the first two battles from the old early EMA.",
+    "update": "No changes to the potion, route or card weights. Use the existing continuation sampler, same PPO, random stream, CRN groups and final EMA. Four seeds x three lanes for 128 boss updates, three seeds x four lanes for 64 early updates. Repair missing HP in first-boss credit as in visible-B. No intervention on early credit. All prefixes are replayed from RESET. No seed replacements or selection of best checkpoints.",
+    "comparison": "One extra training stream, not a replica. Compare deck-B vs ready-deck on Act 2 entry and deck-E vs deck-B on winning both early fights. Same full holdout panel.",
+    "sources": {
+      "adapt": "72d8a24961ce438c9b5b4d480b2e5f3ce45a1b0ffaa343e4ef2835b52182fa79",
+      "adapt_train": "a13634a9e8e661c8397fa2f8bc1fd64c7931eb179b57c277df0022d36bd544cf",
+      "continue": "398e5331c17f4cdc1b1a349a794ca3912bb35b8e0a6562a6eb99e183c0a509a4",
+      "continue_train": "2731c35d11d638e4d96486f4ae95106eb649587ac5a46116d7124a6140bd61b7",
+      "train": "666ffa3210b82e1b8b332ce8c00e565fae128ed0fdebe49e08c1d76dfb380ce1",
+      "roll": "f34feed644fcb16233af076d7cc16b25ee21e7da300ea3940b2bef6f617208ed",
+      "model": "14fd37ef657759c353ab20c336a497cdf0b2a4a0077712700c3f89e5d2e81d46",
+      "path_eval": "9fe656c1ca31d9c491caf91949821b1527c64413d5c8376ccbbd1a27d1207990",
+      "visible_train": "f6c2ac095c08103cc8694c273465451892a78ced8ab311fb02889edb916883c8",
+      "ppo": "35f937963cb71be9621d2be698d22f71c64eeb6a79b5af453d493d6e4c529e68",
+      "credit": "2a3be4e7302086b6e788e04ad2a5dc883eac817e4273748dcfb877f164db3039",
+      "prep_model": "e346f2d6373b3b642e36fa090ed03b31f0a2ae367297a7f297f182e96064039b",
+      "prep": "edafc947236c1749803c64a29b805872519864716c09a1e4c4532147d90ba6eb",
+      "eval": "838b3d86f6909ed84f0aed015ccc578c647e9949b16478cdefa5fd5506f99b2e",
+      "proof": "6834207f5d3f6dcadb4deff40801ac5844f4e7477a4f345dc6309ca9bd371570",
+      "host": "43b14657c893ca5a082f5edbf4ff0d0e8466c583dcd4f5dc193a90cb5c7c44c3",
+      "exposure": "6e0f9e7517098adbece0f9645f2e7ff2a98238baf27526a8ad536d9d012d7edb",
+      "scores": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "base": "06ceb6b8aeab765aecb224b63321c5f78de76cdda804c9c86ce453807f3a43d9",
+      "focus": "d53356f0438509168983a67c1ca166c151b88d7815f466ef793ecf3acdd36d81",
+      "prep_spec": "4b061f852040d5af4da32a4aef2f9da895a8ce90e04fd901531237a07220ae76",
+      "path": "4a699130dc23253a62527ab34036a7d1e04e4faeebf02a852716a015709bc25e",
+      "controller": "460b37c2ccb3334a9987ca7f7ffe4436ffe65b56d1598028fce7a4e512da2001",
+      "merged": "5f7123281f56d803ece848c1d66d6dd3686d925f364d6c69e67b01fa2269d358"
+    }
+  },
+  "identity": "7d1281f6bdd149a424b6f1009a42f8bce9e6128421b08a148834a0cf518fde1a",
+  "utc": "2026-12-30T02:42:58.465369+00:00"
+}

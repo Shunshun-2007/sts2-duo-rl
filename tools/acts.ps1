@@ -2,13 +2,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','review')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
     [string[]]$Models,[int]$Size=0,[switch]$Published,[switch]$VerifyOnly,
     [string]$Parent, [string]$Out, [switch]$Fast, [switch]$WithPath, [switch]$Continued, [switch]$Prepared,
-    [switch]$Rescue,[switch]$Mirror,[switch]$Visible,[switch]$Focus,[switch]$Deck,[string]$Game,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
+    [switch]$Rescue,[switch]$Mirror,[switch]$Visible,[switch]$Focus,[switch]$Adapt,[switch]$Deck,[string]$Game,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -42,6 +42,9 @@ if ($Phase -eq 'review') {
     $Extra+=@('--pck',(Join-Path $Game 'SlayTheSpire2.pck'),'--keys')
     $Extra+=$Models
     & $Machine.python -B -u "$PSScriptRoot\act_replay.py" --parent $Parent --out $Out --split $Split --index $Index @Extra
+} elseif ($Phase -like 'adapt-*') {
+    if ($VerifyOnly) {$Extra+='--audit'}
+    & $Machine.python -B -u "$PSScriptRoot\act_adapt.py" $Phase.Substring(6) --parent $Parent --out $Out --until $Until --size $Size @Extra
 } elseif ($Phase -eq 'focus-qa') {
     & $Machine.python -B -u "$PSScriptRoot\test_act_focus.py" --live --parent $Parent --out $Out @Extra
 } elseif ($Phase -like 'focus-*') {
@@ -89,6 +92,7 @@ if ($Phase -eq 'review') {
     if ($Mirror) {$Extra+='--mirror'}
     if ($Visible) {$Extra+='--visible'}
     if ($Focus) {$Extra+='--focus'}
+    if ($Adapt) {$Extra+='--adapt'}
     if ($Deck) {$Extra+='--deck'}
     & $Machine.python -B -u "$PSScriptRoot\act_twin.py" run --parent $Parent --out $Out --rep $Reps[0] @Extra
 } elseif ($Phase -in 'dev','test') {

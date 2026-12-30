@@ -23,6 +23,8 @@ import act_visible as visible
 from act_visible_report import OUT as VISIBLE
 import act_focus as focus
 from act_focus_report import OUT as FOCUS
+import act_adapt as adapt
+from act_adapt_report import OUT as ADAPT
 from act_scores import aligned,KINDS
 
 PAGE = TARGET/"index.html"
@@ -39,6 +41,7 @@ TITLES.update(dict(zip(rescue.ARMS,("首领自模仿","两段自模仿","新整�
 TITLES[mirror.KEY] = "首领成对扰动"
 TITLES[visible.KEY] = "首领奖励修正"
 TITLES[focus.KEY] = "单独续训选牌"
+TITLES.update({"deck-B":"新牌组重练首领","deck-E":"新牌组重练两阶段"})
 
 
 def encode(sets,metrics):
@@ -75,12 +78,14 @@ def gather():
     paired = mirror.seal(lock,reg,mirror.reserve(reg))
     corrected = visible.seal(lock,reg,visible.reserve(reg))
     deck = focus.seal(lock,reg,prep,focus.reserve(lock,reg,prep))
+    fitted = adapt.seal(lock,reg,prep,adapt.reserve(lock,reg,prep))
     runs = {}
     docs = []
     for folder,study,keys,group in ((TARGET,primary,KEYS,"groups"),(PATHS,paths,PATH_KEYS,"arms"),
                                     (EXT,extra,LONG,"groups"),(PREP,ready,SCOPES,"groups"),
                                     (SIL,imitation,rescue.ARMS,"groups"),(MIRROR,paired,(mirror.KEY,),"groups"),
-                                    (VISIBLE,corrected,(visible.KEY,),"groups"),(FOCUS,deck,(focus.KEY,),"groups")):
+                                    (VISIBLE,corrected,(visible.KEY,),"groups"),(FOCUS,deck,(focus.KEY,),"groups"),
+                                    (ADAPT,fitted,adapt.KEYS,"groups")):
         d = load(folder/"effects.json")
         docs.append(d)
         for k in keys:
@@ -92,6 +97,8 @@ def gather():
     aligned(runs[LONG[1]],runs[LONG[2]],"early")
     aligned(runs[mirror.REF],runs[mirror.KEY],"boss")
     aligned(runs[visible.REF],runs[visible.KEY],"boss")
+    aligned(runs[adapt.REF],runs["deck-B"],"boss")
+    aligned(runs["deck-B"],runs["deck-E"],"early")
     for old,b,new in TRIPLES:
         aligned(runs[old],runs[b],"boss")
         aligned(runs[b],runs[new],"early")
@@ -108,6 +115,7 @@ def gather():
         ("只换休息处和商店",docs[3]["effects"]["只改休息处和商店"]["enter"],["ready-camp"],["long-E"]),
         ("再训练选牌和整备",docs[3]["effects"]["两项合计"]["enter"],["ready-both"],["long-E"]),
         ("继续单练选牌",docs[7]["effects"]["enter"],[focus.KEY],[focus.REF]),
+        ("新牌组重练首领",docs[8]["effects"]["deck-B_ready-deck"]["enter"],["deck-B"],["ready-deck"]),
         ("续训后加首领自模仿",docs[4]["effects"]["sil-B_long-E"]["enter"],["sil-B"],["long-E"]),
         ("新整备后加首领自模仿",docs[4]["effects"]["ready-sil-B_ready-both"]["enter"],
          ["ready-sil-B"],["ready-both"]),

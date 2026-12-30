@@ -10,8 +10,8 @@ from act_audit import read_scores
 from act_rescue_report import TRIPLES
 
 COMPARE = [(f"G-{r}",f"B-{r}",f"E-{r}") for r in STREAMS]+[
-           ("long-G","long-B","long-E"),*TRIPLES]
-REFERENCES = ("merged","E-9901","P-9901","long-E","ready-deck","ready-both","ready-sil-E","mirror-B","visible-B","focus-deck")
+           ("long-G","long-B","long-E"),*TRIPLES,("ready-deck","deck-B","deck-E")]
+REFERENCES = ("merged","E-9901","P-9901","long-E","ready-deck","ready-both","ready-sil-E","mirror-B","visible-B","focus-deck","deck-E")
 METRICS = {"boss":"走到第一幕首领","enter":"通过第一幕","both2":"赢下第二幕前两场"}
 
 

@@ -10,7 +10,7 @@ ROOT = TOOLS.parent
 STAGES = ("pilot","training","dev","scores","all")
 REPLAYS = {"E-9901":None,"P-9901":"--route","long-E":"--continued","ready-both":"--prepared",
            "ready-sil-E":"--rescue","mirror-B":"--mirror","visible-B":"--visible",
-           "ready-deck":"--deck","focus-deck":"--focus"}
+           "ready-deck":"--deck","focus-deck":"--focus","deck-E":"--adapt"}
 
 
 def verify(through="all"):
@@ -42,12 +42,13 @@ def verify(through="all"):
     check("mirror","verify")
     check("visible","verify")
     check("focus","verify")
-    for stage in ("continue","ready","rescue","mirror","visible","focus"):
+    check("adapt","verify")
+    for stage in ("continue","ready","rescue","mirror","visible","focus","adapt"):
         check("dev","--through",stage)
     if through=="dev":
         return
     for phase in ("report","path_report","continue_report","prep_report","rescue_report","mirror_report",
-                  "visible_report","focus_report","audit","stability","board"):
+                  "visible_report","focus_report","adapt_report","audit","stability","board"):
         check(phase)
     if through=="scores":
         return
