@@ -51,6 +51,8 @@ def verify(through="all"):
     for phase in ("report","switches","path_report","continue_report","prep_report","rescue_report","mirror_report",
                   "visible_report","focus_report","adapt_report","audit","camp","cost","stability","journey","robust","cases","board"):
         check(phase)
+    check("confirm_report")
+    check("followup","--through","confirm")
     if through=="scores":
         return
     for name,flag in REPLAYS.items():

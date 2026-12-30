@@ -2,7 +2,7 @@
 
 ## 标准 A10 第一幕和第二幕初期
 
-- 这轮 32 份策略共享的 640 个正式种子已经公开，后续只用作回归检查。另开训练线时，登记与此前实验隔离的新训练、开发、测试种子，并在留出测试前锁定候选、训练重复和指标。保留原测试的策略与批次文件。
+- 32 份策略共享的 640 个正式开局和[战斗复验](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS-CONFIRM.md)的 2,048 个开局已经公开，后续只用作回归检查。另排除[选路和休息处](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS-CHOICE.md)已登记的 1,536 个训练、32 个开发和 1,024 个评测种子。另开训练线时，登记与此前实验隔离的新训练、开发、测试种子，并在留出测试前锁定候选、训练重复和指标。保留原测试的策略与批次文件。
 - 现有结果可通过 `python -B -S tools/act_release.py --through scores` 离线复算，见[逐步配对比较](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/results-acts/JOURNEY.md)。区分三次训练的主比较、单次额外训练、第二幕遇战后的条件胜率和全开局胜率。给出新增及损失，不跨权重累加同一种子的胜场。
 - 核对休息处或商店学习时，先看首次改变发生在哪类提示、是否真的选到升级、自疗前后生命和该席是否倒下。第一幕的 `ready-both` 与 `deck-E` 在正式组没有升级动作，不能用这批商店变化来断言升级效果。
 - 用 `tools/quiet.ps1 acts Run` 的 `seat-panel` 阶段复跑公开的 `ready-both` 或 `deck-E`，先设 `Until=32`，按完整批次续接。[分席复验](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/TWIN.md)只检验本机不同推理进程的一致性。不要计成新胜率或真实联机证据。

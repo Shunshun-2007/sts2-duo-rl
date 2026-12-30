@@ -1,0 +1,294 @@
+{
+  "groups": {
+    "ready-deck": {
+      "boss": 1109,
+      "enter": 229,
+      "fight2": 229,
+      "first2": 207,
+      "both2": 159,
+      "act3": 0,
+      "win": 0,
+      "steps": 822916,
+      "teams": 2048,
+      "entered": {
+        "n": 229,
+        "total": 2048,
+        "rate": 0.11181640625,
+        "ci95": [
+          0.09888801947660512,
+          0.12619830814158214
+        ]
+      },
+      "early": {
+        "n": 159,
+        "total": 2048,
+        "rate": 0.07763671875,
+        "ci95": [
+          0.06682177148119944,
+          0.09003316360022448
+        ]
+      },
+      "best": 31,
+      "mean_floor": 14.0673828125
+    },
+    "deck-B": {
+      "boss": 1109,
+      "enter": 302,
+      "fight2": 302,
+      "first2": 275,
+      "both2": 225,
+      "act3": 0,
+      "win": 0,
+      "steps": 836912,
+      "teams": 2048,
+      "entered": {
+        "n": 302,
+        "total": 2048,
+        "rate": 0.1474609375,
+        "ci95": [
+          0.13276512874727017,
+          0.16347679394497036
+        ]
+      },
+      "early": {
+        "n": 225,
+        "total": 2048,
+        "rate": 0.10986328125,
+        "ci95": [
+          0.09704296644827726,
+          0.12414442445352356
+        ]
+      },
+      "best": 31,
+      "mean_floor": 14.28857421875
+    },
+    "deck-E": {
+      "boss": 1109,
+      "enter": 302,
+      "fight2": 302,
+      "first2": 280,
+      "both2": 233,
+      "act3": 0,
+      "win": 0,
+      "steps": 836271,
+      "teams": 2048,
+      "entered": {
+        "n": 302,
+        "total": 2048,
+        "rate": 0.1474609375,
+        "ci95": [
+          0.13276512874727017,
+          0.16347679394497036
+        ]
+      },
+      "early": {
+        "n": 233,
+        "total": 2048,
+        "rate": 0.11376953125,
+        "ci95": [
+          0.1007343830067049,
+          0.12825088132786888
+        ]
+      },
+      "best": 31,
+      "mean_floor": 14.29931640625
+    }
+  },
+  "pairs": {
+    "boss": {
+      "a": "ready-deck",
+      "b": "deck-B",
+      "metric": "enter",
+      "exposed": 1109,
+      "effect": {
+        "n_seeds": 2048,
+        "replicas": 1,
+        "base": 0.11181640625,
+        "treatment": 0.1474609375,
+        "change": 0.03564453125,
+        "ci95": [
+          0.025390625,
+          0.046875
+        ],
+        "per_replica": [
+          0.03564453125
+        ],
+        "improved": 100,
+        "regressed": 27
+      },
+      "changed": 1109,
+      "p": 4.7285115296999965e-11,
+      "adjusted": 9.457023059399993e-11,
+      "positive": true
+    },
+    "early": {
+      "a": "deck-B",
+      "b": "deck-E",
+      "metric": "both2",
+      "exposed": 302,
+      "effect": {
+        "n_seeds": 2048,
+        "replicas": 1,
+        "base": 0.10986328125,
+        "treatment": 0.11376953125,
+        "change": 0.00390625,
+        "ci95": [
+          -0.001953125,
+          0.01025390625
+        ],
+        "per_replica": [
+          0.00390625
+        ],
+        "improved": 24,
+        "regressed": 16
+      },
+      "changed": 302,
+      "p": 0.26818725105476915,
+      "adjusted": 0.26818725105476915,
+      "positive": false
+    }
+  },
+  "registry": "6b5177a5954e15d1b211c786f67cbccb6b158614f88527f506aaa52164974b9f",
+  "sources": {
+    "ready-deck": "8d5865b4153d94f7ab83644f86401720e0eca4abac8d1ff06675d54e7b4648c6",
+    "deck-B": "feb3e1c96252aa6396e8c5817881ff1df45ec9ba85fa5cce059110cd438cbe31",
+    "deck-E": "31104cedf07fef0f74be91fadd5fe33235a306917c45d28de645a85cc1583820"
+  },
+  "seconds": {
+    "ready-deck": 3679.419315399915,
+    "deck-B": 3777.068477299981,
+    "deck-E": 3718.947194900029
+  },
+  "breakdown": {
+    "ready-deck": {
+      "appearances": {
+        "elite": 657,
+        "boss": 880,
+        "normal": 282,
+        "after": 229
+      },
+      "first_losses": {
+        "TUNNELER": 53,
+        "BOWLBUG_ROCK+BOWLBUG_NECTAR": 5,
+        "MYSTERIOUS_KNIGHT": 1,
+        "THIEVING_HOPPER": 2,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 5,
+        "DECIMILLIPEDE_SEGMENT_FRONT+DECIMILLIPEDE_SEGMENT_MIDDLE+DECIMILLIPEDE_SEGMENT_BACK": 1,
+        "ENTOMANCER": 1,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 2
+      },
+      "bosses": {
+        "WATERFALL_GIANT": [
+          65,
+          197
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          13,
+          192
+        ],
+        "VANTOM": [
+          58,
+          169
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          18,
+          204
+        ],
+        "CEREMONIAL_BEAST": [
+          38,
+          185
+        ],
+        "SOUL_FYSH": [
+          37,
+          162
+        ]
+      }
+    },
+    "deck-B": {
+      "appearances": {
+        "elite": 657,
+        "after": 302,
+        "boss": 807,
+        "normal": 282
+      },
+      "first_losses": {
+        "TUNNELER": 65,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 2,
+        "MYSTERIOUS_KNIGHT": 2,
+        "BOWLBUG_ROCK+BOWLBUG_NECTAR": 2,
+        "ENTOMANCER": 2,
+        "INFESTED_PRISM": 1,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 3
+      },
+      "bosses": {
+        "WATERFALL_GIANT": [
+          92,
+          197
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          11,
+          192
+        ],
+        "VANTOM": [
+          71,
+          169
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          21,
+          204
+        ],
+        "CEREMONIAL_BEAST": [
+          47,
+          185
+        ],
+        "SOUL_FYSH": [
+          60,
+          162
+        ]
+      }
+    },
+    "deck-E": {
+      "appearances": {
+        "elite": 657,
+        "after": 302,
+        "boss": 807,
+        "normal": 282
+      },
+      "first_losses": {
+        "TUNNELER": 54,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 5,
+        "MYSTERIOUS_KNIGHT": 3,
+        "BOWLBUG_ROCK+BOWLBUG_NECTAR": 2,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 2,
+        "ENTOMANCER": 2,
+        "THIEVING_HOPPER": 1
+      },
+      "bosses": {
+        "WATERFALL_GIANT": [
+          92,
+          197
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          11,
+          192
+        ],
+        "VANTOM": [
+          71,
+          169
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          21,
+          204
+        ],
+        "CEREMONIAL_BEAST": [
+          47,
+          185
+        ],
+        "SOUL_FYSH": [
+          60,
+          162
+        ]
+      }
+    }
+  }
+}
