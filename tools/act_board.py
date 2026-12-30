@@ -26,6 +26,7 @@ from act_focus_report import OUT as FOCUS
 import act_adapt as adapt
 from act_adapt_report import OUT as ADAPT
 from act_scores import aligned,KINDS
+from act_cases import select
 
 PAGE = TARGET/"index.html"
 TEMPLATE = TOOL/"act_board.html"
@@ -63,7 +64,8 @@ def encode(sets,metrics):
                 and abs(source["treatment"]-group[1])<1.e-12 and
                 abs(source["change"]-group[1]+group[0])<1.e-12,"changed headline")
         effects.append(dict(name=name,base=group[0],value=group[1],ci=source["ci95"],streams=max(len(y),len(x))))
-    return dict(labels=TITLES,order=order,seeds=seeds,cols=(*COLS,"outcome"),rows=items,effects=effects)
+    return dict(labels=TITLES,order=order,seeds=seeds,cols=(*COLS,"outcome"),rows=items,
+                effects=effects,cases=select(sets))
 
 
 def registry():

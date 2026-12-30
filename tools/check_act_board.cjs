@@ -28,6 +28,16 @@ const fs=require("fs"), path=require("path"), assert=require("node:assert/strict
         $("expand").click();testWidth();check($("expand").parentElement.open,"expand");
         $("expand").click();check(!$("expand").parentElement.open,"collapse");
         check($("all").children.length===d.order.length,"table");
+        check(d.cases.length>0 && $("caseList").children.length===d.cases.length,"selected pairs");
+        for(const [i,t] of d.cases.entries()){
+          const btn=$("caseList").children[i];btn.click();
+          check(btn.getAttribute("aria-pressed")==="true" && $("left").value===t.a &&
+            $("right").value===t.b && $("caseNote").textContent===t.note &&
+            $("games").children.length===1 && $("games").textContent.includes(t.seed),"selected pair");
+          testWidth();
+        }
+        $("clearCases").click();
+        check($("games").children.length===Math.min(8,n) && $("caseNote").textContent==="","clear selected pair");
         let cases=0;
         for(const el of $("presets").children){
           el.click();check(el.getAttribute("aria-pressed")==="true","tab");

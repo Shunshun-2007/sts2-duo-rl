@@ -71,6 +71,10 @@ footer{text-align:center;padding-top:20px}summary{cursor:pointer;font-weight:700
 <section>
 <h2>找一局看看</h2>
 <p>下面每一行是一对同种子记录。楼层按实际到达算，胜场只计打赢的战斗。甲、乙指两套策略，每套都控制两名猎手。</p>
+<p class="notes">以下案例特意选了远途和胜负翻转的对局。点击后会一并切换上方对照策略。点“查看全部开局”可清除筛选。</p>
+<div id="caseList" class="flex"></div>
+<p id="caseNote" class="notes" aria-live="polite"></p>
+<button id="clearCases">查看全部开局</button>
 <div class="search">
 <label>按种子或索引找<input id="lookup" maxlength="30" placeholder="种子片段或 #索引" spellcheck="false"></label>
 <label>筛选<select id="filter"><option value="all">全部开局</option><option value="added">只有乙组通过第一幕</option><option value="lost">只有甲组通过第一幕</option><option value="both">两组都通过第一幕</option><option value="boss">至少一组遇到首领</option><option value="early">至少一组赢第二幕首战</option><option value="pair">至少一组在第二幕连赢两场</option></select></label>
@@ -145,6 +149,11 @@ function one(r,c,key){
 function games(){
  const a=rows[$("left").value],b=rows[$("right").value];
  const query=$("lookup").value.toUpperCase().trim(),filter=$("filter").value,order=$("sort").value;
+ const selected=d.cases.findIndex(t=>query==="#"+t.index && t.a===$("left").value && t.b===$("right").value && filter==="all");
+ [...$("caseList").children].forEach((btn,j)=>{
+  btn.setAttribute("aria-pressed",String(j===selected));btn.classList.toggle("active",j===selected);
+ });
+ text("caseNote",selected<0?"":d.cases[selected].note);
  let ids=d.seeds.map((_,i)=>i).filter(i=>{
   if(query.startsWith("#")?"#"+i!==query:!d.seeds[i].includes(query))return false;
   let x=a[i],y=b[i];
@@ -172,7 +181,16 @@ function compare(){
  $("failures").innerHTML=where(a,"a","甲")+where(b,"b","乙");
  limit=8;games();
 }
-function preset(i){const [,l,r]=presets[i];$("left").value=l;$("right").value=r;compare()}
+function clearFilters(){$("lookup").value="";$("filter").value="all";$("sort").value="far";limit=8}
+function preset(i){const [,l,r]=presets[i];$("left").value=l;$("right").value=r;clearFilters();compare()}
+for(const item of d.cases){
+ const btn=document.createElement("button");btn.textContent=item.title;
+ btn.onclick=()=>{
+  clearFilters();$("left").value=item.a;$("right").value=item.b;$("lookup").value="#"+item.index;compare();
+ };
+ $("caseList").append(btn);
+}
+$("clearCases").onclick=()=>{clearFilters();games()};
 for(const id of ["left","right"])$(id).onchange=compare;
 for(const id of ["lookup","filter","sort"])$(id).oninput=()=>{limit=8;games()};
 for(const btn of $("presets").children)btn.onclick=()=>preset(Number(btn.dataset.i));
