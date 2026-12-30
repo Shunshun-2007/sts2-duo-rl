@@ -104,6 +104,20 @@ $dir = Get-ChildItem .local\adjusted -Directory -Filter 'seats-within-9803-*' | 
 python -B -S tools\twin_extras.py check (Join-Path $dir.FullName 'proof.json')
 ```
 
+## 分席重跑全部 640 局
+
+同一批标准 A10 种子在每个模型上只有一份成绩。分席复跑用来发现单进程与双进程决策的分歧。对照选择两条已有路线，一条同时改战后选牌、休息处和商店，另一条只改选牌并重新训练第一幕首领和第二幕前两战。该检查不训练新模型，也不增加评测样本。须先有对应模型发布的完整成绩。
+
+按[环境准备](ACTS.md#先跑两局自检)构建独立宿主。首行只检查第一批。第二行先核对已有的 32 局，再按编号继续。第三行重跑另一条路线。每批只开一个宿主和两个策略子进程。可用内存低于 1,260 MiB 时等待。批次完成后可通过创建 `.local\acts-v2\STOP` 停止后续计算。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='seat-panel';Models='ready-both';Until=32;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='seat-panel';Models='ready-both';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='seat-panel';Models='deck-E';Fast=$true}
+```
+
+回执保存在 `.local\acts-v2\seat-panel`。父进程检查每次回复的席位、序号和动作范围，每局结束后核对轨迹摘要、完整的公开分数以及原生计数。每个开局按原优先权进入一次，脚本会拒绝批次错位、重复回执和额外字段。
+
 ## 边界
 
 - 传给子进程的内容由 [seat_worker.py](../training/sts2-duo/route/seat_worker.py) 明确列举。本席合法候选、可见特征、模式和本席菜单历史均先投影。原始游戏帧、种子、未来随机数、对面候选和奖励信号不进请求。两个推理进程不互发策略分数。
