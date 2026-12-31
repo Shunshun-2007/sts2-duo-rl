@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 from act_base import atomic,digest,require
 from act_custom import DEFAULT,KEYS,TOPICS,header,parameters,reader,verify
+from act_custom_twin import DEPLOY,case,match,reference
 from test_act_choice import reject
 
 
@@ -40,5 +41,37 @@ def test():
     print("PASS custom mode, frozen policy selection, seed codec, scheduler, viewer and score isolation")
 
 
+def workers():
+    seed = "000DU0LAB001"
+    require(set(DEPLOY)=={"joint","rest-combat","vs-early"} and DEFAULT in DEPLOY,"unexpected worker")
+    with TemporaryDirectory() as d:
+        out = Path(d).resolve()
+        folder = out/"custom"/"one"
+        folder.mkdir(parents=True)
+        require(case(out,folder,DEFAULT)==folder/"workers"/DEFAULT,"wrong private destination")
+        reject(lambda:case(out,out,DEFAULT))
+        reject(lambda:case(out,folder,"../bad"))
+    configs = ["no-extra",DEFAULT]
+    worker = dict(model=DEFAULT,schema="wire",live=False,code="check",weights="frozen")
+    score = dict(seed=seed,index=1)
+    doc = dict(settings=header("test",configs,seed,1),digest="local",
+               receipts=[{},dict(key=DEFAULT,score=score)])
+    tag,r,i = reference(doc,DEFAULT,worker)
+    require(r==score and i==1 and tag["indices"]==[1] and tag["source"]=="local" and
+            tag["scored"] is False and "test" not in tag,"wrong diagnostic binding")
+    reject(lambda:reference(doc,"joint",worker))
+    reject(lambda:reference(doc,DEFAULT,dict(worker,live=True)))
+    reject(lambda:reference(dict(doc,settings=dict(doc["settings"],scored=True)),DEFAULT,worker))
+    reject(lambda:reference(dict(doc,settings=dict(doc["settings"],seed="wrong")),DEFAULT,worker))
+    row = dict(seed=seed,index=1,priority=1,initial="open",moves=[[10,0],[11,1],[10,0]],trace="done",
+               confirmed_use=[],result="loss",hp=[0,0],highest_floor=7,highest_act=1)
+    receipt = dict(games=[dict(seats=[2,1])])
+    require(match(row,row,receipt)==[2,1],"seat totals")
+    reject(lambda:match(dict(row,moves=[[1,0],[11,1],[10,0]]),row,receipt))
+    reject(lambda:match(row,row,dict(games=[dict(seats=[1,2])])))
+    print("PASS custom worker checks cover model, priority, scope and every action")
+
+
 if __name__=="__main__":
     test()
+    workers()

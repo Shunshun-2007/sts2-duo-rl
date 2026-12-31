@@ -2,13 +2,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps','custom')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps','custom','custom-twin')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
     [string[]]$Models,[int]$Size=0,[switch]$Published,[switch]$VerifyOnly,
     [string]$Parent, [string]$Out, [switch]$Fast, [switch]$WithPath, [switch]$Continued, [switch]$Prepared,
-    [switch]$Rescue,[switch]$Mirror,[switch]$Visible,[switch]$Focus,[switch]$Adapt,[switch]$Deck,[string]$Game,[string]$Seed,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
+    [switch]$Rescue,[switch]$Mirror,[switch]$Visible,[switch]$Focus,[switch]$Adapt,[switch]$Deck,[string]$Game,[string]$Seed,[string]$Folder,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -38,10 +38,21 @@ if ($Fast) {
     $Extra+=@('--native',$Native)
 }
 if ($PSBoundParameters.ContainsKey('Seed') -and $Phase -ne 'custom') {throw 'Seed is only allowed in custom, unscored sessions.'}
-if ($Phase -eq 'custom') {
-    $Unsupported=@('Size','Count','Until','Published','VerifyOnly','Split','Reps','WithPath','Continued','Prepared','Rescue','Mirror','Visible','Focus','Adapt','Deck') |
+if ($PSBoundParameters.ContainsKey('Folder') -and $Phase -ne 'custom-twin') {throw 'Folder is for an existing custom session.'}
+if ($Phase -in @('custom','custom-twin')) {
+    $Unsupported=@('Size','Count','Until','Published','Split','Reps','WithPath','Continued','Prepared','Rescue','Mirror','Visible','Focus','Adapt','Deck') |
         Where-Object {$PSBoundParameters.ContainsKey($_)}
-    if (!$Seed -or !$Game -or $Unsupported -or ($PSBoundParameters.ContainsKey('Index') -and $Index -lt 0) -or ($PSBoundParameters.ContainsKey('Models') -and !$Models)) {
+    if ($Unsupported) {throw 'Unsupported option for an unscored custom session.'}
+}
+if ($Phase -eq 'custom-twin') {
+    if (!$Folder -or $Game -or $PSBoundParameters.ContainsKey('Index') -or ($PSBoundParameters.ContainsKey('Models') -and $Models.Count -ne 1)) {
+        throw 'Choose a custom Folder and optionally a single model from the same session.'
+    }
+    $Operation=if ($VerifyOnly) {'verify'} else {'run'}
+    if ($Models) {$Extra+=@('--model',$Models[0])}
+    & $Machine.python -B -u "$PSScriptRoot\act_custom_twin.py" $Operation --parent $Parent --out $Out --folder $Folder @Extra
+} elseif ($Phase -eq 'custom') {
+    if (!$Seed -or !$Game -or $VerifyOnly -or ($PSBoundParameters.ContainsKey('Index') -and $Index -lt 0) -or ($PSBoundParameters.ContainsKey('Models') -and !$Models)) {
         throw 'Choose Game, a 12-symbol Seed, and optionally one or two fixed Models and a nonnegative Index.'
     }
     if ($Index -eq -1) {$Index=0}

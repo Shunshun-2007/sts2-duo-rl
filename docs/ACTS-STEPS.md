@@ -84,6 +84,24 @@ python -B -S tools\act_library.py --parts confirm choices
 python -B -S tools\act_custom.py verify --folder ".local\acts-v2\custom\种子-编号-随机后缀"
 ```
 
+## 只重打一局，检查两名猎手能否分开推理
+
+在上一步的 `custom` 结果中选一份策略。把下例的 `$Case` 换成上一步输出的目录，里面应有 `inspection.json` 和 `timeline.html`。两行命令分别重打和只读核对。
+
+```powershell
+$Case='.local\acts-v2\custom\种子-编号-随机后缀'
+.\tools\quiet.ps1 acts Run -Options @{Phase='custom-twin';Folder=$Case;Fast=$true}
+python -B -S tools\act_custom_twin.py verify --folder $Case
+```
+
+默认重打 `rest-combat`。也能选同一目录已跑过的 `joint` 或 `vs-early`。例如第一行运行命令在选项中加 `Models='vs-early'`，第二行核对命令加 `--model vs-early`。其他消融组没有对应的双进程入口。使用自定义输出根目录时，两步要分别指定 `Out` 和 `--out`。
+
+程序先检查自选局的记录，再用一个独立宿主和两个策略进程从头跑完。甲、乙只收到本席当前投影和公开阶段。两人都加载同一份参数，逐步核对座位、提交的动作、完整轨迹摘要和终局。成功后打印每席动作数及回执位置。前一次已成功时再次执行只会核对该回执。要重新运行，请先生成新的自选局。
+
+回执单独放在自选局的 `workers/策略名/` 下，并标为 `scored=false`。固定的双进程程序在内部将重放记录标成 `test`，这里只用于对照，未写入任何正式测试目录。两席在同一台电脑上离线运行，无法据此推断真实网络延迟。
+
+以上面 1655 号开局为例，`rest-combat` 在两个独立进程中分别提交 532 和 514 步，到第 33 层。另用同一个种子、相同编号运行 `joint` 和 `vs-early`，两份各提交 250 和 235 步，都到第 16 层。三份模型的两席重放均与各自的本机单进程记录完全吻合。
+
 ## 怎么读
 
 - 点“首个分歧”，然后点“切换同种子模型”。可以看两名猎手在分歧前完全相同的局面和各自选择的动作。分歧后的同一个步号未必处于相同状态。
