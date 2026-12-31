@@ -136,8 +136,9 @@ def panel():
         trend = report.revisits([samples([1,2,3,1]),samples([3,2,0]),samples([2,2,1])])
         require(trend==dict(starts=3,games=9,first=6,last=5,more=1,less=1,equal=1),"unpaired revisits")
         reject(lambda:report.revisits([dict(games=samples([2])["games"][1:])]))
+        require(report.timing([(1.,20),(5.,50),(9000.,300)])["median_rate"]==10.,"unusual stall")
         dummy = dict(coverage=4,starts=4,games=12,seats=[10,10],replayed=80,steps=160,seconds=1.,
-                     gradients=4,missing=0,revisited=trend)
+                     gradients=4,missing=0,revisited=trend,batches=[[1.,160]])
         with patch.object(report,"training",return_value={k:dummy for k in study.CUES}):
             result = report.analyze(data,groups)
             require(report.report(result).decode().count("差异尚不确定")==5,"null-effect report")

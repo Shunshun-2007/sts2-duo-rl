@@ -1,7 +1,7 @@
 """Portable analysis of the five fixed specialist deployments on one independent test panel."""
 import argparse
 from collections import Counter
-from statistics import mean
+from statistics import mean,median
 
 from act_base import load,require
 from act_confirm_report import interval,details,verdict
@@ -37,6 +37,15 @@ def revisits(updates):
                 equal=sum(b==a for a,b in pairs))
 
 
+def timing(measurements):
+    """Account for every timed batch. A median is useful when a machine was unavailable mid-run."""
+    require(measurements and all(t>0 and n>0 for t,n in measurements),"invalid workload")
+    longest = max(t for t,n in measurements)
+    typical = median(t for t,n in measurements)
+    return dict(blocks=len(measurements),slowest_seconds=longest,median_seconds=typical,
+                median_rate=median(n/t for t,n in measurements))
+
+
 def training():
     stats = {}
     for k in CUES:
@@ -51,7 +60,8 @@ def training():
                         seconds=sum(b["seconds"] for b in batches),steps=total(3),replayed=total(4),
                         seats=[total(5),total(6)],wins=total(7),entered=total(8),both=total(9),
                         missing=total(11),gradients=sum(u["ppo"]["updates"] for u in updates),
-                        max_error=max(u["ppo"]["max_error"] for u in updates),revisited=revisits(updates))
+                        max_error=max(u["ppo"]["max_error"] for u in updates),revisited=revisits(updates),
+                        batches=[[b["seconds"],b["native"]["decisions"]] for b in batches])
     return stats
 
 
@@ -103,14 +113,17 @@ def analyze(doc,rows):
     for label,items in (("training",training_cost),("test",doc["groups"])):
         values = list(items.values())
         if label=="training":
+            measured = [pair for d in values for pair in d["batches"]]
             seconds = sum(x["seconds"] for x in values)
             steps = sum(x["steps"] for x in values)
             teams = sum(x["games"] for x in values)
         else:
+            measured = [(t,n["decisions"]) for d in values for t,n in zip(d["seconds"],d["native"],strict=True)]
             seconds = sum(sum(x["seconds"]) for x in values)
             steps = sum(u["steps"] for x in values for u in x["rows"])
             teams = sum(len(x["rows"]) for x in values)
-        costs[label] = dict(seconds=seconds,teams=teams,steps=steps,rate=steps/seconds)
+        require(sum(n for t,n in measured)==steps,"missing batch step count")
+        costs[label] = dict(seconds=seconds,teams=teams,steps=steps,rate=steps/seconds,**timing(measured))
     return dict(id=doc["id"],source=doc["digest"],cost=costs,training=training_cost,pairs=pairs,duels=local,
                 groups={k:describe(rows[k]) for k in TIERS})
 
@@ -190,7 +203,12 @@ def report(d):
     for k,label in (("training","训练"),("test","测试")):
         v = d["cost"][k]
         lines += [f"- {label}共 {v['teams']:,} 队局、{v['steps']:,} 步，{v['seconds']/3600:.2f} 小时，"
-                  f"每秒约 {v['rate']:.1f} 个环境动作。"]
+                  f"总步数除以总时长为每秒 {v['rate']:.1f} 步。共 {v['blocks']} 批，批次速度中位数为每秒 "
+                  f"{v['median_rate']:.1f} 步。耗时中位数 {v['median_seconds']:.1f} 秒，"
+                  f"最慢一批耗时 {v['slowest_seconds']:.1f} 秒。"]
+        if v["slowest_seconds"]>v["median_seconds"]*10:
+            lines += [f"  这次{label}有单批耗时超过中位数十倍的长间隔。总时长完整计入等待时间，"
+                      "没有剔除这批开局或修改原始记录。"]
     lines += ["","只重复了开局，未重复训练随机流。结果只反映这组冻结参数在离线宿主中的表现。"
               "没有连接两台真实游戏客户端。","",
               "[训练流程与复现](../ACTS-ENCOUNTER.md) · [逐队成绩](teams.csv) · [可复算摘要](effects.json)",""]

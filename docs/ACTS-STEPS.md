@@ -9,9 +9,10 @@
 .\tools\quiet.ps1 acts Run -Options @{Phase='choices-steps';Game=$Game;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='encounters-steps';Game=$Game;Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='cross-steps';Game=$Game;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='factor-steps';Game=$Game;Fast=$true}
 ```
 
-结果在 `.local/acts-v2/stories/批次/step-list.html`。批次目录依次为 `confirm`、`choices`、`encounters` 和 `cross`。每批先展示走到最远楼层的对照，随后按各项比较列出新增与失去达标的代表局，优先展示楼层差距大的一组。如果有本机原始对局，还可以用 `act_followup_book.py` 生成相同编号的逐层总览。
+结果在 `.local/acts-v2/stories/批次/step-list.html`。批次目录依次为 `confirm`、`choices`、`encounters`、`cross` 和 `factor`。每批先展示走到最远楼层的对照，随后按各项比较列出新增与失去达标的代表局，优先展示楼层差距大的一组。如果有本机原始对局，还可以用 `act_followup_book.py` 生成相同编号的逐层总览。
 
 ## 自己挑一局
 
@@ -35,6 +36,7 @@
 | `choices` | 0 至 1023 | `deck-E`、`joined`、`new-route`、`new-rest`、`joint` |
 | `encounters` | 0 至 1535 | `deck-E`、`joint`、`vs-elite`、`vs-boss`、`vs-early` |
 | `cross` | 同遭遇专训 | `deck-E`、`joined`、`new-rest`、`joint`、`joined-combat`、`rest-combat`、`vs-early` |
+| `factor` | 0 至 2047 | `no-extra`、`potions-only`、`offers-only`、`rest-combat`、`deck-E`、`vs-early` |
 
 ## 怎么读
 

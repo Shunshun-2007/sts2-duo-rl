@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
@@ -46,6 +46,10 @@ if ($Phase -like '*-steps') {
     }
     $Part=$Phase.Substring(0,$Phase.Length-6)
     & $Machine.python -B -u "$PSScriptRoot\act_followup_steps.py" $Part --pck (Join-Path $Game 'SlayTheSpire2.pck') --parent $Parent --out $Out @Extra
+} elseif ($Phase -like 'factor-*') {
+    if ($Models -or $Size -or $Published) {throw 'Use the six fixed removal-study deployments.'}
+    if ($VerifyOnly) {$Extra+='--audit'}
+    & $Machine.python -B -u "$PSScriptRoot\act_factor.py" $Phase.Substring(7) --parent $Parent --out $Out --until $Until @Extra
 } elseif ($Phase -eq 'cross-test') {
     if ($Models -or $Size -or $Published) {throw 'Use the four registered cross comparisons.'}
     if ($VerifyOnly) {$Extra+='--audit'}

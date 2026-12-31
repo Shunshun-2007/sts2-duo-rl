@@ -18,7 +18,7 @@
 
 两个单项均以 `joined` 为参照。五组都没有进入第三幕。预先指定的组合为 `joint`，不因单组点估计较高而更换。各批从头计算，不能合并独立分母。
 
-[五组菜单消融](docs/results-acts-choices/) · [训练流程](docs/ACTS-CHOICE.md) · [补充比较](docs/ACTS-CROSS.md) · [挑一局逐步对照](docs/ACTS-STEPS.md)
+[五组菜单消融](docs/results-acts-choices/) · [训练流程](docs/ACTS-CHOICE.md) · [补充比较](docs/ACTS-CROSS.md) · [药水与选牌复验方案](docs/ACTS-FACTOR.md) · [挑一局逐步对照](docs/ACTS-STEPS.md)
 
 ### 独立战斗复验
 

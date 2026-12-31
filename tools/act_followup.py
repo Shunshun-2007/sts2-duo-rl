@@ -33,6 +33,12 @@ CROSS = (("deck-E","rest-combat","enter","补充 · 原路线加休息处与专�
          ("new-rest","rest-combat","enter","补充 · 新休息处下加专训"),
          ("joined-combat","rest-combat","enter","补充 · 开专训后换休息处"),
          ("rest-combat","vs-early","enter","补充 · 开专训后换路线"))
+NAMES.update({"no-extra":"两种增量都关","potions-only":"只加药水评分","offers-only":"只加选牌评分"})
+FACTOR = (("no-extra","rest-combat","enter","药水和选牌一起启用"),
+          ("offers-only","rest-combat","enter","已有选牌，再加药水"),
+          ("potions-only","rest-combat","enter","已有药水，再加选牌"),
+          ("deck-E","rest-combat","enter","整备、休息处和专训合计"),
+          ("rest-combat","vs-early","enter","保留专训，再换选路"))
 
 
 def compact(r):
@@ -78,7 +84,7 @@ def dataset(through):
                 f["digest"]==digest({s:v for s,v in f.items() if s!="digest"}),"source scores changed")
         rows[k] = f["rows"]
     data = [block("首轮评测","从 32 组策略中查看四项变化。读过这批结果后，才确定另外两批的问题。",rows,OLD,2,None)]
-    if through in ("confirm","choices","encounters","cross"):
+    if through in ("confirm","choices","encounters","cross","factor"):
         import act_confirm as c
         reg,_ = c.study()
         rows = {k:c.validate(load(c.TARGET/"scores"/(k+".json")),reg,k) for k in c.KEYS3}
@@ -87,7 +93,7 @@ def dataset(through):
         tests = [stats["pairs"][k] for k in ("boss","early")]
         data.append(block("战斗复验","三组沿用相同选牌、选路和用药权重。比较时只换一种战斗，换之前的开场必须相同。",
                           rows,OLD[2:],0,tests))
-    if through in ("choices","encounters","cross"):
+    if through in ("choices","encounters","cross","factor"):
         import act_choice as m
         ref,_ = m.study()
         identity,_ = m.deploy(ref)
@@ -98,7 +104,7 @@ def dataset(through):
         tests = [stats["pairs"][x+"_"+y] for x,y,_,_ in NEW]
         data.append(block("选路和休息处","战斗网络相同。首领前的路线和整备会改变血量、牌组和遇战情况。",
                           rows,NEW,0,tests))
-    if through in ("encounters","cross"):
+    if through in ("encounters","cross","factor"):
         import act_encounter as e
         reg,_ = e.study()
         identity,_,_ = e.deploy(reg)
@@ -111,7 +117,7 @@ def dataset(through):
         data.append(block("五种遭遇专训","先看总变化，再逐项拆开。每种战斗替换只在对应阶段和敌人可见时起作用。",
                           rows,ENCOUNTERS,0,tests))
         data[-1]["groups"]["joint"]["name"] = "新选路和休息处"
-    if through=="cross":
+    if through in ("cross","factor"):
         import act_cross as x
         identity,prior,_,_,_ = x.binding()
         d = load(x.TARGET/"test.json")
@@ -130,6 +136,18 @@ def dataset(through):
             p.update(family=4,nine=q["nine"])
         for p,q in zip(add["pairs"],tests,strict=True):
             target["pairs"].append(dict(p,family=5,nine=q["nine"]))
+    if through=="factor":
+        import act_factor as f
+        identity = f.study()[0]
+        d = load(f.TARGET/"test.json")
+        rows = f.validate(d,identity)
+        stats = load(f.TARGET/"effects.json")
+        require(stats["source"]==d["digest"] and stats["id"]==identity,"unrelated removal study")
+        tests = [stats["pairs"][key] for _,_,key in f.PRIMARY]
+        data.append(block("药水和选牌复验","前三项固定战斗、整备、休息处和路线。关闭对应评分后，"
+                          "猎手仍可按基础策略喝药、拿牌。最后两项复验整套组合和路线。",rows,FACTOR,0,tests))
+        data[-1]["groups"]["rest-combat"]["name"] = "药水与选牌都开＋专训"
+        data[-1]["groups"]["vs-early"]["name"] = "两项都开＋专训和新路线"
     require(len({s for d in data for s in d["starts"]})==sum(len(d["starts"]) for d in data),
             "panels must remain disjoint")
     return data
@@ -140,7 +158,7 @@ def render(data):
     require(src.count("@@COHORTS@@")==1,"template")
     if len(data)>=3:
         src = src.replace("const initial=data.length>1?1:0;","const initial=data.length-1;")
-    if "nine" in data[-1]["pairs"][0]:
+    if any("nine" in d["pairs"][0] for d in data):
         marker = "本批 '+study.pairs.length+' 项比较做 Holm 校正。';"
         require(src.count(marker)==1,"unrecognized significance caption")
         src = src.replace(marker,"本组 '+(current.family||study.pairs.length)+' 项比较做 Holm 校正。';"
@@ -152,7 +170,7 @@ def render(data):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--through",choices=("first","confirm","choices","encounters","cross"),default="choices")
+    p.add_argument("--through",choices=("first","confirm","choices","encounters","cross","factor"),default="choices")
     p.add_argument("--write",action="store_true")
     a = p.parse_args()
     data = dataset(a.through)

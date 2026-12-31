@@ -85,6 +85,9 @@ def backend(a):
     elif a.part=="choices":
         identity,assets = m.study()
         _,coeff = m.deploy(identity)
+    elif a.part=="factor":
+        from act_factor import study,policy
+        _,assets,coeff,nets = study()
     elif a.part=="cross":
         import act_cross as xcmp
         from act_encounter_actor import policy
@@ -119,7 +122,7 @@ def exact(root,agent,part,k,i,reference):
     def observer(*args):
         ledger(*args)
         trace(*args)
-        if part in ("encounters","cross"):
+        if part in ("encounters","cross","factor"):
             model = agent.core.core.core
             if model.part is not None:
                 trace.data[i][-1]["special"] = CUE_NAMES[model.used]

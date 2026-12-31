@@ -6,11 +6,12 @@ import act_confirm as c
 import act_choice as m
 from act_base import ROOT,BATCH,load,require,digest,agreement,read_rows
 from act_story import (book_titles,render,confirmed_upgrades,POSITION,details,labels,pair)
-from act_followup import NAMES,OLD,NEW,ENCOUNTERS,CROSS
+from act_followup import NAMES,OLD,NEW,ENCOUNTERS,CROSS,FACTOR
 from act_audit import first
 from act_choice_world import check_fork
 
-LABEL = dict(confirm="战斗复验",choices="选路和休息处",encounters="五种遭遇专训",cross="原路线的补充消融")
+LABEL = dict(confirm="战斗复验",choices="选路和休息处",encounters="五种遭遇专训",cross="原路线的补充消融",
+             factor="药水与选牌的独立复验")
 KIND = {"Unassigned":"未指定","Unknown":"问号","Shop":"商店","Treasure":"宝箱",
         "Monster":"普通战","Elite":"精英战","RestSite":"休息处","Boss":"首领","Ancient":"先古之民"}
 
@@ -21,6 +22,8 @@ def cases(g,which):
         pairs = ENCOUNTERS
     if which=="cross":
         pairs = CROSS
+    if which=="factor":
+        pairs = FACTOR
     indices = range(len(next(iter(g.values()))))
     out = {}
     def add(i,a,b,tag):
@@ -39,6 +42,11 @@ def cases(g,which):
 
 
 def sources(which):
+    if which=="factor":
+        import act_factor as f
+        identity = f.study()[0]
+        groups = f.validate(load(f.TARGET/"test.json"),identity)
+        return identity,Path(f.LOCAL),groups
     if which=="cross":
         import act_cross as x
         identity,previous,_,_,_ = x.binding()
@@ -80,6 +88,15 @@ def get(root,identity,k,i,reference):
 def first_change(which,x,y,a,b,text):
     if which=="confirm":
         diff = first(a,b,"boss" if x=="ready-deck" else "early")
+    elif which=="factor":
+        i = next((j for j,(u,v) in enumerate(zip(a["moves"],b["moves"])) if u!=v),None)
+        if i is None:
+            require(a["moves"]==b["moves"] and a["trace"]==b["trace"],"unmatched pair")
+            return "两组整局的动作和轨迹相同。"
+        u,v = a["moves"][i],b["moves"][i]
+        require(u[1]==v[1] and u[3:]==v[3:] and u[0]!=v[0],"different decision")
+        menu = next((m for m in a["menu"] if m["step"]==i),None)
+        diff = (i,u[1],"menu" if menu else "battle")
     elif which in ("encounters","cross"):
         i = next((j for j,(u,v) in enumerate(zip(a["moves"],b["moves"])) if u!=v),None)
         menu = next((u for u in a["menu"] if u["step"]==i),None)
@@ -95,7 +112,7 @@ def first_change(which,x,y,a,b,text):
         return "两组整局的动作和轨迹相同。"
     j,seat,k = diff
     role = "猎手"+POSITION[seat]
-    if k in ("boss","early","climb"):
+    if k in ("boss","early","climb","battle"):
         f = next(f for f in a["fights"] if f["step"]<=j<f["end"])
         return (f"第 {j+1} 步，{role}在第 {f['floor']} 层对阵"+
                 labels(text("monsters",n) for n in f["enemies"])+"时首次选择了不同动作。")
@@ -112,6 +129,14 @@ def first_change(which,x,y,a,b,text):
             return "选择「"+text("cards",move.split("/")[1].split("+")[0])+"」"
         if move=="PROCEED":
             return "离开"
+        if move.startswith("CHOOSE_OPTION/REWARD_ITEM/"):
+            item = {"Card":"卡牌","Potion":"药水","Gold":"金币","Relic":"遗物"}.get(move.split("/")[-1])
+            if item:
+                return "选择"+item+"奖励"
+        if move.startswith("USE_POTION"):
+            return "使用药水"
+        if move.startswith("DISCARD_POTION"):
+            return "丢弃药水"
         item = details(e,text)
         if item and move.startswith("CHOOSE_OPTION/SHOP_ENTRY/"):
             return "在商店选择"+item

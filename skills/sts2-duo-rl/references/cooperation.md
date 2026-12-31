@@ -81,6 +81,7 @@
 ## 复现增量实验时容易忽略的差别
 
 - [五种遭遇专训](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS-ENCOUNTER.md)只用选路训练区的原始 `joined` 构造可重放前缀。新的 1,536 个测试开局另行登记，后续实验要排除 `docs/evidence/acts-encounter-seeds.json`。四个主检验按整局配对。首个目标战的局部胜负、二幕条件连胜率与从开局算的全体连胜率分别报告。
+- [药水与选牌复验](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS-FACTOR.md)关闭两类评分调整，保留原合法动作。核对四个组合中最早的选择变化是否落在对应候选和同一席位。新实验另行排除 `docs/evidence/acts-factor-seeds.json`。保留原路线的补充比较复用遭遇测试开局，不增加样本数。
 - 合作者只有公开权重和本机游戏时，可以按[逐步复盘](https://github.com/Shunshun-2007/sts2-duo-rl/blob/main/docs/ACTS-STEPS.md)核对某一步选择。逐步还原的对局和分进程复跑均不增加独立测试样本，游戏文本和逐帧投影留在本机。
 
 - 每一对消融从同一份父模型开始，记录每个区块的并行宿主数。中断时保留已核验区块，想改并行数就把变化时点记下来。用 `tools/continuity.py` 区分轨迹复现与最终参数复现，`tools/matched_workers.py` 可复算并行设置相同的子集。所有诊断重跑独立保存，不替换原始成绩。
