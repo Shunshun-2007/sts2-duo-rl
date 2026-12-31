@@ -170,7 +170,7 @@ def render(data):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--through",choices=("first","confirm","choices","encounters","cross","factor"),default="cross")
+    p.add_argument("--through",choices=("first","confirm","choices","encounters","cross","factor"),default="factor")
     p.add_argument("--write",action="store_true")
     a = p.parse_args()
     data = dataset(a.through)

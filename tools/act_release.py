@@ -55,7 +55,9 @@ def verify(through="all"):
     check("choice_report")
     check("encounter_report")
     check("cross_report")
-    check("followup","--through","cross")
+    check("factor_report")
+    check("consistency")
+    check("followup","--through","factor")
     if through=="scores":
         return
     for name,flag in REPLAYS.items():

@@ -1,0 +1,660 @@
+{
+  "遭遇测试及补充": {
+    "source": "fa122af0bfbad98acaaa4ba277aa8c0a262f3533a6282d396fee497e35e07537",
+    "groups": {
+      "deck-E": {
+        "n": 1536,
+        "entry": {
+          "n": 237,
+          "total": 1536,
+          "rate": 0.154296875,
+          "ci95": [
+            0.1370961664246445,
+            0.17322244208110044
+          ]
+        },
+        "seen": 842,
+        "cleared": 237,
+        "conditional": {
+          "n": 173,
+          "total": 237,
+          "rate": 0.729957805907173,
+          "ci95": [
+            0.6700979640567565,
+            0.7824819220381464
+          ]
+        },
+        "fight2": 237,
+        "first2": 223,
+        "both2": 173,
+        "act3": 0,
+        "win": 0,
+        "best": 31,
+        "bosses": {
+          "LAGAVULIN_MATRIARCH": [
+            25,
+            142
+          ],
+          "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+            8,
+            141
+          ],
+          "SOUL_FYSH": [
+            53,
+            150
+          ],
+          "WATERFALL_GIANT": [
+            54,
+            128
+          ],
+          "VANTOM": [
+            61,
+            149
+          ],
+          "CEREMONIAL_BEAST": [
+            36,
+            132
+          ]
+        },
+        "death": {
+          "boss": 605,
+          "elite": 481,
+          "normal": 213,
+          "after": 237
+        },
+        "spread": [
+          17,
+          20,
+          24,
+          17,
+          23,
+          17,
+          18,
+          22,
+          18,
+          18,
+          22,
+          21
+        ],
+        "priority": [
+          118,
+          119
+        ],
+        "targets": {
+          "PHROG_PARASITE": 131,
+          "PHANTASMAL_GARDENER": 138,
+          "TUNNELER": 43
+        }
+      },
+      "rest-combat": {
+        "n": 1536,
+        "entry": {
+          "n": 310,
+          "total": 1536,
+          "rate": 0.20182291666666666,
+          "ci95": [
+            0.1825061906621425,
+            0.2226273737364096
+          ]
+        },
+        "seen": 848,
+        "cleared": 310,
+        "conditional": {
+          "n": 268,
+          "total": 310,
+          "rate": 0.864516129032258,
+          "ci95": [
+            0.8219287153056082,
+            0.8981800964786238
+          ]
+        },
+        "fight2": 310,
+        "first2": 307,
+        "both2": 268,
+        "act3": 0,
+        "win": 0,
+        "best": 31,
+        "bosses": {
+          "LAGAVULIN_MATRIARCH": [
+            39,
+            150
+          ],
+          "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+            18,
+            138
+          ],
+          "SOUL_FYSH": [
+            74,
+            151
+          ],
+          "CEREMONIAL_BEAST": [
+            45,
+            128
+          ],
+          "WATERFALL_GIANT": [
+            56,
+            128
+          ],
+          "VANTOM": [
+            78,
+            153
+          ]
+        },
+        "death": {
+          "boss": 538,
+          "elite": 476,
+          "normal": 212,
+          "after": 310
+        },
+        "spread": [
+          23,
+          24,
+          24,
+          21,
+          25,
+          19,
+          20,
+          30,
+          26,
+          30,
+          34,
+          34
+        ],
+        "priority": [
+          150,
+          160
+        ],
+        "targets": {
+          "PHROG_PARASITE": 110,
+          "PHANTASMAL_GARDENER": 127,
+          "TUNNELER": 22
+        }
+      },
+      "vs-early": {
+        "n": 1536,
+        "entry": {
+          "n": 286,
+          "total": 1536,
+          "rate": 0.18619791666666666,
+          "ci95": [
+            0.16752229382692113,
+            0.2064392302781053
+          ]
+        },
+        "seen": 771,
+        "cleared": 286,
+        "conditional": {
+          "n": 245,
+          "total": 286,
+          "rate": 0.8566433566433567,
+          "ci95": [
+            0.8112967685315201,
+            0.8925362884439535
+          ]
+        },
+        "fight2": 286,
+        "first2": 281,
+        "both2": 245,
+        "act3": 0,
+        "win": 0,
+        "best": 31,
+        "bosses": {
+          "SOUL_FYSH": [
+            71,
+            134
+          ],
+          "CEREMONIAL_BEAST": [
+            40,
+            105
+          ],
+          "VANTOM": [
+            78,
+            140
+          ],
+          "WATERFALL_GIANT": [
+            53,
+            130
+          ],
+          "LAGAVULIN_MATRIARCH": [
+            35,
+            133
+          ],
+          "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+            9,
+            129
+          ]
+        },
+        "death": {
+          "normal": 291,
+          "elite": 474,
+          "boss": 485,
+          "after": 286
+        },
+        "spread": [
+          22,
+          31,
+          23,
+          18,
+          17,
+          21,
+          24,
+          25,
+          23,
+          23,
+          34,
+          25
+        ],
+        "priority": [
+          140,
+          146
+        ],
+        "targets": {
+          "PHROG_PARASITE": 108,
+          "PHANTASMAL_GARDENER": 123,
+          "TUNNELER": 27
+        }
+      }
+    },
+    "pairs": [
+      {
+        "gained": [
+          3,
+          21,
+          0,
+          120
+        ],
+        "dropped": [
+          7,
+          17,
+          0,
+          47
+        ],
+        "effect": {
+          "n_seeds": 1536,
+          "replicas": 1,
+          "base": 0.154296875,
+          "treatment": 0.20182291666666666,
+          "change": 0.047526041666666664,
+          "ci95": [
+            0.028645833333333332,
+            0.06640625
+          ],
+          "per_replica": [
+            0.047526041666666664
+          ],
+          "improved": 144,
+          "regressed": 71
+        },
+        "adjusted": 3.59356334277414e-06,
+        "positive": true
+      },
+      {
+        "gained": [
+          27,
+          49,
+          0,
+          83
+        ],
+        "dropped": [
+          34,
+          67,
+          0,
+          82
+        ],
+        "effect": {
+          "n_seeds": 1536,
+          "replicas": 1,
+          "base": 0.20182291666666666,
+          "treatment": 0.18619791666666666,
+          "change": -0.015625,
+          "ci95": [
+            -0.039713541666666664,
+            0.0078125
+          ],
+          "per_replica": [
+            -0.015625
+          ],
+          "improved": 159,
+          "regressed": 183
+        },
+        "adjusted": 0.21355019662641264,
+        "positive": false
+      }
+    ]
+  },
+  "药水与选牌复验": {
+    "source": "3c95eb80097149ebaf99d7e891fd13dde0e7f87b2a129d54852db6cebc24cc38",
+    "groups": {
+      "deck-E": {
+        "n": 2048,
+        "entry": {
+          "n": 339,
+          "total": 2048,
+          "rate": 0.16552734375,
+          "ci95": [
+            0.1500602055796689,
+            0.18224688173914658
+          ]
+        },
+        "seen": 1121,
+        "cleared": 339,
+        "conditional": {
+          "n": 273,
+          "total": 339,
+          "rate": 0.8053097345132744,
+          "ci95": [
+            0.7598358312702171,
+            0.8439417886011908
+          ]
+        },
+        "fight2": 339,
+        "first2": 319,
+        "both2": 273,
+        "act3": 0,
+        "win": 0,
+        "best": 31,
+        "bosses": {
+          "CEREMONIAL_BEAST": [
+            56,
+            193
+          ],
+          "SOUL_FYSH": [
+            76,
+            211
+          ],
+          "WATERFALL_GIANT": [
+            87,
+            191
+          ],
+          "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+            5,
+            167
+          ],
+          "LAGAVULIN_MATRIARCH": [
+            35,
+            183
+          ],
+          "VANTOM": [
+            80,
+            176
+          ]
+        },
+        "death": {
+          "normal": 290,
+          "boss": 782,
+          "after": 339,
+          "elite": 637
+        },
+        "spread": [
+          19,
+          19,
+          23,
+          28,
+          24,
+          11,
+          24,
+          19,
+          22,
+          21,
+          15,
+          25,
+          22,
+          28,
+          21,
+          18
+        ],
+        "priority": [
+          177,
+          162
+        ],
+        "targets": {
+          "PHROG_PARASITE": 179,
+          "PHANTASMAL_GARDENER": 203,
+          "TUNNELER": 46
+        }
+      },
+      "rest-combat": {
+        "n": 2048,
+        "entry": {
+          "n": 423,
+          "total": 2048,
+          "rate": 0.20654296875,
+          "ci95": [
+            0.18956743556010644,
+            0.22461732280282506
+          ]
+        },
+        "seen": 1115,
+        "cleared": 423,
+        "conditional": {
+          "n": 367,
+          "total": 423,
+          "rate": 0.8676122931442081,
+          "ci95": [
+            0.8319825930978466,
+            0.8966251688080644
+          ]
+        },
+        "fight2": 423,
+        "first2": 418,
+        "both2": 367,
+        "act3": 0,
+        "win": 0,
+        "best": 33,
+        "bosses": {
+          "VANTOM": [
+            99,
+            178
+          ],
+          "CEREMONIAL_BEAST": [
+            74,
+            197
+          ],
+          "SOUL_FYSH": [
+            101,
+            204
+          ],
+          "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+            14,
+            159
+          ],
+          "WATERFALL_GIANT": [
+            91,
+            191
+          ],
+          "LAGAVULIN_MATRIARCH": [
+            44,
+            186
+          ]
+        },
+        "death": {
+          "after": 423,
+          "boss": 692,
+          "normal": 296,
+          "elite": 637
+        },
+        "spread": [
+          25,
+          23,
+          24,
+          33,
+          25,
+          23,
+          25,
+          27,
+          33,
+          26,
+          27,
+          31,
+          28,
+          25,
+          25,
+          23
+        ],
+        "priority": [
+          221,
+          202
+        ],
+        "targets": {
+          "TUNNELER": 27,
+          "PHROG_PARASITE": 149,
+          "PHANTASMAL_GARDENER": 196
+        }
+      },
+      "vs-early": {
+        "n": 2048,
+        "entry": {
+          "n": 334,
+          "total": 2048,
+          "rate": 0.1630859375,
+          "ci95": [
+            0.14771881772627501,
+            0.17971459869705733
+          ]
+        },
+        "seen": 993,
+        "cleared": 334,
+        "conditional": {
+          "n": 302,
+          "total": 334,
+          "rate": 0.9041916167664671,
+          "ci95": [
+            0.8678758931242936,
+            0.9313155410545997
+          ]
+        },
+        "fight2": 334,
+        "first2": 330,
+        "both2": 302,
+        "act3": 0,
+        "win": 0,
+        "best": 31,
+        "bosses": {
+          "VANTOM": [
+            81,
+            155
+          ],
+          "CEREMONIAL_BEAST": [
+            57,
+            172
+          ],
+          "SOUL_FYSH": [
+            82,
+            179
+          ],
+          "WATERFALL_GIANT": [
+            71,
+            177
+          ],
+          "LAGAVULIN_MATRIARCH": [
+            34,
+            159
+          ],
+          "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+            9,
+            151
+          ]
+        },
+        "death": {
+          "boss": 659,
+          "after": 334,
+          "normal": 430,
+          "elite": 625
+        },
+        "spread": [
+          20,
+          14,
+          23,
+          24,
+          25,
+          21,
+          22,
+          14,
+          22,
+          22,
+          25,
+          31,
+          21,
+          19,
+          13,
+          18
+        ],
+        "priority": [
+          178,
+          156
+        ],
+        "targets": {
+          "PHROG_PARASITE": 145,
+          "PHANTASMAL_GARDENER": 168,
+          "TUNNELER": 16
+        }
+      }
+    },
+    "pairs": [
+      {
+        "gained": [
+          11,
+          16,
+          0,
+          152
+        ],
+        "dropped": [
+          8,
+          20,
+          0,
+          67
+        ],
+        "effect": {
+          "n_seeds": 2048,
+          "replicas": 1,
+          "base": 0.16552734375,
+          "treatment": 0.20654296875,
+          "change": 0.041015625,
+          "ci95": [
+            0.02490234375,
+            0.056640625
+          ],
+          "per_replica": [
+            0.041015625
+          ],
+          "improved": 179,
+          "regressed": 95
+        },
+        "adjusted": 8.729905142143218e-07,
+        "positive": true
+      },
+      {
+        "gained": [
+          24,
+          69,
+          0,
+          82
+        ],
+        "dropped": [
+          59,
+          78,
+          0,
+          127
+        ],
+        "effect": {
+          "n_seeds": 2048,
+          "replicas": 1,
+          "base": 0.20654296875,
+          "treatment": 0.1630859375,
+          "change": -0.04345703125,
+          "ci95": [
+            -0.06396484375,
+            -0.0244140625
+          ],
+          "per_replica": [
+            -0.04345703125
+          ],
+          "improved": 175,
+          "regressed": 264
+        },
+        "adjusted": 2.5147261477760005e-05,
+        "positive": false
+      }
+    ]
+  }
+}
