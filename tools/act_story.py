@@ -74,6 +74,15 @@ def segment_titles(pck,table):
             for key in need:
                 table["names"]["monsters"][key] = f"{text}（{parts[key]}）"
                 missing.remove(key)
+    # Floor logs have the card ID but no upgrade level for the last play. The step viewer
+    # already resolves the exact variant and must never be overwritten here.
+    if "DINGY_DAGGER" in table["unknown"].get("cards",[]):
+        import hashlib,json
+        from names0 import relic_table
+        raw = relic_table(pck,"cards")
+        require(hashlib.sha256(raw).hexdigest()==table["sha256"]["cards"],"wrong title table")
+        table["names"]["cards"]["DINGY_DAGGER"] = json.loads(raw)["DINGY_DAGGER.title.dingy"]+"（基础名）"
+        table["unknown"]["cards"].remove("DINGY_DAGGER")
     return table
 
 

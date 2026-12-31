@@ -35,6 +35,16 @@ def test():
         source.assert_called_once_with(None,{"monsters":{segment}})
     require(table["names"]["monsters"]=={segment+"_FRONT":"existing",segment+"_BACK":"test（后段）"}
             and table["unknown"]["monsters"]==["OTHER"],"fallback for a shared monster title")
+    import hashlib
+    raw = b'{"DINGY_DAGGER.title.dingy":"example"}'
+    table = dict(names=dict(cards={}),unknown=dict(cards=["DINGY_DAGGER","OTHER"]),
+                 sha256=dict(cards=hashlib.sha256(raw).hexdigest()))
+    with patch("names0.relic_table",return_value=raw) as source:
+        segment_titles(None,table)
+        segment_titles(None,table)
+        source.assert_called_once_with(None,"cards")
+    require(table["names"]["cards"]["DINGY_DAGGER"]=="example（基础名）" and
+            table["unknown"]["cards"]==["OTHER"],"level-free card label")
     print("PASS longest run, positive and negative switches, no duplicate seed, missing case")
 
 
