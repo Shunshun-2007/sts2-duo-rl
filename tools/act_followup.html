@@ -59,13 +59,14 @@ input{cursor:text;flex:1;min-width:min(190px,100%)}
 .fine{color:var(--soft);font-size:13px;margin:14px 0 0}
 #pages{margin:13px 0}
 footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+@media(max-width:520px){h1 span{display:block}}
 @media(max-width:720px){main{padding-top:16px}.top{gap:2px}.case{grid-template-columns:1fr 1fr;gap:6px;padding:12px}.case div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;align-items:baseline;justify-content:space-between}.case code{display:inline-block;margin:0}.case div:not(:first-child){border-top:1px solid var(--line);padding-top:7px}article{padding:16px}.boxes{grid-template-columns:1fr}nav button{padding:8px 11px;font-size:14px}#panel select,#sort{width:100%}.hgroup{align-items:start}.controls{gap:6px}.controls button{padding:8px 11px}footer{gap:2px}#pages button{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 @media print{button,input,.controls,#pages,nav{display:none}#panel{background:white;color:var(--ink);border:1px solid var(--line)}#panel *{color:var(--ink)!important}article{break-inside:avoid}}
 </style>
 <main>
 <header class="top"><span>标准 A10　/　双静默猎手</span><span>0.115.0　·　离线整局　·　单步贪心</span></header>
-<h1>同一个开局，换策略会改变结局吗？</h1>
+<h1>同一个开局，<span>换策略会改变结局吗？</span></h1>
 <p>每个开局由两名猎手共同完成。不同批次使用不同开局，成绩分开计算。</p>
 <nav id="tabs" aria-label="选择开局批次"></nav>
 <p id="note" class="muted"></p>

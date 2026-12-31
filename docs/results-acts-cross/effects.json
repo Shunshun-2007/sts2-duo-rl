@@ -1,0 +1,997 @@
+{
+  "id": "93e71b8c011839310852763eddfba91c93a409c8428d8b57246601f69e42a709",
+  "source": "fa122af0bfbad98acaaa4ba277aa8c0a262f3533a6282d396fee497e35e07537",
+  "groups": {
+    "deck-E": {
+      "boss": 842,
+      "enter": 237,
+      "first2": 223,
+      "both2": 173,
+      "act3": 0,
+      "win": 0,
+      "steps": 627502,
+      "uses": 12486,
+      "picks": 16090,
+      "n": 1536,
+      "rate": {
+        "n": 237,
+        "total": 1536,
+        "rate": 0.154296875,
+        "ci95": [
+          0.1370961664246445,
+          0.17322244208110044
+        ]
+      },
+      "boss_rate": {
+        "n": 237,
+        "total": 842,
+        "rate": 0.2814726840855107,
+        "ci95": [
+          0.252141868537217,
+          0.3127884193289273
+        ]
+      },
+      "early_rate": {
+        "n": 173,
+        "total": 1536,
+        "rate": 0.11263020833333333,
+        "ci95": [
+          0.09777675938597327,
+          0.12941640833703655
+        ]
+      },
+      "conditional": {
+        "n": 173,
+        "total": 237,
+        "rate": 0.729957805907173,
+        "ci95": [
+          0.6700979640567565,
+          0.7824819220381464
+        ]
+      },
+      "best": 31,
+      "mean": 14.370442708333334,
+      "appearances": {
+        "boss": 605,
+        "elite": 481,
+        "normal": 213,
+        "after": 237
+      },
+      "first_losses": {
+        "TUNNELER": 43,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 2,
+        "MYSTERIOUS_KNIGHT": 6,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 7,
+        "THIEVING_HOPPER": 1,
+        "INFESTED_PRISM": 1,
+        "ENTOMANCER": 2,
+        "BOWLBUG_ROCK+BOWLBUG_NECTAR": 1,
+        "DECIMILLIPEDE_SEGMENT_FRONT+DECIMILLIPEDE_SEGMENT_MIDDLE+DECIMILLIPEDE_SEGMENT_BACK": 1
+      },
+      "bosses": {
+        "LAGAVULIN_MATRIARCH": [
+          25,
+          142
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          8,
+          141
+        ],
+        "SOUL_FYSH": [
+          53,
+          150
+        ],
+        "WATERFALL_GIANT": [
+          54,
+          128
+        ],
+        "VANTOM": [
+          61,
+          149
+        ],
+        "CEREMONIAL_BEAST": [
+          36,
+          132
+        ]
+      }
+    },
+    "joined": {
+      "boss": 891,
+      "enter": 267,
+      "first2": 255,
+      "both2": 204,
+      "act3": 0,
+      "win": 0,
+      "steps": 637801,
+      "uses": 12053,
+      "picks": 16484,
+      "n": 1536,
+      "rate": {
+        "n": 267,
+        "total": 1536,
+        "rate": 0.173828125,
+        "ci95": [
+          0.15569632165711345,
+          0.19358733721553856
+        ]
+      },
+      "boss_rate": {
+        "n": 267,
+        "total": 891,
+        "rate": 0.2996632996632997,
+        "ci95": [
+          0.2704955272520436,
+          0.33055112019488175
+        ]
+      },
+      "early_rate": {
+        "n": 204,
+        "total": 1536,
+        "rate": 0.1328125,
+        "ci95": [
+          0.11675315447224367,
+          0.1507038986299035
+        ]
+      },
+      "conditional": {
+        "n": 204,
+        "total": 267,
+        "rate": 0.7640449438202247,
+        "ci95": [
+          0.7095946890987515,
+          0.8110050765868506
+        ]
+      },
+      "best": 33,
+      "mean": 14.655598958333334,
+      "appearances": {
+        "boss": 624,
+        "elite": 442,
+        "normal": 203,
+        "after": 267
+      },
+      "first_losses": {
+        "TUNNELER": 45,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 2,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 3,
+        "MYSTERIOUS_KNIGHT": 5,
+        "ENTOMANCER": 2,
+        "THIEVING_HOPPER": 1,
+        "BOWLBUG_ROCK+BOWLBUG_NECTAR": 2,
+        "INFESTED_PRISM": 2,
+        "DECIMILLIPEDE_SEGMENT_FRONT+DECIMILLIPEDE_SEGMENT_MIDDLE+DECIMILLIPEDE_SEGMENT_BACK": 1
+      },
+      "bosses": {
+        "LAGAVULIN_MATRIARCH": [
+          30,
+          154
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          11,
+          144
+        ],
+        "SOUL_FYSH": [
+          72,
+          165
+        ],
+        "CEREMONIAL_BEAST": [
+          42,
+          135
+        ],
+        "WATERFALL_GIANT": [
+          50,
+          130
+        ],
+        "VANTOM": [
+          62,
+          163
+        ]
+      }
+    },
+    "joined-combat": {
+      "boss": 890,
+      "enter": 286,
+      "first2": 274,
+      "both2": 228,
+      "act3": 0,
+      "win": 0,
+      "steps": 642118,
+      "uses": 12147,
+      "picks": 16585,
+      "n": 1536,
+      "rate": {
+        "n": 286,
+        "total": 1536,
+        "rate": 0.18619791666666666,
+        "ci95": [
+          0.16752229382692113,
+          0.2064392302781053
+        ]
+      },
+      "boss_rate": {
+        "n": 286,
+        "total": 890,
+        "rate": 0.32134831460674157,
+        "ci95": [
+          0.2914918272557706,
+          0.3527403832085336
+        ]
+      },
+      "early_rate": {
+        "n": 228,
+        "total": 1536,
+        "rate": 0.1484375,
+        "ci95": [
+          0.13153506040050905,
+          0.16709403299516373
+        ]
+      },
+      "conditional": {
+        "n": 228,
+        "total": 286,
+        "rate": 0.7972027972027972,
+        "ci95": [
+          0.7468069016047485,
+          0.8397206458748128
+        ]
+      },
+      "best": 31,
+      "mean": 14.75,
+      "appearances": {
+        "boss": 604,
+        "elite": 446,
+        "normal": 200,
+        "after": 286
+      },
+      "first_losses": {
+        "TUNNELER": 38,
+        "MYSTERIOUS_KNIGHT": 5,
+        "ENTOMANCER": 3,
+        "THIEVING_HOPPER": 2,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 3,
+        "BOWLBUG_ROCK+BOWLBUG_NECTAR": 2,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 2,
+        "INFESTED_PRISM": 2,
+        "DECIMILLIPEDE_SEGMENT_FRONT+DECIMILLIPEDE_SEGMENT_MIDDLE+DECIMILLIPEDE_SEGMENT_BACK": 1
+      },
+      "bosses": {
+        "LAGAVULIN_MATRIARCH": [
+          38,
+          152
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          17,
+          147
+        ],
+        "SOUL_FYSH": [
+          72,
+          161
+        ],
+        "CEREMONIAL_BEAST": [
+          42,
+          138
+        ],
+        "VANTOM": [
+          64,
+          161
+        ],
+        "WATERFALL_GIANT": [
+          53,
+          131
+        ]
+      }
+    },
+    "new-rest": {
+      "boss": 840,
+      "enter": 290,
+      "first2": 282,
+      "both2": 242,
+      "act3": 0,
+      "win": 0,
+      "steps": 629879,
+      "uses": 11808,
+      "picks": 16169,
+      "n": 1536,
+      "rate": {
+        "n": 290,
+        "total": 1536,
+        "rate": 0.18880208333333334,
+        "ci95": [
+          0.17001616591124383,
+          0.20914069824270357
+        ]
+      },
+      "boss_rate": {
+        "n": 290,
+        "total": 840,
+        "rate": 0.34523809523809523,
+        "ci95": [
+          0.31385604469635314,
+          0.3780292054507995
+        ]
+      },
+      "early_rate": {
+        "n": 242,
+        "total": 1536,
+        "rate": 0.15755208333333334,
+        "ci95": [
+          0.14018960431171754,
+          0.1766231792551786
+        ]
+      },
+      "conditional": {
+        "n": 242,
+        "total": 290,
+        "rate": 0.8344827586206897,
+        "ci95": [
+          0.7873921527392391,
+          0.8728278202305428
+        ]
+      },
+      "best": 31,
+      "mean": 14.535807291666666,
+      "appearances": {
+        "boss": 550,
+        "elite": 488,
+        "normal": 208,
+        "after": 290
+      },
+      "first_losses": {
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 4,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 3,
+        "TUNNELER": 31,
+        "ENTOMANCER": 2,
+        "THIEVING_HOPPER": 1,
+        "INFESTED_PRISM": 2,
+        "MYSTERIOUS_KNIGHT": 4,
+        "DECIMILLIPEDE_SEGMENT_FRONT+DECIMILLIPEDE_SEGMENT_MIDDLE+DECIMILLIPEDE_SEGMENT_BACK": 1
+      },
+      "bosses": {
+        "LAGAVULIN_MATRIARCH": [
+          25,
+          151
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          11,
+          138
+        ],
+        "SOUL_FYSH": [
+          74,
+          146
+        ],
+        "CEREMONIAL_BEAST": [
+          47,
+          127
+        ],
+        "VANTOM": [
+          77,
+          151
+        ],
+        "WATERFALL_GIANT": [
+          56,
+          127
+        ]
+      }
+    },
+    "rest-combat": {
+      "boss": 848,
+      "enter": 310,
+      "first2": 307,
+      "both2": 268,
+      "act3": 0,
+      "win": 0,
+      "steps": 635807,
+      "uses": 11981,
+      "picks": 16299,
+      "n": 1536,
+      "rate": {
+        "n": 310,
+        "total": 1536,
+        "rate": 0.20182291666666666,
+        "ci95": [
+          0.1825061906621425,
+          0.2226273737364096
+        ]
+      },
+      "boss_rate": {
+        "n": 310,
+        "total": 848,
+        "rate": 0.36556603773584906,
+        "ci95": [
+          0.3338262395304389,
+          0.3985183210223573
+        ]
+      },
+      "early_rate": {
+        "n": 268,
+        "total": 1536,
+        "rate": 0.17447916666666666,
+        "ci95": [
+          0.1563178951545936,
+          0.19426459873028862
+        ]
+      },
+      "conditional": {
+        "n": 268,
+        "total": 310,
+        "rate": 0.864516129032258,
+        "ci95": [
+          0.8219287153056082,
+          0.8981800964786238
+        ]
+      },
+      "best": 31,
+      "mean": 14.674479166666666,
+      "appearances": {
+        "boss": 538,
+        "elite": 476,
+        "normal": 212,
+        "after": 310
+      },
+      "first_losses": {
+        "TUNNELER": 22,
+        "ENTOMANCER": 3,
+        "THIEVING_HOPPER": 1,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 5,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 3,
+        "INFESTED_PRISM": 2,
+        "MYSTERIOUS_KNIGHT": 5,
+        "DECIMILLIPEDE_SEGMENT_FRONT+DECIMILLIPEDE_SEGMENT_MIDDLE+DECIMILLIPEDE_SEGMENT_BACK": 1
+      },
+      "bosses": {
+        "LAGAVULIN_MATRIARCH": [
+          39,
+          150
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          18,
+          138
+        ],
+        "SOUL_FYSH": [
+          74,
+          151
+        ],
+        "CEREMONIAL_BEAST": [
+          45,
+          128
+        ],
+        "WATERFALL_GIANT": [
+          56,
+          128
+        ],
+        "VANTOM": [
+          78,
+          153
+        ]
+      }
+    },
+    "joint": {
+      "boss": 767,
+      "enter": 261,
+      "first2": 251,
+      "both2": 215,
+      "act3": 0,
+      "win": 0,
+      "steps": 645685,
+      "uses": 11465,
+      "picks": 17171,
+      "n": 1536,
+      "rate": {
+        "n": 261,
+        "total": 1536,
+        "rate": 0.169921875,
+        "ci95": [
+          0.15196892733191902,
+          0.18952172146735152
+        ]
+      },
+      "boss_rate": {
+        "n": 261,
+        "total": 767,
+        "rate": 0.34028683181225555,
+        "ci95": [
+          0.3076256301853266,
+          0.3745398823250875
+        ]
+      },
+      "early_rate": {
+        "n": 215,
+        "total": 1536,
+        "rate": 0.13997395833333334,
+        "ci95": [
+          0.12351922102077795,
+          0.15822501721590182
+        ]
+      },
+      "conditional": {
+        "n": 215,
+        "total": 261,
+        "rate": 0.8237547892720306,
+        "ci95": [
+          0.7729297188281766,
+          0.8651878959611988
+        ]
+      },
+      "best": 31,
+      "mean": 14.087239583333334,
+      "appearances": {
+        "normal": 289,
+        "elite": 480,
+        "boss": 506,
+        "after": 261
+      },
+      "first_losses": {
+        "TUNNELER": 31,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 4,
+        "DECIMILLIPEDE_SEGMENT_FRONT+DECIMILLIPEDE_SEGMENT_MIDDLE+DECIMILLIPEDE_SEGMENT_BACK": 1,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 4,
+        "ENTOMANCER": 1,
+        "THIEVING_HOPPER": 2,
+        "MYSTERIOUS_KNIGHT": 1,
+        "BOWLBUG_ROCK+BOWLBUG_NECTAR": 1,
+        "INFESTED_PRISM": 1
+      },
+      "bosses": {
+        "SOUL_FYSH": [
+          68,
+          136
+        ],
+        "CEREMONIAL_BEAST": [
+          41,
+          107
+        ],
+        "VANTOM": [
+          73,
+          136
+        ],
+        "WATERFALL_GIANT": [
+          51,
+          128
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          25,
+          129
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          3,
+          131
+        ]
+      }
+    },
+    "vs-early": {
+      "boss": 771,
+      "enter": 286,
+      "first2": 281,
+      "both2": 245,
+      "act3": 0,
+      "win": 0,
+      "steps": 651832,
+      "uses": 11645,
+      "picks": 17338,
+      "n": 1536,
+      "rate": {
+        "n": 286,
+        "total": 1536,
+        "rate": 0.18619791666666666,
+        "ci95": [
+          0.16752229382692113,
+          0.2064392302781053
+        ]
+      },
+      "boss_rate": {
+        "n": 286,
+        "total": 771,
+        "rate": 0.37094682230869,
+        "ci95": [
+          0.3375679114863477,
+          0.40560535610973947
+        ]
+      },
+      "early_rate": {
+        "n": 245,
+        "total": 1536,
+        "rate": 0.15950520833333334,
+        "ci95": [
+          0.14204697732469598,
+          0.17866231127889085
+        ]
+      },
+      "conditional": {
+        "n": 245,
+        "total": 286,
+        "rate": 0.8566433566433567,
+        "ci95": [
+          0.8112967685315201,
+          0.8925362884439535
+        ]
+      },
+      "best": 31,
+      "mean": 14.239583333333334,
+      "appearances": {
+        "normal": 291,
+        "elite": 474,
+        "boss": 485,
+        "after": 286
+      },
+      "first_losses": {
+        "TUNNELER": 27,
+        "DECIMILLIPEDE_SEGMENT_FRONT+DECIMILLIPEDE_SEGMENT_MIDDLE+DECIMILLIPEDE_SEGMENT_BACK": 1,
+        "EXOSKELETON+EXOSKELETON+EXOSKELETON": 4,
+        "ENTOMANCER": 1,
+        "BOWLBUG_ROCK+BOWLBUG_EGG": 4,
+        "THIEVING_HOPPER": 1,
+        "BOWLBUG_ROCK+BOWLBUG_NECTAR": 1,
+        "MYSTERIOUS_KNIGHT": 1,
+        "INFESTED_PRISM": 1
+      },
+      "bosses": {
+        "SOUL_FYSH": [
+          71,
+          134
+        ],
+        "CEREMONIAL_BEAST": [
+          40,
+          105
+        ],
+        "VANTOM": [
+          78,
+          140
+        ],
+        "WATERFALL_GIANT": [
+          53,
+          130
+        ],
+        "LAGAVULIN_MATRIARCH": [
+          35,
+          133
+        ],
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": [
+          9,
+          129
+        ]
+      }
+    }
+  },
+  "pairs": {
+    "combined": {
+      "a": "deck-E",
+      "b": "rest-combat",
+      "changed": 1450,
+      "p": 7.18712668554828e-07,
+      "effect": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.154296875,
+        "treatment": 0.20182291666666666,
+        "change": 0.047526041666666664,
+        "ci95": [
+          0.028645833333333332,
+          0.06640625
+        ],
+        "per_replica": [
+          0.047526041666666664
+        ],
+        "improved": 144,
+        "regressed": 71
+      },
+      "early": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.11263020833333333,
+        "treatment": 0.17447916666666666,
+        "change": 0.061848958333333336,
+        "ci95": [
+          0.043619791666666664,
+          0.08072916666666667
+        ],
+        "per_replica": [
+          0.061848958333333336
+        ],
+        "improved": 155,
+        "regressed": 60
+      },
+      "nine": 6.468414016993452e-06,
+      "adjusted": 3.59356334277414e-06,
+      "positive": true
+    },
+    "trained-menu": {
+      "a": "joined",
+      "b": "joined-combat",
+      "changed": 766,
+      "p": 0.007942726509483578,
+      "effect": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.173828125,
+        "treatment": 0.18619791666666666,
+        "change": 0.012369791666666666,
+        "ci95": [
+          0.0032552083333333335,
+          0.020833333333333332
+        ],
+        "per_replica": [
+          0.012369791666666666
+        ],
+        "improved": 33,
+        "regressed": 14
+      },
+      "early": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.1328125,
+        "treatment": 0.1484375,
+        "change": 0.015625,
+        "ci95": [
+          0.005859375,
+          0.024739583333333332
+        ],
+        "per_replica": [
+          0.015625
+        ],
+        "improved": 39,
+        "regressed": 15
+      },
+      "nine": 0.05559908556638504,
+      "adjusted": 0.03177090603793431,
+      "positive": true
+    },
+    "rest-menu": {
+      "a": "new-rest",
+      "b": "rest-combat",
+      "changed": 770,
+      "p": 0.010454818321892184,
+      "effect": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.18880208333333334,
+        "treatment": 0.20182291666666666,
+        "change": 0.013020833333333334,
+        "ci95": [
+          0.0032552083333333335,
+          0.022786458333333332
+        ],
+        "per_replica": [
+          0.013020833333333334
+        ],
+        "improved": 38,
+        "regressed": 18
+      },
+      "early": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.15755208333333334,
+        "treatment": 0.17447916666666666,
+        "change": 0.016927083333333332,
+        "ci95": [
+          0.006510416666666667,
+          0.027994791666666668
+        ],
+        "per_replica": [
+          0.016927083333333332
+        ],
+        "improved": 49,
+        "regressed": 23
+      },
+      "nine": 0.05559908556638504,
+      "adjusted": 0.03177090603793431,
+      "positive": true
+    },
+    "camp": {
+      "a": "joined-combat",
+      "b": "rest-combat",
+      "changed": 1171,
+      "p": 0.05831193147429581,
+      "effect": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.18619791666666666,
+        "treatment": 0.20182291666666666,
+        "change": 0.015625,
+        "ci95": [
+          0.0,
+          0.03125
+        ],
+        "per_replica": [
+          0.015625
+        ],
+        "improved": 86,
+        "regressed": 62
+      },
+      "early": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.1484375,
+        "treatment": 0.17447916666666666,
+        "change": 0.026041666666666668,
+        "ci95": [
+          0.010416666666666666,
+          0.042317708333333336
+        ],
+        "per_replica": [
+          0.026041666666666668
+        ],
+        "improved": 97,
+        "regressed": 57
+      },
+      "nine": 0.2099151611328125,
+      "adjusted": 0.11662386294859162,
+      "positive": false
+    },
+    "route": {
+      "a": "rest-combat",
+      "b": "vs-early",
+      "changed": 1492,
+      "p": 0.21355019662641264,
+      "effect": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.20182291666666666,
+        "treatment": 0.18619791666666666,
+        "change": -0.015625,
+        "ci95": [
+          -0.039713541666666664,
+          0.0078125
+        ],
+        "per_replica": [
+          -0.015625
+        ],
+        "improved": 159,
+        "regressed": 183
+      },
+      "early": {
+        "n_seeds": 1536,
+        "replicas": 1,
+        "base": 0.17447916666666666,
+        "treatment": 0.15950520833333334,
+        "change": -0.014973958333333334,
+        "ci95": [
+          -0.037760416666666664,
+          0.007161458333333333
+        ],
+        "per_replica": [
+          -0.014973958333333334
+        ],
+        "improved": 144,
+        "regressed": 167
+      },
+      "nine": 0.2306365966796875,
+      "adjusted": 0.21355019662641264,
+      "positive": false
+    }
+  },
+  "original": [
+    {
+      "a": "deck-E",
+      "b": "vs-early",
+      "key": "total",
+      "metric": "enter",
+      "p": 0.009034584526272219,
+      "nine": 0.05559908556638504
+    },
+    {
+      "a": "joint",
+      "b": "vs-elite",
+      "key": "climb",
+      "metric": "enter",
+      "p": 0.052478790283203125,
+      "nine": 0.2099151611328125
+    },
+    {
+      "a": "vs-elite",
+      "b": "vs-boss",
+      "key": "boss",
+      "metric": "enter",
+      "p": 0.0014896392822265625,
+      "nine": 0.0119171142578125
+    },
+    {
+      "a": "vs-boss",
+      "b": "vs-early",
+      "key": "early",
+      "metric": "both2",
+      "p": 0.11531829833984375,
+      "nine": 0.2306365966796875
+    }
+  ],
+  "edges": {
+    "joined_joined-combat": {
+      "a": "joined",
+      "b": "joined-combat",
+      "scope": "combat",
+      "first": {
+        "LAGAVULIN_MATRIARCH": 122,
+        "KIN_PRIEST": 126,
+        "PHANTASMAL_GARDENER": 212,
+        "same": 770,
+        "PHROG_PARASITE": 218,
+        "TUNNELER": 88
+      }
+    },
+    "new-rest_rest-combat": {
+      "a": "new-rest",
+      "b": "rest-combat",
+      "scope": "combat",
+      "first": {
+        "LAGAVULIN_MATRIARCH": 118,
+        "KIN_PRIEST": 121,
+        "PHANTASMAL_GARDENER": 210,
+        "same": 766,
+        "PHROG_PARASITE": 216,
+        "TUNNELER": 105
+      }
+    },
+    "joint_vs-early": {
+      "a": "joint",
+      "b": "vs-early",
+      "scope": "combat",
+      "first": {
+        "same": 852,
+        "PHANTASMAL_GARDENER": 187,
+        "PHROG_PARASITE": 173,
+        "LAGAVULIN_MATRIARCH": 112,
+        "KIN_PRIEST": 116,
+        "TUNNELER": 96
+      }
+    },
+    "joined_new-rest": {
+      "a": "joined",
+      "b": "new-rest",
+      "scope": "rest",
+      "first": {
+        "same": 362,
+        "rest": 1174
+      }
+    },
+    "joined-combat_rest-combat": {
+      "a": "joined-combat",
+      "b": "rest-combat",
+      "scope": "rest",
+      "first": {
+        "same": 365,
+        "rest": 1171
+      }
+    },
+    "new-rest_joint": {
+      "a": "new-rest",
+      "b": "joint",
+      "scope": "route",
+      "first": {
+        "route": 1491,
+        "same": 45
+      }
+    },
+    "rest-combat_vs-early": {
+      "a": "rest-combat",
+      "b": "vs-early",
+      "scope": "route",
+      "first": {
+        "route": 1492,
+        "same": 44
+      }
+    }
+  },
+  "interactions": {
+    "camp": {
+      "change": 0.0006510416666666666,
+      "ci95": [
+        -0.010416666666666666,
+        0.011067708333333334
+      ],
+      "n": 1536
+    },
+    "route": {
+      "change": 0.0032552083333333335,
+      "ci95": [
+        -0.008463541666666666,
+        0.015625
+      ],
+      "n": 1536
+    }
+  },
+  "cost": {
+    "steps": 2545605,
+    "teams": 6144,
+    "seconds": 7874.211498699995,
+    "rate": 323.28379805651275
+  }
+}
