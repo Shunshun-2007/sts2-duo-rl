@@ -18,6 +18,25 @@ CUE_NAMES = dict(PHROG_PARASITE="异蛙寄生虫",PHANTASMAL_GARDENER="花园幽
 GOALS = {"enter":"进入第二幕","both2":"进二幕且连赢两战"}
 
 
+def revisits(updates):
+    """Compare first and last pre-update samples of each training prefix, with equal weight per start."""
+    history = {}
+    for batch in updates:
+        seen = {}
+        for g in batch["games"]:
+            i,lane = g[:2]
+            require(lane==len(seen.setdefault(i,[])) and g[7] in (0,1),"unmatched training lanes")
+            seen[i].append(g[7])
+        for i,v in seen.items():
+            require(len(v)==LANES,"part of an opening omitted")
+            history.setdefault(i,[]).append(sum(v))
+    pairs = [(v[0],v[-1]) for v in history.values() if len(v)>=2]
+    return dict(starts=len(pairs),games=len(pairs)*LANES,
+                first=sum(a for a,b in pairs),last=sum(b for a,b in pairs),
+                more=sum(b>a for a,b in pairs),less=sum(b<a for a,b in pairs),
+                equal=sum(b==a for a,b in pairs))
+
+
 def training():
     stats = {}
     for k in CUES:
@@ -32,7 +51,7 @@ def training():
                         seconds=sum(b["seconds"] for b in batches),steps=total(3),replayed=total(4),
                         seats=[total(5),total(6)],wins=total(7),entered=total(8),both=total(9),
                         missing=total(11),gradients=sum(u["ppo"]["updates"] for u in updates),
-                        max_error=max(u["ppo"]["max_error"] for u in updates))
+                        max_error=max(u["ppo"]["max_error"] for u in updates),revisited=revisits(updates))
     return stats
 
 
@@ -149,6 +168,16 @@ def report(d):
         b,m = groups["vs-boss"]["bosses"][k]
         require(n==m,"changed boss appearances")
         lines.append(f"| {BOSSES.get(k,k)} | {a} / {n} | {b} / {n} |")
+    lines += ["","## 同一训练开场再次遇到时，能打赢几次","",
+              "对至少出现两次的训练开场，各取第一次和最后一次更新前的三条团队采样。"
+              "开场相同，后续采样随机数不同。每个开场权重相同，避免不同敌人和不同开场的比例变化干扰比较。"
+              "模型在重复遇到这些局面，训练胜率不能代替上面的独立贪心评测。","",
+              "| 敌人 | 可比较开场 | 初次当场胜 | 末次当场胜 | 赢得更多 / 不变 / 更少的开场 |",
+              "|---|---:|---:|---:|---:|"]
+    for k,v in d["training"].items():
+        r = v["revisited"]
+        lines.append(f"| {CUE_NAMES[k]} | {r['starts']} | {r['first']} / {r['games']} | "
+                     f"{r['last']} / {r['games']} | {r['more']} / {r['equal']} / {r['less']} |")
     lines += ["","## 训练和复核","",
               "| 敌人 | 不同训练开场 | 共训练队局 | 一席采样 | 二席采样 | 重放步数 | 梯度步 | 敌方生命不全的帧 |",
               "|---|---:|---:|---:|---:|---:|---:|---:|"]
@@ -156,7 +185,7 @@ def report(d):
         a,b = v["seats"]
         lines.append(f"| {CUE_NAMES[k]} | {v['coverage']} / {v['starts']} | {v['games']} | {a:,} | {b:,} | "
                      f"{v['replayed']:,} | {v['gradients']} | {v['missing']} |")
-    lines += ["","每个训练开场重复采样，不能用训练胜场来估计泛化。重放步数属于环境实际执行的动作，"
+    lines += ["","重放步数属于环境实际执行的动作，"
               "不计入策略更新。训练耗时含写入与更新，测试耗时取模拟器批次的运行时间，均不含另跑的复核。",""]
     for k,label in (("training","训练"),("test","测试")):
         v = d["cost"][k]
