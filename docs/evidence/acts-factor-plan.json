@@ -1,0 +1,117 @@
+{
+  "identity": "12ea4027db24ca9a23fc2bf0196d0b5166ee023e9931137bc50d7b1b6db46e2d",
+  "design": {
+    "schema": "final-merge-removals/1",
+    "source": "f95dec4065ed2d2f171a22171e4cc8c228ac33ed891a52545b10b34e434c334d",
+    "deployment": "6c2fa6c146dfc72af160df4df13d607819cab6165a79183c049be68f0b1ab65b",
+    "menu_results": "a971e89162d9f829306301289ecbc9ba0ff68afa34a6f93216b856c8a0180cb6",
+    "namespace": "silent-a10-final-merge-factorial-20261231-01",
+    "n": 2048,
+    "seeds": "0041bb190a09eac8447e2c5a181920b1655abc9214d3960390e44f2d1ce163c0",
+    "seats": [
+      "SILENT",
+      "SILENT"
+    ],
+    "mode": "Standard",
+    "ascension": 10,
+    "batch": 32,
+    "arms": [
+      "no-extra",
+      "potions-only",
+      "offers-only",
+      "rest-combat",
+      "deck-E",
+      "vs-early"
+    ],
+    "adjustments": {
+      "no-extra": [
+        "base",
+        "ready-camp"
+      ],
+      "potions-only": [
+        "potion",
+        "ready-camp"
+      ],
+      "offers-only": [
+        "card",
+        "ready-both"
+      ],
+      "rest-combat": [
+        "merged",
+        "ready-both"
+      ]
+    },
+    "edges": [
+      [
+        "no-extra",
+        "potions-only",
+        "potion"
+      ],
+      [
+        "offers-only",
+        "rest-combat",
+        "potion"
+      ],
+      [
+        "no-extra",
+        "offers-only",
+        "offer"
+      ],
+      [
+        "potions-only",
+        "rest-combat",
+        "offer"
+      ],
+      [
+        "rest-combat",
+        "vs-early",
+        "route"
+      ]
+    ],
+    "primary": [
+      [
+        "no-extra",
+        "rest-combat",
+        "both"
+      ],
+      [
+        "offers-only",
+        "rest-combat",
+        "potion"
+      ],
+      [
+        "potions-only",
+        "rest-combat",
+        "offer"
+      ],
+      [
+        "deck-E",
+        "rest-combat",
+        "progress"
+      ],
+      [
+        "rest-combat",
+        "vs-early",
+        "route"
+      ]
+    ],
+    "endpoint": "enter",
+    "code": {
+      "act_factor.py": "f5c9d76a5a336dfbe076430c7a8061fd68be8319180751ee049c85a7f43bfb7a",
+      "stock_actor.py": "e48316b13f2ecba0ad963e8163f31b54a81199bce7a680e1c01f7e41137f58e4",
+      "pick_model.py": "62d441c001433e12cdf529aea70eb172839edd334c60f6577c6582df1fb66ed2",
+      "stock_train.py": "a371188472509c5548288576a99ac8c166d04a01ad7b9b331c51373484492fed",
+      "shared_duo.py": "20e545afd062489952dab8a36f97cc6c6ae2d6fa8191e23378b98ff08df9beef",
+      "venue.py": "bb360eb1a3d5fa64d26bb0aeddc6765b4e399f51f90e016b9c67c5b707d53c1b",
+      "act_prep_spec.py": "4b061f852040d5af4da32a4aef2f9da895a8ce90e04fd901531237a07220ae76",
+      "act_factor_report.py": "8510a2c3123a43b394f05e18845c3b8cf2121d662784314d2d2c66e89cf99cc7",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "act_stability.py": "449985d4eb3ea764629263a454cd88c2a496792912e5eaf145a31a6dc5260a74",
+      "act_robust.py": "a54d5a5f0c40b5a0e09f79a81bc785108860758886d6a6c9aa0561c258932045"
+    },
+    "motivation": "The original weak reference seldom completed Act 1. After observing its 640 runs, the separate 2048 combat confirmation and the 1024 menu study, keep rest-combat as specified in the registered supplement. Lock this new test before the encounter or cross study is scored.",
+    "intervention": "Keep the entire rest-combat agent fixed except the potion adapter and the two offer re-rankings. Never remove legal actions. The frozen underlying actor, purchases, travel, rest and combat residuals remain. Re-evaluate deck-E and vs-early on the same fresh panel.",
+    "analysis": "No further training or model selection. Five exact two-sided McNemar tests of entry to Act 2 from reset with Holm correction. Require positive effect and adjusted p below .05. Wilson 95% rates and 5000 paired bootstrap draws, RNG 117923, marginal 95% intervals. Interactions, stand-alone changes relative to no-extra and second-act progress are descriptive."
+  },
+  "utc": "2026-12-31T04:24:10.717389+00:00"
+}

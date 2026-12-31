@@ -4,6 +4,10 @@
 
 看过[首轮](results-acts/)、[第一批战斗复验](results-acts-confirm/)和[菜单消融](results-acts-choices/)后，固定[补充比较](ACTS-CROSS.md)里已定义的 `rest-combat`。这套策略沿用原路线，加入整备、新休息处和五种战斗专训。在五种遭遇及其补充比较正式评分前，锁定下面的设计、六份配置、所有权重和新开局。训练开场、QA、开发集和早先的各批测试开局都排除在外。
 
+[六组预登记方案](evidence/acts-factor-plan.json) · [2,048 个新开局](evidence/acts-factor-seeds.json) · [冻结的五种战斗参数](evidence/acts-encounter-test.json)
+
+本机在四个 QA 开局上完成六组共 24 局，核对 12,511 步。四条单项评分对照和一条路线对照的首次分歧都落在允许的动作中。关闭两种评分的四局仍确认用药 11 次，说明关掉专用评分后基础策略仍有权喝药。QA 对局不计入正式成绩。
+
 ## 具体关掉什么
 
 | 组别 | 药水评分 | 奖励选牌评分 | 保持相同的部分 |
