@@ -1,0 +1,85 @@
+{
+  "training": {
+    "main": {
+      "teams": 28544,
+      "steps": 12887351,
+      "prefix": 6158580,
+      "seconds": 63993.01712610002
+    },
+    "choices": {
+      "teams": 4608,
+      "steps": 1880136,
+      "prefix": 0,
+      "seconds": 6207.782492400045
+    },
+    "encounter": {
+      "teams": 7680,
+      "steps": 3486072,
+      "prefix": 2479707,
+      "seconds": 14918.26554850013
+    }
+  },
+  "test": {
+    "main": {
+      "teams": 20480,
+      "steps": 7647078,
+      "prefix": 0,
+      "seconds": 35609.93023929991,
+      "n": 640,
+      "arms": 32,
+      "added": 640,
+      "copies": 7680
+    },
+    "confirm": {
+      "teams": 6144,
+      "steps": 2496099,
+      "prefix": 0,
+      "seconds": 11175.434987599925,
+      "n": 2048,
+      "arms": 3,
+      "added": 2048,
+      "copies": 0
+    },
+    "choices": {
+      "teams": 5120,
+      "steps": 2123088,
+      "prefix": 0,
+      "seconds": 7012.432521500043,
+      "n": 1024,
+      "arms": 5,
+      "added": 1024,
+      "copies": 0
+    },
+    "encounter": {
+      "teams": 7680,
+      "steps": 3224748,
+      "prefix": 0,
+      "seconds": 13801.987826999903,
+      "n": 1536,
+      "arms": 5,
+      "added": 1536,
+      "copies": 0
+    },
+    "cross": {
+      "teams": 6144,
+      "steps": 2545605,
+      "prefix": 0,
+      "seconds": 7874.211498699995,
+      "n": 1536,
+      "arms": 4,
+      "added": 0,
+      "copies": 4608
+    },
+    "factor": {
+      "teams": 12288,
+      "steps": 4849609,
+      "prefix": 0,
+      "seconds": 28611.454007500375,
+      "n": 2048,
+      "arms": 6,
+      "added": 2048,
+      "copies": 0
+    }
+  },
+  "different_starts": 7296
+}

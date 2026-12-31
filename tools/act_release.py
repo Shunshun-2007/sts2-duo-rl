@@ -56,6 +56,7 @@ def verify(through="all"):
     check("encounter_report")
     check("cross_report")
     check("factor_report")
+    check("accounting")
     check("consistency")
     check("followup","--through","factor")
     if through=="scores":
