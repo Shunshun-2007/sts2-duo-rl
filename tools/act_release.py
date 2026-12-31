@@ -52,7 +52,8 @@ def verify(through="all"):
                   "visible_report","focus_report","adapt_report","audit","camp","cost","stability","journey","robust","cases","board"):
         check(phase)
     check("confirm_report")
-    check("followup","--through","confirm")
+    check("choice_report")
+    check("followup","--through","choices")
     if through=="scores":
         return
     for name,flag in REPLAYS.items():
