@@ -67,11 +67,36 @@ def check():
     return rows,dict(doc,digest=digest(doc))
 
 
+def repeatability():
+    from act_consistency import attrition,switches,report,COHORT,KEYS
+    from act_robust import movement
+    def case(i,outcome):
+        # Synthetic records for arithmetic tests. Real records are validated before this stage.
+        return dict(index=i,seed=str(i),priority=i%2,boss=int(outcome=="boss" or outcome=="win"),
+                    boss_enemy="VANTOM",boss_win=int(outcome=="win"),outcome=outcome,last_enemy="",
+                    enter=int(outcome=="win"),fight2=0,first2=0,both2=0,act3=0,win=0,
+                    floor=7,steps=20,uses=1,picks=0)
+    left = [case(i,("normal","elite","boss","win")[i%4]) for i in range(128)]
+    right = [case(i,"boss" if i%4==3 else "win") for i in range(128)]
+    g = attrition(left)
+    require(g["spread"]==[32] and g["priority"]==[0,32] and g["seen"]==64,"subgroup arithmetic")
+    reject(lambda:attrition(left[1:]))
+    d = movement(left,right,"enter")
+    t = dict(p=d["p"],effect=dict(change=.5,ci95=[.4,.6],improved=96,regressed=32,n_seeds=128),
+             positive=True,adjusted=.001)
+    v = switches(left,right,t)
+    require(v["gained"]==[32,32,0,32] and v["dropped"]==[0,0,0,32],"unmatched failures")
+    reject(lambda:switches(left,right,dict(t,p=1.)))
+    stub = dict(groups={k:g for k in KEYS},pairs=[v,v])
+    require("128" in report({k:stub for k in COHORT}).decode(),"missing denominator")
+
+
 if __name__=="__main__":
     from act_factor_report import analyze,report
     from act_followup_book import cases,first_change
     from act_followup import render,block,FACTOR
     flags()
+    repeatability()
     require(len(set(f.fresh()))==f.N==2048,"seed overlap")
     require(set(f.MODES.values())=={("base","ready-camp"),("potion","ready-camp"),
             ("card","ready-both"),("merged","ready-both")},"partial factorial")

@@ -59,6 +59,7 @@ def reader(items,names,part,i):
              f'<span>对局 #{i}　同一开局的两种策略</span></p>')
     for old,new in (
         ("<main>","<main>"+links),
+        ("fill(0);","fill(0);\nif(location.hash==='#fork'&&fork>=0)move(fork);"),
         ("const has=s.options.some",MENU+" const has=s.options.some"),
         ("+m.hp+' 生命 · '","+(m.hp<0?'生命值未显示':m.hp+' 生命')+' · '"),
         ("$('jump').append(elem);","if(!elem.disabled)$('jump').append(elem);"),

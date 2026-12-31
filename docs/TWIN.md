@@ -141,6 +141,19 @@ python -B -S tools\twin_extras.py check (Join-Path $dir.FullName 'proof.json')
 
 回执保存在 `.local\acts-v2\seat-panel`。父进程检查每次回复的席位、序号和动作范围，每局结束后核对轨迹摘要、完整的公开分数以及原生计数。每个开局按原优先权进入一次，脚本会拒绝批次错位、重复回执和额外字段。
 
+## 菜单与专训策略的全量复跑
+
+菜单实验固定复跑 `joint` 的 1,024 局。五种遭遇固定复跑 `vs-early`，补充实验复跑 `rest-combat`，这两份共用 1,536 个开局。按顺序执行，每次只启用一个离线宿主。先加 `Until=32` 可以检查第一批，去掉后继续。原始测试和回执发布后即可独立复核。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='choice-twin';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='encounter-twin';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='cross-twin';Fast=$true}
+python -B -S tools\act_seat_report.py
+```
+
+最后一条仅从仓库中的公开成绩与两席回执重新计算，核对独立开局数、每席决策与分批延迟。发布者在本机按[菜单](ACTS-CHOICE.md)、[遭遇](ACTS-ENCOUNTER.md)及[补充比较](ACTS-CROSS.md)分别导出后，使用 `python -B -S tools\act_seat_report.py --write` 写首次汇总。
+
 ## 边界
 
 - 传给子进程的内容由 [seat_worker.py](../training/sts2-duo/route/seat_worker.py) 明确列举。本席合法候选、可见特征、模式和本席菜单历史均先投影。原始游戏帧、种子、未来随机数、对面候选和奖励信号不进请求。两个推理进程不互发策略分数。

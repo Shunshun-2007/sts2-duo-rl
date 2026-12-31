@@ -14,6 +14,16 @@
 
 结果在 `.local/acts-v2/stories/批次/step-list.html`。批次目录依次为 `confirm`、`choices`、`encounters`、`cross` 和 `factor`。每批先展示走到最远楼层的对照，随后按各项比较列出新增与失去达标的代表局，优先展示楼层差距大的一组。如果有本机原始对局，还可以用 `act_followup_book.py` 生成相同编号的逐层总览。
 
+## 一页查看几批代表局
+
+运行过上面的逐步复盘后，可以建立一个能搜索牌名、敌人、种子和编号的入口。以下例子汇总头两批。
+
+```powershell
+python -B -S tools\act_library.py --parts confirm choices
+```
+
+按本机已生成的批次在末尾加入 `encounters`、`cross`、`factor`。五批齐全时可直接运行 `python -B -S tools\act_library.py`，加 `--check` 只比对现有页面。文件在 `.local\acts-v2\stories\matchups.html`。每张卡片列出同一开局两份策略首次分开的动作、队伍生命、到达楼层和最后遭遇。点“逐步对照两局”直接跳到第一处分歧。若是早期版本生成的逐步网页，可在页面上点“首个分歧”。本机已生成逐层记录时会同时提供两条链接。
+
 ## 自己挑一局
 
 看板和成绩表都从 0 编号。`cross` 复用 `encounters` 的编号和开局。其余各批即使编号相同，开局也不同。以下示例重放战斗复验第 0 号开局、比较首领专训前后。即使双方在遇到首领前已经战败，也会保留这个结果。

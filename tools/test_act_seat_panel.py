@@ -39,6 +39,15 @@ def test():
     stats = run(doc)
     require(stats==dict(calls=[2*N,3*N],ms=[(2,2)]*2,boss=N,enter=N//2,both=0),"aggregate counters")
     require(b"640/640" in report({tag["model"]:stats}),"display")
+    from act_seat_report import compare,metrics,report as followup,LABELS
+    starts = dict(zip(LABELS,([0,1],[2,3],[2,3]),strict=True))
+    require(compare(starts)==4,"double counted replay")
+    reject(lambda:compare(dict(starts,joint=[0,3])))
+    reject(lambda:compare(dict(starts,**{"rest-combat":[3,2]})))
+    summary = metrics(rows,stats["calls"],proof)
+    require(summary["latency"]==[[1,2,3,2]]*2 and
+            "9,600 步" in followup({k:summary for k in LABELS},2*N).decode(),"wrong follow-up latency")
+    reject(lambda:metrics(rows,stats["calls"][::-1],proof))
     reject(lambda:list(blocks(tag,rows,1)))
     reject(lambda:list(blocks(tag,rows[::-1],N)))
     reject(lambda:run(dict(doc,blocks=proof[:-1])))
