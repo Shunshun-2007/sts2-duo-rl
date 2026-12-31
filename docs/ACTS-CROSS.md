@@ -45,6 +45,8 @@ python -B -S tools\act_cross.py verify
 
 ## 两席和本机复盘
 
+两个独立策略进程已重打 `rest-combat` 的 1,536 局，核对甲 317,895 步和乙 317,912 步，全部与参照一致。310 局进入第二幕，268 局连赢第二幕开头两战。见[逐批回执](results-acts-cross/seats.json)和[不同部署的核对与延迟](results-acts/WORKERS.md)。
+
 ```powershell
 .\tools\quiet.ps1 acts Run -Options @{Phase='cross-twin';Fast=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='cross-steps';Game=$Game;Fast=$true}

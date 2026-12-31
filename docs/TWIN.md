@@ -145,6 +145,8 @@ python -B -S tools\twin_extras.py check (Join-Path $dir.FullName 'proof.json')
 
 ## 菜单与专训策略的全量复跑
 
+[三份部署的详细结果和延迟](results-acts/WORKERS.md)已发布。共 4,096 局、1,710,989 步，逐局完整轨迹与单进程结果一致。去掉共用的开局后共有 2,560 个不同种子。推荐策略 `rest-combat` 的甲、乙两席在本机往返的每批 P95 中位数分别为 3.907 和 3.901 毫秒。
+
 菜单实验固定复跑 `joint` 的 1,024 局。五种遭遇固定复跑 `vs-early`，补充实验复跑 `rest-combat`，这两份共用 1,536 个开局。按顺序执行，每次只启用一个离线宿主。先加 `Until=32` 可以检查第一批，去掉后继续。原始测试和回执发布后即可独立复核。
 
 ```powershell

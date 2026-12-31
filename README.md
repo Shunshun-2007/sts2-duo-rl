@@ -21,6 +21,8 @@
 
 [六组消融与区间](docs/results-acts-factor/) · [两批的重复性与失败位置](docs/results-acts/REPEATABILITY.md) · [评测方法](docs/ACTS-FACTOR.md) · [挑一局看牌](docs/ACTS-STEPS.md) · [自选种子运行](docs/ACTS-STEPS.md#用任意种子试跑推荐策略) · [训练与评测工作量](docs/results-acts/BUDGET.md) · [两人分工](docs/COOP.md) · [安装与自检](docs/ACTS.md#先跑两局自检)
 
+在一个离线宿主上让两名猎手各用独立进程推理，三份策略共重打 4,096 局、1,710,989 步，逐局完整轨迹都与单进程一致。两份专训策略共用开局，这些重放不增加样本量。尚未测试真实双客户端联机。可看[分席结果与延迟](docs/results-acts/WORKERS.md)或[只在本机验证一局](docs/ACTS-STEPS.md#只重打一局检查两名猎手能否分开推理)。
+
 下载[配对开局看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-acts/followup.html)后本地打开，可在五批开局中选 24 项对照，筛选挽回与失去的队局。
 
 <details>

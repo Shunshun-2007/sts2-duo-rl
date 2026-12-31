@@ -64,8 +64,7 @@ def verify(through="all"):
     for name,flag in REPLAYS.items():
         check("twin","verify","--receipt","docs/evidence/acts-seats-"+name+".json",*([flag] if flag else []))
     check("seat_panel","verify")
-    check("choice_twin","verify")
-    check("encounter_twin","verify")
+    check("seat_report")
 
 
 if __name__=="__main__":
