@@ -54,9 +54,13 @@ MENU = """
 
 
 def reader(items,names,part,i):
-    page = ui(items,names,"test")
-    links = (f'<p class="row"><a href="step-list.html">← {LABEL[part]} · 逐步记录</a>'
-             f'<span>对局 #{i}　同一开局的两种策略</span></p>')
+    custom = part=="diagnostic"
+    page = ui(items,names,"diagnostic" if custom else "test")
+    if custom:
+        links = f'<p class="row">标准 A10　·　自选开局　·　编号 {i}　·　猎手{"甲乙"[i%2]}优先</p>'
+    else:
+        links = (f'<p class="row"><a href="step-list.html">← {LABEL[part]} · 逐步记录</a>'
+                 f'<span>对局 #{i}　同一开局的两种策略</span></p>')
     for old,new in (
         ("<main>","<main>"+links),
         ("fill(0);","fill(0);\nif(location.hash==='#fork'&&fork>=0)move(fork);"),
@@ -112,39 +116,47 @@ def backend(a):
     return make
 
 
-def exact(root,agent,part,k,i,reference):
+def capture(root,agent,part,k,i,seed,reference):
     from act_host import Arenas
     from venue import RunJob
     from stock_train import Ledger
     from local_review import validate_steps
     from replay0 import Trace
     from act_encounter_report import CUE_NAMES
+    custom = part=="diagnostic"
+    require(custom==(reference is None) and (custom or part in LABEL),"missing reference replay")
+    split = "diagnostic" if custom else "test"
     ledger,trace = Ledger(),Trace(False)
     def observer(*args):
         ledger(*args)
         trace(*args)
-        if part in ("encounters","cross","factor"):
+        if part in ("encounters","cross","factor","diagnostic"):
             model = agent.core.core.core
             if model.part is not None:
                 trace.data[i][-1]["special"] = CUE_NAMES[model.used]
     before = agent.calls
-    task = RunJob(reference["seed"],i,"test","greedy",0)
+    task = RunJob(seed,i,split,"greedy",0)
     with Arenas(root/k/"native",1,agent.perceive,MODE) as env:
         trials,stats = env.collect([task],agent,keep=False,audit=observer)
     ledger.attach(trials)
     agent.fixed()
     r = trials[0].row
     c.verify_native(root/k,[r],env.summaries)
+    result = c.game(r,i,seed,split)
     require(r["steps"]==agent.calls-before==stats["events"] and
-            c.game(r,i,reference["seed"],"test")==reference,"different replay")
+            (custom or result==reference),"different replay")
     steps = trace.data[i]
     validate_steps(r,steps)
     annotate(steps,agent)
     require(not any(not s.get("menu_fit") and any(o["score"]<=-9.e8 for o in s["options"])
                     for s in steps),"undocumented intervention marker")
     item = dict(model=k,title=NAMES.get(k,k)+"（"+k+"）",tags=[f"第 {r['highest_floor']} 层",f"{r['steps']} 步"],
-                split="test",game=episode(r),steps=steps)
+                split=split,game=episode(r),steps=steps)
     return r,item,dict(key=k,trace=r["trace"],steps=r["steps"],native=env.summaries)
+
+
+def exact(root,agent,part,k,i,reference):
+    return capture(root,agent,part,k,i,reference["seed"],reference)
 
 
 def render_pair(root,folder,a,i,x,y,tags,make,groups,identity):

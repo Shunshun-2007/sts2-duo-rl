@@ -48,6 +48,42 @@ python -B -S tools\act_library.py --parts confirm choices
 | `cross` | 同遭遇专训 | `deck-E`、`joined`、`new-rest`、`joint`、`joined-combat`、`rest-combat`、`vs-early` |
 | `factor` | 0 至 2047 | `no-extra`、`potions-only`、`offers-only`、`rest-combat`、`deck-E`、`vs-early` |
 
+## 用任意种子试跑推荐策略
+
+先按[环境说明](ACTS.md#先跑两局自检)完成 `full-9101` 导入和独立宿主构建，运行到 `smoke` 即可。无需训练库、原始测试目录或重新训练。仓库中已发布的战斗、用药、选牌和整备权重会按登记核对。没有编译校验库时可以去掉 `Fast=$true`。
+
+默认用 `rest-combat` 跑一局。两名 AI 在一个本机进程里共享参数，分别根据当前席位的合法动作和可见信息作决定。每局从开局打到自然胜负。以下命令分开运行。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='custom';Seed='000DU0LAB001';Game=$Game;Fast=$true}
+```
+
+也可以比较两套策略。下面复现药水与选牌复验中走到第 33 层的 1655 号开局。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{
+    Phase='custom'
+    Game=$Game
+    Seed='89675RV040JP'
+    Index=1655
+    Models=@('no-extra','rest-combat')
+    Fast=$true
+}
+```
+
+前 104 步动作相同。第 105 步在第 3 层，猎手甲在关闭两项评分时先查看奖励牌，启用两项评分后先拿药水。`no-extra` 共 428 步，赢 6 战，到第 14 层。`rest-combat` 共 1,046 步，赢 12 战，到第 33 层。两个完整轨迹摘要都与公开记录一致。此后两套策略还有其他不同选择，不能把楼层差距归因于第 105 步的单个动作。
+
+- `Seed` 是 12 位大写种子，由数字与除 I、O 以外的大写字母组成。保留开头的零。两台机器要使用同一个提交、同一个编号、同样的种子和模型名。
+- `Index` 默认为 0。两名猎手在战斗里同时能行动时，偶数让甲先获得优先权，奇数让乙先获得优先权，随后轮换。若要与某一正式成绩比较，请保留原编号和种子。需要程序自动对照正式成绩时，用上面的 `factor-steps` 等批次命令。
+- `Models` 可从上表的 `factor` 和 `encounters` 中选一份，或选两份不同的配置。两份配置各自独立打完整局，**每一局的甲乙使用同一份参数**。比较并不会让甲乙使用不同的模型。
+- 控制台最后一行给出 `timeline.html`。每次创建新的 `.local/acts-v2/custom/种子-编号-随机后缀/` 目录。两份策略的对照页面可在地址末尾加 `#fork` 直接跳到首个分歧。若全程相同则停在开局。
+
+同伴之间只需要比对种子、编号、模型、终局成绩、步数和每局的 `trace` 摘要。本机还可以用下面的命令复核完整记录，将路径改成刚才输出的目录。该命令检查公开权重版本、本地记录和网页的一致性，不会启动游戏。自选局只用于复盘，不写入训练集和正式成绩。请保留整份本地目录，勿把游戏内容、日志或逐步网页上传至公开仓库。
+
+```powershell
+python -B -S tools\act_custom.py verify --folder ".local\acts-v2\custom\种子-编号-随机后缀"
+```
+
 ## 怎么读
 
 - 点“首个分歧”，然后点“切换同种子模型”。可以看两名猎手在分歧前完全相同的局面和各自选择的动作。分歧后的同一个步号未必处于相同状态。

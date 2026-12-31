@@ -19,7 +19,7 @@
 
 关闭评分调整时，基础策略仍可拿牌或用药。在已有选牌时再加药水，过幕率提高 7.32 个百分点。在已有药水时再加选牌，过幕率提高 9.91 个百分点。这两个比较的参照不同，不能直接相加。
 
-[六组消融与区间](docs/results-acts-factor/) · [两批的重复性与失败位置](docs/results-acts/REPEATABILITY.md) · [评测方法](docs/ACTS-FACTOR.md) · [挑一局看牌](docs/ACTS-STEPS.md) · [训练与评测工作量](docs/results-acts/BUDGET.md) · [两人分工](docs/COOP.md) · [安装与自检](docs/ACTS.md#先跑两局自检)
+[六组消融与区间](docs/results-acts-factor/) · [两批的重复性与失败位置](docs/results-acts/REPEATABILITY.md) · [评测方法](docs/ACTS-FACTOR.md) · [挑一局看牌](docs/ACTS-STEPS.md) · [自选种子运行](docs/ACTS-STEPS.md#用任意种子试跑推荐策略) · [训练与评测工作量](docs/results-acts/BUDGET.md) · [两人分工](docs/COOP.md) · [安装与自检](docs/ACTS.md#先跑两局自检)
 
 下载[配对开局看板](https://raw.githubusercontent.com/Shunshun-2007/sts2-duo-rl/main/docs/results-acts/followup.html)后本地打开，可在五批开局中选 24 项对照，筛选挽回与失去的队局。
 

@@ -91,12 +91,13 @@ def episode(r):
 
 def ui(items,names,split):
     from local_review import render
-    label = "独立留出" if split=="test" else "开发集"
+    label = {"test":"独立留出","dev":"开发集","diagnostic":"自选种子"}[split]
     html = render(items,names,MODE,False)
     changes = [
        ('"diagnostic":"自选种子"',f'"{split}":"{label}"'),
        ("仅运行单进程参考策略。自选种子不计入正式成绩。",
-        "已从头重跑并核对原对局的完整轨迹。这里的单进程重放只用于复盘，未再计分。"),
+          "本机自选开局，两名猎手在同一进程使用各自观察，不计入正式成绩。" if split=="diagnostic" else
+          "已从头重跑并核对原对局的完整轨迹。这里的单进程重放只用于复盘，未再计分。"),
        ("分数是同一帧内的原始策略输出，不能解读为胜率。",
         "分数用于本次动作排序，含启用的策略修正，不能解读为胜率。"),
        ("['战后奖励',s=>s.kind==='REWARD']",

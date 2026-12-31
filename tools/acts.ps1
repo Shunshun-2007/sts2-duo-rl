@@ -2,13 +2,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps','custom')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
     [string[]]$Models,[int]$Size=0,[switch]$Published,[switch]$VerifyOnly,
     [string]$Parent, [string]$Out, [switch]$Fast, [switch]$WithPath, [switch]$Continued, [switch]$Prepared,
-    [switch]$Rescue,[switch]$Mirror,[switch]$Visible,[switch]$Focus,[switch]$Adapt,[switch]$Deck,[string]$Game,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
+    [switch]$Rescue,[switch]$Mirror,[switch]$Visible,[switch]$Focus,[switch]$Adapt,[switch]$Deck,[string]$Game,[string]$Seed,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -37,7 +37,17 @@ if ($Fast) {
     if (!(Test-Path -LiteralPath $Native)) {throw 'Build with .\tools\duo.ps1 Native or omit -Fast.'}
     $Extra+=@('--native',$Native)
 }
-if ($Phase -like '*-steps') {
+if ($PSBoundParameters.ContainsKey('Seed') -and $Phase -ne 'custom') {throw 'Seed is only allowed in custom, unscored sessions.'}
+if ($Phase -eq 'custom') {
+    $Unsupported=@('Size','Count','Until','Published','VerifyOnly','Split','Reps','WithPath','Continued','Prepared','Rescue','Mirror','Visible','Focus','Adapt','Deck') |
+        Where-Object {$PSBoundParameters.ContainsKey($_)}
+    if (!$Seed -or !$Game -or $Unsupported -or ($PSBoundParameters.ContainsKey('Index') -and $Index -lt 0) -or ($PSBoundParameters.ContainsKey('Models') -and !$Models)) {
+        throw 'Choose Game, a 12-symbol Seed, and optionally one or two fixed Models and a nonnegative Index.'
+    }
+    if ($Index -eq -1) {$Index=0}
+    if ($Models) {$Extra+='--keys';$Extra+=$Models}
+    & $Machine.python -B -u "$PSScriptRoot\act_custom.py" run --parent $Parent --out $Out --pck (Join-Path $Game 'SlayTheSpire2.pck') --seed $Seed --index $Index @Extra
+} elseif ($Phase -like '*-steps') {
     if (!$Game -or $Size -or $Until -or $VerifyOnly -or $Published -or $Split -ne 'test') {throw 'Follow-up replays require Game and the published test split.'}
     if ($Models -or $Index -ge 0) {
         if ($Models.Count -ne 2 -or $Index -lt 0) {throw 'Specify two distinct models and a team index.'}
