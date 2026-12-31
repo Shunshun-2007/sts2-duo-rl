@@ -83,6 +83,8 @@ python -B -S tools\act_encounter.py model
 
 ## 两席分进程
 
+本机离线重打 `vs-early` 的 1,536 局，每一局都与原记录吻合。甲提交 325,766 次操作，乙提交 326,066 次，合计 651,832 次。原来的 286 局过幕和 245 局二幕开头连胜均能复现。[分批回执](results-acts-encounter/seats.json)可独立核对。
+
 想直接看出牌，可以先用[两局逐步对照](ACTS-STEPS.md)重跑一组同开局。用“专训出牌”按钮跳到目标模块生效的决策。若保留了本机全量测试，还可以用 `python -B -S tools\act_followup_book.py encounters --pck "$Game\SlayTheSpire2.pck"` 汇总逐层记录。
 
 用 `.\tools\quiet.ps1 acts Run -Options @{Phase='encounter-twin';Fast=$true}` 复跑 `vs-early` 的同一批队局。两个进程各自从本席可见的敌人标识选择权重，主机不会告知应该调用哪种敌人的策略。每次答复只有席位、顺序号与动作下标。核对完整对局摘要、每席调用数和宿主计数。发布者运行 `python -B -S tools\act_encounter_twin.py export` 后，可运行 `python -B -S tools\act_encounter_twin.py verify` 验证。离线复跑不增加独立样本，也不能替代真实联机测试。
