@@ -169,3 +169,17 @@ python -B -S tools\act_duel_flow.py --relative
 ```
 
 运行需要对应的正式证据。首次生成 `flow.md` 时加 `--write`。补充实验使用第二条命令，评分方式见 [ACTS-RELATIVE.md](ACTS-RELATIVE.md)。
+
+## 本机同时使用其他程序时
+
+长任务可在 `quiet.ps1` 的 `Options` 里加 `ReserveMemory=$true`，开启额外的内存检查。适用于 `duel` 和 `relative` 的训练、开发、测试与分席复验，包括 `VerifyOnly`。仍为一个宿主、空闲优先级和单线程计算。示例中的开发集命令可在中断后原样重跑。
+
+```powershell
+python -B -S tools\act_reserve.py --probe
+.\tools\quiet.ps1 acts Run -Options @{Phase='duel-dev';Fast=$true;ReserveMemory=$true}
+```
+
+- Windows 同时报告可用物理内存和还能提交的内存。启动前需要连续两次、间隔 10 秒达到 1,740 与 2,550 MiB。需要另开两个席位进程时为 2,100 与 3,550 MiB。等候最多 90 分钟，超时后退出。
+- 运行时每 10 秒采样。连续三次出现可用物理内存不足 960 MiB 或可提交内存不足 1,080 MiB，会在下一个批次边界请求停机。如果任一项低于 760 或 820 MiB，分别按对应指标立即发出请求。正在执行的批次仍会结束，无法保证瞬时峰值。
+- 停机通过已有的 `STOP` 机制，命令按中断返回。监测器只尝试清理自己创建、内容仍相符的标记，不覆盖已有的手动暂停。恢复时重新运行同一命令，已完成的批次要重新核对。程序不会自动改种子、关其他应用或替你重启训练。
+- 监测只在当前命令期间有效。时间统计要区分批次内部计时和等候、重新核验所用的墙钟时间。

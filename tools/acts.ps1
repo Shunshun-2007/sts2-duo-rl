@@ -8,7 +8,7 @@ param(
     [int[]]$Reps=@(9901),[int]$Until=0,
     [string[]]$Models,[int]$Size=0,[switch]$Published,[switch]$VerifyOnly,
     [string]$Parent, [string]$Out, [switch]$Fast, [switch]$WithPath, [switch]$Continued, [switch]$Prepared,
-    [switch]$Rescue,[switch]$Mirror,[switch]$Visible,[switch]$Focus,[switch]$Adapt,[switch]$Deck,[string]$Game,[string]$Seed,[string]$Folder,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
+    [switch]$Rescue,[switch]$Mirror,[switch]$Visible,[switch]$Focus,[switch]$Adapt,[switch]$Deck,[switch]$ReserveMemory,[string]$Game,[string]$Seed,[string]$Folder,[int]$Index=-1,[ValidateSet('dev','test')][string]$Split='test'
 )
 $ErrorActionPreference='Stop'
 $Root=Split-Path -Parent $PSScriptRoot
@@ -44,10 +44,17 @@ if ($Phase -in @('custom','custom-twin','duel-custom')) {
         Where-Object {$PSBoundParameters.ContainsKey($_)}
     if ($Unsupported) {throw 'Unsupported option for an unscored custom session.'}
 }
+$ReserveArgs=@()
+if ($ReserveMemory) {
+    if ($Phase -notin @('duel-train','duel-dev','duel-test','duel-twin','relative-train','relative-dev','relative-test','relative-twin')) {
+        throw 'ReserveMemory supports resumable duel and relative training, evaluation, and seat checks.'
+    }
+    $ReserveArgs+=Join-Path $PSScriptRoot 'act_reserve.py'
+}
 if ($Phase -in @('relative-dev','relative-test')) {
     if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split')) {throw 'Use the fixed comparison of both formulas.'}
     if ($VerifyOnly) {$Extra+='--audit'}
-    & $Machine.python -B -u "$PSScriptRoot\act_relative_eval.py" ($Phase.Substring(9)) --parent $Parent --out $Out --until $Until @Extra
+    & $Machine.python -B -u @ReserveArgs "$PSScriptRoot\act_relative_eval.py" ($Phase.Substring(9)) --parent $Parent --out $Out --until $Until @Extra
 } elseif ($Phase -in @('relative-selftest','relative-qa','relative-train')) {
     if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split')) {throw 'Use the fixed relative training protocol.'}
     if ($Phase -eq 'relative-selftest') {
@@ -56,7 +63,7 @@ if ($Phase -in @('relative-dev','relative-test')) {
     } else {
         if ($VerifyOnly) {$Extra+='--audit'}
         $Operation=$Phase.Substring(9)
-        & $Machine.python -B -u "$PSScriptRoot\act_relative.py" $Operation --parent $Parent --out $Out --until $Until @Extra
+        & $Machine.python -B -u @ReserveArgs "$PSScriptRoot\act_relative.py" $Operation --parent $Parent --out $Out --until $Until @Extra
     }
 } elseif ($Phase -in @('duel-steps','relative-steps')) {
     if ($Phase -eq 'relative-steps') {$Extra+='--relative'}
@@ -71,12 +78,12 @@ if ($Phase -in @('relative-dev','relative-test')) {
     if ($Phase -like 'relative-*') {$Extra+='--relative'}
     if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split') -or ($Phase -like '*-twin-qa' -and $VerifyOnly)) {throw 'Choose the registered offline duel replay.'}
     $Operation=if ($Phase -like '*-twin-qa') {'qa'} elseif ($VerifyOnly) {'export'} else {'run'}
-    & $Machine.python -B -u "$PSScriptRoot\act_duel_twin.py" $Operation --parent $Parent --out $Out --until $Until @Extra
+    & $Machine.python -B -u @ReserveArgs "$PSScriptRoot\act_duel_twin.py" $Operation --parent $Parent --out $Out --until $Until @Extra
 } elseif ($Phase -in @('duel-eval-qa','duel-dev','duel-test')) {
     if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split')) {throw 'Use the locked Standard A10 evaluation protocol.'}
     if ($VerifyOnly) {$Extra+='--audit'}
     $Operation=if ($Phase -eq 'duel-eval-qa') {'qa'} else {$Phase.Substring(5)}
-    & $Machine.python -B -u "$PSScriptRoot\act_duel_eval.py" $Operation --parent $Parent --out $Out --until $Until @Extra
+    & $Machine.python -B -u @ReserveArgs "$PSScriptRoot\act_duel_eval.py" $Operation --parent $Parent --out $Out --until $Until @Extra
 } elseif ($Phase -eq 'duel-selftest') {
     if ($Until -or $VerifyOnly -or $Models -or $Size -or $Published -or $Game) {throw 'Numerical self-test takes no study options.'}
     & $Machine.python -B -u "$PSScriptRoot\test_act_duel.py" --model -v
@@ -84,12 +91,12 @@ if ($Phase -in @('relative-dev','relative-test')) {
     if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split')) {throw 'Use the fixed Standard A10 training protocol.'}
     if ($VerifyOnly) {$Extra+='--audit'}
     $Operation=$Phase.Substring(5)
-    & $Machine.python -B -u "$PSScriptRoot\act_duel.py" $Operation --parent $Parent --out $Out --until $Until @Extra
+    & $Machine.python -B -u @ReserveArgs "$PSScriptRoot\act_duel.py" $Operation --parent $Parent --out $Out --until $Until @Extra
 } elseif ($Phase -eq 'duel-bank') {
     if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split')) {throw 'Use the fixed Standard A10 training bank.'}
     if ($VerifyOnly) {$Extra+='--audit'}
     if ($VerifyOnly -and (Test-Path -LiteralPath (Join-Path $Root 'models\acts-v2\duel\bank.json'))) {
-        & $Machine.python -B -u "$PSScriptRoot\act_duel.py" compare-bank --parent $Parent --out $Out --until $Until @Extra
+        & $Machine.python -B -u @ReserveArgs "$PSScriptRoot\act_duel.py" compare-bank --parent $Parent --out $Out --until $Until @Extra
     } else {
         & $Machine.python -B -u "$PSScriptRoot\act_duel_bank.py" run --parent $Parent --out $Out --until $Until @Extra
     }
