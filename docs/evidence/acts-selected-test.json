@@ -1,0 +1,188 @@
+{
+  "design": {
+    "schema": "silent-selected-missing-cells/1",
+    "source": {
+      "duel": "be1f5a75b0666e409fbabe918289878aa2b08714dcba1c5e9668df82af7e07ed",
+      "relative": "1d5101ca7cd8a39cd80706151fa048f641f093fad92556be5d11d57e6230b087"
+    },
+    "choice": {
+      "absolute": {
+        "Boss": "384",
+        "Elite": "384"
+      },
+      "relative-both": {
+        "Boss": "384",
+        "Elite": "384"
+      },
+      "winner": "relative-boss"
+    },
+    "arms": [
+      "rest-combat",
+      "elite",
+      "split-boss",
+      "selected",
+      "absolute"
+    ],
+    "deployments": {
+      "rest-combat": {
+        "split": [],
+        "models": {}
+      },
+      "elite": {
+        "split": [],
+        "models": {
+          "Elite": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266"
+        }
+      },
+      "split-boss": {
+        "split": [
+          "Boss"
+        ],
+        "models": {
+          "Boss": "3e49f445560dbb79dd251491251ba0fb846c541abd3c792efb79b5055bf884ad"
+        }
+      },
+      "selected": {
+        "split": [
+          "Boss"
+        ],
+        "models": {
+          "Elite": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266",
+          "Boss": "3e49f445560dbb79dd251491251ba0fb846c541abd3c792efb79b5055bf884ad"
+        }
+      },
+      "absolute": {
+        "split": [],
+        "models": {
+          "Elite": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266",
+          "Boss": "5dc1c9b2ee85f6474847b622b246aea4a13cf69ce907398431fd9c2a8eb687ed"
+        }
+      }
+    },
+    "reuse": {
+      "duel": {
+        "rest-combat": "rest-combat",
+        "elite": "elite",
+        "absolute": "duo"
+      },
+      "relative": {
+        "rest-combat": "rest-combat",
+        "selected": "relative-boss",
+        "absolute": "absolute"
+      }
+    },
+    "missing": {
+      "duel": [
+        "split-boss",
+        "selected"
+      ],
+      "relative": [
+        "elite",
+        "split-boss"
+      ]
+    },
+    "seeds": {
+      "duel": "02ba25231b49bf907dc64b3bd7fd8d02643eea40c7f75752b6958fd84f1d69fe",
+      "relative": "419914a06caa7b20ebdb05b14e836692a34ef247037cf358fc93c79c481c3408"
+    },
+    "comparisons": [
+      [
+        "rest-combat",
+        "selected",
+        "entry"
+      ],
+      [
+        "rest-combat",
+        "elite",
+        "entry"
+      ],
+      [
+        "rest-combat",
+        "split-boss",
+        "entry"
+      ],
+      [
+        "split-boss",
+        "selected",
+        "entry"
+      ],
+      [
+        "elite",
+        "selected",
+        "entry"
+      ],
+      [
+        "rest-combat",
+        "elite",
+        "survival"
+      ],
+      [
+        "rest-combat",
+        "split-boss",
+        "fast"
+      ],
+      [
+        "elite",
+        "selected",
+        "fast"
+      ],
+      [
+        "absolute",
+        "selected",
+        "entry"
+      ],
+      [
+        "absolute",
+        "selected",
+        "fast"
+      ]
+    ],
+    "edges": [
+      [
+        "rest-combat",
+        "elite",
+        "Elite"
+      ],
+      [
+        "split-boss",
+        "selected",
+        "Elite"
+      ],
+      [
+        "rest-combat",
+        "split-boss",
+        "Boss"
+      ],
+      [
+        "elite",
+        "selected",
+        "Boss"
+      ],
+      [
+        "absolute",
+        "selected",
+        "Boss"
+      ],
+      [
+        "elite",
+        "absolute",
+        "Boss"
+      ]
+    ],
+    "chunks": 128,
+    "reason": "Supplement after dev preselection, registered during original runs before reviewing outcomes. Reuse both holdouts. No re-selection or new independent seeds. Single paired Holm family of ten descriptive comparisons across the union. Block stability only descriptive.",
+    "analysis": {
+      "act_selected": "9a89a00f73c2c1a1e8010816e5633575d5aa9c010f922dabb615fcb267efae16",
+      "act_selected_run": "3aea111d1e096d00200fe8f6cba73e910dced14175ac6169d976e075a4be7edc",
+      "act_selected_stats": "50e9c58d44de2a4aecfd3812f95700ee1fe2fa29893ba378755bef52126d0610",
+      "act_duel_protocol": "54eeec53945fed985387a0978e717b9bbe00b97ed991a5acf58de8e5fcf4ebfc",
+      "act_duel_run": "d2f03ae7dfe083b99bcce37d1ebb14428c8d5756eaf0c84beed299de7612d00f",
+      "act_duel_stats": "c0cce1642e455f59190a6659172334d9bfe11d330a2b551724c808c1ac4df756",
+      "act_relative_eval": "0e697ecfdd4a072e32763423e87afb5a7ef0b72c129033613876bc2f3bf3468e",
+      "act_relative_model": "183f30133f3a9519524fabd7a892f112312322057eae938d9c02c4d10fbc3876",
+      "act_duel_eval": "31a4b158889ce012a7b85ba1171aeb1d7f0e0028d47d5f236e6fcee4c19e7ad9"
+    }
+  },
+  "id": "dc54fa407b4cdcd4ab519099e9286f73a3454c2299a8d95efe2c352e5431064b",
+  "utc": "2027-01-01T18:00:58.209697+00:00"
+}

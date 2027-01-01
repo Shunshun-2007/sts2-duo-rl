@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps','custom','custom-twin','duel-custom','duel-bank','duel-qa','duel-train','duel-selftest','duel-eval-qa','duel-dev','duel-test','duel-twin-qa','duel-twin','duel-steps','relative-selftest','relative-qa','relative-train','relative-dev','relative-test','relative-twin','relative-twin-qa','relative-steps')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps','custom','custom-twin','selected-duel','selected-relative','duel-custom','duel-bank','duel-qa','duel-train','duel-selftest','duel-eval-qa','duel-dev','duel-test','duel-twin-qa','duel-twin','duel-steps','relative-selftest','relative-qa','relative-train','relative-dev','relative-test','relative-twin','relative-twin-qa','relative-steps')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
@@ -46,12 +46,18 @@ if ($Phase -in @('custom','custom-twin','duel-custom')) {
 }
 $ReserveArgs=@()
 if ($ReserveMemory) {
-    if ($Phase -notin @('duel-train','duel-dev','duel-test','duel-twin','relative-train','relative-dev','relative-test','relative-twin')) {
+    if ($Phase -notin @('selected-duel','selected-relative','duel-train','duel-dev','duel-test','duel-twin','relative-train','relative-dev','relative-test','relative-twin')) {
         throw 'ReserveMemory supports resumable duel and relative training, evaluation, and seat checks.'
     }
     $ReserveArgs+=Join-Path $PSScriptRoot 'act_reserve.py'
 }
-if ($Phase -in @('relative-dev','relative-test')) {
+if ($Phase -in @('selected-duel','selected-relative')) {
+    if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split') -or $PSBoundParameters.ContainsKey('Index')) {
+        throw 'Choose one frozen source for the selected-policy ablation.'
+    }
+    if ($VerifyOnly) {$Extra+='--audit'}
+    & $Machine.python -B -u @ReserveArgs "$PSScriptRoot\act_selected.py" run --panel ($Phase.Substring(9)) --parent $Parent --out $Out --until $Until @Extra
+} elseif ($Phase -in @('relative-dev','relative-test')) {
     if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split')) {throw 'Use the fixed comparison of both formulas.'}
     if ($VerifyOnly) {$Extra+='--audit'}
     & $Machine.python -B -u @ReserveArgs "$PSScriptRoot\act_relative_eval.py" ($Phase.Substring(9)) --parent $Parent --out $Out --until $Until @Extra

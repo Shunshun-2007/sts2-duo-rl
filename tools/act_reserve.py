@@ -7,7 +7,7 @@ import time
 import uuid
 
 TOOLS = Path(__file__).resolve().parent
-SCRIPTS = {"act_duel.py","act_relative.py","act_duel_eval.py","act_relative_eval.py","act_duel_twin.py"}
+SCRIPTS = {"act_duel.py","act_relative.py","act_duel_eval.py","act_relative_eval.py","act_duel_twin.py","act_selected.py"}
 
 
 def free_mib():
