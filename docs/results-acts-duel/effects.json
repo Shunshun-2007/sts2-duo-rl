@@ -1,0 +1,1825 @@
+{
+  "source": "0f39efc2ba185bee042c0d419d1a88cad3c22b6843be3dcfb75af06b24a67787",
+  "groups": {
+    "rest-combat": {
+      "n": 2560,
+      "entry": {
+        "success": 488,
+        "n": 2560,
+        "rate": 0.190625,
+        "ci": [
+          0.17587714723126768,
+          0.20629993920659573
+        ]
+      },
+      "first": {
+        "n": 1672,
+        "wins": 990,
+        "rate": {
+          "success": 990,
+          "n": 1672,
+          "rate": 0.5921052631578947,
+          "ci": [
+            0.5683640966786169,
+            0.6154241718230721
+          ]
+        },
+        "deaths": 682,
+        "left": 0,
+        "down": 829,
+        "safe": 843,
+        "mean_hp": 27.708133971291865
+      },
+      "all": {
+        "n": 2025,
+        "wins": 1161,
+        "rate": {
+          "success": 1161,
+          "n": 2025,
+          "rate": 0.5733333333333334,
+          "ci": [
+            0.5516725614377956,
+            0.5947164029185604
+          ]
+        },
+        "deaths": 864,
+        "left": 0,
+        "down": 1053,
+        "safe": 972,
+        "mean_hp": 26.16888888888889
+      },
+      "boss": {
+        "n": 1370,
+        "wins": 488,
+        "rate": {
+          "success": 488,
+          "n": 1370,
+          "rate": 0.3562043795620438,
+          "ci": [
+            0.33128094528098395,
+            0.3819319604219713
+          ]
+        },
+        "deaths": 882,
+        "left": 0,
+        "down": 1038,
+        "safe": 332,
+        "mean_hp": 10.375182481751825
+      },
+      "fast": 321,
+      "first2": 476,
+      "both2": 435,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.519140625,
+      "farthest": 33,
+      "cause": {
+        "1": {
+          "elite": 864,
+          "boss": 882,
+          "normal": 326
+        },
+        "2": {
+          "elite": 119,
+          "normal": 366,
+          "boss": 3
+        },
+        "3": {}
+      },
+      "uses": 19907,
+      "picks": 27139,
+      "priority": [
+        {
+          "success": 244,
+          "n": 1280,
+          "rate": 0.190625,
+          "ci": [
+            0.17004468614489487,
+            0.21305671274004828
+          ]
+        },
+        {
+          "success": 244,
+          "n": 1280,
+          "rate": 0.190625,
+          "ci": [
+            0.17004468614489487,
+            0.21305671274004828
+          ]
+        }
+      ],
+      "losses": {
+        "PHROG_PARASITE": 193,
+        "TERROR_EEL": 153,
+        "SOUL_FYSH": 106,
+        "VANTOM": 123,
+        "BYGONE_EFFIGY": 119,
+        "LAGAVULIN_MATRIARCH": 168,
+        "CEREMONIAL_BEAST": 150,
+        "CALCIFIED_CULTIST+SEAPUNK": 33,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 3,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 255,
+        "CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 28,
+        "BYRDONIS": 100,
+        "VINE_SHAMBLER": 10,
+        "CORPSE_SLUG+CORPSE_SLUG+CORPSE_SLUG": 11,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 195,
+        "WATERFALL_GIANT": 140,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 17,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 25,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "TWIG_SLIME_M+FLYCONID": 6,
+        "NIBBIT+NIBBIT": 33,
+        "TWO_TAILED_RAT+TWO_TAILED_RAT+TWO_TAILED_RAT": 14,
+        "SEWER_CLAM": 28,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 6,
+        "LEAF_SLIME_M+FLYCONID": 3,
+        "SNAPPING_JAXFRUIT+FLYCONID": 16,
+        "GREMLIN_MERC": 1,
+        "LEAF_SLIME_M+SLITHERING_STRANGLER": 5,
+        "SKULKING_COLONY": 44,
+        "HAUNTED_SHIP": 8,
+        "FOSSIL_STALKER": 13,
+        "CROSSBOW_RUBY_RAIDER+AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "SEAPUNK": 2,
+        "FOGMOG": 6,
+        "MAWLER": 4,
+        "TRACKER_RUBY_RAIDER+AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 6,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "LEAF_SLIME_S+LEAF_SLIME_S+SLITHERING_STRANGLER": 1,
+        "LEAF_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 1,
+        "ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CORPSE_SLUG+CORPSE_SLUG": 4,
+        "PUNCH_CONSTRUCT": 3,
+        "NIBBIT": 2,
+        "AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 2,
+        "INKLET+INKLET+INKLET": 6,
+        "ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "LIVING_FOG": 5,
+        "TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "CUBEX_CONSTRUCT": 4,
+        "BRUTE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "LEAF_SLIME_S+LEAF_SLIME_M+TWIG_SLIME_S": 1,
+        "TWIG_SLIME_M+SLITHERING_STRANGLER": 2,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "TOADPOLE+TOADPOLE": 1,
+        "BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1
+      }
+    },
+    "elite": {
+      "n": 2560,
+      "entry": {
+        "success": 511,
+        "n": 2560,
+        "rate": 0.199609375,
+        "ci": [
+          0.18458100014823361,
+          0.2155379133248939
+        ]
+      },
+      "first": {
+        "n": 1672,
+        "wins": 1062,
+        "rate": {
+          "success": 1062,
+          "n": 1672,
+          "rate": 0.6351674641148325,
+          "ci": [
+            0.6118081117468235,
+            0.6579071394309799
+          ]
+        },
+        "deaths": 610,
+        "left": 0,
+        "down": 775,
+        "safe": 897,
+        "mean_hp": 30.29007177033493
+      },
+      "all": {
+        "n": 2042,
+        "wins": 1271,
+        "rate": {
+          "success": 1271,
+          "n": 2042,
+          "rate": 0.6224289911851126,
+          "ci": [
+            0.6011912222251313,
+            0.6432069924284226
+          ]
+        },
+        "deaths": 771,
+        "left": 0,
+        "down": 996,
+        "safe": 1046,
+        "mean_hp": 28.909402546523015
+      },
+      "boss": {
+        "n": 1451,
+        "wins": 511,
+        "rate": {
+          "success": 511,
+          "n": 1451,
+          "rate": 0.352170916609235,
+          "ci": [
+            0.32801404436255127,
+            0.37710846407369386
+          ]
+        },
+        "deaths": 940,
+        "left": 0,
+        "down": 1113,
+        "safe": 338,
+        "mean_hp": 10.394900068917988
+      },
+      "fast": 346,
+      "first2": 498,
+      "both2": 454,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.754296875,
+      "farthest": 33,
+      "cause": {
+        "1": {
+          "elite": 771,
+          "boss": 940,
+          "normal": 338
+        },
+        "2": {
+          "elite": 127,
+          "normal": 380,
+          "boss": 4
+        },
+        "3": {}
+      },
+      "uses": 20286,
+      "picks": 27613,
+      "priority": [
+        {
+          "success": 252,
+          "n": 1280,
+          "rate": 0.196875,
+          "ci": [
+            0.17601209498811368,
+            0.21955190189915388
+          ]
+        },
+        {
+          "success": 259,
+          "n": 1280,
+          "rate": 0.20234375,
+          "ci": [
+            0.18124052025718584,
+            0.22522824988211554
+          ]
+        }
+      ],
+      "losses": {
+        "PHROG_PARASITE": 185,
+        "TERROR_EEL": 144,
+        "SOUL_FYSH": 112,
+        "VANTOM": 131,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 5,
+        "BYGONE_EFFIGY": 81,
+        "LAGAVULIN_MATRIARCH": 176,
+        "CEREMONIAL_BEAST": 164,
+        "CALCIFIED_CULTIST+SEAPUNK": 34,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 240,
+        "CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 29,
+        "BYRDONIS": 86,
+        "VINE_SHAMBLER": 8,
+        "CORPSE_SLUG+CORPSE_SLUG+CORPSE_SLUG": 11,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 214,
+        "WATERFALL_GIANT": 143,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 24,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 18,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "TWIG_SLIME_M+FLYCONID": 6,
+        "TWO_TAILED_RAT+TWO_TAILED_RAT+TWO_TAILED_RAT": 13,
+        "SEWER_CLAM": 30,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 7,
+        "LEAF_SLIME_M+FLYCONID": 2,
+        "NIBBIT+NIBBIT": 30,
+        "SNAPPING_JAXFRUIT+FLYCONID": 19,
+        "GREMLIN_MERC": 5,
+        "LEAF_SLIME_M+SLITHERING_STRANGLER": 3,
+        "SKULKING_COLONY": 35,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 8,
+        "HAUNTED_SHIP": 7,
+        "CUBEX_CONSTRUCT": 3,
+        "CROSSBOW_RUBY_RAIDER+AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "FOSSIL_STALKER": 15,
+        "FOGMOG": 7,
+        "MAWLER": 6,
+        "TRACKER_RUBY_RAIDER+AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "SEAPUNK": 2,
+        "TOADPOLE+TOADPOLE": 3,
+        "LEAF_SLIME_S+LEAF_SLIME_S+SLITHERING_STRANGLER": 1,
+        "LEAF_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 2,
+        "ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CORPSE_SLUG+CORPSE_SLUG": 4,
+        "PUNCH_CONSTRUCT": 3,
+        "CROSSBOW_RUBY_RAIDER+AXE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 2,
+        "ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "LIVING_FOG": 5,
+        "TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "NIBBIT": 1,
+        "INKLET+INKLET+INKLET": 3,
+        "ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "LEAF_SLIME_S+LEAF_SLIME_M+TWIG_SLIME_S": 1,
+        "TWIG_SLIME_M+SLITHERING_STRANGLER": 2,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER": 2,
+        "FUZZY_WURM_CRAWLER": 2,
+        "CROSSBOW_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "SLUDGE_SPINNER": 1
+      }
+    },
+    "boss": {
+      "n": 2560,
+      "entry": {
+        "success": 530,
+        "n": 2560,
+        "rate": 0.20703125,
+        "ci": [
+          0.19178037075859755,
+          0.2231600520045307
+        ]
+      },
+      "first": {
+        "n": 1672,
+        "wins": 990,
+        "rate": {
+          "success": 990,
+          "n": 1672,
+          "rate": 0.5921052631578947,
+          "ci": [
+            0.5683640966786169,
+            0.6154241718230721
+          ]
+        },
+        "deaths": 682,
+        "left": 0,
+        "down": 829,
+        "safe": 843,
+        "mean_hp": 27.708133971291865
+      },
+      "all": {
+        "n": 2025,
+        "wins": 1161,
+        "rate": {
+          "success": 1161,
+          "n": 2025,
+          "rate": 0.5733333333333334,
+          "ci": [
+            0.5516725614377956,
+            0.5947164029185604
+          ]
+        },
+        "deaths": 864,
+        "left": 0,
+        "down": 1053,
+        "safe": 972,
+        "mean_hp": 26.16888888888889
+      },
+      "boss": {
+        "n": 1370,
+        "wins": 530,
+        "rate": {
+          "success": 530,
+          "n": 1370,
+          "rate": 0.38686131386861317,
+          "ci": [
+            0.3614221914090908,
+            0.4129331404891735
+          ]
+        },
+        "deaths": 840,
+        "left": 0,
+        "down": 1023,
+        "safe": 347,
+        "mean_hp": 11.485401459854014
+      },
+      "fast": 418,
+      "first2": 521,
+      "both2": 475,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.65546875,
+      "farthest": 31,
+      "cause": {
+        "1": {
+          "elite": 864,
+          "boss": 840,
+          "normal": 326
+        },
+        "2": {
+          "elite": 133,
+          "normal": 393,
+          "boss": 4
+        },
+        "3": {}
+      },
+      "uses": 20137,
+      "picks": 27346,
+      "priority": [
+        {
+          "success": 273,
+          "n": 1280,
+          "rate": 0.21328125,
+          "ci": [
+            0.19171601049197892,
+            0.23656230615139015
+          ]
+        },
+        {
+          "success": 257,
+          "n": 1280,
+          "rate": 0.20078125,
+          "ci": [
+            0.17974603594215224,
+            0.22360708469656806
+          ]
+        }
+      ],
+      "losses": {
+        "PHROG_PARASITE": 193,
+        "TERROR_EEL": 153,
+        "SOUL_FYSH": 90,
+        "VANTOM": 115,
+        "BYGONE_EFFIGY": 119,
+        "LAGAVULIN_MATRIARCH": 157,
+        "CEREMONIAL_BEAST": 145,
+        "WATERFALL_GIANT": 141,
+        "CALCIFIED_CULTIST+SEAPUNK": 33,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 3,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 255,
+        "CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 28,
+        "BYRDONIS": 100,
+        "VINE_SHAMBLER": 10,
+        "CORPSE_SLUG+CORPSE_SLUG+CORPSE_SLUG": 11,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 192,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 17,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 25,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "TWIG_SLIME_M+FLYCONID": 6,
+        "NIBBIT+NIBBIT": 33,
+        "TWO_TAILED_RAT+TWO_TAILED_RAT+TWO_TAILED_RAT": 14,
+        "SEWER_CLAM": 28,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 6,
+        "LEAF_SLIME_M+FLYCONID": 3,
+        "SNAPPING_JAXFRUIT+FLYCONID": 16,
+        "GREMLIN_MERC": 1,
+        "LEAF_SLIME_M+SLITHERING_STRANGLER": 5,
+        "SKULKING_COLONY": 44,
+        "HAUNTED_SHIP": 8,
+        "FOSSIL_STALKER": 13,
+        "CROSSBOW_RUBY_RAIDER+AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "SEAPUNK": 2,
+        "FOGMOG": 6,
+        "MAWLER": 4,
+        "TRACKER_RUBY_RAIDER+AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 6,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "LEAF_SLIME_S+LEAF_SLIME_S+SLITHERING_STRANGLER": 1,
+        "LEAF_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 1,
+        "ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CORPSE_SLUG+CORPSE_SLUG": 4,
+        "PUNCH_CONSTRUCT": 3,
+        "NIBBIT": 2,
+        "AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 2,
+        "INKLET+INKLET+INKLET": 6,
+        "ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "LIVING_FOG": 5,
+        "TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "CUBEX_CONSTRUCT": 4,
+        "BRUTE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "LEAF_SLIME_S+LEAF_SLIME_M+TWIG_SLIME_S": 1,
+        "TWIG_SLIME_M+SLITHERING_STRANGLER": 2,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "TOADPOLE+TOADPOLE": 1,
+        "BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1
+      }
+    },
+    "duo": {
+      "n": 2560,
+      "entry": {
+        "success": 554,
+        "n": 2560,
+        "rate": 0.21640625,
+        "ci": [
+          0.20088570126248456,
+          0.2327766279722236
+        ]
+      },
+      "first": {
+        "n": 1672,
+        "wins": 1062,
+        "rate": {
+          "success": 1062,
+          "n": 1672,
+          "rate": 0.6351674641148325,
+          "ci": [
+            0.6118081117468235,
+            0.6579071394309799
+          ]
+        },
+        "deaths": 610,
+        "left": 0,
+        "down": 775,
+        "safe": 897,
+        "mean_hp": 30.29007177033493
+      },
+      "all": {
+        "n": 2042,
+        "wins": 1271,
+        "rate": {
+          "success": 1271,
+          "n": 2042,
+          "rate": 0.6224289911851126,
+          "ci": [
+            0.6011912222251313,
+            0.6432069924284226
+          ]
+        },
+        "deaths": 771,
+        "left": 0,
+        "down": 996,
+        "safe": 1046,
+        "mean_hp": 28.909402546523015
+      },
+      "boss": {
+        "n": 1451,
+        "wins": 554,
+        "rate": {
+          "success": 554,
+          "n": 1451,
+          "rate": 0.3818056512749828,
+          "ci": [
+            0.3571512268731324,
+            0.4070842518999028
+          ]
+        },
+        "deaths": 897,
+        "left": 0,
+        "down": 1085,
+        "safe": 366,
+        "mean_hp": 11.272226050999311
+      },
+      "fast": 437,
+      "first2": 544,
+      "both2": 495,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.866796875,
+      "farthest": 31,
+      "cause": {
+        "1": {
+          "elite": 771,
+          "boss": 897,
+          "normal": 338
+        },
+        "2": {
+          "elite": 134,
+          "normal": 416,
+          "boss": 4
+        },
+        "3": {}
+      },
+      "uses": 20521,
+      "picks": 27847,
+      "priority": [
+        {
+          "success": 273,
+          "n": 1280,
+          "rate": 0.21328125,
+          "ci": [
+            0.19171601049197892,
+            0.23656230615139015
+          ]
+        },
+        {
+          "success": 281,
+          "n": 1280,
+          "rate": 0.21953125,
+          "ci": [
+            0.19771272589153488,
+            0.24302818875415855
+          ]
+        }
+      ],
+      "losses": {
+        "PHROG_PARASITE": 185,
+        "TERROR_EEL": 144,
+        "SOUL_FYSH": 90,
+        "VANTOM": 127,
+        "CEREMONIAL_BEAST": 160,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 5,
+        "BYGONE_EFFIGY": 81,
+        "LAGAVULIN_MATRIARCH": 165,
+        "WATERFALL_GIANT": 146,
+        "CALCIFIED_CULTIST+SEAPUNK": 34,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 240,
+        "CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 29,
+        "BYRDONIS": 86,
+        "VINE_SHAMBLER": 8,
+        "CORPSE_SLUG+CORPSE_SLUG+CORPSE_SLUG": 11,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 209,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 24,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 18,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "TWIG_SLIME_M+FLYCONID": 6,
+        "TWO_TAILED_RAT+TWO_TAILED_RAT+TWO_TAILED_RAT": 13,
+        "SEWER_CLAM": 30,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 7,
+        "LEAF_SLIME_M+FLYCONID": 2,
+        "NIBBIT+NIBBIT": 30,
+        "SNAPPING_JAXFRUIT+FLYCONID": 19,
+        "GREMLIN_MERC": 5,
+        "LEAF_SLIME_M+SLITHERING_STRANGLER": 3,
+        "SKULKING_COLONY": 35,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 8,
+        "HAUNTED_SHIP": 7,
+        "CUBEX_CONSTRUCT": 3,
+        "CROSSBOW_RUBY_RAIDER+AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "FOSSIL_STALKER": 15,
+        "FOGMOG": 7,
+        "MAWLER": 6,
+        "TRACKER_RUBY_RAIDER+AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "SEAPUNK": 2,
+        "TOADPOLE+TOADPOLE": 3,
+        "LEAF_SLIME_S+LEAF_SLIME_S+SLITHERING_STRANGLER": 1,
+        "LEAF_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 2,
+        "ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CORPSE_SLUG+CORPSE_SLUG": 4,
+        "PUNCH_CONSTRUCT": 3,
+        "CROSSBOW_RUBY_RAIDER+AXE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 2,
+        "ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "LIVING_FOG": 5,
+        "TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "NIBBIT": 1,
+        "INKLET+INKLET+INKLET": 3,
+        "ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1,
+        "LEAF_SLIME_S+LEAF_SLIME_M+TWIG_SLIME_S": 1,
+        "TWIG_SLIME_M+SLITHERING_STRANGLER": 2,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+AXE_RUBY_RAIDER": 2,
+        "FUZZY_WURM_CRAWLER": 2,
+        "CROSSBOW_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "SLUDGE_SPINNER": 1
+      }
+    }
+  },
+  "native": {
+    "abandoned": 0,
+    "aborts": 0,
+    "caps": 0,
+    "choice_order": 0,
+    "deaths": 10240,
+    "debug": 0,
+    "decisions": 4277532,
+    "errors": 0,
+    "order": 0,
+    "overflows": 0,
+    "refused": 0,
+    "teams": 10240,
+    "unknown": 0,
+    "unmapped": 0,
+    "wins": 0
+  },
+  "seconds": 16668.709601100214,
+  "steps_per_second": 256.6204644730065,
+  "edges": {
+    "boss|duo": {
+      "teams": 1653,
+      "seat": [
+        857,
+        796
+      ]
+    },
+    "elite|duo": {
+      "teams": 1449,
+      "seat": [
+        723,
+        726
+      ]
+    },
+    "rest-combat|boss": {
+      "teams": 1368,
+      "seat": [
+        688,
+        680
+      ]
+    },
+    "rest-combat|elite": {
+      "teams": 1653,
+      "seat": [
+        857,
+        796
+      ]
+    }
+  },
+  "primary": [
+    {
+      "x": "rest-combat",
+      "y": "duo",
+      "metric": "entry",
+      "n": 2560,
+      "before": 0.190625,
+      "after": 0.21640625,
+      "diff": 0.02578125,
+      "ci": [
+        0.01484375,
+        0.037109375
+      ],
+      "plus": 143,
+      "minus": 77,
+      "neither": 1929,
+      "kept": 411,
+      "p": 1.0170551426610812e-05,
+      "left": {
+        "success": 488,
+        "n": 2560,
+        "rate": 0.190625,
+        "ci": [
+          0.17587714723126768,
+          0.20629993920659573
+        ]
+      },
+      "right": {
+        "success": 554,
+        "n": 2560,
+        "rate": 0.21640625,
+        "ci": [
+          0.20088570126248456,
+          0.2327766279722236
+        ]
+      },
+      "holm": 5.085275713305406e-05,
+      "evidence": "gain"
+    },
+    {
+      "x": "rest-combat",
+      "y": "elite",
+      "metric": "survival",
+      "n": 1672,
+      "before": 0.5921052631578947,
+      "after": 0.6351674641148325,
+      "diff": 0.0430622009569378,
+      "ci": [
+        0.02930622009569378,
+        0.056818181818181816
+      ],
+      "plus": 109,
+      "minus": 37,
+      "neither": 573,
+      "kept": 953,
+      "p": 1.980365676693407e-09,
+      "left": {
+        "success": 990,
+        "n": 1672,
+        "rate": 0.5921052631578947,
+        "ci": [
+          0.5683640966786169,
+          0.6154241718230721
+        ]
+      },
+      "right": {
+        "success": 1062,
+        "n": 1672,
+        "rate": 0.6351674641148325,
+        "ci": [
+          0.6118081117468235,
+          0.6579071394309799
+        ]
+      },
+      "holm": 1.1882194060160443e-08,
+      "evidence": "gain"
+    },
+    {
+      "x": "rest-combat",
+      "y": "boss",
+      "metric": "fast",
+      "n": 1370,
+      "before": 0.2343065693430657,
+      "after": 0.3051094890510949,
+      "diff": 0.0708029197080292,
+      "ci": [
+        0.05401459854014599,
+        0.08759124087591241
+      ],
+      "plus": 123,
+      "minus": 26,
+      "neither": 926,
+      "kept": 295,
+      "p": 2.748735875495548e-16,
+      "left": {
+        "success": 321,
+        "n": 1370,
+        "rate": 0.2343065693430657,
+        "ci": [
+          0.21263967233990091,
+          0.2574593006340874
+        ]
+      },
+      "right": {
+        "success": 418,
+        "n": 1370,
+        "rate": 0.3051094890510949,
+        "ci": [
+          0.2813001913196356,
+          0.33000867072447126
+        ]
+      },
+      "holm": 1.9241151128468837e-15,
+      "evidence": "gain"
+    },
+    {
+      "x": "rest-combat",
+      "y": "elite",
+      "metric": "entry",
+      "n": 2560,
+      "before": 0.190625,
+      "after": 0.199609375,
+      "diff": 0.008984375,
+      "ci": [
+        0.00078125,
+        0.016796875
+      ],
+      "plus": 66,
+      "minus": 43,
+      "neither": 2006,
+      "kept": 445,
+      "p": 0.03461537053818671,
+      "left": {
+        "success": 488,
+        "n": 2560,
+        "rate": 0.190625,
+        "ci": [
+          0.17587714723126768,
+          0.20629993920659573
+        ]
+      },
+      "right": {
+        "success": 511,
+        "n": 2560,
+        "rate": 0.199609375,
+        "ci": [
+          0.18458100014823361,
+          0.2155379133248939
+        ]
+      },
+      "holm": 0.05570177625132434,
+      "evidence": "uncertain"
+    },
+    {
+      "x": "rest-combat",
+      "y": "boss",
+      "metric": "entry",
+      "n": 2560,
+      "before": 0.190625,
+      "after": 0.20703125,
+      "diff": 0.01640625,
+      "ci": [
+        0.006640625,
+        0.026171875
+      ],
+      "plus": 101,
+      "minus": 59,
+      "neither": 1971,
+      "kept": 429,
+      "p": 0.001122905196234038,
+      "left": {
+        "success": 488,
+        "n": 2560,
+        "rate": 0.190625,
+        "ci": [
+          0.17587714723126768,
+          0.20629993920659573
+        ]
+      },
+      "right": {
+        "success": 530,
+        "n": 2560,
+        "rate": 0.20703125,
+        "ci": [
+          0.19178037075859755,
+          0.2231600520045307
+        ]
+      },
+      "holm": 0.004491620784936152,
+      "evidence": "gain"
+    },
+    {
+      "x": "elite",
+      "y": "duo",
+      "metric": "entry",
+      "n": 2560,
+      "before": 0.199609375,
+      "after": 0.21640625,
+      "diff": 0.016796875,
+      "ci": [
+        0.006640625,
+        0.0265625
+      ],
+      "plus": 110,
+      "minus": 67,
+      "neither": 1939,
+      "kept": 444,
+      "p": 0.0015216911970620728,
+      "left": {
+        "success": 511,
+        "n": 2560,
+        "rate": 0.199609375,
+        "ci": [
+          0.18458100014823361,
+          0.2155379133248939
+        ]
+      },
+      "right": {
+        "success": 554,
+        "n": 2560,
+        "rate": 0.21640625,
+        "ci": [
+          0.20088570126248456,
+          0.2327766279722236
+        ]
+      },
+      "holm": 0.004565073591186218,
+      "evidence": "gain"
+    },
+    {
+      "x": "boss",
+      "y": "duo",
+      "metric": "entry",
+      "n": 2560,
+      "before": 0.20703125,
+      "after": 0.21640625,
+      "diff": 0.009375,
+      "ci": [
+        0.0015625,
+        0.0171875
+      ],
+      "plus": 67,
+      "minus": 43,
+      "neither": 1963,
+      "kept": 487,
+      "p": 0.02785088812566217,
+      "left": {
+        "success": 530,
+        "n": 2560,
+        "rate": 0.20703125,
+        "ci": [
+          0.19178037075859755,
+          0.2231600520045307
+        ]
+      },
+      "right": {
+        "success": 554,
+        "n": 2560,
+        "rate": 0.21640625,
+        "ci": [
+          0.20088570126248456,
+          0.2327766279722236
+        ]
+      },
+      "holm": 0.05570177625132434,
+      "evidence": "uncertain"
+    }
+  ],
+  "rooms": {
+    "first": {
+      "n": 1672,
+      "effects": {
+        "wins": {
+          "n": 1672,
+          "before": 0.5921052631578947,
+          "after": 0.6351674641148325,
+          "diff": 0.0430622009569378,
+          "ci": [
+            0.02930622009569378,
+            0.056818181818181816
+          ]
+        },
+        "down": {
+          "n": 1672,
+          "before": 0.4958133971291866,
+          "after": 0.46351674641148327,
+          "diff": -0.03229665071770335,
+          "ci": [
+            -0.04724880382775119,
+            -0.01674641148325359
+          ]
+        },
+        "down_count": {
+          "n": 1672,
+          "before": 0.9037081339712919,
+          "after": 0.8283492822966507,
+          "diff": -0.07535885167464115,
+          "ci": [
+            -0.09988038277511961,
+            -0.050239234449760764
+          ]
+        },
+        "hp": {
+          "n": 1672,
+          "before": 27.708133971291865,
+          "after": 30.29007177033493,
+          "diff": 2.5819377990430623,
+          "ci": [
+            1.9611244019138756,
+            3.2206937799043063
+          ]
+        },
+        "safe": {
+          "n": 1672,
+          "before": 0.5041866028708134,
+          "after": 0.5364832535885168,
+          "diff": 0.03229665071770335,
+          "ci": [
+            0.01674641148325359,
+            0.04724880382775119
+          ]
+        },
+        "hp_double": {
+          "n": 953,
+          "before": 47.75550891920252,
+          "after": 51.28436516264428,
+          "diff": 3.528856243441763,
+          "ci": [
+            2.6096537250786986,
+            4.493179433368311
+          ]
+        },
+        "turns_double": {
+          "n": 953,
+          "before": 6.590766002098636,
+          "after": 6.700944386149003,
+          "diff": 0.11017838405036726,
+          "ci": [
+            0.048268625393494226,
+            0.1731374606505771
+          ]
+        },
+        "plays_double": {
+          "n": 953,
+          "before": 44.28436516264428,
+          "after": 45.71878279118573,
+          "diff": 1.434417628541448,
+          "ci": [
+            1.0325288562434418,
+            1.8279118572927597
+          ]
+        }
+      },
+      "enemies": {
+        "BYGONE_EFFIGY": {
+          "n": 282,
+          "wins": [
+            189,
+            218
+          ],
+          "delta": 0.10283687943262411,
+          "plus": 34,
+          "minus": 5,
+          "safe": [
+            148,
+            176
+          ],
+          "hp": [
+            24.361702127659573,
+            32.730496453900706
+          ],
+          "fast": [
+            188,
+            217
+          ],
+          "turns": [
+            9.400709219858156,
+            8.939716312056738
+          ]
+        },
+        "BYRDONIS": {
+          "n": 284,
+          "wins": [
+            208,
+            217
+          ],
+          "delta": 0.03169014084507042,
+          "plus": 11,
+          "minus": 2,
+          "safe": [
+            182,
+            191
+          ],
+          "hp": [
+            33.602112676056336,
+            36.84154929577465
+          ],
+          "fast": [
+            208,
+            217
+          ],
+          "turns": [
+            8.535211267605634,
+            8.204225352112676
+          ]
+        },
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": {
+          "n": 297,
+          "wins": [
+            83,
+            99
+          ],
+          "delta": 0.05387205387205387,
+          "plus": 27,
+          "minus": 11,
+          "safe": [
+            69,
+            78
+          ],
+          "hp": [
+            12.936026936026936,
+            13.882154882154882
+          ],
+          "fast": [
+            82,
+            98
+          ],
+          "turns": [
+            13.663299663299663,
+            13.316498316498317
+          ]
+        },
+        "PHROG_PARASITE": {
+          "n": 244,
+          "wins": [
+            99,
+            103
+          ],
+          "delta": 0.01639344262295082,
+          "plus": 13,
+          "minus": 9,
+          "safe": [
+            83,
+            84
+          ],
+          "hp": [
+            17.62704918032787,
+            17.852459016393443
+          ],
+          "fast": [
+            98,
+            102
+          ],
+          "turns": [
+            13,
+            12.987704918032787
+          ]
+        },
+        "SKULKING_COLONY": {
+          "n": 276,
+          "wins": [
+            247,
+            254
+          ],
+          "delta": 0.025362318840579712,
+          "plus": 8,
+          "minus": 1,
+          "safe": [
+            228,
+            236
+          ],
+          "hp": [
+            52.655797101449274,
+            56.507246376811594
+          ],
+          "fast": [
+            247,
+            254
+          ],
+          "turns": [
+            6.543478260869565,
+            6.688405797101449
+          ]
+        },
+        "TERROR_EEL": {
+          "n": 289,
+          "wins": [
+            164,
+            171
+          ],
+          "delta": 0.02422145328719723,
+          "plus": 16,
+          "minus": 9,
+          "safe": [
+            133,
+            132
+          ],
+          "hp": [
+            25.048442906574394,
+            23.79584775086505
+          ],
+          "fast": [
+            162,
+            170
+          ],
+          "turns": [
+            11.747404844290658,
+            11.197231833910035
+          ]
+        }
+      },
+      "net4_coverage": {
+        "paired": 1583,
+        "early_death": 89
+      }
+    },
+    "boss": {
+      "n": 1370,
+      "effects": {
+        "wins": {
+          "n": 1370,
+          "before": 0.3562043795620438,
+          "after": 0.38686131386861317,
+          "diff": 0.030656934306569343,
+          "ci": [
+            0.013138686131386862,
+            0.04890510948905109
+          ]
+        },
+        "down": {
+          "n": 1370,
+          "before": 0.7576642335766424,
+          "after": 0.7467153284671533,
+          "diff": -0.010948905109489052,
+          "ci": [
+            -0.027737226277372264,
+            0.006569343065693431
+          ]
+        },
+        "down_count": {
+          "n": 1370,
+          "before": 1.4014598540145986,
+          "after": 1.35985401459854,
+          "diff": -0.041605839416058395,
+          "ci": [
+            -0.07153284671532846,
+            -0.01167883211678832
+          ]
+        },
+        "hp": {
+          "n": 1370,
+          "before": 10.375182481751825,
+          "after": 11.485401459854014,
+          "diff": 1.1102189781021898,
+          "ci": [
+            0.5562043795620438,
+            1.672992700729927
+          ]
+        },
+        "safe": {
+          "n": 1370,
+          "before": 0.24233576642335766,
+          "after": 0.25328467153284673,
+          "diff": 0.010948905109489052,
+          "ci": [
+            -0.006569343065693431,
+            0.027737226277372264
+          ]
+        },
+        "hp_double": {
+          "n": 429,
+          "before": 31.396270396270396,
+          "after": 33.086247086247084,
+          "diff": 1.68997668997669,
+          "ci": [
+            0.22144522144522144,
+            3.1655011655011656
+          ]
+        },
+        "turns_double": {
+          "n": 429,
+          "before": 11.51981351981352,
+          "after": 10.888111888111888,
+          "diff": -0.6317016317016317,
+          "ci": [
+            -0.745920745920746,
+            -0.5198135198135199
+          ]
+        },
+        "plays_double": {
+          "n": 429,
+          "before": 78.04428904428904,
+          "after": 75.96037296037296,
+          "diff": -2.0839160839160837,
+          "ci": [
+            -2.7645687645687644,
+            -1.4265734265734267
+          ]
+        },
+        "fast": {
+          "n": 1370,
+          "before": 0.2343065693430657,
+          "after": 0.3051094890510949,
+          "diff": 0.0708029197080292,
+          "ci": [
+            0.05401459854014599,
+            0.08759124087591241
+          ]
+        },
+        "restricted": {
+          "n": 1370,
+          "before": 14.452554744525548,
+          "after": 14.107299270072993,
+          "diff": -0.3452554744525547,
+          "ci": [
+            -0.42846715328467155,
+            -0.2635036496350365
+          ]
+        },
+        "net4": {
+          "n": 1354,
+          "before": 40.05871491875923,
+          "after": 42.219165435745936,
+          "diff": 2.160450516986706,
+          "ci": [
+            1.916728212703102,
+            2.4183899556868536
+          ]
+        }
+      },
+      "enemies": {
+        "CEREMONIAL_BEAST": {
+          "n": 219,
+          "wins": [
+            69,
+            74
+          ],
+          "delta": 0.0228310502283105,
+          "plus": 16,
+          "minus": 11,
+          "safe": [
+            40,
+            44
+          ],
+          "hp": [
+            8.940639269406393,
+            8.917808219178083
+          ],
+          "fast": [
+            43,
+            68
+          ],
+          "turns": [
+            14.634703196347031,
+            14.168949771689498
+          ]
+        },
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+          "n": 220,
+          "wins": [
+            25,
+            28
+          ],
+          "delta": 0.013636363636363636,
+          "plus": 12,
+          "minus": 9,
+          "safe": [
+            12,
+            11
+          ],
+          "hp": [
+            2.65,
+            2.890909090909091
+          ],
+          "fast": [
+            11,
+            17
+          ],
+          "turns": [
+            15.622727272727273,
+            15.531818181818181
+          ]
+        },
+        "LAGAVULIN_MATRIARCH": {
+          "n": 221,
+          "wins": [
+            53,
+            64
+          ],
+          "delta": 0.049773755656108594,
+          "plus": 15,
+          "minus": 4,
+          "safe": [
+            25,
+            33
+          ],
+          "hp": [
+            6.746606334841629,
+            8.375565610859729
+          ],
+          "fast": [
+            44,
+            58
+          ],
+          "turns": [
+            14.728506787330316,
+            14.438914027149321
+          ]
+        },
+        "SOUL_FYSH": {
+          "n": 223,
+          "wins": [
+            117,
+            133
+          ],
+          "delta": 0.07174887892376682,
+          "plus": 26,
+          "minus": 10,
+          "safe": [
+            83,
+            87
+          ],
+          "hp": [
+            17.883408071748878,
+            21.233183856502244
+          ],
+          "fast": [
+            77,
+            98
+          ],
+          "turns": [
+            13.84304932735426,
+            13.20627802690583
+          ]
+        },
+        "VANTOM": {
+          "n": 235,
+          "wins": [
+            112,
+            120
+          ],
+          "delta": 0.03404255319148936,
+          "plus": 15,
+          "minus": 7,
+          "safe": [
+            71,
+            75
+          ],
+          "hp": [
+            15.893617021276595,
+            17.604255319148937
+          ],
+          "fast": [
+            93,
+            105
+          ],
+          "turns": [
+            13.45531914893617,
+            13.16595744680851
+          ]
+        },
+        "WATERFALL_GIANT": {
+          "n": 252,
+          "wins": [
+            112,
+            111
+          ],
+          "delta": -0.003968253968253968,
+          "plus": 17,
+          "minus": 18,
+          "safe": [
+            101,
+            97
+          ],
+          "hp": [
+            9.757936507936508,
+            9.615079365079366
+          ],
+          "fast": [
+            53,
+            72
+          ],
+          "turns": [
+            14.5,
+            14.194444444444445
+          ]
+        }
+      },
+      "net4_coverage": {
+        "paired": 1354,
+        "early_death": 16
+      }
+    },
+    "boss_with_elite": {
+      "n": 1451,
+      "effects": {
+        "wins": {
+          "n": 1451,
+          "before": 0.352170916609235,
+          "after": 0.3818056512749828,
+          "diff": 0.029634734665747762,
+          "ci": [
+            0.01171605789110958,
+            0.04686423156443832
+          ]
+        },
+        "down": {
+          "n": 1451,
+          "before": 0.7670572019297036,
+          "after": 0.7477601654031703,
+          "diff": -0.019297036526533425,
+          "ci": [
+            -0.03514817367332874,
+            -0.0027567195037904893
+          ]
+        },
+        "down_count": {
+          "n": 1451,
+          "before": 1.4148862853204687,
+          "after": 1.3659545141281875,
+          "diff": -0.04893177119228118,
+          "ci": [
+            -0.0771881461061337,
+            -0.019297036526533425
+          ]
+        },
+        "hp": {
+          "n": 1451,
+          "before": 10.394900068917988,
+          "after": 11.272226050999311,
+          "diff": 0.8773259820813232,
+          "ci": [
+            0.3314955203308063,
+            1.4183321847002068
+          ]
+        },
+        "safe": {
+          "n": 1451,
+          "before": 0.23294279807029636,
+          "after": 0.25223983459682975,
+          "diff": 0.019297036526533425,
+          "ci": [
+            0.0027567195037904893,
+            0.03514817367332874
+          ]
+        },
+        "hp_double": {
+          "n": 444,
+          "before": 32.26126126126126,
+          "after": 32.984234234234236,
+          "diff": 0.722972972972973,
+          "ci": [
+            -0.7297297297297297,
+            2.126126126126126
+          ]
+        },
+        "turns_double": {
+          "n": 444,
+          "before": 11.493243243243244,
+          "after": 10.8490990990991,
+          "diff": -0.6441441441441441,
+          "ci": [
+            -0.7612612612612613,
+            -0.5292792792792793
+          ]
+        },
+        "plays_double": {
+          "n": 444,
+          "before": 77.61936936936937,
+          "after": 75.42567567567568,
+          "diff": -2.1936936936936937,
+          "ci": [
+            -2.864864864864865,
+            -1.5382882882882882
+          ]
+        },
+        "fast": {
+          "n": 1451,
+          "before": 0.23845623707787733,
+          "after": 0.30117160578911095,
+          "diff": 0.06271536871123363,
+          "ci": [
+            0.04686423156443832,
+            0.07925568573397657
+          ]
+        },
+        "restricted": {
+          "n": 1451,
+          "before": 14.45761543762922,
+          "after": 14.141281874569263,
+          "diff": -0.31633356305995863,
+          "ci": [
+            -0.39696760854583046,
+            -0.23638869745003446
+          ]
+        },
+        "net4": {
+          "n": 1438,
+          "before": 40.02903337969402,
+          "after": 42.24287204450626,
+          "diff": 2.213838664812239,
+          "ci": [
+            1.9713143254520167,
+            2.4544506258692627
+          ]
+        }
+      },
+      "enemies": {
+        "CEREMONIAL_BEAST": {
+          "n": 237,
+          "wins": [
+            73,
+            77
+          ],
+          "delta": 0.016877637130801686,
+          "plus": 17,
+          "minus": 13,
+          "safe": [
+            39,
+            44
+          ],
+          "hp": [
+            8.666666666666666,
+            8.683544303797468
+          ],
+          "fast": [
+            45,
+            67
+          ],
+          "turns": [
+            14.713080168776372,
+            14.265822784810126
+          ]
+        },
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": {
+          "n": 240,
+          "wins": [
+            26,
+            31
+          ],
+          "delta": 0.020833333333333332,
+          "plus": 14,
+          "minus": 9,
+          "safe": [
+            12,
+            16
+          ],
+          "hp": [
+            2.6416666666666666,
+            2.8833333333333333
+          ],
+          "fast": [
+            12,
+            19
+          ],
+          "turns": [
+            15.654166666666667,
+            15.495833333333334
+          ]
+        },
+        "LAGAVULIN_MATRIARCH": {
+          "n": 229,
+          "wins": [
+            53,
+            64
+          ],
+          "delta": 0.048034934497816595,
+          "plus": 14,
+          "minus": 3,
+          "safe": [
+            27,
+            28
+          ],
+          "hp": [
+            6.74235807860262,
+            6.860262008733624
+          ],
+          "fast": [
+            45,
+            56
+          ],
+          "turns": [
+            14.759825327510917,
+            14.54585152838428
+          ]
+        },
+        "SOUL_FYSH": {
+          "n": 233,
+          "wins": [
+            121,
+            143
+          ],
+          "delta": 0.0944206008583691,
+          "plus": 29,
+          "minus": 7,
+          "safe": [
+            85,
+            99
+          ],
+          "hp": [
+            18.334763948497855,
+            22.06008583690987
+          ],
+          "fast": [
+            84,
+            109
+          ],
+          "turns": [
+            13.759656652360515,
+            13.047210300429185
+          ]
+        },
+        "VANTOM": {
+          "n": 255,
+          "wins": [
+            124,
+            128
+          ],
+          "delta": 0.01568627450980392,
+          "plus": 14,
+          "minus": 10,
+          "safe": [
+            75,
+            79
+          ],
+          "hp": [
+            16.462745098039214,
+            17.87450980392157
+          ],
+          "fast": [
+            106,
+            115
+          ],
+          "turns": [
+            13.388235294117647,
+            13.250980392156864
+          ]
+        },
+        "WATERFALL_GIANT": {
+          "n": 257,
+          "wins": [
+            114,
+            111
+          ],
+          "delta": -0.011673151750972763,
+          "plus": 22,
+          "minus": 25,
+          "safe": [
+            100,
+            100
+          ],
+          "hp": [
+            9.264591439688717,
+            9.093385214007782
+          ],
+          "fast": [
+            54,
+            71
+          ],
+          "turns": [
+            14.529182879377432,
+            14.27626459143969
+          ]
+        }
+      },
+      "net4_coverage": {
+        "paired": 1438,
+        "early_death": 13
+      }
+    }
+  },
+  "interaction": {
+    "n": 2560,
+    "before": 0.01640625,
+    "after": 0.016796875,
+    "diff": 0.000390625,
+    "ci": [
+      -0.007421875,
+      0.00859375
+    ]
+  }
+}
