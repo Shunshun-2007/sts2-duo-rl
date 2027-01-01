@@ -1,0 +1,110 @@
+{
+  "design": {
+    "schema": "duo-a10-duel-eval/1",
+    "study": "6ff5d1cb019502a4aa5942ec7e524bff9a6a68b059605cb2bcc54503ed217bde",
+    "panel": "b47c90835f5c1b8a5d7f2a82002f6fe1868844b04abb975ed6297d8dcccfafd1",
+    "dev": [
+      "rest-combat",
+      "elite-192",
+      "elite-384",
+      "boss-192",
+      "boss-384",
+      "duo"
+    ],
+    "test": [
+      "rest-combat",
+      "elite",
+      "boss",
+      "duo"
+    ],
+    "openings": {
+      "train": 2560,
+      "dev": 384,
+      "test": 2560
+    },
+    "models": {
+      "Elite": {
+        "192": "4dc19d4c063066f18fb9c01a299ec75d262fc1cbcc9268d29f9db44061d003a9",
+        "384": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266"
+      },
+      "Boss": {
+        "192": "0673e2f257fab8d932932d1abbccdb7710e3a3ee713a1db8a960e3d161e1a640",
+        "384": "5dc1c9b2ee85f6474847b622b246aea4a13cf69ce907398431fd9c2a8eb687ed"
+      }
+    },
+    "primary": [
+      [
+        "rest-combat",
+        "duo",
+        "entry"
+      ],
+      [
+        "rest-combat",
+        "elite",
+        "survival"
+      ],
+      [
+        "rest-combat",
+        "boss",
+        "fast"
+      ],
+      [
+        "rest-combat",
+        "elite",
+        "entry"
+      ],
+      [
+        "rest-combat",
+        "boss",
+        "entry"
+      ],
+      [
+        "elite",
+        "duo",
+        "entry"
+      ],
+      [
+        "boss",
+        "duo",
+        "entry"
+      ]
+    ],
+    "edges": [
+      [
+        "rest-combat",
+        "elite",
+        "Elite"
+      ],
+      [
+        "boss",
+        "duo",
+        "Elite"
+      ],
+      [
+        "rest-combat",
+        "boss",
+        "Boss"
+      ],
+      [
+        "elite",
+        "duo",
+        "Boss"
+      ]
+    ],
+    "files": {
+      "act_duel_eval.py": "31a4b158889ce012a7b85ba1171aeb1d7f0e0028d47d5f236e6fcee4c19e7ad9",
+      "act_duel_protocol.py": "54eeec53945fed985387a0978e717b9bbe00b97ed991a5acf58de8e5fcf4ebfc",
+      "act_duel_run.py": "d2f03ae7dfe083b99bcce37d1ebb14428c8d5756eaf0c84beed299de7612d00f",
+      "act_duel_stats.py": "c0cce1642e455f59190a6659172334d9bfe11d330a2b551724c808c1ac4df756",
+      "act_robust.py": "a54d5a5f0c40b5a0e09f79a81bc785108860758886d6a6c9aa0561c258932045",
+      "act_stability.py": "449985d4eb3ea764629263a454cd88c2a496792912e5eaf145a31a6dc5260a74",
+      "act_scores.py": "bfdcec73ba32ca108c89cc20b7bbb5122ff7149cf678d12baea589e4c4484d65",
+      "metrics0.py": "0b0c37216eba7918b8f6f3b1bcabccac99f5b7396580f1a184daf4aa4e843d43"
+    },
+    "sampling": "Greedy, one natural game per seed and deployment. Standard A10 SILENT+SILENT. Check both pairs of parallel edges and the first different legal action in each game.",
+    "decision": "Use the predeclared development rank in the training plan. Test once after numerical freeze, even for a weak candidate. Primary outcome actual Act 2 entry among all starts. One family of seven two-sided exact McNemar tests, Holm < .05 plus a positive delta for a gain. Also show Wilson rates and marginal paired 95% intervals (5000 bootstrap draws, seed 117923). Survival denotes first elite WON, retreat reported separately. Fast denotes boss WON by round 12. Only isolated changes with exactly paired combat starts enter the two conditional tests. No thresholds based on test outcomes.",
+    "diagnostic": "Describe HP retained with zero for failed fights, players down, victories before turn 13, restricted turns where losses cost 16, turns among double wins, and net public enemy HP depletion through four rounds. Require both totals known for both sides. A win before round 5 ends at zero. Omit early deaths from this net-HP comparison with explicit counts. Additional enemy, seat-order and interaction analyses are descriptive."
+  },
+  "id": "5eb0f7d364104cc61352af1466d4c8402b25846e7fe9229a00c84d7325b0f96b",
+  "utc": "2027-01-01T06:56:26.714095+00:00"
+}

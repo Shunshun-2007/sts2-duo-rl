@@ -1,0 +1,60 @@
+{
+  "design": {
+    "schema": "duo-conditional-odds/1",
+    "base": "6ff5d1cb019502a4aa5942ec7e524bff9a6a68b059605cb2bcc54503ed217bde",
+    "parent": "213dae3e25608029fdb7c2d7105365cd73db46511cd4679d7b514538a555baf3",
+    "bank": "1e6ac038907e118646061b9f334e294767ea9f6dd42b6ca002838a2e615a645f",
+    "initial": "d7e1506deb2a104640e76fdb7d3b48201eb5fe69043faf15eda4606017bacd4a",
+    "panel": "419914a06caa7b20ebdb05b14e836692a34ef247037cf358fc93c79c481c3408",
+    "arms": {
+      "rest-combat": [],
+      "absolute": [],
+      "relative-elite": [
+        "Elite"
+      ],
+      "relative-boss": [
+        "Boss"
+      ],
+      "relative-both": [
+        "Elite",
+        "Boss"
+      ]
+    },
+    "edges": [
+      [
+        "absolute",
+        "relative-elite",
+        "Elite"
+      ],
+      [
+        "relative-boss",
+        "relative-both",
+        "Elite"
+      ],
+      [
+        "absolute",
+        "relative-boss",
+        "Boss"
+      ],
+      [
+        "relative-elite",
+        "relative-both",
+        "Boss"
+      ]
+    ],
+    "sources": {
+      "act_relative": "3aab0355ae4b4f60ef70317b10818319de77b0d2db14ede83b2b107619bbdd1f",
+      "act_relative_train": "3c07f160fb2a14c9798cc62282b8c9035289cd383c66a16a7ff6c78486d038d1",
+      "act_relative_model": "183f30133f3a9519524fabd7a892f112312322057eae938d9c02c4d10fbc3876"
+    },
+    "n": 1536,
+    "reason": "Original Elite training EMA candidates were not yet evaluated. On updates 189-192 the mean post-update fraction of play logits within 5 percent of the absolute tanh cap was about 0.835. Add an independent prospective check. Do not replace the original test.",
+    "fixed": "Same initialization, parameters, observation, masks, train openings and ordering, sampling streams, matched lanes, rewards, optimizer, EMA cadence and number of natural episodes. Outcomes and therefore action counts may differ. One changed policy parameterization. Two rooms are trained independently from zero, never continued from the first experiment.",
+    "change": "Eight existing state-only linear coefficients shift the mass of play vs non-play. Mean-center all remaining raw play scores before tanh. Remove the resulting change in play log-sum-exp at T=1.25. Each component has its own tanh cap, so the sum can exceed the original absolute per-action cap. Report saturation on centered rank separately.",
+    "selection": "Repeat the original two-snapshot dev selection per room on the SAME 384 dev openings. Compare the best original and relative snapshot per room by that same score, ties keep the original formula. Freeze a provisional winner before the new test. No gradients on dev.",
+    "inference": "Five full deployments from scratch on a new held-out panel. C is rest-combat. The four others form a 2x2 with both trained heads installed, switching just the formula and fitted weights per room. No inference branch receives outcomes, continuation scripts or the seed.",
+    "tests": "One family of five two-sided exact McNemar comparisons with Holm adjustment. C vs preselected winner entry, absolute vs both-relative entry, absolute vs relative-elite first victory on matched Elite starts, absolute vs relative-boss victory by turn 12 on matched Boss starts, and C vs absolute entry (C vs both-relative if the winner is absolute). Report Wilson rates and marginal paired bootstrap intervals, 5000 iterations with seed 117923."
+  },
+  "identity": "2bb596555167e9b86130c874206b29f2799b0f58fa95448251640735c470f9b9",
+  "utc": "2027-01-01T06:56:12.431066+00:00"
+}
