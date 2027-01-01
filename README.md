@@ -6,7 +6,7 @@
 
 ## 标准 A10 双静默猎手的最新结果
 
-[用同一场灵魂异鱼战斗看看模型怎样学习，以及训练后能拿到什么](docs/HOW-WE-TRAIN.md)
+[用同一场灵魂异鱼战斗看看模型怎样学习，以及训练后能拿到什么](docs/HOW-WE-TRAIN.md) · [单人模型能否当老师](docs/TEACHER-CHECK.md)
 
 [精英与首领定向训练](docs/ACTS-DUEL.md)和[同预算拆分评分实验](docs/ACTS-RELATIVE.md)已完成训练和开发集选型。两种方法各从相同开场生成 9,216 条训练轨迹，两名猎手仍共享策略。药水、奖励选牌、选路与整备保持不变。[训练对照](docs/results-acts-relative/training.md)给出逐次更新和权重。
 
