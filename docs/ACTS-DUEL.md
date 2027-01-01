@@ -196,3 +196,14 @@ python -B -S tools\act_duel_release.py --through seats
 ```
 
 `frozen` 核到开发集选型和已登记的正式配置，`duel` 增加第一套测试，`scores` 再加入第二套测试，`seats` 还需两份独立席位重放证据。若只发布了连续前缀，在最后一条命令中追加已发布的 `--duel-until` 和 `--relative-until` 数量。缺文件时核验会停止，不能用近似结果替代。重新跑游戏仍需要合法安装、独立宿主与本机依赖。
+
+## 第一次出手哪里不同
+
+[动作分组](results-acts-duel/actions.md)追踪首次精英和首领战。出牌候选改变、结束回合和药水分开统计。有一边用药而另一边先打牌时，继续查先打牌的那名猎手何时再用药。分组是事后诊断，不用于改动已锁定的部署。
+
+```powershell
+python -B -S tools/act_selected_actions.py --first
+python -B -S tools/act_selected_actions.py --first --local .local/acts-v2
+```
+
+第一条仅依赖仓库。第二条还需要本机首批完整测试轨迹，会重查逐步记录与动作类型。全新导出时加 `--write`。记录文件把首次不同的动作写为五个值，依次是左边动作类型、右边动作类型、回合、候选数和选择先打牌者后续首次用药的回合。仅出牌与用药分歧才填最后一项，未再用药记 −1。类型 1 结束回合，3 出牌，4 用药，5 丢弃药水。记录不含原始游戏帧。

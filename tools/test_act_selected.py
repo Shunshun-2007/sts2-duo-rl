@@ -23,6 +23,28 @@ def fixtures(panel):
 
 
 class Selected(unittest.TestCase):
+    def test_action_types(self):
+        import act_selected_actions as verbs
+        from test_act_duel_eval import entry
+        rows = {k:[entry("Elite")] for k in m.ARMS}
+        edges = m.SQUARE[:2]
+        delta = [34,1,"Elite","6"*64]
+        doc = dict(digest="test",edges={a+"|"+b:[delta] for a,b,_ in edges})
+        info = dict(parent="test",forks={k:[[1,3,1,6,None]] for k in doc["edges"]})
+        key = m.C+"|"+m.E
+        stats,stages = verbs.tally(doc,rows,edges,info)[key]
+        self.assertEqual((stats["first"],stats["changed"],stats["options"]),(1,1,6))
+        self.assertEqual(stages[1,3]["after"],1)
+        raw = dict(fights=[dict(step=0,end=3)],moves=[[0,0,3],[5,1,4],[2,0,4],[3,0,4]])
+        log = [[i,"Boss",i+1] for i in range(4)]
+        self.assertEqual(verbs.next_use(raw,log,0,0),3)
+        self.assertEqual(verbs.next_use(raw,log,0,1),2)
+        self.assertEqual(verbs.next_use(raw,log,2,0),-1)
+        for bad in (None,[4,4,1,4,None],[1,3,20,4,None],[1,3,2,1,None],[3,3,1,6,None],[3,4,1,4,0]):
+            info["forks"][key][0] = bad
+            with self.assertRaises(RuntimeError):
+                verbs.tally(doc,rows,edges,info)
+
     def test_readable_examples(self):
         import act_duel_book as book
         from test_act_duel_eval import entry,fight
