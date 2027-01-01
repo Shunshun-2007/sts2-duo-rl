@@ -127,3 +127,14 @@ python -B -S tools\act_duel_twin.py verify --until 256
 ```
 
 冒烟测试使用 `duel-eval-qa` 生成的 12 局临时对照。正式复验按测试集原顺序检查组合策略，允许前 256、512、1,024 局或不填 `Until` 检查全部 2,560 局，按每 32 局一个批次续跑。需要本机留有对应正式评测完整记录。两进程会额外占用内存，不要与训练并行。复验重复使用同一批开局，不增加胜率统计的样本量，也没有测试 Steam 房间或真实双客户端同步。
+
+## 自己看一局是怎样打的
+
+本机有同版本游戏且已按上文导入模型时，可以从公开测试摘要重打一局，不需要别人的原始宿主日志。在下列命令中，`$Game` 是包含 `SlayTheSpire2.pck` 的游戏目录。第二条命令的 `Index=0` 可以换成测试表中的任一编号。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='duel-steps';Fast=$true;Game=$Game}
+.\tools\quiet.ps1 acts Run -Options @{Phase='duel-steps';Fast=$true;Game=$Game;Index=0;Models=@('rest-combat','boss')}
+```
+
+脚本打印本地 `index.html` 的路径。默认选取精英战、首领战、两项合并后的正反例和较远的开局。点进卡片会定位到首次选择不同的那一步，可以切换策略，逐个候选对照新模块加分前后的排序。页面里的分数不能换算成胜率。两个分支都会从头重打到自然胜负，再与正式轨迹、公开血量和过幕结果核对，不计入新样本。页面与本地游戏名称表仅保存在本机。

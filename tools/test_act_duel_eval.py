@@ -29,6 +29,25 @@ def raw():
 
 
 class Protocol(unittest.TestCase):
+    def test_illustrations(self):
+        import act_duel_book as b
+        data = {k:[] for k in p.d.ARMS}
+        for i in range(12):
+            for k in p.d.ARMS:
+                won = bool(i%2==int(k!=p.CONTROL))
+                f = entry("Boss","won" if won else "loss")
+                f["Elite"] = [fight("won" if won else "loss")]
+                f["team"].update(index=i,floor=i+10,battles=i)
+                data[k].append(f)
+        chosen = b.cases(data)
+        self.assertEqual(len(chosen),len({item[0] for item in chosen}))
+        self.assertTrue(any("反例" in x[-1] for x in chosen))
+        html = b.detail([dict(model=k) for k in (p.CONTROL,"duo")],{},7)
+        self.assertIn("index.html",html)
+        self.assertIn("精英与首领",html)
+        self.assertNotIn("step-list.html",html)
+        self.assertIn("猎手",html)
+
     def test_seat_wire(self):
         from act_duel_twin import WIRE,header
         frame = dict(wire=WIRE,seat=1,seq=7,phase="elite",local=dict(stage=0),counts=[1,2])
