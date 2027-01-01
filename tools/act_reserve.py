@@ -111,7 +111,8 @@ def main(argv):
     wait_for_space([out/"STOP",marker],path.name=="act_duel_twin.py" and argv[1]=="run")
     # Inherit the quiet launcher's CPU mask, thread limits and pipes. No restart or changed game args.
     flags = subprocess.CREATE_NO_WINDOW | subprocess.IDLE_PRIORITY_CLASS
-    with subprocess.Popen([sys.executable,"-B","-u",*argv],creationflags=flags) as process:
+    with subprocess.Popen([sys.executable,"-B","-u",*argv],creationflags=flags,
+                          stdin=subprocess.DEVNULL,stdout=sys.stdout,stderr=sys.stderr) as process:
         return watch(process,marker)
 
 

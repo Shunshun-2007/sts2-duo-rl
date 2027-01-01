@@ -1,0 +1,25 @@
+{
+  "design": {
+    "plan": "5eb0f7d364104cc61352af1466d4c8402b25846e7fe9229a00c84d7325b0f96b",
+    "dev": "af554d792984097f08b663de5311deaf66a06e48f8b59997585e42f21c467a6f",
+    "selected": {
+      "Boss": "384",
+      "Elite": "384"
+    },
+    "models": {
+      "Boss": "5dc1c9b2ee85f6474847b622b246aea4a13cf69ce907398431fd9c2a8eb687ed",
+      "Elite": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266"
+    },
+    "test_seeds": "02ba25231b49bf907dc64b3bd7fd8d02643eea40c7f75752b6958fd84f1d69fe",
+    "arms": [
+      "rest-combat",
+      "elite",
+      "boss",
+      "duo"
+    ],
+    "reset_count": 2560,
+    "teams": 10240
+  },
+  "id": "be1f5a75b0666e409fbabe918289878aa2b08714dcba1c5e9668df82af7e07ed",
+  "utc": "2027-01-01T09:38:59.823168+00:00"
+}

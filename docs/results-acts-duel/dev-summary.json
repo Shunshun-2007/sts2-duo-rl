@@ -1,0 +1,991 @@
+{
+  "source": "765771d49471f853cc95a4e8e28c56908c5abd5f209d489c2e0edad582db866b",
+  "groups": {
+    "rest-combat": {
+      "n": 384,
+      "entry": {
+        "success": 60,
+        "n": 384,
+        "rate": 0.15625,
+        "ci": [
+          0.12335888377600593,
+          0.195950607265147
+        ]
+      },
+      "first": {
+        "n": 257,
+        "wins": 145,
+        "rate": {
+          "success": 145,
+          "n": 257,
+          "rate": 0.5642023346303502,
+          "ci": [
+            0.5030738927051975,
+            0.6234397380235918
+          ]
+        },
+        "deaths": 112,
+        "left": 0,
+        "down": 130,
+        "safe": 127,
+        "mean_hp": 24.914396887159533
+      },
+      "all": {
+        "n": 308,
+        "wins": 171,
+        "rate": {
+          "success": 171,
+          "n": 308,
+          "rate": 0.5551948051948052,
+          "ci": [
+            0.49935519524850785,
+            0.6096745666329928
+          ]
+        },
+        "deaths": 137,
+        "left": 0,
+        "down": 164,
+        "safe": 144,
+        "mean_hp": 23.9512987012987
+      },
+      "boss": {
+        "n": 194,
+        "wins": 60,
+        "rate": {
+          "success": 60,
+          "n": 194,
+          "rate": 0.30927835051546393,
+          "ci": [
+            0.24847075786006112,
+            0.37749237220830845
+          ]
+        },
+        "deaths": 134,
+        "left": 0,
+        "down": 157,
+        "safe": 37,
+        "mean_hp": 9.231958762886597
+      },
+      "fast": 38,
+      "first2": 60,
+      "both2": 56,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.3046875,
+      "farthest": 31,
+      "cause": {
+        "1": {
+          "elite": 137,
+          "boss": 134,
+          "normal": 53
+        },
+        "2": {
+          "elite": 16,
+          "normal": 43,
+          "boss": 1
+        },
+        "3": {}
+      },
+      "uses": 2818,
+      "picks": 4059,
+      "priority": [
+        {
+          "success": 25,
+          "n": 192,
+          "rate": 0.13020833333333334,
+          "ci": [
+            0.08977422474351011,
+            0.18514947703502682
+          ]
+        },
+        {
+          "success": 35,
+          "n": 192,
+          "rate": 0.18229166666666666,
+          "ci": [
+            0.13409289102143374,
+            0.2429542330418163
+          ]
+        }
+      ],
+      "losses": {
+        "BYRDONIS": 17,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 24,
+        "FOSSIL_STALKER": 2,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 37,
+        "LAGAVULIN_MATRIARCH": 29,
+        "TERROR_EEL": 27,
+        "VANTOM": 24,
+        "PHROG_PARASITE": 29,
+        "CEREMONIAL_BEAST": 21,
+        "SEWER_CLAM": 3,
+        "SKULKING_COLONY": 5,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 1,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 1,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 4,
+        "SNAPPING_JAXFRUIT+FLYCONID": 2,
+        "MAWLER": 2,
+        "SOUL_FYSH": 8,
+        "SEAPUNK": 2,
+        "WATERFALL_GIANT": 28,
+        "FOGMOG": 2,
+        "AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "INKLET+INKLET+INKLET": 2,
+        "LEAF_SLIME_M+FLYCONID": 2,
+        "SLUDGE_SPINNER": 1,
+        "BYGONE_EFFIGY": 22,
+        "TWIG_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 1,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CALCIFIED_CULTIST+SEAPUNK": 4,
+        "NIBBIT+NIBBIT": 1,
+        "CUBEX_CONSTRUCT": 2,
+        "HAUNTED_SHIP": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 2,
+        "CORPSE_SLUG+CORPSE_SLUG+CORPSE_SLUG": 1,
+        "GREMLIN_MERC": 2,
+        "CORPSE_SLUG+CORPSE_SLUG": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "VINE_SHAMBLER": 2,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 3,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "LIVING_FOG": 1,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 1,
+        "ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1
+      }
+    },
+    "elite-192": {
+      "n": 384,
+      "entry": {
+        "success": 66,
+        "n": 384,
+        "rate": 0.171875,
+        "ci": [
+          0.13743758805279876,
+          0.21281238066830171
+        ]
+      },
+      "first": {
+        "n": 257,
+        "wins": 156,
+        "rate": {
+          "success": 156,
+          "n": 257,
+          "rate": 0.6070038910505836,
+          "ci": [
+            0.5461350721041693,
+            0.6647209791104793
+          ]
+        },
+        "deaths": 101,
+        "left": 0,
+        "down": 119,
+        "safe": 138,
+        "mean_hp": 27.43579766536965
+      },
+      "all": {
+        "n": 315,
+        "wins": 191,
+        "rate": {
+          "success": 191,
+          "n": 315,
+          "rate": 0.6063492063492063,
+          "ci": [
+            0.5514263070493389,
+            0.6587094771984635
+          ]
+        },
+        "deaths": 124,
+        "left": 0,
+        "down": 154,
+        "safe": 161,
+        "mean_hp": 26.415873015873014
+      },
+      "boss": {
+        "n": 210,
+        "wins": 66,
+        "rate": {
+          "success": 66,
+          "n": 210,
+          "rate": 0.3142857142857143,
+          "ci": [
+            0.2553116524198874,
+            0.3799321378621321
+          ]
+        },
+        "deaths": 144,
+        "left": 0,
+        "down": 169,
+        "safe": 41,
+        "mean_hp": 9.247619047619047
+      },
+      "fast": 47,
+      "first2": 66,
+      "both2": 59,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.580729166666666,
+      "farthest": 31,
+      "cause": {
+        "1": {
+          "elite": 124,
+          "boss": 144,
+          "normal": 50
+        },
+        "2": {
+          "normal": 50,
+          "elite": 15,
+          "boss": 1
+        },
+        "3": {}
+      },
+      "uses": 2898,
+      "picks": 4140,
+      "priority": [
+        {
+          "success": 26,
+          "n": 192,
+          "rate": 0.13541666666666666,
+          "ci": [
+            0.09411532926835339,
+            0.1910207147386548
+          ]
+        },
+        {
+          "success": 40,
+          "n": 192,
+          "rate": 0.20833333333333334,
+          "ci": [
+            0.15688915067163695,
+            0.27121968453396966
+          ]
+        }
+      ],
+      "losses": {
+        "BYRDONIS": 13,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 26,
+        "FOSSIL_STALKER": 2,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 35,
+        "TERROR_EEL": 23,
+        "VANTOM": 24,
+        "LAGAVULIN_MATRIARCH": 33,
+        "PHROG_PARASITE": 25,
+        "CEREMONIAL_BEAST": 24,
+        "SEWER_CLAM": 4,
+        "SOUL_FYSH": 9,
+        "SNAPPING_JAXFRUIT+FLYCONID": 3,
+        "SKULKING_COLONY": 5,
+        "LEAF_SLIME_M+FLYCONID": 3,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 1,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 1,
+        "TWO_TAILED_RAT+TWO_TAILED_RAT+TWO_TAILED_RAT": 2,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 3,
+        "MAWLER": 2,
+        "SEAPUNK": 1,
+        "WATERFALL_GIANT": 28,
+        "FOGMOG": 1,
+        "AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "INKLET+INKLET+INKLET": 1,
+        "BYGONE_EFFIGY": 23,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "NIBBIT+NIBBIT": 1,
+        "CUBEX_CONSTRUCT": 2,
+        "HAUNTED_SHIP": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 2,
+        "CORPSE_SLUG+CORPSE_SLUG+CORPSE_SLUG": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "CALCIFIED_CULTIST+SEAPUNK": 3,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "VINE_SHAMBLER": 2,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 3,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "LIVING_FOG": 1,
+        "PUNCH_CONSTRUCT": 1,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 1,
+        "NIBBIT": 1,
+        "GREMLIN_MERC": 1
+      }
+    },
+    "elite-384": {
+      "n": 384,
+      "entry": {
+        "success": 70,
+        "n": 384,
+        "rate": 0.18229166666666666,
+        "ci": [
+          0.14688574505726482,
+          0.2239912087838008
+        ]
+      },
+      "first": {
+        "n": 257,
+        "wins": 159,
+        "rate": {
+          "success": 159,
+          "n": 257,
+          "rate": 0.6186770428015564,
+          "ci": [
+            0.5579595410362306,
+            0.6758989884927435
+          ]
+        },
+        "deaths": 98,
+        "left": 0,
+        "down": 116,
+        "safe": 141,
+        "mean_hp": 28.361867704280154
+      },
+      "all": {
+        "n": 317,
+        "wins": 194,
+        "rate": {
+          "success": 194,
+          "n": 317,
+          "rate": 0.61198738170347,
+          "ci": [
+            0.5573088492513302,
+            0.6639842475353889
+          ]
+        },
+        "deaths": 123,
+        "left": 0,
+        "down": 152,
+        "safe": 165,
+        "mean_hp": 27.126182965299684
+      },
+      "boss": {
+        "n": 206,
+        "wins": 70,
+        "rate": {
+          "success": 70,
+          "n": 206,
+          "rate": 0.33980582524271846,
+          "ci": [
+            0.27858674978808473,
+            0.40689008414683436
+          ]
+        },
+        "deaths": 136,
+        "left": 0,
+        "down": 158,
+        "safe": 48,
+        "mean_hp": 10.058252427184467
+      },
+      "fast": 47,
+      "first2": 70,
+      "both2": 62,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.59375,
+      "farthest": 31,
+      "cause": {
+        "1": {
+          "elite": 123,
+          "boss": 136,
+          "normal": 55
+        },
+        "2": {
+          "normal": 57,
+          "elite": 12,
+          "boss": 1
+        },
+        "3": {}
+      },
+      "uses": 2916,
+      "picks": 4174,
+      "priority": [
+        {
+          "success": 25,
+          "n": 192,
+          "rate": 0.13020833333333334,
+          "ci": [
+            0.08977422474351011,
+            0.18514947703502682
+          ]
+        },
+        {
+          "success": 45,
+          "n": 192,
+          "rate": 0.234375,
+          "ci": [
+            0.18002895821580783,
+            0.2991415881321553
+          ]
+        }
+      ],
+      "losses": {
+        "BYRDONIS": 14,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 24,
+        "FOSSIL_STALKER": 2,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 32,
+        "LAGAVULIN_MATRIARCH": 30,
+        "TERROR_EEL": 27,
+        "VANTOM": 27,
+        "PHROG_PARASITE": 26,
+        "CEREMONIAL_BEAST": 23,
+        "SEWER_CLAM": 4,
+        "SOUL_FYSH": 11,
+        "TWIG_SLIME_M+FLYCONID": 1,
+        "SNAPPING_JAXFRUIT+FLYCONID": 3,
+        "GREMLIN_MERC": 2,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 1,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 1,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 3,
+        "SKULKING_COLONY": 6,
+        "WATERFALL_GIANT": 21,
+        "FOGMOG": 1,
+        "AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "INKLET+INKLET+INKLET": 1,
+        "LEAF_SLIME_M+FLYCONID": 2,
+        "SLUDGE_SPINNER": 1,
+        "BYGONE_EFFIGY": 18,
+        "TWIG_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 1,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CALCIFIED_CULTIST+SEAPUNK": 5,
+        "NIBBIT+NIBBIT": 1,
+        "CUBEX_CONSTRUCT": 2,
+        "MAWLER": 3,
+        "HAUNTED_SHIP": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 2,
+        "TOADPOLE+TOADPOLE": 1,
+        "TWO_TAILED_RAT+TWO_TAILED_RAT+TWO_TAILED_RAT": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 2,
+        "VINE_SHAMBLER": 2,
+        "LEAF_SLIME_S+LEAF_SLIME_S+SLITHERING_STRANGLER": 1,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 3,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "LIVING_FOG": 2
+      }
+    },
+    "boss-192": {
+      "n": 384,
+      "entry": {
+        "success": 57,
+        "n": 384,
+        "rate": 0.1484375,
+        "ci": [
+          0.11636517763965658,
+          0.18747407456152254
+        ]
+      },
+      "first": {
+        "n": 257,
+        "wins": 145,
+        "rate": {
+          "success": 145,
+          "n": 257,
+          "rate": 0.5642023346303502,
+          "ci": [
+            0.5030738927051975,
+            0.6234397380235918
+          ]
+        },
+        "deaths": 112,
+        "left": 0,
+        "down": 130,
+        "safe": 127,
+        "mean_hp": 24.914396887159533
+      },
+      "all": {
+        "n": 308,
+        "wins": 171,
+        "rate": {
+          "success": 171,
+          "n": 308,
+          "rate": 0.5551948051948052,
+          "ci": [
+            0.49935519524850785,
+            0.6096745666329928
+          ]
+        },
+        "deaths": 137,
+        "left": 0,
+        "down": 164,
+        "safe": 144,
+        "mean_hp": 23.9512987012987
+      },
+      "boss": {
+        "n": 194,
+        "wins": 57,
+        "rate": {
+          "success": 57,
+          "n": 194,
+          "rate": 0.29381443298969073,
+          "ci": [
+            0.23421930246626005,
+            0.36141651382386913
+          ]
+        },
+        "deaths": 137,
+        "left": 0,
+        "down": 158,
+        "safe": 36,
+        "mean_hp": 8.072164948453608
+      },
+      "fast": 50,
+      "first2": 57,
+      "both2": 52,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.291666666666666,
+      "farthest": 33,
+      "cause": {
+        "1": {
+          "elite": 137,
+          "boss": 137,
+          "normal": 53
+        },
+        "2": {
+          "elite": 19,
+          "normal": 36,
+          "boss": 2
+        },
+        "3": {}
+      },
+      "uses": 2815,
+      "picks": 4054,
+      "priority": [
+        {
+          "success": 26,
+          "n": 192,
+          "rate": 0.13541666666666666,
+          "ci": [
+            0.09411532926835339,
+            0.1910207147386548
+          ]
+        },
+        {
+          "success": 31,
+          "n": 192,
+          "rate": 0.16145833333333334,
+          "ci": [
+            0.11613944696319667,
+            0.22005830818616812
+          ]
+        }
+      ],
+      "losses": {
+        "BYRDONIS": 17,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 26,
+        "FOSSIL_STALKER": 2,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 37,
+        "LAGAVULIN_MATRIARCH": 28,
+        "TERROR_EEL": 27,
+        "VANTOM": 26,
+        "PHROG_PARASITE": 29,
+        "CEREMONIAL_BEAST": 20,
+        "SEWER_CLAM": 3,
+        "SKULKING_COLONY": 5,
+        "WATERFALL_GIANT": 26,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 1,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 1,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 4,
+        "SNAPPING_JAXFRUIT+FLYCONID": 2,
+        "MAWLER": 2,
+        "SEAPUNK": 2,
+        "FOGMOG": 2,
+        "AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "INKLET+INKLET+INKLET": 2,
+        "LEAF_SLIME_M+FLYCONID": 2,
+        "SLUDGE_SPINNER": 1,
+        "BYGONE_EFFIGY": 22,
+        "TWIG_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 1,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CALCIFIED_CULTIST+SEAPUNK": 4,
+        "NIBBIT+NIBBIT": 1,
+        "CUBEX_CONSTRUCT": 2,
+        "SOUL_FYSH": 11,
+        "HAUNTED_SHIP": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 2,
+        "CORPSE_SLUG+CORPSE_SLUG+CORPSE_SLUG": 1,
+        "GREMLIN_MERC": 2,
+        "CORPSE_SLUG+CORPSE_SLUG": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "VINE_SHAMBLER": 2,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 3,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "LIVING_FOG": 1,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 1,
+        "ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1
+      }
+    },
+    "boss-384": {
+      "n": 384,
+      "entry": {
+        "success": 66,
+        "n": 384,
+        "rate": 0.171875,
+        "ci": [
+          0.13743758805279876,
+          0.21281238066830171
+        ]
+      },
+      "first": {
+        "n": 257,
+        "wins": 145,
+        "rate": {
+          "success": 145,
+          "n": 257,
+          "rate": 0.5642023346303502,
+          "ci": [
+            0.5030738927051975,
+            0.6234397380235918
+          ]
+        },
+        "deaths": 112,
+        "left": 0,
+        "down": 130,
+        "safe": 127,
+        "mean_hp": 24.914396887159533
+      },
+      "all": {
+        "n": 308,
+        "wins": 171,
+        "rate": {
+          "success": 171,
+          "n": 308,
+          "rate": 0.5551948051948052,
+          "ci": [
+            0.49935519524850785,
+            0.6096745666329928
+          ]
+        },
+        "deaths": 137,
+        "left": 0,
+        "down": 164,
+        "safe": 144,
+        "mean_hp": 23.9512987012987
+      },
+      "boss": {
+        "n": 194,
+        "wins": 66,
+        "rate": {
+          "success": 66,
+          "n": 194,
+          "rate": 0.3402061855670103,
+          "ci": [
+            0.2772176604656154,
+            0.4094000971592347
+          ]
+        },
+        "deaths": 128,
+        "left": 0,
+        "down": 150,
+        "safe": 44,
+        "mean_hp": 10.170103092783505
+      },
+      "fast": 50,
+      "first2": 66,
+      "both2": 60,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.375,
+      "farthest": 31,
+      "cause": {
+        "1": {
+          "elite": 137,
+          "boss": 128,
+          "normal": 53
+        },
+        "2": {
+          "elite": 17,
+          "normal": 48,
+          "boss": 1
+        },
+        "3": {}
+      },
+      "uses": 2854,
+      "picks": 4079,
+      "priority": [
+        {
+          "success": 25,
+          "n": 192,
+          "rate": 0.13020833333333334,
+          "ci": [
+            0.08977422474351011,
+            0.18514947703502682
+          ]
+        },
+        {
+          "success": 41,
+          "n": 192,
+          "rate": 0.21354166666666666,
+          "ci": [
+            0.16149108415858854,
+            0.27683009327548935
+          ]
+        }
+      ],
+      "losses": {
+        "BYRDONIS": 17,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 24,
+        "FOSSIL_STALKER": 2,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 37,
+        "LAGAVULIN_MATRIARCH": 30,
+        "TERROR_EEL": 27,
+        "VANTOM": 20,
+        "PHROG_PARASITE": 29,
+        "CEREMONIAL_BEAST": 20,
+        "SEWER_CLAM": 3,
+        "SKULKING_COLONY": 5,
+        "WATERFALL_GIANT": 26,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 1,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 1,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 4,
+        "SNAPPING_JAXFRUIT+FLYCONID": 2,
+        "MAWLER": 2,
+        "SEAPUNK": 2,
+        "FOGMOG": 2,
+        "AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "INKLET+INKLET+INKLET": 2,
+        "LEAF_SLIME_M+FLYCONID": 2,
+        "SLUDGE_SPINNER": 1,
+        "BYGONE_EFFIGY": 22,
+        "TWIG_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 1,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CALCIFIED_CULTIST+SEAPUNK": 4,
+        "NIBBIT+NIBBIT": 1,
+        "CUBEX_CONSTRUCT": 2,
+        "SOUL_FYSH": 8,
+        "HAUNTED_SHIP": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 2,
+        "CORPSE_SLUG+CORPSE_SLUG+CORPSE_SLUG": 1,
+        "GREMLIN_MERC": 2,
+        "CORPSE_SLUG+CORPSE_SLUG": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "VINE_SHAMBLER": 2,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 3,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "LIVING_FOG": 1,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 1,
+        "ASSASSIN_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER": 1
+      }
+    },
+    "duo": {
+      "n": 384,
+      "entry": {
+        "success": 78,
+        "n": 384,
+        "rate": 0.203125,
+        "ci": [
+          0.16591729633945912,
+          0.24621362774153654
+        ]
+      },
+      "first": {
+        "n": 257,
+        "wins": 159,
+        "rate": {
+          "success": 159,
+          "n": 257,
+          "rate": 0.6186770428015564,
+          "ci": [
+            0.5579595410362306,
+            0.6758989884927435
+          ]
+        },
+        "deaths": 98,
+        "left": 0,
+        "down": 116,
+        "safe": 141,
+        "mean_hp": 28.361867704280154
+      },
+      "all": {
+        "n": 317,
+        "wins": 194,
+        "rate": {
+          "success": 194,
+          "n": 317,
+          "rate": 0.61198738170347,
+          "ci": [
+            0.5573088492513302,
+            0.6639842475353889
+          ]
+        },
+        "deaths": 123,
+        "left": 0,
+        "down": 152,
+        "safe": 165,
+        "mean_hp": 27.126182965299684
+      },
+      "boss": {
+        "n": 206,
+        "wins": 78,
+        "rate": {
+          "success": 78,
+          "n": 206,
+          "rate": 0.3786407766990291,
+          "ci": [
+            0.31519709453632344,
+            0.4465277796567971
+          ]
+        },
+        "deaths": 128,
+        "left": 0,
+        "down": 150,
+        "safe": 56,
+        "mean_hp": 11.62621359223301
+      },
+      "fast": 60,
+      "first2": 78,
+      "both2": 70,
+      "act3": 0,
+      "win": 0,
+      "mean_floor": 14.721354166666666,
+      "farthest": 31,
+      "cause": {
+        "1": {
+          "elite": 123,
+          "boss": 128,
+          "normal": 55
+        },
+        "2": {
+          "elite": 18,
+          "normal": 59,
+          "boss": 1
+        },
+        "3": {}
+      },
+      "uses": 2947,
+      "picks": 4199,
+      "priority": [
+        {
+          "success": 29,
+          "n": 192,
+          "rate": 0.15104166666666666,
+          "ci": [
+            0.1072696925206319,
+            0.20850337817179027
+          ]
+        },
+        {
+          "success": 49,
+          "n": 192,
+          "rate": 0.2552083333333333,
+          "ci": [
+            0.19876092091956593,
+            0.3212589943422825
+          ]
+        }
+      ],
+      "losses": {
+        "BYRDONIS": 14,
+        "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST": 24,
+        "FOSSIL_STALKER": 2,
+        "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER": 32,
+        "LAGAVULIN_MATRIARCH": 30,
+        "TERROR_EEL": 27,
+        "VANTOM": 24,
+        "PHROG_PARASITE": 26,
+        "CEREMONIAL_BEAST": 20,
+        "SEWER_CLAM": 4,
+        "TWIG_SLIME_M+FLYCONID": 1,
+        "SNAPPING_JAXFRUIT+FLYCONID": 3,
+        "GREMLIN_MERC": 2,
+        "WATERFALL_GIANT": 19,
+        "TWIG_SLIME_M+LEAF_SLIME_M+LEAF_SLIME_S+TWIG_SLIME_S": 1,
+        "SNAPPING_JAXFRUIT+SLITHERING_STRANGLER": 1,
+        "CALCIFIED_CULTIST+DAMP_CULTIST": 3,
+        "SKULKING_COLONY": 6,
+        "FOGMOG": 1,
+        "AXE_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "INKLET+INKLET+INKLET": 1,
+        "LEAF_SLIME_M+FLYCONID": 2,
+        "SLUDGE_SPINNER": 1,
+        "BYGONE_EFFIGY": 18,
+        "TWIG_SLIME_S+TWIG_SLIME_S+SLITHERING_STRANGLER": 1,
+        "ASSASSIN_RUBY_RAIDER+TRACKER_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "AXE_RUBY_RAIDER+BRUTE_RUBY_RAIDER+CROSSBOW_RUBY_RAIDER": 1,
+        "CALCIFIED_CULTIST+SEAPUNK": 5,
+        "NIBBIT+NIBBIT": 1,
+        "SOUL_FYSH": 11,
+        "CUBEX_CONSTRUCT": 2,
+        "MAWLER": 3,
+        "HAUNTED_SHIP": 1,
+        "SHRINKER_BEETLE+FUZZY_WURM_CRAWLER": 2,
+        "TOADPOLE+TOADPOLE": 1,
+        "TWO_TAILED_RAT+TWO_TAILED_RAT+TWO_TAILED_RAT": 1,
+        "TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER+BRUTE_RUBY_RAIDER": 1,
+        "CROSSBOW_RUBY_RAIDER+TRACKER_RUBY_RAIDER+ASSASSIN_RUBY_RAIDER": 1,
+        "TWIG_SLIME_M+LEAF_SLIME_M+TWIG_SLIME_S+LEAF_SLIME_S": 2,
+        "VINE_SHAMBLER": 2,
+        "LEAF_SLIME_S+LEAF_SLIME_S+SLITHERING_STRANGLER": 1,
+        "PUNCH_CONSTRUCT+PUNCH_CONSTRUCT": 3,
+        "TRACKER_RUBY_RAIDER+BRUTE_RUBY_RAIDER+AXE_RUBY_RAIDER": 1,
+        "LIVING_FOG": 2
+      }
+    }
+  },
+  "native": {
+    "abandoned": 0,
+    "aborts": 0,
+    "caps": 0,
+    "choice_order": 0,
+    "deaths": 2304,
+    "debug": 0,
+    "decisions": 942310,
+    "errors": 0,
+    "order": 0,
+    "overflows": 0,
+    "refused": 0,
+    "teams": 2304,
+    "unknown": 0,
+    "unmapped": 0,
+    "wins": 0
+  },
+  "seconds": 5075.801228300028,
+  "steps_per_second": 185.64753772195994,
+  "edges": {
+    "boss-384|duo": {
+      "teams": 255,
+      "seat": [
+        132,
+        123
+      ]
+    },
+    "elite-384|duo": {
+      "teams": 206,
+      "seat": [
+        108,
+        98
+      ]
+    },
+    "rest-combat|boss-192": {
+      "teams": 194,
+      "seat": [
+        104,
+        90
+      ]
+    },
+    "rest-combat|boss-384": {
+      "teams": 194,
+      "seat": [
+        99,
+        95
+      ]
+    },
+    "rest-combat|elite-192": {
+      "teams": 244,
+      "seat": [
+        136,
+        108
+      ]
+    },
+    "rest-combat|elite-384": {
+      "teams": 255,
+      "seat": [
+        132,
+        123
+      ]
+    }
+  }
+}
