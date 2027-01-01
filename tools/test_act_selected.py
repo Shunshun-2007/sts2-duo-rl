@@ -1,10 +1,12 @@
 """Development rows only. No access to either test ledger is needed by these checks."""
 from copy import deepcopy
+import json
 import unittest
 from unittest.mock import patch
 
 import act_selected as m
 import act_selected_stats as stats
+import act_selected_report as report
 from act_base import digest,load,BATCH
 
 
@@ -76,6 +78,20 @@ class Selected(unittest.TestCase):
         with patch.object(m,"tokens",side_effect=fake),patch.object(m,"CHUNKS",BATCH):
             self.assertEqual(len(stats.pool(inputs)[m.W]),2*BATCH)
             self.assertEqual([g["gain"] for g in stats.blocks(inputs)],[0,0])
+            data = report.prepare(inputs,{label:fixtures(label)[1] for label in inputs})
+            html = data["index.html"].decode()
+            embedded = json.loads(html.split('<script type="application/json" id="results">')[1].split("</script>")[0])
+            self.assertNotIn("@RESULTS@",html)
+            self.assertEqual(set(embedded["names"]),set(m.ARMS))
+            self.assertEqual(len(embedded["blocks"]),2)
+            self.assertEqual(sum(map(sum,embedded["flow"])),2*BATCH)
+            self.assertEqual(len(data["teams.csv"].splitlines()),2*BATCH+1)
+            self.assertEqual(len(data["blocks.csv"].splitlines()),3)
+            for key,points in embedded["curves"].items():
+                self.assertIn(f'value="{key}"',html)
+                self.assertIsNone(points[-1]["turn"])
+                self.assertEqual(points[-1]["n"],embedded["rooms"][key]["n"])
+                self.assertTrue(all(row["a"]==row["b"] for row in points))
             inputs["duel"][m.W].reverse()
             with self.assertRaises(RuntimeError):
                 stats.pool(inputs)

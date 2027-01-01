@@ -35,3 +35,7 @@ python -B -S tools\act_selected.py verify
 ```
 
 两个批次可以独立运行。脚本支持 `Until=32` 的整批小样本复现，只有全量完成后才能导出相应证据。对照原始记录后，第一批和第二批新证据分别写入 `docs/results-acts-selected/duel.json` 和 `relative.json`。
+
+两份证据齐全后，在仓库根目录执行 `python -B -S tools/act_selected_report.py` 可仅用 Python 标准库重新计算并逐字节比对报告。首次从本地轨迹生成报告时可加 `--write`，已有文件会做一致性检查。
+
+下载仓库后可双击打开 `docs/results-acts-selected/index.html`。图表可切换两批开局和三种首领对照，包含各精英对手的胜负、首领累计击杀率以及结果改变的开局。页面只读取文件内的汇总，不发送任何网络请求。逐局表保留原始批次和批内序号，同一个开局占一行。
