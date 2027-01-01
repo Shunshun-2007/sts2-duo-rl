@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,Position=0)][ValidateSet('Run')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps','custom','custom-twin','duel-bank','duel-qa','duel-train','duel-selftest','duel-eval-qa','duel-dev','duel-test','duel-twin-qa','duel-twin','duel-steps','relative-selftest','relative-qa','relative-train','relative-dev','relative-test')][string]$Phase,
+    [Parameter(Mandatory)][ValidateSet('smoke','bank','qa','climb','boss','scout','early','train','audit','dev','test','twin','order','path-fit','path-dev','path-test','long-train','long-dev','long-test','ready-train','ready-dev','ready-test','ready-qa','rescue-qa','rescue-train','rescue-dev','rescue-test','mirror-qa','mirror-train','mirror-dev','mirror-test','visible-train','visible-dev','visible-test','focus-qa','focus-train','focus-dev','focus-test','adapt-train','adapt-dev','adapt-test','review','seat-panel','confirm-qa','confirm-run','confirm-audit','choice-qa','choice-train','choice-dev','choice-test','choice-twin','encounter-qa','encounter-train','encounter-test','encounter-twin','confirm-steps','choices-steps','encounters-steps','cross-test','cross-twin','cross-steps','factor-qa','factor-test','factor-steps','custom','custom-twin','duel-bank','duel-qa','duel-train','duel-selftest','duel-eval-qa','duel-dev','duel-test','duel-twin-qa','duel-twin','duel-steps','relative-selftest','relative-qa','relative-train','relative-dev','relative-test','relative-twin','relative-twin-qa','relative-steps')][string]$Phase,
     [ValidateRange(1,1)][int]$Workers=1,
     [int]$Count=1024,
     [int[]]$Reps=@(9901),[int]$Until=0,
@@ -58,7 +58,8 @@ if ($Phase -in @('relative-dev','relative-test')) {
         $Operation=$Phase.Substring(9)
         & $Machine.python -B -u "$PSScriptRoot\act_relative.py" $Operation --parent $Parent --out $Out --until $Until @Extra
     }
-} elseif ($Phase -eq 'duel-steps') {
+} elseif ($Phase -in @('duel-steps','relative-steps')) {
+    if ($Phase -eq 'relative-steps') {$Extra+='--relative'}
     if (!$Game -or $Size -or $Until -or $VerifyOnly -or $Published -or $Split -ne 'test') {throw 'Local test replay needs the Game folder.'}
     if ($Models -or $Index -ge 0) {
         if ($Models.Count -ne 2 -or $Index -lt 0) {throw 'Choose one test index and two different test deployments.'}
@@ -66,9 +67,10 @@ if ($Phase -in @('relative-dev','relative-test')) {
         $Extra+=$Models
     }
     & $Machine.python -B -u "$PSScriptRoot\act_duel_book.py" --parent $Parent --out $Out --pck (Join-Path $Game 'SlayTheSpire2.pck') @Extra
-} elseif ($Phase -in @('duel-twin','duel-twin-qa')) {
-    if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split') -or ($Phase -eq 'duel-twin-qa' -and $VerifyOnly)) {throw 'Choose the registered offline duel replay.'}
-    $Operation=if ($Phase -eq 'duel-twin-qa') {'qa'} elseif ($VerifyOnly) {'export'} else {'run'}
+} elseif ($Phase -in @('duel-twin','duel-twin-qa','relative-twin','relative-twin-qa')) {
+    if ($Phase -like 'relative-*') {$Extra+='--relative'}
+    if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split') -or ($Phase -like '*-twin-qa' -and $VerifyOnly)) {throw 'Choose the registered offline duel replay.'}
+    $Operation=if ($Phase -like '*-twin-qa') {'qa'} elseif ($VerifyOnly) {'export'} else {'run'}
     & $Machine.python -B -u "$PSScriptRoot\act_duel_twin.py" $Operation --parent $Parent --out $Out --until $Until @Extra
 } elseif ($Phase -in @('duel-eval-qa','duel-dev','duel-test')) {
     if ($Models -or $Size -or $Published -or $Game -or $PSBoundParameters.ContainsKey('Split')) {throw 'Use the locked Standard A10 evaluation protocol.'}

@@ -9,15 +9,19 @@ from act_base import MODE,require,headroom,atomic,digest
 from act_followup_steps import annotate,reader,LABEL
 from act_replay import episode
 from act_story import segment_titles
+import act_relative as rel
 
 NAMES = {d.PARENT:"原策略","elite":"只改精英","boss":"只改首领","duo":"两项合并"}
+NAMES.update({rel.ABS:"全原评分",rel.ELITE:"精英拆分",rel.BOSS:"首领拆分",rel.BOTH:"全拆分"})
 ROOM = {"Elite":"精英","Boss":"首领"}
 
 
-def cases(groups):
+def cases(groups,relative=None):
     """Illustrations, never used for selection. Include regressions as well as successes."""
     seen = set()
     result = []
+    old,elite,boss,selected = ((rel.ABS,rel.ELITE,rel.BOSS,relative) if relative is not None
+                               else (d.PARENT,"elite","boss","duo"))
     def take(title,room,left,right,judge):
         choices = []
         for i,(a,b) in enumerate(zip(groups[left],groups[right],strict=True)):
@@ -36,24 +40,24 @@ def cases(groups):
             _,idx = max(choices)
             seen.add(-idx)
             result.append((-idx,left,right,title))
-    take("精英战从团灭打到无人倒地","Elite",d.PARENT,"elite",
+    take("精英战从团灭打到无人倒地","Elite",old,elite,
          lambda a,b:b["left"] if a["status"]=="loss" and p.won(b) and not b["down"] else None)
-    take("同一场精英，两边都赢，谁保住了更多生命","Elite",d.PARENT,"elite",
+    take("同一场精英，两边都赢，谁保住了更多生命","Elite",old,elite,
          lambda a,b:b["left"]-a["left"] if p.won(a) and p.won(b) and b["left"]>a["left"] else None)
-    take("精英战反例，原本能赢的一场","Elite",d.PARENT,"elite",
+    take("精英战反例，原本能赢的一场","Elite",old,elite,
          lambda a,b:a["left"] if p.won(a) and b["status"]=="loss" else None)
-    take("同一首领开场，原来落败，这次取胜","Boss",d.PARENT,"boss",
+    take("同一首领开场，原来落败，这次取胜","Boss",old,boss,
          lambda a,b:-b["turns"] if not p.won(a) and p.won(b) else None)
-    take("同一首领两边都赢，击杀提速最多的一局","Boss",d.PARENT,"boss",
+    take("同一首领两边都赢，击杀提速最多的一局","Boss",old,boss,
          lambda a,b:a["turns"]-b["turns"] if p.won(a) and p.won(b) and b["turns"]<a["turns"] else None)
-    take("首领战反例，原策略可以打赢","Boss",d.PARENT,"boss",
+    take("首领战反例，调整前可以打赢","Boss",old,boss,
          lambda a,b:-a["turns"] if p.won(a) and not p.won(b) else None)
-    take("合并策略过幕，原策略止步第一幕",None,d.PARENT,"duo",
+    take("合并策略过幕，原策略止步第一幕",None,d.PARENT,selected,
          lambda a,b:b["team"]["floor"] if not a["team"]["enter"] and b["team"]["enter"] else None)
-    take("合并后的反例，原策略进入了第二幕",None,d.PARENT,"duo",
+    take("合并后的反例，原策略进入了第二幕",None,d.PARENT,selected,
          lambda a,b:a["team"]["floor"] if a["team"]["enter"] and not b["team"]["enter"] else None)
-    farthest = max(v["team"]["floor"] for v in groups["duo"])
-    take("合并策略走得最远的开局之一",None,d.PARENT,"duo",
+    farthest = max(v["team"]["floor"] for v in groups[selected])
+    take("合并策略走得最远的开局之一",None,d.PARENT,selected,
          lambda a,b:b["team"]["battles"] if b["team"]["floor"]==farthest else None)
     return result
 
@@ -188,17 +192,24 @@ def run(a):
     from checks import checksum
     from names0 import build_names
     require(a.pck.is_file() and a.pck.name.lower()=="slaythespire2.pck","game label package required")
-    identity,assets,menu,nets,models,selected = ev.design("test")
-    doc = d.load(d.OUT/"test.json")
-    groups = p.validate(doc,identity,"test",selected)
+    if a.relative:
+        import act_relative_eval as second
+        from act_relative_model import Combined
+        identity,assets,menu,nets,models,selected,_ = second.design("test")
+        doc = d.load(rel.OUT/"test.json")
+        groups = second.validate(doc,identity,selected)
+    else:
+        identity,assets,menu,nets,models,selected = ev.design("test")
+        doc = d.load(d.OUT/"test.json")
+        groups = p.validate(doc,identity,"test",selected)
     if a.keys or a.index>=0:
         require(a.keys and len(a.keys)==len(set(a.keys))==2 and set(a.keys)<=set(groups) and
-                0<=a.index<d.SIZES["test"],"choose an index and two different test deployments")
+                0<=a.index<len(groups[d.PARENT]),"choose an index and two different test deployments")
         chosen = [(a.index,*a.keys,"自选对照")]
     else:
-        chosen = cases(groups)
+        chosen = cases(groups,selected["winner"] if a.relative else None)
     home = a.out/d.LOCAL
-    root = home/("book-"+uuid.uuid4().hex[:10])
+    root = home/(rel.SUB if a.relative else "")/("book-"+uuid.uuid4().hex[:10])
     pages = root/"pages"
     pages.mkdir(parents=True)
     headroom(home)
@@ -214,7 +225,10 @@ def run(a):
                 headroom(a.out)
                 headroom(home)
                 old = d.f.policy(base,assets,a.out,d.PARENT,menu,nets)
-                agent = Agent(Tap(old),ev.heads(key,models,selected),capture=True)
+                if a.relative:
+                    agent = Combined(Tap(old),*second.policy(key,models,selected))
+                else:
+                    agent = Agent(Tap(old),ev.heads(key,models,selected),capture=True)
                 r,item,trace = capture(path,agent,key,i,groups[key][i])
                 runs.append(r)
                 items.append(item)
@@ -245,4 +259,5 @@ if __name__=="__main__":
     parser.add_argument("--pck",type=d.Path,required=True)
     parser.add_argument("--keys",nargs=2)
     parser.add_argument("--index",type=int,default=-1)
+    parser.add_argument("--relative",action="store_true")
     run(parser.parse_args())

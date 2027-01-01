@@ -13,6 +13,7 @@ import act_confirm as c
 import act_twin as twin
 import act_duel_bank as bank
 import act_duel_eval as study
+import act_relative as rel
 from act_base import (ROOT,TOOL,BATCH,PARENT,STOCK_FILE,digest,load,require,normalized,atomic,
                       card_state,read_rows,headroom)
 from act_choice_fit import WIDTH,pick,project as changes
@@ -21,12 +22,13 @@ from act_cross_twin import coefficients
 
 WIRE = "act-duel-seat/1"
 PANEL = bank.SIZES["test"]
-SIZES = (256,512,1024,PANEL)
+SIZES = (256,512,1024,rel.N,PANEL)
 
 
 def code_id():
     return digest(dict(parent=twin.code_id(),runner=normalized(Path(__file__)),models={
-        f:normalized(TOOL/f) for f in ("act_duel_model.py","act_duel.py","act_encounter.py","act_choice_fit.py")}))
+        f:normalized(TOOL/f) for f in ("act_duel_model.py","act_duel.py","act_relative.py","act_relative_model.py",
+                                      "act_encounter.py","act_choice_fit.py")}))
 
 
 def header(message,seat,seq):
@@ -38,18 +40,32 @@ def header(message,seat,seq):
     twin.header(old,seat,seq)
 
 
-def deployment(inputs,ref):
+def deployment(inputs,ref,formula=None):
     identity,(lock,route,prep,policies),menu,experts,models,selected = inputs
+    if formula is None:
+        label,values,relative = "duo",study.heads("duo",models,selected),()
+    else:
+        label,values,relative = formula
+        require(label in rel.ARMS[1:] and rel.SPLIT[label]==tuple(relative),"different formula")
     packet = dict(campaign=load(ROOT/"models/a10/index.json")["identity"],parent=lock["design"]["models"][PARENT],
                   stock=load(STOCK_FILE)["final"]["actor"],cards=card_state(),heads=policies["deck-E"]["heads"],
                   route=route,prep=prep,coeff=coefficients(menu),experts=experts,
-                  duel=study.heads("duo",models,selected))
-    tag = dict(schema=WIRE,model="duo",live=False,test=identity,source=ref,
+                  duel=values,relative=list(relative))
+    tag = dict(schema=WIRE,model=label,live=False,test=identity,source=ref,
                code=code_id(),weights=digest(packet))
     return tag,packet,lock
 
 
-def binding():
+def binding(relative=False):
+    if relative:
+        import act_relative_eval as second
+        config = second.design("test")
+        doc = load(rel.OUT/"test.json")
+        label = config[5]["winner"]
+        group = second.validate(doc,config[0],config[5])[label]
+        formula = (label,*second.policy(label,config[4],config[5]))
+        tag,packet,lock = deployment(config[:6],doc["digest"],formula)
+        return tag,packet,[r["team"] for r in group],lock
     inputs = study.design("test")
     doc = load(bank.OUT/"test.json")
     group = study.p.validate(doc,inputs[0],"test",inputs[-1])["duo"]
@@ -75,7 +91,8 @@ def worker(a):
     verified0(live=False)
     p = load(a.packet)
     required = {"campaign","parent","stock","cards","heads","route","prep","coeff"}
-    require(set(p)==required|{"experts","duel"} and set(p["duel"])=={"Elite","Boss"} and
+    require(set(p)==required|{"experts","duel","relative"} and set(p["duel"])=={"Elite","Boss"} and
+            type(p["relative"]) is list and tuple(p["relative"]) in rel.SPLIT.values() and
             set(p["heads"])==set(twin.PHASES[1:]) and {k:len(w) for k,w in p["coeff"].items()}==WIDTH and
             all(np.isfinite(w).all() for w in p["coeff"].values()) and not any(p["coeff"]["route"]),
             "duel policy packet")
@@ -88,6 +105,10 @@ def worker(a):
     require(set(p["experts"])==set(CUES),"incomplete specialist deployment")
     experts = {k:CombatDelta.unpack(v) for k,v in p["experts"].items()}
     room_heads = {k:freeze(v) for k,v in p["duel"].items()}
+    if p["relative"]:
+        from act_relative_model import SplitDelta
+        for k in p["relative"]:
+            room_heads[k] = SplitDelta(p["duel"][k]).eval().requires_grad_(False)
     send(dict(wire=WIRE,seat=a.seat,code=code_id(),weights=digest(p)))
     seq = 0
     with torch.no_grad():
@@ -243,9 +264,10 @@ def audit(home,tag,rows,reference,split,proof,new):
 
 
 def verify(doc,tag,rows,size):
-    require(tag["live"] is False and tag["model"]=="duo" and size in SIZES and
+    require(tag["live"] is False and tag["model"] in ("duo",*rel.ARMS[1:]) and size in SIZES and
             set(doc)=={"schema","size","panels"} and doc["schema"]==WIRE and doc["size"]==size and
-            len(rows)==PANEL and len(doc["panels"])==size//BATCH,"incomplete panel")
+            len(rows)==(PANEL if tag["model"]=="duo" else rel.N) and
+            len(doc["panels"])==size//BATCH,"incomplete panel")
     counts = [0,0]
     for i,t,group in blocks(tag,rows,size):
         checked(doc["panels"][i],t,group)
@@ -263,20 +285,42 @@ def smoke(a):
     runtime()
     home = a.out/bank.LOCAL
     headroom(home)
-    inputs = temporary(home)
-    identity = inputs[0]
-    folders = sorted((f for f in home.glob("eval-qa-*") if (f/"duo/done-000.json").exists() and
-                      load(f/"lock.json")==dict(id=identity)),key=lambda f:f.stat().st_mtime)
-    require(folders and not a.until,"run duel-eval-qa first")
+    if a.relative:
+        reg,assets,menu,nets,_ = rel.training(qa=True)
+        identity = reg["identity"]
+        inputs = (identity,assets,menu,nets,{},None)
+        folders = sorted((f for f in (home/rel.SUB).glob("qa-*") if (f/"trained/done-000.json").exists() and
+                          load(f/"lock.json")==dict(id=identity)),key=lambda f:f.stat().st_mtime)
+        require(folders and not a.until,"run relative-qa first")
+        key = "trained"
+        heads = {}
+        from act_base import agreement
+        for room in bank.ROOMS:
+            root = folders[-1]/room
+            mark = load(root/"done-000.json")
+            state = load(agreement(root,mark)/"state.json")
+            require(digest(state)==mark["after"] and state["ema"]["model"]==mark["updates"][-1]["ppo"]["ema"],
+                    "different temporary weights")
+            heads[room] = state["ema"]
+        formula = (rel.BOTH,heads,bank.ROOMS)
+        starts = load(bank.BANK)["entries"][:BATCH]
+        n = max(next(i for i,v in enumerate(starts) if room in v["openings"]) for room in bank.ROOMS)+1
+    else:
+        inputs = temporary(home)
+        identity = inputs[0]
+        folders = sorted((f for f in home.glob("eval-qa-*") if (f/"duo/done-000.json").exists() and
+                          load(f/"lock.json")==dict(id=identity)),key=lambda f:f.stat().st_mtime)
+        require(folders and not a.until,"run duel-eval-qa first")
+        key,n,formula = "duo",12,None
     with checksum(a.native):
         folder = folders[-1]
-        old,rows,_,_ = c.block(folder/"duo","duo",identity,0,bank.tokens("train")[:12],"train",None)
-        tag,packet,lock = deployment(inputs,digest(rows))
+        old,rows,_,_ = c.block(folder/key,key,identity,0,bank.tokens("train")[:n],"train",None)
+        tag,packet,lock = deployment(inputs,digest(rows),formula)
         require(digest(design(a.parent)[0])==lock["design"]["stock_digest"],"different runtime")
         welcome(a.out)
-        replay(a,folder/"seats",dict(tag,scored=False,indices=list(range(12))),packet,rows,
+        replay(a,folder/"seats",dict(tag,scored=False,indices=list(range(n))),packet,rows,
                {r["index"]:r for r in old},"train")
-    print("PASS two isolated processes on 12 unscored training seeds")
+    print("PASS two isolated processes on",n,"unscored training seeds")
 
 
 def main(a):
@@ -284,11 +328,12 @@ def main(a):
         return worker(a)
     if a.action=="qa":
         return smoke(a)
-    tag,packet,rows,lock = binding()
-    size = a.until or PANEL
-    require(size in SIZES,"report a complete contiguous replay prefix")
-    home = a.out/bank.LOCAL
-    target = bank.OUT/("seats.json" if size==PANEL else f"seats-{size}.json")
+    tag,packet,rows,lock = binding(a.relative)
+    size = a.until or len(rows)
+    require(size in SIZES and size<=len(rows),"report a complete contiguous replay prefix")
+    home = a.out/bank.LOCAL/(rel.SUB if a.relative else "")
+    public = rel.OUT if a.relative else bank.OUT
+    target = public/("seats.json" if size==len(rows) else f"seats-{size}.json")
     if a.action=="verify":
         calls = verify(load(target),tag,rows,size)
     else:
@@ -300,11 +345,12 @@ def main(a):
         parts = []
         with checksum(a.native):
             for i,t,group in blocks(tag,rows,size):
+                headroom(a.out/bank.LOCAL)
                 headroom(home)
                 headroom(a.out)
                 folder = home/"seats"/f"block-{i:03}"
                 found = list(folder.glob("twin-*/proof.json"))
-                old,previous,_,_ = c.block(home/"test/duo","duo",tag["test"],i*BATCH,
+                old,previous,_,_ = c.block(home/"test"/tag["model"],tag["model"],tag["test"],i*BATCH,
                                           [r["seed"] for r in group],"test",None)
                 require(group==previous,"local canonical games differ")
                 reference = {r["index"]:r for r in old}
@@ -334,4 +380,5 @@ if __name__=="__main__":
     parser.add_argument("action",choices=("verify","export","run","worker","qa"))
     parser.add_argument("--packet",type=Path)
     parser.add_argument("--seat",type=int,choices=(0,1))
+    parser.add_argument("--relative",action="store_true")
     main(parser.parse_args())

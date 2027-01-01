@@ -68,3 +68,17 @@ python -B -S tools\act_relative_report.py test
 ```
 
 只复算公开结果时，执行带 `verify` 的 Python 命令和三条 `act_relative_report.py` 命令即可。首次从已核验摘要生成报告时，报告命令末尾可加 `--write`。报告位于 `docs/results-acts-relative/`。两次测试都从真实重置打到胜负，全部开局进入分母，不补局择优。
+
+## 在两席独立进程中复验预选组合
+
+先用 `relative-qa` 保存的临时权重核对两个房间的投影，正式测试后再从预选组合的第 0 局起，连续重打前 256 局或所有 1,536 局。验证时两个进程共享同一个权重摘要，每席只接收自己的观察与公开阶段标签。没有真联机操作。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='relative-twin-qa';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='relative-twin';Until=256;Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='relative-twin';Until=256;VerifyOnly=$true;Fast=$true}
+python -B -S tools\act_duel_twin.py verify --relative --until 256
+.\tools\quiet.ps1 acts Run -Options @{Phase='relative-steps';Fast=$true;Game=$Game}
+```
+
+三条带 256 的命令省略局数参数可核对全部。最后一条生成只保存在本机的中文复盘，`$Game` 指本机游戏目录。局部战斗对比的两边都接受过定向训练。整局例子比较旧基线和开发集预选组合，同时挑选正反例。
