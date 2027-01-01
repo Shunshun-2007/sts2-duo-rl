@@ -1,0 +1,110 @@
+{
+  "design": {
+    "schema": "duo-a10-elite-boss-ppo/1",
+    "parent": "213dae3e25608029fdb7c2d7105365cd73db46511cd4679d7b514538a555baf3",
+    "bank": "1e6ac038907e118646061b9f334e294767ea9f6dd42b6ca002838a2e615a645f",
+    "heads": [
+      "Elite",
+      "Boss"
+    ],
+    "block": 4,
+    "epochs": 384,
+    "checkpoints": [
+      192,
+      384
+    ],
+    "groups": 4,
+    "lanes": 3,
+    "replica": 12601,
+    "salt": 71273919,
+    "initial": "d7e1506deb2a104640e76fdb7d3b48201eb5fe69043faf15eda4606017bacd4a",
+    "ppo": {
+      "temperature": 1.25,
+      "cap": 6.0,
+      "passes": 5,
+      "lr": 0.01,
+      "card": 0.064,
+      "foe": 0.055,
+      "role": 0.028,
+      "projection": 0.003,
+      "readout": 0.011,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "eps": 1e-05,
+      "grad": 0.7,
+      "clip": 0.2,
+      "high": 0.24,
+      "entropy": 0.001,
+      "kl": 0.022,
+      "ema": 0.86
+    },
+    "dims": {
+      "card": [
+        1024
+      ],
+      "foe": [
+        128
+      ],
+      "linear": [
+        134
+      ],
+      "role": [
+        128,
+        12
+      ],
+      "projection": [
+        134,
+        24
+      ],
+      "readout": [
+        24
+      ]
+    },
+    "context": [
+      "attack",
+      "block_tag",
+      "damage",
+      "poison",
+      "weak",
+      "draw",
+      "power",
+      "attack_exposed",
+      "skill_exposed",
+      "block_coverage",
+      "attack_low_hp",
+      "attack_fast"
+    ],
+    "credit": {
+      "Elite": [
+        0.41,
+        0.23,
+        0.07,
+        0.29
+      ],
+      "Boss": [
+        0.45,
+        0.2,
+        0.04,
+        0.31
+      ]
+    },
+    "files": {
+      "act_duel": "76aede5fddc23d6939ed989e3ac1adf2038937a125798df48ed8edf0e738cabb",
+      "act_duel_model": "9cc606b87ff7a405cb264bf84895b887e56d9f6586f597af6c26b196754b9655",
+      "act_duel_train": "739f6058603a5111b8a85635665fd39cbce6848e9f3b8f576100eecbdf8b1b22",
+      "act_duel_credit": "eece5af2f6da9900439bfe52fc4b93585a5f3e5731691b684cddb0e1a0690c75",
+      "act_duel_opt": "ba4aa6e53c2d805a1abdc09a5aeefe8db7bbde9dd32933831cd867d5a6744454",
+      "act_model": "14fd37ef657759c353ab20c336a497cdf0b2a4a0077712700c3f89e5d2e81d46",
+      "act_roll": "f34feed644fcb16233af076d7cc16b25ee21e7da300ea3940b2bef6f617208ed",
+      "act_credit": "2a3be4e7302086b6e788e04ad2a5dc883eac817e4273748dcfb877f164db3039",
+      "act_ppo": "35f937963cb71be9621d2be698d22f71c64eeb6a79b5af453d493d6e4c529e68",
+      "act_controller": "460b37c2ccb3334a9987ca7f7ffe4436ffe65b56d1598028fce7a4e512da2001",
+      "act_train": "666ffa3210b82e1b8b332ce8c00e565fae128ed0fdebe49e08c1d76dfb380ce1",
+      "act_duel_bank": "f373e03f1b084ac5ba00858784c6086f4d22f3600ce5675583f4bf3ab8d81485"
+    },
+    "fit": "Train one actor shared by both seats per room on first natural train encounters. Replay identical prefix to each target, sample only at eligible prompts in it, greedy parent everywhere else. Three full natural outcomes per start. Public ridge critic, paired leave-one-out credit. No initialization from an evaluation panel. Deploy at all Act 1 occurrences of the named room.",
+    "select": "On dev compare the parent to each isolated head at 192 and 384 updates. Elite rank score is 4*first wins + 1*no down victories + sum of retained HP fractions on victories + entries. Boss score is 4*wins + wins within 12 rounds + sum of (16-min(turns,16))/8 on victories. Tie goes to the later EMA. Evaluate both selected snapshots together once more on dev. No development data enter the gradient. Publish exactly one pre-test pair, even for null results."
+  },
+  "identity": "6ff5d1cb019502a4aa5942ec7e524bff9a6a68b059605cb2bcc54503ed217bde",
+  "utc": "2027-01-01T04:02:37.009645+00:00"
+}
