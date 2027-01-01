@@ -1,0 +1,44 @@
+{
+  "design": {
+    "schema": "silent-a10-duel-starts/1",
+    "parent": "12ea4027db24ca9a23fc2bf0196d0b5166ee023e9931137bc50d7b1b6db46e2d",
+    "policy": "rest-combat",
+    "mode": "Standard",
+    "ascension": 10,
+    "seats": [
+      "SILENT",
+      "SILENT"
+    ],
+    "scheduler": "alternate_on_joint_combat",
+    "batch": 32,
+    "arms": [
+      "rest-combat",
+      "elite",
+      "boss",
+      "duo"
+    ],
+    "seeds": "b47c90835f5c1b8a5d7f2a82002f6fe1868844b04abb975ed6297d8dcccfafd1",
+    "sizes": {
+      "train": 2560,
+      "dev": 384,
+      "test": 2560
+    },
+    "collection": "One natural greedy run per train seed. Save the first Act 1 Elite and Boss openings. Never play dev or test as part of the training bank. No manual edits or substitutions.",
+    "goal": "Improve actual entry into Act 2 by changing only combat decisions in Act 1 Elite and Boss rooms. Paired 2x2 ablation on the test split. Test once after freezing the deployment. Secondary endpoints include first elite survival, remaining team HP and boss tempo.",
+    "sources": {
+      "act_duel_bank.py": "f373e03f1b084ac5ba00858784c6086f4d22f3600ce5675583f4bf3ab8d81485",
+      "act_confirm.py": "5467f743d03538190b7affeca77d0693a6020b896d1584716c2577323874f6ac",
+      "act_host.py": "43b14657c893ca5a082f5edbf4ff0d0e8466c583dcd4f5dc193a90cb5c7c44c3",
+      "act_factor.py": "f5c9d76a5a336dfbe076430c7a8061fd68be8319180751ee049c85a7f43bfb7a",
+      "act_encounter_actor.py": "24ac0943148d08e5565558bbc55f3eaab77f2c284ede7fecd6efe0f5c63e3e51",
+      "act_choice_world.py": "ef01997ea6bc32b073174166aa69df80e573dc8b8898adc804664ba143707002",
+      "act_merged.py": "5f7123281f56d803ece848c1d66d6dd3686d925f364d6c69e67b01fa2269d358",
+      "venue.py": "bb360eb1a3d5fa64d26bb0aeddc6765b4e399f51f90e016b9c67c5b707d53c1b",
+      "stock_train.py": "a371188472509c5548288576a99ac8c166d04a01ad7b9b331c51373484492fed",
+      "tokens.py": "4837e41dd644955d57c27cf94262e96f6cf783004245e008f8077527708a42cf",
+      "visible.py": "8bdad1c190c7faee0bf566d530bc76e37af8e7ab9ff071bfc585d7f181df429a"
+    }
+  },
+  "id": "213dae3e25608029fdb7c2d7105365cd73db46511cd4679d7b514538a555baf3",
+  "utc": "2027-01-01T02:42:50.182612+00:00"
+}
