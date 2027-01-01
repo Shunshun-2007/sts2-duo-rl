@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import act_duel_bank as bank
 import act_duel_eval as first
+import act_duel_export as export
 import act_duel_flow as flow
 import act_duel_report as original
 import act_duel_twin as twin
@@ -24,6 +25,7 @@ def verify(through,duel_until=0,relative_until=0):
     require(a!=b and selection[rel.ABS]==choice and
             selection["winner"] in rel.ARMS[1:] and set(bank.tokens("test")).isdisjoint(rel.panel()),
             "mismatched freezes or overlapping evidence")
+    export.verify(check_scores=through in ("scores","seats"))
     print("PASS frozen weights and disjoint panels",choice,selection["winner"],flush=True)
     if through=="frozen":
         return

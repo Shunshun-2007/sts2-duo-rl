@@ -6,6 +6,8 @@
 
 ## 标准 A10 双静默猎手的最新结果
 
+[用同一场灵魂异鱼战斗看看模型怎样学习，以及训练后能拿到什么](docs/HOW-WE-TRAIN.md)
+
 [精英与首领定向训练](docs/ACTS-DUEL.md)和[同预算拆分评分实验](docs/ACTS-RELATIVE.md)已完成训练和开发集选型。两种方法各从相同开场生成 9,216 条训练轨迹，两名猎手仍共享策略。药水、奖励选牌、选路与整备保持不变。[训练对照](docs/results-acts-relative/training.md)给出逐次更新和权重。
 
 [原评分](docs/results-acts-duel/dev.md)和[拆分评分](docs/results-acts-relative/dev.md)使用同一批 384 个开发开局。预选组合 `relative-boss` 用原评分处理精英，用拆分评分处理首领。两个房间均取第 384 次更新。正式测试已锁定 [2,560 个开局的四组消融](docs/evidence/acts-duel-test.json)与[另外 1,536 个开局的五组复验](docs/evidence/acts-relative-test.json)。两组成绩核验完成后分别发布。开发集只用于选型。

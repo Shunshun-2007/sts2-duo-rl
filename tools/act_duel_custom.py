@@ -105,12 +105,19 @@ def run(a):
     root.mkdir(parents=True)
     base = Fused(a.parent,assets[0])
     records,items,traces = [],[],[]
+    from act_duel_export import validate_custom
     with checksum(a.native):
-        for k in settings["models"]:
+        for requested,k in zip(settings["requested"],settings["models"],strict=True):
             headroom(a.out)
             headroom(home)
             base_pi = d.f.policy(base,assets,a.out,d.PARENT,menu,nets)
-            pi = Combined(book.Tap(base_pi),*policy(k,models,chosen))
+            weights,split = policy(k,models,chosen)
+            if requested in ("duo","selected"):
+                packet = validate_custom(study,requested)
+                require((weights,tuple(split))==(packet["duel"],tuple(packet["relative"])),
+                        "mismatched policy alias")
+                weights,split = packet["duel"],tuple(packet["relative"])
+            pi = Combined(book.Tap(base_pi),weights,split)
             r,item,trace = book.capture(root,pi,k,a.index,None,seed=a.seed)
             records.append(r)
             items.append(item)

@@ -8,6 +8,16 @@ SEED = "001E11TEA100"
 
 
 class Custom(unittest.TestCase):
+    def test_packet(self):
+        from act_duel_export import check_packet
+        from act_base import digest
+        packet = dict(duel=dict(Elite=1,Boss=2),relative=["Boss"])
+        self.assertEqual(check_packet(packet,packet,digest(packet)),packet)
+        with self.assertRaises(RuntimeError):
+            check_packet(dict(packet,relative=[]),packet,digest(packet))
+        with self.assertRaises(RuntimeError):
+            check_packet(packet,packet,"0"*64)
+
     def test_metadata(self):
         doc = c.header("reg",[d.PARENT,"selected"],{"winner":rel.ELITE},SEED,7)
         self.assertEqual(doc["models"],[d.PARENT,rel.ELITE])
