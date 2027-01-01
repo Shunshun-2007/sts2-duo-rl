@@ -183,3 +183,16 @@ python -B -S tools\act_reserve.py --probe
 - 运行时每 10 秒采样。连续三次出现可用物理内存不足 960 MiB 或可提交内存不足 1,080 MiB，会在下一个批次边界请求停机。如果任一项低于 760 或 820 MiB，分别按对应指标立即发出请求。正在执行的批次仍会结束，无法保证瞬时峰值。
 - 停机通过已有的 `STOP` 机制，命令按中断返回。监测器只尝试清理自己创建、内容仍相符的标记，不覆盖已有的手动暂停。恢复时重新运行同一命令，已完成的批次要重新核对。程序不会自动改种子、关其他应用或替你重启训练。
 - 监测只在当前命令期间有效。时间统计要区分批次内部计时和等候、重新核验所用的墙钟时间。
+
+## 用一条命令核验本轮已发布证据
+
+标准库核验程序可以在没有本地游戏目录的新检出中使用。它先复核开场库、两套训练和开发集，再检查两份部署配置、留出集是否重叠。后面各阶段还会重算相应报告。按需要核验的范围选择一条即可。
+
+```powershell
+python -B -S tools\act_duel_release.py --through frozen
+python -B -S tools\act_duel_release.py --through duel
+python -B -S tools\act_duel_release.py --through scores
+python -B -S tools\act_duel_release.py --through seats
+```
+
+`frozen` 核到开发集选型和已登记的正式配置，`duel` 增加第一套测试，`scores` 再加入第二套测试，`seats` 还需两份独立席位重放证据。若只发布了连续前缀，在最后一条命令中追加已发布的 `--duel-until` 和 `--relative-until` 数量。缺文件时核验会停止，不能用近似结果替代。重新跑游戏仍需要合法安装、独立宿主与本机依赖。
