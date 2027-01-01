@@ -1,0 +1,98 @@
+{
+  "design": {
+    "schema": "relative-evaluation/1",
+    "registration": "2bb596555167e9b86130c874206b29f2799b0f58fa95448251640735c470f9b9",
+    "original_dev": "af554d792984097f08b663de5311deaf66a06e48f8b59997585e42f21c467a6f",
+    "models": {
+      "absolute": {
+        "Elite": {
+          "192": "4dc19d4c063066f18fb9c01a299ec75d262fc1cbcc9268d29f9db44061d003a9",
+          "384": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266"
+        },
+        "Boss": {
+          "192": "0673e2f257fab8d932932d1abbccdb7710e3a3ee713a1db8a960e3d161e1a640",
+          "384": "5dc1c9b2ee85f6474847b622b246aea4a13cf69ce907398431fd9c2a8eb687ed"
+        }
+      },
+      "relative-both": {
+        "Elite": {
+          "192": "75ed729d95431be3a84b4fa0eb2abb4a637b4a3584f32abee1155a810be80cbb",
+          "384": "2011b0df15c2d1817605e85a47843f43814c87ea0c436cef2bc81ede33a3652a"
+        },
+        "Boss": {
+          "192": "ec630c793276dad111741fc4e36c9a6a84ab559c410c8e6714dc2e7ed02db0c7",
+          "384": "3e49f445560dbb79dd251491251ba0fb846c541abd3c792efb79b5055bf884ad"
+        }
+      }
+    },
+    "code": {
+      "act_relative_eval": "0e697ecfdd4a072e32763423e87afb5a7ef0b72c129033613876bc2f3bf3468e",
+      "act_relative_run": "9fff6cd7ebf0fd1aad4e0ddf35b45d890425b7107706997f4b76b440d8ec5fea",
+      "act_duel_eval": "31a4b158889ce012a7b85ba1171aeb1d7f0e0028d47d5f236e6fcee4c19e7ad9",
+      "act_duel_run": "d2f03ae7dfe083b99bcce37d1ebb14428c8d5756eaf0c84beed299de7612d00f",
+      "act_duel_protocol": "54eeec53945fed985387a0978e717b9bbe00b97ed991a5acf58de8e5fcf4ebfc",
+      "act_duel_stats": "c0cce1642e455f59190a6659172334d9bfe11d330a2b551724c808c1ac4df756",
+      "act_relative_stats": "df7f96e48ee72f7035bf88d68c370abd620bd7d6a02a1ad4e3f4d60f179641de",
+      "act_robust": "a54d5a5f0c40b5a0e09f79a81bc785108860758886d6a6c9aa0561c258932045",
+      "act_stability": "449985d4eb3ea764629263a454cd88c2a496792912e5eaf145a31a6dc5260a74"
+    },
+    "paired": "b7f4ef81daae1b50b10a7e22d1a97f133e8815ae366691f04e735b4d3b242719",
+    "test": "419914a06caa7b20ebdb05b14e836692a34ef247037cf358fc93c79c481c3408",
+    "arms": [
+      "rest-combat",
+      "absolute",
+      "relative-elite",
+      "relative-boss",
+      "relative-both"
+    ],
+    "contrasts": [
+      [
+        "absolute",
+        "relative-elite",
+        "Elite"
+      ],
+      [
+        "relative-boss",
+        "relative-both",
+        "Elite"
+      ],
+      [
+        "absolute",
+        "relative-boss",
+        "Boss"
+      ],
+      [
+        "relative-elite",
+        "relative-both",
+        "Boss"
+      ],
+      [
+        "rest-combat",
+        "absolute",
+        null
+      ],
+      [
+        "rest-combat",
+        "relative-elite",
+        null
+      ],
+      [
+        "rest-combat",
+        "relative-boss",
+        null
+      ],
+      [
+        "rest-combat",
+        "relative-both",
+        null
+      ],
+      [
+        "absolute",
+        "relative-both",
+        null
+      ]
+    ]
+  },
+  "id": "dabf5abaeb1829e34be7aaa4ab77f64d254102b1effcecd8e9c744c12a81f396",
+  "utc": "2027-01-01T12:27:54.459355+00:00"
+}
