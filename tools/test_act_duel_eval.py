@@ -29,6 +29,16 @@ def raw():
 
 
 class Protocol(unittest.TestCase):
+    def test_seat_wire(self):
+        from act_duel_twin import WIRE,header
+        frame = dict(wire=WIRE,seat=1,seq=7,phase="elite",local=dict(stage=0),counts=[1,2])
+        for phase in (None,"climb","elite","boss","early"):
+            header(dict(frame,phase=phase),1,7)
+        for change in (dict(seat=0),dict(seed="forbidden"),dict(seq=6),dict(local=dict(stage=1)),
+                       dict(counts=[1,2,3]),dict(phase="train"),dict(wire=""),dict(private=[])):
+            with self.assertRaises(Exception):
+                header(dict(frame,**change),1,7)
+
     def test_scoring(self):
         a,b = entry("Boss"),entry("Boss","loss",3,hp=0,down=2)
         self.assertEqual(p.merit([a,b],"Boss"),Fraction(45,8))

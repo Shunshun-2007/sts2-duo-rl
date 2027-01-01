@@ -114,3 +114,16 @@ python -B -S tools\act_duel_eval.py verify-test
 ```
 
 原始对局和每个提示的可见血量时间线保留在本机，公开摘要只保留配对所需的检查信息和统计量。独立复算和用同一套宿主重新打完全部队局是两种验证。
+
+## 双进程离线复验
+
+两名猎手各运行一个独立的 Python 进程，加载相同的冻结参数包。宿主逐次只把当前行动者的本席投影、该席药水数量与容量、公开决策阶段发给对应进程。房间标记只在第一幕公开精英战中从 `climb` 细分为 `elite`，首领仍为 `boss`。返回值只包含席位、序号和局部动作下标。控制程序核对整局逐步动作、开场摘要、药水消耗、倒地、战斗结果和轨迹摘要。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='duel-twin-qa';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='duel-twin';Fast=$true;Until=256}
+.\tools\quiet.ps1 acts Run -Options @{Phase='duel-twin';Fast=$true;Until=256;VerifyOnly=$true}
+python -B -S tools\act_duel_twin.py verify --until 256
+```
+
+冒烟测试使用 `duel-eval-qa` 生成的 12 局临时对照。正式复验按测试集原顺序检查组合策略，允许前 256、512、1,024 局或不填 `Until` 检查全部 2,560 局，按每 32 局一个批次续跑。需要本机留有对应正式评测完整记录。两进程会额外占用内存，不要与训练并行。复验重复使用同一批开局，不增加胜率统计的样本量，也没有测试 Steam 房间或真实双客户端同步。
