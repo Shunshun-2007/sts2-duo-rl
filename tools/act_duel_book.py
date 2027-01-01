@@ -76,14 +76,16 @@ class Tap:
         return result
 
 
-def capture(root,agent,k,i,reference):
+def capture(root,agent,k,i,reference,*,seed=None):
     from act_host import Arenas
     from venue import RunJob
     from stock_train import Ledger
     from local_review import validate_steps
     from replay0 import Trace
     ledger,trace = Ledger(),Trace(False)
-    ref = reference["team"]
+    require((reference is None)!=(seed is None),"provide exactly one of scored reference and diagnostic start")
+    split = "diagnostic" if reference is None else "test"
+    token = seed if reference is None else reference["team"]["seed"]
     def observe(t,f,g,q,b,j,z,choices,h,vocab):
         arguments = (t,f,g,q,b,j,z,choices,h,vocab)
         ledger(*arguments)
@@ -94,30 +96,30 @@ def capture(root,agent,k,i,reference):
             for o,w in zip(s["options"],agent.parent.raw,strict=True):
                 o["before_resources"] = float(w)
     before = agent.calls
-    task = RunJob(ref["seed"],i,"test","greedy",0)
+    task = RunJob(token,i,split,"greedy",0)
     with Arenas(root/k/"native",1,agent.perceive,MODE) as env:
         trials,stats = env.collect([task],agent,keep=False,audit=observe)
     ledger.attach(trials)
     agent.fixed()
     r = trials[0].row
     d.c.verify_native(root/k,[r],env.summaries)
-    result = d.c.game(r,i,task.seed,"test")
-    require(r["steps"]==agent.calls-before==stats["events"] and
-            len(agent.records)==1 and p.summarize(r,result,agent.records[0])==reference,
-            "different replay or public health timeline")
+    result = d.c.game(r,i,task.seed,split)
+    require(r["steps"]==agent.calls-before==stats["events"] and len(agent.records)==1,"missing actor decision")
+    summary = p.summarize(r,result,agent.records[0])
+    require(reference is None or summary==reference,"different replay or public health timeline")
     steps = trace.data[i]
     validate_steps(r,steps)
     annotate(steps,agent.parent.parent)
     require(not any(not s.get("menu_fit") and any(o["score"]<=-9.e8 for o in s["options"])
                     for s in steps),"unexplained intervention")
     return r,dict(model=k,title=NAMES[k],tags=[f"第 {r['highest_floor']} 层",f"{r['steps']} 步"],
-                  split="test",game=episode(r),steps=steps),agent.records[0]
+                  split=split,game=episode(r),steps=steps),agent.records[0]
 
 
-def detail(items,names,i):
-    page = reader(items,names,"factor",i)
-    for old,new in (("step-list.html","index.html"),(LABEL["factor"],"第一幕精英与首领"),
-                    ("修正前一列来自同一状态的冻结菜单分支。","修正前为同一步未叠加本轮战斗模块的分数。"),
+def detail(items,names,i,diagnostic=False):
+    page = reader(items,names,"diagnostic" if diagnostic else "factor",i)
+    links = () if diagnostic else (("step-list.html","index.html"),(LABEL["factor"],"第一幕精英与首领"))
+    for old,new in (*links,("修正前一列来自同一状态的冻结菜单分支。","修正前为同一步未叠加本轮战斗模块的分数。"),
                     ("'席 '+(1+i)","'猎手'+'甲乙'[i]")):
         require(old in page,"unknown page marker "+old[:12])
         page = page.replace(old,new)

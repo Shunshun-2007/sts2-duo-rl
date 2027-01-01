@@ -82,3 +82,18 @@ python -B -S tools\act_duel_twin.py verify --relative --until 256
 ```
 
 三条带 256 的命令省略局数参数可核对全部。最后一条生成只保存在本机的中文复盘，`$Game` 指本机游戏目录。局部战斗对比的两边都接受过定向训练。整局例子比较旧基线和开发集预选组合，同时挑选正反例。
+
+## 在自己电脑上任选开局对照
+
+等两套方法的开发集选型和测试登记文件都发布后，可以先按上面的说明准备独立宿主，再运行下面的命令。这里直接使用已选权重，不会重新训练。把 `$Game` 指向自有游戏安装目录。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='duel-custom';Fast=$true;Game=$Game;Seed='001E11TEA100'}
+.\tools\quiet.ps1 acts Run -Options @{Phase='duel-custom';Fast=$true;Game=$Game;Seed='001E11TEA100';Index=1;Models=@('absolute','relative-both')}
+$Latest = Get-ChildItem .local\acts-v2\duel-v1\custom -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+python -B -S tools\act_duel_custom.py verify --folder $Latest.FullName
+```
+
+种子使用 12 位数字和大写字母，略去 I 和 O。编号默认 0，偶数猎手甲优先，奇数猎手乙优先。默认对照原策略 `rest-combat` 和按开发集选出的组合 `selected`。可指定一至两项。单独启用原评分的一项可选 `elite` 或 `boss`，两项都启用可选 `duo`，与 `absolute` 相同。只替换精英、只替换首领、两者都替换成拆分评分分别用 `relative-elite`、`relative-boss`、`relative-both`。同一策略的两个别名不能互相比。
+
+命令打印 `timeline.html` 的本地位置。在浏览器中打开后可跳转到第一处选择不同的动作。自选开局写到 `.local/acts-v2/duel-v1/custom/` 下的独立目录，既不计入正式成绩，也不用于选模型。核验命令检查记录、原生计数、策略身份与页面是否相符。数据和中文名称留在本地。
