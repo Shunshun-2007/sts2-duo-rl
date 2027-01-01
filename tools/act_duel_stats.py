@@ -141,15 +141,19 @@ def group(rows):
                 losses=dict(Counter(v["last_enemy"] or v["outcome"] for v in s if not v["enter"])))
 
 
-def results(doc,groups):
+def overview(doc,groups):
     stats = {k:group(rows) for k,rows in groups.items()}
     totals = [(v,s) for arm in doc["groups"].values() for v,s in arm["batches"]]
     seconds = sum(s for v,s in totals)
     native = {k:sum(v[k] for v,s in totals) for k in totals[0][0] if k!="mode"}
     changed = {k:dict(teams=sum(bool(v) for v in vv),seat=[sum(bool(v) and v[1]==j for v in vv)
                   for j in (0,1)]) for k,vv in doc["edges"].items()}
-    out = dict(source=doc["digest"],groups=stats,native=native,seconds=seconds,
-               steps_per_second=native["decisions"]/seconds,edges=changed)
+    return dict(source=doc["digest"],groups=stats,native=native,seconds=seconds,
+                steps_per_second=native["decisions"]/seconds,edges=changed)
+
+
+def results(doc,groups):
+    out = overview(doc,groups)
     if doc["split"]=="test":
         pairs = compare(groups)
         edges = {"first":(CONTROL,"elite","Elite"),"boss":(CONTROL,"boss","Boss"),

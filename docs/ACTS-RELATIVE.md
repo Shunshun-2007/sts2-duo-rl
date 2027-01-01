@@ -48,3 +48,23 @@ python -B -S tools\act_relative.py verify
 ```
 
 用 `.local/acts-v2/duel-v1/STOP` 可在批次边界暂停。检查点与本地日志在 `.local/acts-v2/duel-v1/relative/`。不需要启动游戏界面或 Steam 联机。
+
+## 依次验证开发集与补充测试集
+
+先完成原评分的开发集复验。补充流程重打相同的旧基线开发局，并要求与第一次开发集逐局一致。两方法在开发集上分别完成选型。补充测试不使用第一次独立测试的轨迹或成绩。
+
+```powershell
+python -B -S tools\act_relative_report.py train
+python -B -S tools\act_relative_eval.py register-dev
+.\tools\quiet.ps1 acts Run -Options @{Phase='relative-dev';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='relative-dev';Fast=$true;VerifyOnly=$true}
+python -B -S tools\act_relative_eval.py verify-dev
+python -B -S tools\act_relative_report.py dev
+python -B -S tools\act_relative_eval.py register-test
+.\tools\quiet.ps1 acts Run -Options @{Phase='relative-test';Fast=$true}
+.\tools\quiet.ps1 acts Run -Options @{Phase='relative-test';Fast=$true;VerifyOnly=$true}
+python -B -S tools\act_relative_eval.py verify-test
+python -B -S tools\act_relative_report.py test
+```
+
+只复算公开结果时，执行带 `verify` 的 Python 命令和三条 `act_relative_report.py` 命令即可。首次从已核验摘要生成报告时，报告命令末尾可加 `--write`。报告位于 `docs/results-acts-relative/`。两次测试都从真实重置打到胜负，全部开局进入分母，不补局择优。

@@ -29,6 +29,51 @@ class Split(unittest.TestCase):
             with self.assertRaises(Exception):
                 rel.same_jobs(ref,sample(*other,"x"))
 
+    def test_choose_each_room_and_freeze(self):
+        import act_relative_eval as e
+        from test_act_duel_eval import entry
+        def dev(hp,turns):
+            return dict(selected=dict(Elite="192",Boss="384"),groups={
+                rel.d.PARENT:{"rows":[]},
+                "elite-192":{"rows":[entry("Elite",hp=hp)]},
+                "boss-384":{"rows":[entry("Boss",turns=turns)]}})
+        old = dev(31,12)
+        self.assertEqual(e.selection(old,old)["winner"],rel.ABS)
+        for new,winner in ((dev(32,13),rel.ELITE),(dev(29,11),rel.BOSS),(dev(40,11),rel.BOTH)):
+            chosen = e.selection(old,new)
+            self.assertEqual(chosen["winner"],winner)
+            models = {method:{r:{t:method+t for t in e.p.CHECKS} for r in rel.d.ROOMS}
+                      for method in (rel.ABS,rel.BOTH)}
+            for arm in rel.ARMS:
+                heads,rooms = e.policy(arm,models,chosen)
+                self.assertEqual(tuple(rooms),rel.SPLIT[arm])
+                self.assertEqual(len(heads),0 if arm==rel.d.PARENT else 2)
+                for k,v in heads.items():
+                    self.assertEqual(v,(rel.BOTH if k in rooms else rel.ABS)+old["selected"][k])
+        changed = dev(20,8)
+        changed["groups"][rel.d.PARENT]["rows"].append("extra")
+        with self.assertRaises(Exception):
+            e.selection(old,changed)
+
+    def test_joint_pair(self):
+        import act_relative_eval as e
+        from test_act_duel_eval import raw,entry,fight
+        from act_relative_stats import compare
+        a,b = raw(),raw()
+        b["moves"][1][0] = 3
+        b["trace"] = "3"*64
+        trace = [[1,"Boss",1,104],[2,"Boss",3,100]]
+        self.assertEqual(e.joint_fork(a,b,trace,trace,None)[2],"Boss")
+        with self.assertRaises(Exception):
+            e.joint_fork(a,b,trace,trace,"Elite")
+        r = entry("Boss")
+        r["Elite"] = [fight()]
+        g = {k:[r] for k in rel.ARMS}
+        for key in rel.ARMS[1:]:
+            tests = compare(g,key)
+            self.assertEqual(len(tests),5)
+            self.assertTrue(all(t["diff"]==0 and t["holm"]==1 for t in tests))
+
 
 @unittest.skipUnless(parent.WITH_MODEL,"needs training environment")
 class Identity(unittest.TestCase):
