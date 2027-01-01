@@ -138,3 +138,15 @@ python -B -S tools\act_duel_twin.py verify --until 256
 ```
 
 脚本打印本地 `index.html` 的路径。默认选取精英战、首领战、两项合并后的正反例和较远的开局。点进卡片会定位到首次选择不同的那一步，可以切换策略，逐个候选对照新模块加分前后的排序。页面里的分数不能换算成胜率。两个分支都会从头重打到自然胜负，再与正式轨迹、公开血量和过幕结果核对，不计入新样本。页面与本地游戏名称表仅保存在本机。
+
+## 单独复算训练曲线和统计表
+
+在相应的数字证据已经发布或通过本机 `VerifyOnly` 生成后，按阶段运行即可。复核已有表格时不需要游戏、联网、NumPy 或 PyTorch。
+
+```powershell
+python -B -S tools\act_duel_report.py train
+python -B -S tools\act_duel_report.py dev
+python -B -S tools\act_duel_report.py test
+```
+
+首次从原始证据生成表格时，在对应命令末尾加 `--write`。程序保留已存在的文件，并要求内容和重算结果相同。所有本轮表格位于 `docs/results-acts-duel/`。

@@ -168,6 +168,22 @@ class Protocol(unittest.TestCase):
         self.assertEqual(summary["effects"]["turns_double"]["n"],1)
         self.assertEqual(summary["effects"]["restricted"]["diff"],-.5)
 
+    def test_identical_arms(self):
+        import act_duel_report as report
+        group = []
+        for i in range(8):
+            v = entry("Boss","won" if i%2 else "loss")
+            v["Elite"] = [fight()]
+            v["team"].update(seed="example"+str(i),index=i)
+            group.append(v)
+        estimates = s.compare({k:group for k in p.d.ARMS})
+        self.assertEqual(len(estimates),7)
+        self.assertTrue(all(x["diff"]==x["plus"]==x["minus"]==0 and x["p"]==x["holm"]==1 and
+                            x["evidence"]=="uncertain" for x in estimates))
+        self.assertIn("12 回合内胜率","".join(report.diagnostics(s.local(group,group,"Boss"))))
+        self.assertIn("花园幽灵鳗",report.enemy("PHANTASMAL_GARDENER+PHANTASMAL_GARDENER"))
+        self.assertEqual(report.enemy("TERROR_EEL"),"骇鳗")
+
     def test_compare_ignores_elapsed_time_only(self):
         doc = dict(id="a",split="test",edges={},selected={},groups={"x":dict(rows=[],batches=[[0,4.]])})
         alternate = deepcopy(doc)
