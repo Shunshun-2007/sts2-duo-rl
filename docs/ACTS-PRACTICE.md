@@ -46,10 +46,12 @@ python -B -S tools/act_practice.py register
 .\tools\quiet.ps1 acts Run -Options @{Phase='practice-train';Fast=$true;ReserveMemory=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='practice-train';Fast=$true;ReserveMemory=$true;VerifyOnly=$true}
 python -B -S tools/act_practice.py verify
+python -B -S tools/act_practice_report.py train
 python -B -S tools/act_practice.py register-test
 .\tools\quiet.ps1 acts Run -Options @{Phase='practice-test';Fast=$true;ReserveMemory=$true}
 .\tools\quiet.ps1 acts Run -Options @{Phase='practice-test';Fast=$true;ReserveMemory=$true;VerifyOnly=$true}
 python -B -S tools/act_practice.py verify-test
+python -B -S tools/act_practice_report.py test
 ```
 
-加上 `Until=4` 可对四份训练做最小批次验证，测试时用 `Until=32`。去掉限制后从已完成批次继续。复核须使用完整预算。只核对公开记录时可在普通 Python 环境直接执行带 `verify` 的命令，无需游戏、训练日志和 PyTorch。
+加上 `Until=4` 可对四份训练做最小批次验证，测试时用 `Until=32`。去掉限制后从已完成批次继续。复核须使用完整预算。只核对公开记录时可在普通 Python 环境直接执行带 `verify` 的命令和两条报表命令，无需游戏、训练日志和 PyTorch。首次从已核验的数字生成报告时可在报表命令后加 `--write`，不覆盖已有文件。

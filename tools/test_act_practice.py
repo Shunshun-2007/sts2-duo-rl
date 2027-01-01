@@ -56,6 +56,7 @@ class Practice(unittest.TestCase):
         self.assertEqual(keys[m.G],heads[m.UNIFORM])
 
     def test_holdout_shape_only(self):
+        import act_practice_report as report
         dev = load(m.d.OUT/"dev.json")["groups"][m.d.PARENT]
         n = 4*m.BATCH
         part = dict(rows=dev["rows"][:n],batches=dev["batches"][:n//m.BATCH])
@@ -71,6 +72,9 @@ class Practice(unittest.TestCase):
             self.assertEqual([x["n"] for x in tests[:3]],[n]*3)
             for test in tests[3:]:
                 self.assertTrue(0<test["n"]<n)
+            files = report.test(groups,doc,self.plan)
+            self.assertEqual(len(files["teams.csv"].splitlines()),n+1)
+            self.assertEqual(files["README.md"].decode().count("尚不确定"),5)
             doc.pop("digest")
             doc["groups"][m.H]["rows"].reverse()
             doc["digest"] = digest(doc)
