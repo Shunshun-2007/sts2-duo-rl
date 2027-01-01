@@ -1,0 +1,66 @@
+{
+  "design": {
+    "parent": "dabf5abaeb1829e34be7aaa4ab77f64d254102b1effcecd8e9c744c12a81f396",
+    "dev": "8d906e3b700d410dd8f2dd151c7d8bfe457abb30f1aa678f96da447da6e0fcd0",
+    "selected": {
+      "absolute": {
+        "Boss": "384",
+        "Elite": "384"
+      },
+      "relative-both": {
+        "Boss": "384",
+        "Elite": "384"
+      },
+      "winner": "relative-boss"
+    },
+    "test_count": 1536,
+    "deployments": {
+      "rest-combat": {},
+      "absolute": {
+        "Elite": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266",
+        "Boss": "5dc1c9b2ee85f6474847b622b246aea4a13cf69ce907398431fd9c2a8eb687ed"
+      },
+      "relative-elite": {
+        "Elite": "2011b0df15c2d1817605e85a47843f43814c87ea0c436cef2bc81ede33a3652a",
+        "Boss": "5dc1c9b2ee85f6474847b622b246aea4a13cf69ce907398431fd9c2a8eb687ed"
+      },
+      "relative-boss": {
+        "Elite": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266",
+        "Boss": "3e49f445560dbb79dd251491251ba0fb846c541abd3c792efb79b5055bf884ad"
+      },
+      "relative-both": {
+        "Elite": "2011b0df15c2d1817605e85a47843f43814c87ea0c436cef2bc81ede33a3652a",
+        "Boss": "3e49f445560dbb79dd251491251ba0fb846c541abd3c792efb79b5055bf884ad"
+      }
+    },
+    "comparisons": [
+      [
+        "rest-combat",
+        "relative-boss",
+        "entry"
+      ],
+      [
+        "absolute",
+        "relative-both",
+        "entry"
+      ],
+      [
+        "absolute",
+        "relative-elite",
+        "survival"
+      ],
+      [
+        "absolute",
+        "relative-boss",
+        "fast"
+      ],
+      [
+        "rest-combat",
+        "absolute",
+        "entry"
+      ]
+    ]
+  },
+  "id": "1d5101ca7cd8a39cd80706151fa048f641f093fad92556be5d11d57e6230b087",
+  "utc": "2027-01-01T13:23:33.550089+00:00"
+}
