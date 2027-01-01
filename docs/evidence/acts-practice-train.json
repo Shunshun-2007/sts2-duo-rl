@@ -1,0 +1,241 @@
+{
+  "design": {
+    "schema": "a10-practice/1",
+    "base": "dc54fa407b4cdcd4ab519099e9286f73a3454c2299a8d95efe2c352e5431064b",
+    "actors": {
+      "Elite": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266",
+      "Boss": "3e49f445560dbb79dd251491251ba0fb846c541abd3c792efb79b5055bf884ad"
+    },
+    "bank": "213dae3e25608029fdb7c2d7105365cd73db46511cd4679d7b514538a555baf3",
+    "selection": {
+      "Elite": {
+        "ranking": [
+          [
+            "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER",
+            94,
+            267
+          ],
+          [
+            "PHROG_PARASITE",
+            116,
+            270
+          ],
+          [
+            "BYGONE_EFFIGY",
+            161,
+            279
+          ],
+          [
+            "TERROR_EEL",
+            167,
+            281
+          ],
+          [
+            "BYRDONIS",
+            199,
+            280
+          ],
+          [
+            "SKULKING_COLONY",
+            258,
+            281
+          ]
+        ],
+        "targets": [
+          "PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER+PHANTASMAL_GARDENER",
+          "PHROG_PARASITE"
+        ],
+        "uniform": "d38d3717c271ccaf2bed3a0529d0a277b21cc2e43fee971e8a53c57c89939608",
+        "hard": "e93bf5045e58bc60cf3575c7a1e0247498e074e2c8e4de7846cdf2e432f243fc"
+      },
+      "Boss": {
+        "ranking": [
+          [
+            "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST",
+            31,
+            239
+          ],
+          [
+            "LAGAVULIN_MATRIARCH",
+            53,
+            210
+          ],
+          [
+            "CEREMONIAL_BEAST",
+            89,
+            243
+          ],
+          [
+            "WATERFALL_GIANT",
+            92,
+            220
+          ],
+          [
+            "SOUL_FYSH",
+            114,
+            229
+          ],
+          [
+            "VANTOM",
+            121,
+            214
+          ]
+        ],
+        "targets": [
+          "KIN_FOLLOWER+KIN_FOLLOWER+KIN_PRIEST",
+          "LAGAVULIN_MATRIARCH"
+        ],
+        "uniform": "6fb5c6f4293ec37eab30eb4e6618f8baf248cfbd246588fcc8efe42203dd7c3e",
+        "hard": "e9bd7e83e87d4133e699fab785d2caf77d884fa4ef5543ebd96afd2a929e6a1d"
+      }
+    },
+    "updates": 128,
+    "groups": 4,
+    "independent_samples": 3,
+    "ppo": {
+      "temperature": 1.25,
+      "cap": 6.0,
+      "passes": 5,
+      "lr": 0.01,
+      "card": 0.064,
+      "foe": 0.055,
+      "role": 0.028,
+      "projection": 0.003,
+      "readout": 0.011,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "eps": 1e-05,
+      "grad": 0.7,
+      "clip": 0.2,
+      "high": 0.24,
+      "entropy": 0.001,
+      "kl": 0.022,
+      "ema": 0.86
+    },
+    "credit": {
+      "Elite": [
+        0.41,
+        0.23,
+        0.07,
+        0.29
+      ],
+      "Boss": [
+        0.45,
+        0.2,
+        0.04,
+        0.31
+      ]
+    },
+    "scoring": [
+      "Boss"
+    ],
+    "eval": "80a576a64a881c579248d15beda1853e05e1eb9e9191080dc15e2a6d8ea42085",
+    "names": [
+      "selected",
+      "uniform",
+      "hard-elite",
+      "hard-boss",
+      "hard"
+    ],
+    "parts": {
+      "uniform": [
+        "uniform",
+        "uniform"
+      ],
+      "hard-elite": [
+        "hard",
+        "uniform"
+      ],
+      "hard-boss": [
+        "uniform",
+        "hard"
+      ],
+      "hard": [
+        "hard",
+        "hard"
+      ]
+    },
+    "edges": [
+      [
+        "uniform",
+        "hard-elite",
+        "Elite"
+      ],
+      [
+        "hard-boss",
+        "hard",
+        "Elite"
+      ],
+      [
+        "uniform",
+        "hard-boss",
+        "Boss"
+      ],
+      [
+        "hard-elite",
+        "hard",
+        "Boss"
+      ],
+      [
+        "selected",
+        "uniform",
+        null
+      ],
+      [
+        "selected",
+        "hard",
+        null
+      ],
+      [
+        "uniform",
+        "hard",
+        null
+      ]
+    ],
+    "tests": [
+      [
+        "selected",
+        "hard",
+        "entry"
+      ],
+      [
+        "selected",
+        "uniform",
+        "entry"
+      ],
+      [
+        "uniform",
+        "hard",
+        "entry"
+      ],
+      [
+        "uniform",
+        "hard-elite",
+        "survival"
+      ],
+      [
+        "uniform",
+        "hard-boss",
+        "fast"
+      ]
+    ],
+    "files": {
+      "act_practice": "7a229cbc43827142e1fab6b8ae4f41eb567c513f132714279b1e7f8aae9d822c",
+      "act_practice_run": "1aca0d41ce1b0ab775e4c1b32f629d776e86af58b7e904a63d264bd664019c3b",
+      "act_practice_stats": "42cd0df2babc13d176e32e8e4f4362c8f98a117948ce3c09dd5341a99266bad6",
+      "act_duel_train": "739f6058603a5111b8a85635665fd39cbce6848e9f3b8f576100eecbdf8b1b22",
+      "act_relative_model": "183f30133f3a9519524fabd7a892f112312322057eae938d9c02c4d10fbc3876",
+      "act_duel_opt": "ba4aa6e53c2d805a1abdc09a5aeefe8db7bbde9dd32933831cd867d5a6744454",
+      "act_duel_credit": "eece5af2f6da9900439bfe52fc4b93585a5f3e5731691b684cddb0e1a0690c75",
+      "act_duel_run": "d2f03ae7dfe083b99bcce37d1ebb14428c8d5756eaf0c84beed299de7612d00f",
+      "act_duel_protocol": "54eeec53945fed985387a0978e717b9bbe00b97ed991a5acf58de8e5fcf4ebfc",
+      "act_duel_stats": "c0cce1642e455f59190a6659172334d9bfe11d330a2b551724c808c1ac4df756",
+      "act_duel_eval": "31a4b158889ce012a7b85ba1171aeb1d7f0e0028d47d5f236e6fcee4c19e7ad9",
+      "act_relative_eval": "0e697ecfdd4a072e32763423e87afb5a7ef0b72c129033613876bc2f3bf3468e"
+    },
+    "training": "Equal updates from the preselected EMA. Reset Adam, critic and schedule for each room. Only training-pool membership changes. Use all outcomes from the two lowest win-rate enemy groups in each training room versus uniform sampling over the entire room pool. Repeat existing training starts as needed. Compare final EMA only. No early selection.",
+    "evaluation": "New paired natural runs. One two-sided exact McNemar Holm family of five. Local survival and 12-round wins only on matched first starts from the two targeted enemy groups. All deployments apply to every occurrence of the room in Act 1. No encounter-specific switching. Exploratory follow-up after seeing the first test."
+  },
+  "id": "87293fd7f5c76ed7d465e95dc52f48dce7ff3fc6f5481780a495c672dd6a834b",
+  "utc": "2027-01-01T22:07:30.983074+00:00"
+}
