@@ -13,15 +13,22 @@ import act_relative as rel
 
 NAMES = {d.PARENT:"原策略","elite":"只改精英","boss":"只改首领","duo":"两项合并"}
 NAMES.update({rel.ABS:"全原评分",rel.ELITE:"精英拆分",rel.BOSS:"首领拆分",rel.BOTH:"全拆分"})
+NAMES.update({"split-boss":"只开首领（拆分评分）","selected":"预选组合"})
 ROOM = {"Elite":"精英","Boss":"首领"}
 
 
-def cases(groups,relative=None):
+def cases(groups,relative=None,*,ablation=False):
     """Illustrations, never used for selection. Include regressions as well as successes."""
     seen = set()
     result = []
     old,elite,boss,selected = ((rel.ABS,rel.ELITE,rel.BOSS,relative) if relative is not None
                                else (d.PARENT,"elite","boss","duo"))
+    no_elite = no_boss = old
+    if ablation:
+        import act_selected as s
+        require(relative is None and set(groups)==set(s.ARMS),"expected the selected ablation")
+        no_elite,no_boss = s.B,s.E
+        elite = boss = selected = s.W
     def take(title,room,left,right,judge):
         choices = []
         for i,(a,b) in enumerate(zip(groups[left],groups[right],strict=True)):
@@ -40,25 +47,25 @@ def cases(groups,relative=None):
             _,idx = max(choices)
             seen.add(-idx)
             result.append((-idx,left,right,title))
-    take("精英战从团灭打到无人倒地","Elite",old,elite,
+    farthest = max(v["team"]["floor"] for v in groups[selected])
+    take("合并策略走得最远的开局之一",None,d.PARENT,selected,
+         lambda a,b:b["team"]["battles"] if b["team"]["floor"]==farthest else None)
+    take("精英战从团灭打到无人倒地","Elite",no_elite,elite,
          lambda a,b:b["left"] if a["status"]=="loss" and p.won(b) and not b["down"] else None)
-    take("同一场精英，两边都赢，谁保住了更多生命","Elite",old,elite,
+    take("同一场精英，两边都赢，谁保住了更多生命","Elite",no_elite,elite,
          lambda a,b:b["left"]-a["left"] if p.won(a) and p.won(b) and b["left"]>a["left"] else None)
-    take("精英战反例，原本能赢的一场","Elite",old,elite,
+    take("精英战反例，原本能赢的一场","Elite",no_elite,elite,
          lambda a,b:a["left"] if p.won(a) and b["status"]=="loss" else None)
-    take("同一首领开场，原来落败，这次取胜","Boss",old,boss,
+    take("同一首领开场，原来落败，这次取胜","Boss",no_boss,boss,
          lambda a,b:-b["turns"] if not p.won(a) and p.won(b) else None)
-    take("同一首领两边都赢，击杀提速最多的一局","Boss",old,boss,
+    take("同一首领两边都赢，一边能更早收场","Boss",no_boss,boss,
          lambda a,b:a["turns"]-b["turns"] if p.won(a) and p.won(b) and b["turns"]<a["turns"] else None)
-    take("首领战反例，调整前可以打赢","Boss",old,boss,
+    take("首领战反例，调整前可以打赢","Boss",no_boss,boss,
          lambda a,b:-a["turns"] if p.won(a) and not p.won(b) else None)
     take("合并策略过幕，原策略止步第一幕",None,d.PARENT,selected,
          lambda a,b:b["team"]["floor"] if not a["team"]["enter"] and b["team"]["enter"] else None)
     take("合并后的反例，原策略进入了第二幕",None,d.PARENT,selected,
          lambda a,b:a["team"]["floor"] if a["team"]["enter"] and not b["team"]["enter"] else None)
-    farthest = max(v["team"]["floor"] for v in groups[selected])
-    take("合并策略走得最远的开局之一",None,d.PARENT,selected,
-         lambda a,b:b["team"]["battles"] if b["team"]["floor"]==farthest else None)
     return result
 
 
@@ -142,7 +149,28 @@ def action_name(s,names):
     return text
 
 
-def row(title,i,keys,items,games,names,filename):
+def ranking(keys,items,move,names):
+    if move is None:
+        return ""
+    steps = [item["steps"][move] for item in items]
+    def identity(step):
+        return [{k:v for k,v in o.items() if k not in ("score","before_resources")} for o in step["options"]]
+    require(identity(steps[0])==identity(steps[1]) and steps[0]["selected"]!=steps[1]["selected"],
+            "different candidate lists at the fork")
+    lines = ["<div class='scores'><table><thead><tr><th>同一步的候选</th>",
+             *(f"<th>{NAMES[k]}</th>" for k in keys),"</tr></thead><tbody>"]
+    for s in steps:
+        sel = s["selected"]
+        lines.append(f'<tr><td>{escape(action_name(s,names))}（选项 {1+sel}）</td>')
+        for t in steps:
+            score = t["options"][sel]["score"]
+            require(t["options"][t["selected"]]["score"]>=score,"choice inconsistent with the scores")
+            lines.append(f'<td>{"✓ " if t["selected"]==sel else ""}{score:.5g}</td>')
+        lines.append("</tr>")
+    return "".join(lines)+"</tbody></table></div>"
+
+
+def row(title,i,keys,items,games,names,filename,panel=""):
     a,z = games
     move = next((j for j,(x,y) in enumerate(zip(a["moves"],z["moves"])) if x!=y),None)
     info = "两边行动相同"
@@ -151,7 +179,7 @@ def row(title,i,keys,items,games,names,filename):
         require(s["room"] in ROOM and s["act"]==1,"unrelated fork")
         info = (f'第 {s["floor"]} 层 · {ROOM[s["room"]]}战 · 第 {s["round"]} 回合 · '
                 f'猎手{"甲乙"[s["seat"]]} · 第 {move+1} 步')
-    lines = [f'<article><small>#{i}　{escape(a["seed"])}</small><h2>{escape(title)}</h2><p>{info}</p><div class="pair">']
+    lines = [f'<article><small>{escape(panel)}#{i}　{escape(a["seed"])}</small><h2>{escape(title)}</h2><p>{info}</p><div class="pair">']
     for k,item,r in zip(keys,items,games,strict=True):
         why = "全程选择一致"
         local = ""
@@ -164,7 +192,7 @@ def row(title,i,keys,items,games,names,filename):
             local += " · 有人倒地</p>" if f["first_down"] else " · 无人倒地</p>"
         lines.append(f'<section><strong>{NAMES[k]}</strong><h3>{escape(why)}</h3>{local}'
                      f'<p>第 {r["highest_act"]} 幕 · 第 {r["highest_floor"]} 层 · 赢了 {r["fights_won"]} 场</p></section>')
-    lines.append(f'</div><a href="{filename}#fork">查看这一步和完整对局 →</a></article>')
+    lines += ['</div>',ranking(keys,items,move,names),f'<a href="{filename}#fork">查看这一步和完整对局 →</a></article>']
     return "".join(lines)
 
 
@@ -180,10 +208,14 @@ article{margin:22px 0;padding:24px;border:1px solid #d9ded6;background:white;bor
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}section{background:#f6f6f1;border-radius:10px;padding:16px}
 section+section{background:#e9f4ec}section p{margin:4px 0;font-size:14px}a{display:inline-block;color:#125241;
 margin-top:18px;text-underline-offset:5px;font-weight:600}a:focus{outline:2px solid #22634b}
+.scores{overflow:auto;margin-top:14px}table{font-size:14px;line-height:1.6;width:100%;text-align:right;border-collapse:collapse;
+font-variant-numeric:tabular-nums;white-space:nowrap}th,td{border-bottom:1px solid #e2e5df;padding:8px}
+th:first-child,td:first-child{text-align:left}th{font-size:14px;color:#445954}
 @media(max-width:690px){main{padding:14px}article{padding:16px}.pair{grid-template-columns:1fr}}
 </style><main><header><strong>双静默猎手　/　标准 A10　/　离线测试</strong>
 <h1>第一幕，两种打法从哪里分开</h1>
 <p>左右两边从同一局开始。卡片列出第一次不同的选择、当场结果与最终楼层。点开后可以来回切换队伍，查看手牌、意图、合法动作和模型分数。</p>
+<p>表格只列出当时两种打法各自选中的动作。每列内分高者优先，勾号标出实际选择。分数代表偏好强弱，不代表通关概率。</p>
 <p>这里特意挑选了正反例。后续很多选择也会变化，不能把胜负全归给第一张不同的牌。战后生命为两名猎手的总和，倒地后复起仍算倒过地。</p>
 </header>"""+"".join(parts)+"</main></html>\n"
 
@@ -194,9 +226,21 @@ def run(a):
     from checks import checksum
     from names0 import build_names
     require(a.pck.is_file() and a.pck.name.lower()=="slaythespire2.pck","game label package required")
-    if a.relative:
-        import act_relative_eval as second
+    if a.relative or a.selected:
         from act_relative_model import Combined
+    if a.selected:
+        import act_selected as paired
+        from act_selected_stats import pool
+        config = paired.freeze()
+        identity,_,(_,assets,menu,nets,models,selected,_) = config
+        panels,docs,locations = {},{},[]
+        for panel in paired.REUSE:
+            docs[panel],panels[panel] = paired.verified(panel,config)
+            locations += [(panel,j) for j in range(len(panels[panel][d.PARENT]))]
+        groups = pool(panels)
+        references = {k:v["digest"] for k,v in docs.items()}
+    elif a.relative:
+        import act_relative_eval as second
         identity,assets,menu,nets,models,selected,_ = second.design("test")
         doc = d.load(rel.OUT/"test.json")
         groups = second.validate(doc,identity,selected)
@@ -209,50 +253,63 @@ def run(a):
                 0<=a.index<len(groups[d.PARENT]),"choose an index and two different test deployments")
         chosen = [(a.index,*a.keys,"自选对照")]
     else:
-        chosen = cases(groups,selected["winner"] if a.relative else None)
+        chosen = cases(groups,selected["winner"] if a.relative else None,ablation=a.selected)
+    if not a.selected:
+        references = doc["digest"]
     home = a.out/d.LOCAL
-    root = home/(rel.SUB if a.relative else "")/("book-"+uuid.uuid4().hex[:10])
+    root = home/(paired.SUB if a.selected else rel.SUB if a.relative else "")/("book-"+uuid.uuid4().hex[:10])
     pages = root/"pages"
     pages.mkdir(parents=True)
     headroom(home)
     base = Fused(a.parent,assets[0])
     cards,proof = [],[]
     with checksum(a.native):
-        for i,x,y,title in chosen:
+        for g,x,y,title in chosen:
+            panel,i = locations[g] if a.selected else ("",g)
+            label = {"duel":"第一批　","relative":"第二批　","":""}[panel]
             traces = []
             runs = []
             items = []
-            path = root/f"{i}-{x}-{y}"
+            path = root/f"{g}-{x}-{y}"
             for key in (x,y):
                 headroom(a.out)
                 headroom(home)
                 old = d.f.policy(base,assets,a.out,d.PARENT,menu,nets)
-                if a.relative:
+                if a.selected:
+                    agent = Combined(Tap(old),*paired.policy(key,models,selected))
+                elif a.relative:
                     agent = Combined(Tap(old),*second.policy(key,models,selected))
                 else:
                     agent = Agent(Tap(old),ev.heads(key,models,selected),capture=True)
-                r,item,trace = capture(path,agent,key,i,groups[key][i])
+                r,item,trace = capture(path,agent,key,i,groups[key][g])
                 runs.append(r)
                 items.append(item)
                 traces.append(trace)
             require(runs[0]["initial"]==runs[1]["initial"],"starting state differs")
             first = next((j for j,(v,w) in enumerate(zip(runs[0]["moves"],runs[1]["moves"])) if v!=w),None)
+            change = None
             if first is None:
                 require(runs[0]["trace"]==runs[1]["trace"],"same choices with different trace")
             else:
                 room = items[0]["steps"][first]["room"]
-                require(room in d.ROOMS and p.fork(*runs,*traces,room)[0]==first,"wrong divergence")
+                require(room in d.ROOMS,"wrong room")
+                change = p.fork(*runs,*traces,room)
+                require(change[0]==first,"wrong divergence")
+            if a.selected:
+                for key in (x+"|"+y,y+"|"+x):
+                    if key in docs[panel]["edges"]:
+                        require(change==docs[panel]["edges"][key][i],"different first change")
             names = segment_titles(a.pck,build_names(a.pck,items,[],runs))
-            filename = f"{i}-{x}-{y}.html"
+            filename = f"{g}-{x}-{y}.html"
             page = detail(items,names["names"],i)
             (pages/filename).write_text(page,encoding="utf8",newline="\n")
-            cards.append(row(title,i,(x,y),items,runs,names["names"],filename))
-            proof.append(dict(keys=[x,y],index=i,fork=first,traces=[v["trace"] for v in runs],
+            cards.append(row(title,i,(x,y),items,runs,names["names"],filename,label))
+            proof.append(dict(keys=[x,y],panel=panel,index=i,position=g,fork=first,traces=[v["trace"] for v in runs],
                               steps=[v["steps"] for v in runs],page=digest(page),name_tables=names["sha256"]))
-            print("Matched",i,x,y,first,flush=True)
+            print("Matched",panel,g,i,x,y,first,flush=True)
     base.fixed()
     (pages/"index.html").write_text(index(cards),encoding="utf8",newline="\n")
-    atomic(root/"receipt.json",dict(scored=False,id=identity,reference=doc["digest"],games=proof))
+    atomic(root/"receipt.json",dict(scored=False,id=identity,reference=references,games=proof))
     print("PASS",len(cards),"verified comparisons",pages/"index.html")
 
 
@@ -261,5 +318,7 @@ if __name__=="__main__":
     parser.add_argument("--pck",type=d.Path,required=True)
     parser.add_argument("--keys",nargs=2)
     parser.add_argument("--index",type=int,default=-1)
-    parser.add_argument("--relative",action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--relative",action="store_true")
+    group.add_argument("--selected",action="store_true")
     run(parser.parse_args())

@@ -39,3 +39,16 @@ python -B -S tools\act_selected.py verify
 两份证据齐全后，在仓库根目录执行 `python -B -S tools/act_selected_report.py` 可仅用 Python 标准库重新计算并逐字节比对报告。首次从本地轨迹生成报告时可加 `--write`，已有文件会做一致性检查。
 
 下载仓库后可双击打开 `docs/results-acts-selected/index.html`。图表可切换两批开局和三种首领对照，包含各精英对手的胜负、首领累计击杀率以及结果改变的开局。页面只读取文件内的汇总，不发送任何网络请求。逐局表保留原始批次和批内序号，同一个开局占一行。
+
+## 逐步复盘预选组合
+
+生成图表只需公开摘要。要看手牌、意图以及每个候选的分数，需按[本机配置](ACTS-DUEL.md)准备自己的游戏和独立宿主。用 PowerShell 7 把 `$Game` 设为本机游戏目录，然后运行下方命令。第一条挑出预选组合最远的一局、两类战斗的正反例和整局胜负逆转。第二条查看指定的一个开局，示例中只切换首领模块。
+
+```powershell
+.\tools\quiet.ps1 acts Run -Options @{Phase='selected-steps';Fast=$true;Game=$Game}
+.\tools\quiet.ps1 acts Run -Options @{Phase='selected-steps';Fast=$true;Game=$Game;Index=0;Models=@('elite','selected')}
+```
+
+编号从 0 开始。第一批沿用批内编号，第二批用 2,560 加批内编号。两种策略可从 `rest-combat`、`elite`、`split-boss`、`selected`、`absolute` 中选择。自动挑例时，精英部分仅切换精英模块，首领部分仅切换首领模块，其余部分对比原策略与预选组合。优先展示走得最远的一局，再从未展示的开局中找其他例子。没有符合条件的开局时跳过那类例子。
+
+脚本检查重放与公开测试摘要一致，并核对已登记的单模块对照首次动作分歧。打开命令末尾给出的 `pages/index.html`，每张卡片会列出首次不同动作的两列分数。只在各自列内比较，点进去可以逐步查看整局。此步骤只做演示，生成的记录、名称和复盘留在本地，排除在胜率和样本量之外。

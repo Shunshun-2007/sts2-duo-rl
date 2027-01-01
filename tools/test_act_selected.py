@@ -23,6 +23,32 @@ def fixtures(panel):
 
 
 class Selected(unittest.TestCase):
+    def test_readable_examples(self):
+        import act_duel_book as book
+        from test_act_duel_eval import entry,fight
+        rows = {k:[] for k in m.ARMS}
+        for i in range(16):
+            for key in m.ARMS:
+                state = "won" if (key==m.W)==bool(i%2) else "loss"
+                item = entry("Boss",state)
+                item["team"].update(index=i,battles=i,floor=i+10)
+                item["Elite"] = [fight(state)]
+                rows[key].append(item)
+        items = book.cases(rows,ablation=True)
+        self.assertEqual(items[0][:3],(15,m.C,m.W))
+        self.assertEqual(len(items),len({i for i,*_ in items}))
+        self.assertEqual({(x,y) for _,x,y,_ in items},{(m.C,m.W),(m.B,m.W),(m.E,m.W)})
+        sides = [dict(steps=[dict(selected=j,options=[
+            dict(verb="END_TURN",score=1.-j),dict(verb="PLAY_CARD",card="A",score=float(j))])])
+            for j in (0,1)]
+        html = book.ranking([m.B,m.W],sides,0,{"cards":{"A":"<测试>"}})
+        self.assertIn("&lt;测试&gt;",html)
+        self.assertEqual(html.count("✓"),2)
+        self.assertEqual(book.ranking([],[],None,{}),"")
+        sides[1]["steps"][0]["options"][1]["card"] = "Z"
+        with self.assertRaises(RuntimeError):
+            book.ranking([m.B,m.W],sides,0,{})
+
     def test_policy(self):
         models = {mode:{room:{"384":mode+room} for room in m.bank.ROOMS} for mode in (m.rel.ABS,m.rel.BOTH)}
         choice = {mode:{room:"384" for room in m.bank.ROOMS} for mode in models}
