@@ -8,6 +8,25 @@ SEED = "001E11TEA100"
 
 
 class Custom(unittest.TestCase):
+    def test_masked_rounds(self):
+        import act_duel_turns as turn
+        def make(i,round,hp,verb):
+            return dict(step=i,room="Elite",fight=4,round=round,hp=[7,42],hp_after=[6,42],
+                        enemies=[dict(id="A",hp=hp),dict(id="B",hp=8)],floor=7,act=1,combat=True,
+                        selected=0,options=[dict(verb=verb)])
+        run = dict(steps=[make(0,1,34,"PLAY_CARD"),make(1,1,22,"USE_POTION"),
+                          make(2,2,-1,"END_TURN")],title="Test",game={"floor":12})
+        data = turn.extract(run,1)
+        self.assertEqual(data["turns"][1]["foes"],42)
+        self.assertEqual(data["turns"][1]["cards"],1)
+        self.assertEqual(data["turns"][1]["uses"],1)
+        self.assertIsNone(data["turns"][2]["foes"])
+        self.assertIn("不可见",turn.meter(None,30,"foes"))
+        self.assertNotIn("不可见",turn.meter(0,30,"team"))
+        run["steps"][2]["round"]=0
+        with self.assertRaises(RuntimeError):
+            turn.extract(run,1)
+
     def test_packet(self):
         from act_duel_export import check_packet
         from act_base import digest

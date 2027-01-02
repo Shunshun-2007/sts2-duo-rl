@@ -214,6 +214,7 @@ th:first-child,td:first-child{text-align:left}th{font-size:14px;color:#445954}
 @media(max-width:690px){main{padding:14px}article{padding:16px}.pair{grid-template-columns:1fr}}
 </style><main><header><strong>双静默猎手　/　标准 A10　/　离线测试</strong>
 <h1>第一幕，两种打法从哪里分开</h1>
+<p><a href="turns.html">按回合对比敌我生命、出牌和药水用量 →</a></p>
 <p>左右两边从同一局开始。卡片列出第一次不同的选择、当场结果与最终楼层。点开后可以来回切换队伍，查看手牌、意图、合法动作和模型分数。</p>
 <p>表格只列出当时两种打法各自选中的动作。每列内分高者优先，勾号标出实际选择。分数代表偏好强弱，不代表通关概率。</p>
 <p>这里特意挑选了正反例。后续很多选择也会变化，不能把胜负全归给第一张不同的牌。战后生命为两名猎手的总和，倒地后复起仍算倒过地。</p>
@@ -310,6 +311,8 @@ def run(a):
     base.fixed()
     (pages/"index.html").write_text(index(cards),encoding="utf8",newline="\n")
     atomic(root/"receipt.json",dict(scored=False,id=identity,reference=references,games=proof))
+    from act_duel_turns import build
+    build(root,True)
     print("PASS",len(cards),"verified comparisons",pages/"index.html")
 
 
