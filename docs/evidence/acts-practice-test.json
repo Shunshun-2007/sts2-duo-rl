@@ -1,0 +1,31 @@
+{
+  "design": {
+    "parent": "87293fd7f5c76ed7d465e95dc52f48dce7ff3fc6f5481780a495c672dd6a834b",
+    "actors": {
+      "selected": {
+        "Elite": "08d576f381f1b0b8459b0d6a2c4044aa53bce19d76907c48fdf3db343a518266",
+        "Boss": "3e49f445560dbb79dd251491251ba0fb846c541abd3c792efb79b5055bf884ad"
+      },
+      "uniform": {
+        "Elite": "6a48efc0169aa3f8cc5653fa29c7a18ef78d45bf6b11e91855736d3be8b82823",
+        "Boss": "a5fd70a269d7990a6fe758ec283cd44b3694f9f54fd0607dc448ba7ef132aa92"
+      },
+      "hard-elite": {
+        "Elite": "fdbc637e2af6d4496ff71ef4b7f635f78d3fc1e9540f3ef34a9fa64be2cc0fc7",
+        "Boss": "a5fd70a269d7990a6fe758ec283cd44b3694f9f54fd0607dc448ba7ef132aa92"
+      },
+      "hard-boss": {
+        "Elite": "6a48efc0169aa3f8cc5653fa29c7a18ef78d45bf6b11e91855736d3be8b82823",
+        "Boss": "20c004f3eadf16bdeaa84e042bb96331fe0434c984cf5cfac7ce4ac4ed9c0f3b"
+      },
+      "hard": {
+        "Elite": "fdbc637e2af6d4496ff71ef4b7f635f78d3fc1e9540f3ef34a9fa64be2cc0fc7",
+        "Boss": "20c004f3eadf16bdeaa84e042bb96331fe0434c984cf5cfac7ce4ac4ed9c0f3b"
+      }
+    },
+    "test": "80a576a64a881c579248d15beda1853e05e1eb9e9191080dc15e2a6d8ea42085",
+    "seed_count": 1024
+  },
+  "id": "9ca17cb63134849d0c9a12156a7d64739dc59fe754ca47468ff6c88a909fdf4a",
+  "utc": "2027-01-02T06:33:54.141269+00:00"
+}
