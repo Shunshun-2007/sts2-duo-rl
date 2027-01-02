@@ -16,9 +16,11 @@
 
 [首次出手差异](docs/results-acts-duel/actions.md)里也能看见用药顺序的变化。只开原评分首领模块时，有 574 局首次分歧为原策略用药、新策略出牌。这 574 局中，新策略的同一名猎手都在同一回合稍后使用了药水。这里未确认药水种类，不能把胜负变化单独归因于这一步。
 
-预选组合另在第二批中检验。[补充对照](docs/ACTS-SELECTED.md)会用两批相同开局分别关掉预选组合的一个模块。两批的独立开局合计只有 4,096 个。
+[第二批独立复验](docs/results-acts-relative/README.md)中，预选组合 `relative-boss`（推理包 [selected](models/acts-v2/duel/deploy/selected.json)）过幕 **387/1,536（25.20%）**，旧策略为 271/1,536（17.64%），净多过幕 116 局，提升 7.55 个百分点，配对 95% 区间为 5.79 至 9.38 个百分点。两项都用原评分过幕 357 局。固定精英后只换首领的评分和权重，首领 12 回合内取胜从 281/865 增至 320/865。两项一起换成拆分评分对过幕率的影响尚不确定。[逐关去向](docs/results-acts-relative/flow.md)列出新赢和丢掉的开局。
 
-同伴可以直接运行 `python -B -S tools/act_duel_release.py --through duel`，离线核验训练证据、开发集表格、两份正式测试配置和首批结果。无需游戏、PyTorch 或私有日志。在自己电脑上对照指定开局的两种策略，见[自选开局复盘](docs/ACTS-RELATIVE.md#在自己电脑上任选开局对照)。
+[补充对照](docs/ACTS-SELECTED.md)会用两批相同开局分别关掉预选组合的一个模块。两批的独立开局合计只有 4,096 个。另有一项[同预算的难例训练](docs/ACTS-PRACTICE.md)在新的 1,024 个开局复验。
+
+同伴可以直接运行 `python -B -S tools/act_duel_release.py --through scores`，离线核验训练证据、开发集表格、两份正式测试配置和两批原始结果。无需游戏、PyTorch 或私有日志。在自己电脑上对照指定开局的两种策略，见[自选开局复盘](docs/ACTS-RELATIVE.md#在自己电脑上任选开局对照)。
 
 ## 本轮训练前的基线
 
